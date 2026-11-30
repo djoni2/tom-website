@@ -29,10 +29,14 @@ arrives through.
    from `pull-post.mjs articles/<slug>.summary.md --id-only` (dev key, default
    blog); the live id is `pulled_post_id`. Pass `--featured-url <the cover_url
    the pull wrote>`; the script skips the cover and tag calls when they
-   already match. On the live blog the script **refuses** a draft that was not
-   pulled from that post, or a post that changed since the pull: pull again,
-   redo the edit, publish again. `--force` exists for the case the user
-   explicitly wants the live version replaced; never use it on your own.
+   already match. **Never substitute a different cover here** - do not run
+   `find-media.mjs` or otherwise re-pick a cover for an edit that was not
+   asked to change the picture. On the live blog the script **refuses** a
+   draft that was not pulled from that post, a post that changed since the
+   pull, or a `--featured-url`/`--cover-url` that matches neither the live
+   cover nor the draft's own `cover_url` front matter: pull again, redo the
+   edit, publish again. `--force` exists for the case the user explicitly
+   wants the live version replaced; never use it on your own.
 4. **Verify both pages** and check the user's own edits are still there (the
    cover, the changed wording).
 

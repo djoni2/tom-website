@@ -308,8 +308,30 @@ if (coverFile) {
 }
 
 const postPatch = {};
-if (featured && live && live.featured === featured) log(`cover unchanged (${featured})`);
-else if (featured) postPatch.featured_image_url = featured;
+if (featured && live && live.featured === featured) {
+  log(`cover unchanged (${featured})`);
+} else if (featured) {
+  // Same guard as the content hash above, for the cover: a live post's cover
+  // changes only when the draft's own front matter says so. pull-post.mjs
+  // writes cover_url to match whatever is live, so a content-only edit that
+  // dutifully re-passes "the cover_url the pull wrote" lands in the branch
+  // above (unchanged) and never reaches here. Reaching here with a URL that
+  // is neither the live cover nor the draft's recorded cover_url means some
+  // other step (e.g. a fresh find-media.mjs pick) supplied it by mistake.
+  const isLive = variantStatus === 'published' || variantStatus === 'scheduled';
+  if (isLive && subdomain !== DEV_BLOG && live && meta.cover_url !== featured && !flag('force')) {
+    console.error([
+      `refusing to change the cover on live post ${postId}:`,
+      `the given cover (${featured}) matches neither the live cover (${live.featured || '(none)'})`,
+      `nor the draft's own cover_url front matter (${meta.cover_url || '(none)'}).`,
+      'A cover change on a live post must be intentional: set cover_url in the',
+      'draft front matter to this exact URL first, then publish again.',
+      '--force overrides this.',
+    ].join('\n'));
+    process.exit(4);
+  }
+  postPatch.featured_image_url = featured;
+}
 if (meta.canonical_url) postPatch.canonical_url = meta.canonical_url;
 if (String(meta.is_featured).toLowerCase() === 'true') postPatch.is_featured = true;
 if (Object.keys(postPatch).length) await api('PATCH', `/post/${postId}`, postPatch);
