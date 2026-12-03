@@ -68,6 +68,9 @@ jobs:
 
           # 2. Only these folders exist in the Hyvor theme model. config.yaml has no
           #    valid folder and is intentionally not synced -- manage it in the Console.
+          #    assets/ goes first: a template that bumps poll.js?v=N must not go
+          #    live before the new poll.js, or the old file is cached under the
+          #    new URL for 7 days.
           while IFS= read -r -d '' filepath; do
             folder="${filepath%%/*}"
             name="${filepath##*/}"
@@ -106,7 +109,7 @@ jobs:
               echo "::error::$action failed ($API_STATUS) $filepath -- $(printf '%s' "$resp" | head -c 400)"
               failed=$((failed + 1))
             fi
-          done < <(find templates styles lang assets -type f -print0 2>/dev/null)
+          done < <(find assets styles lang templates -type f -print0 2>/dev/null)
 
           echo "----"
           echo "updated: $updated  created: $created  skipped: $skipped  failed: $failed"
