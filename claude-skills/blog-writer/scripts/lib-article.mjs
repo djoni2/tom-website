@@ -140,8 +140,13 @@ export function markdownToHtml(body) {
     if (para.length) out.push(`<p>${inline(para.join(' '))}</p>`);
     para = [];
   };
+  // A quote block holds one paragraph per run of `> text` lines; a bare `>`
+  // line starts a new paragraph inside the same blockquote. The speaker line
+  // (`> **Name**, role`) is written as that last paragraph, so it sits inside
+  // the quote node and the theme renders it in small type under the quote.
   const flushQuote = () => {
-    if (quote.length) out.push(`<blockquote><p>${inline(quote.join(' '))}</p></blockquote>`);
+    const paras = quote.map((p) => p.join(' ').trim()).filter(Boolean);
+    if (paras.length) out.push(`<blockquote>${paras.map((p) => `<p>${inline(p)}</p>`).join('')}</blockquote>`);
     quote = [];
   };
   const flushList = () => {
@@ -203,7 +208,16 @@ export function markdownToHtml(body) {
     if (/^(-{3,}|\*{3,}|_{3,})$/.test(t)) { flushAll(); out.push('<hr>'); continue; }
 
     const bq = t.match(/^>\s?(.*)$/);
-    if (bq) { flushPara(); flushList(); quote.push(bq[1]); continue; }
+    if (bq) {
+      flushPara(); flushList();
+      const text = bq[1].trim();
+      if (!text) quote.push([]);                    // bare `>`: paragraph break
+      else {
+        if (!quote.length) quote.push([]);
+        quote[quote.length - 1].push(text);
+      }
+      continue;
+    }
     flushQuote();
 
     const ul = t.match(/^[-*+]\s+(.*)$/);

@@ -36,7 +36,7 @@ to an exact place in a source.
 | Paragraphs   | **2-4 short sentences**, most of them 3-4; a one-liner only now and then. Every paragraph adds something new. |
 | Bold         | In every paragraph, the **1-4 most important consecutive words**. Never a whole clause, never inside a quote. |
 | Links        | **Every hyperlink is bold**: `**[text](url)**`, the `Source:` lines included. Public figures with an English Wikipedia article get linked on first mention (three at most, checked with `check-wikipedia.mjs`, never guessed). Evergreen links from `blog-summary/URLs.md` only where they really help. |
-| Quotes       | Translated **accurately**, never invented, merged or smoothed. A paraphrase in the source gets **no quotation marks**. A garbled transcript is paraphrased, not quoted. Quote block `> Text.` with `**Speaker**, role` on the line underneath; **no quotation marks around the block**, the theme draws its own. Several quote blocks are fine when the source carries them. |
+| Quotes       | Translated **accurately**, never invented, merged or smoothed. A paraphrase in the source gets **no quotation marks**. A garbled transcript is paraphrased, not quoted. Quote block `> Text.`, then a bare `>` line, then `> **Speaker**, role` as the last line of the **same block**, so the speaker sits inside the quote and the theme sets it in small type under it (see "Quote block"). **No quotation marks around the block**, the theme draws its own. Several quote blocks are fine when the source carries them. |
 | Allegations  | Crime and court stories: "according to the charges", "prosecutors say", "allegedly". Never state an accusation as fact. End with the presumption of innocence where it fits. |
 | People       | **They/them** or no pronoun when the source does not show someone's gender. A Portuguese title like "o presidente" is grammatically masculine and does **not** show it. Do not name someone the source does not name. |
 | Times        | 24-hour clock: `08:00`, `16:27`. |
@@ -49,8 +49,21 @@ to an exact place in a source.
 | Cover        | An existing library image you have **looked at**, picked with `find-media.mjs` (see `/bs` "The cover image"), published with `--featured-url`. |
 | Description  | 110-160 characters, factual, for search results. |
 | Poll         | **Only when the user asks for one** (they call it a survey: "add a survey", "with a poll"). Never add one on your own. When asked: right after the lead paragraph(s), before the first H2, one question, **3 answers (never more than 4)**. See "Poll". |
-| Related      | **One other Times of Madeira article** as a preview card (image, headline, one-sentence description). Two cards are fine on an article without a poll. See "Related article card". |
+| Related      | **One other Times of Madeira article** as a preview card (image, headline, one-sentence description). Two cards are fine on an article without a poll. Cards sit **inside the body**, each under the paragraph that raises its topic, spread through the article; never bunched at the end or parked after the Source line. See "Related article card". |
 | Comments     | Where it genuinely fits, end with one short question that invites readers to the comments. Not on every article, and never the poll's question when there is a poll. See "Comment prompt". |
+
+### Quote block
+
+The speaker line is part of the blockquote, written after a bare `>` line.
+`publish.mjs` turns the two paragraphs into one quote node, and the theme
+shows the second one in small, normal-weight type under the quote; a speaker
+line outside the block renders as a loose paragraph and the linter flags it.
+
+```markdown
+> If the fees are meant to fund conservation, how can this degradation be justified?
+>
+> **Enia Gouveia**, author of the post
+```
 
 ### Banned words
 
@@ -146,9 +159,14 @@ in Hyvor after drafting):
 node C:/Users/samad/.claude/skills/bs2/scripts/make-related.mjs https://www.timesofmadeira.com/<slug>
 ```
 
-Paste the fence where it fits the flow, usually after the paragraph that
-raises the related topic, or after the `Source:` lines. Skip it only when
-nothing on the blog relates, and say so in the report.
+**Placement is part of the job.** Paste each fence inside the body, directly
+under the paragraph that raises its topic, so the card reads as a natural
+"more on this" and not as a footer. With two cards, spread them: one in the
+first half of the article, one in the second, never back to back and never
+both under the last section. Nothing goes after the `Source:` line, and a
+card only sits at the very end when no paragraph in the body relates to it.
+The user has sent cards back for being "awkward at the bottom". Skip the
+card only when nothing on the blog relates, and say so in the report.
 
 ## Comment prompt
 

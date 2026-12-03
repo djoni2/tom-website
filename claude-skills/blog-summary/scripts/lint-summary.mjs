@@ -225,26 +225,47 @@ const quoteBlocks = [];  // { start, end, text[], attribution }
 for (let i = 0; i < lines.length; i++) {
   if (kinds[i] !== 'quote') continue;
   const start = i;
-  const text = [];
+  // The block's paragraphs: runs of `> text` lines, split by a bare `>` line.
+  const paras = [];
+  let cur = null;
   while (i < lines.length && kinds[i] === 'quote') {
-    text.push(lines[i].trim().replace(/^>\s?/, ''));
+    const t = lines[i].trim().replace(/^>\s?/, '').trim();
+    if (!t) cur = null;
+    else {
+      if (!cur) { cur = { line: i, text: [] }; paras.push(cur); }
+      cur.text.push(t);
+    }
     i++;
   }
   const end = i - 1;
-  // The speaker line is the next line of content, with or without a blank
-  // line in between (the editor needs the blank line to end the quote node).
-  // Only a short run counts: a full paragraph after the quote means the
-  // attribution is missing, not that the paragraph is one.
-  let j = i;
-  while (j < lines.length && kinds[j] === 'blank') j++;
-  let k = j;
-  while (k < lines.length && kinds[k] === 'prose') k++;
+  // The speaker line (`**Name**, role`) is the last paragraph of the block,
+  // after a bare `>` line, so it sits inside the quote node and the theme sets
+  // it in small type under the quote. A short bold line is read as that.
   let attribution = null;
-  if (k > j) {
-    const text = lines.slice(j, k).map((l) => l.trim()).join(' ');
-    if (text.split(/\s+/).filter(Boolean).length <= 14) {
-      attribution = { text, line: lineNoAt(j) };
-      for (let m = j; m < k; m++) kinds[m] = 'attribution';
+  if (paras.length > 1) {
+    const last = paras[paras.length - 1];
+    const text = last.text.join(' ');
+    if (/\*\*[^*]+\*\*/.test(text) && text.split(/\s+/).filter(Boolean).length <= 14) {
+      attribution = { text, line: lineNoAt(last.line), inside: true };
+      paras.pop();
+    }
+  }
+  const text = paras.map((p) => p.text.join(' '));
+  // The older form: the speaker line as the next prose line after the block,
+  // with or without a blank line in between. Only a short run counts: a full
+  // paragraph after the quote means the attribution is missing, not that the
+  // paragraph is one.
+  if (!attribution) {
+    let j = i;
+    while (j < lines.length && kinds[j] === 'blank') j++;
+    let k = j;
+    while (k < lines.length && kinds[k] === 'prose') k++;
+    if (k > j) {
+      const text = lines.slice(j, k).map((l) => l.trim()).join(' ');
+      if (text.split(/\s+/).filter(Boolean).length <= 14) {
+        attribution = { text, line: lineNoAt(j), inside: false };
+        for (let m = j; m < k; m++) kinds[m] = 'attribution';
+      }
     }
   }
   quoteBlocks.push({ start: lineNoAt(start), end: lineNoAt(end), text, attribution });
@@ -305,8 +326,13 @@ if (quoteBlocks.length > 1 && !long) {
 for (const q of quoteBlocks) {
   const text = q.text.join(' ').trim();
   if (!q.attribution) {
-    errors.push({ line: q.end, rule: 'quote-attribution', msg: 'quote has no speaker line directly underneath - add "**Name**, role"' });
+    errors.push({ line: q.end, rule: 'quote-attribution', msg: 'quote has no speaker line - end the block with a bare ">" line and "> **Name**, role"' });
   } else {
+    // Articles (/bs2) keep the speaker inside the quote block, so it renders
+    // in small type under the quote instead of as a loose paragraph.
+    if (long && !q.attribution.inside) {
+      errors.push({ line: q.attribution.line, rule: 'quote-attribution', msg: 'the speaker line goes inside the quote block: a bare ">" line, then "> **Name**, role"' });
+    }
     if (!/\*\*[^*]+\*\*/.test(q.attribution.text)) {
       errors.push({ line: q.attribution.line, rule: 'quote-attribution', msg: `the speaker's name goes in bold: "${q.attribution.text.slice(0, 60)}"` });
     }

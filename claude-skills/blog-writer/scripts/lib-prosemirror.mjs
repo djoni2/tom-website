@@ -5,7 +5,7 @@
 // The mapping mirrors markdownToHtml():
 //   paragraph        -> text with **bold**, *em*, `code`, [link](href)
 //   heading          -> #, ##, ...
-//   blockquote       -> > text
+//   blockquote       -> > text   (several paragraphs: separated by a bare `>` line)
 //   bullet_list      -> - item          ordered_list -> 1. item
 //   horizontal_rule  -> ---
 //   figure/image     -> ![alt](src)
@@ -87,8 +87,17 @@ function blockToMarkdown(node, warn) {
       const text = inlineToMarkdown(node.content, warn);
       return text ? `${'#'.repeat(level)} ${text}` : null;
     }
-    case 'blockquote':
-      return `> ${paragraphsOf(node, warn)}`;
+    case 'blockquote': {
+      // One `> ` line per paragraph, a bare `>` between them: the second
+      // paragraph is normally the speaker line, which markdownToHtml() puts
+      // back inside the same blockquote.
+      const paras = (node.content || []).map((c) => {
+        if (c.type !== 'paragraph') throw new Unsafe(`nested "${c.type}" in blockquote`);
+        return inlineToMarkdown(c.content, warn);
+      }).filter(Boolean);
+      if (!paras.length) return null;
+      return paras.map((p) => `> ${p}`).join('\n>\n');
+    }
     case 'bullet_list':
     case 'ordered_list': {
       const items = (node.content || []).map((li, i) => {
