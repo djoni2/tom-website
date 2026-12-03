@@ -286,20 +286,20 @@
     ],
     "post": "https://www.timesofmadeira.com/madeira-pay-pensions-trail-portugal-pordata"
   },
-  "rental-car-deposit-priority": {
-    "question": "What matters most to you when renting a car in Madeira?",
+  "rental-firm-deposit-sanction": {
+    "question": "What should happen to a rental firm that keeps deposits without proof of damage?",
     "options": [
       {
-        "key": "price",
-        "label": "The lowest daily price"
+        "key": "fines",
+        "label": "Fines, but it can keep operating"
       },
       {
-        "key": "known",
-        "label": "A well-known firm, even if it costs more"
+        "key": "suspend",
+        "label": "Suspension until it pays customers back"
       },
       {
-        "key": "terms",
-        "label": "Clear deposit and insurance terms"
+        "key": "permit",
+        "label": "Lose its permit to operate"
       }
     ],
     "post": "https://www.timesofmadeira.com/madeira-rental-firm-faces-hundreds-of-deposit-complaints"
