@@ -144,6 +144,43 @@
     });
   }
 
+  function getLatest(minVotes, voterId) {
+    return fetch(API_BASE + '/polls/latest?min=' + encodeURIComponent(minVotes) + '&voterId=' + encodeURIComponent(voterId))
+      .then(function (res) {
+        if (!res.ok) throw new Error('bad response');
+        return res.json();
+      });
+  }
+
+  /* Footer widget: <div class="tom-poll" data-poll-latest data-min-votes="6">.
+     Shows the newest poll with at least that many votes, votable in place,
+     and points the widget's [data-poll-link] at the article it comes from.
+     With no such poll, or no API, the whole widget column is removed. */
+  function initLatest(root) {
+    var box = root.closest('[data-poll-widget]') || root;
+    if (!API_BASE) { box.remove(); return; }
+    var voterId = getVoterId();
+
+    getLatest(root.dataset.minVotes || '6', voterId)
+      .then(function (data) {
+        // The article that embeds this poll already shows it above.
+        if (document.querySelector('.tom-poll[data-poll-id="' + data.id + '"]')) { box.remove(); return; }
+        var link = box.querySelector('[data-poll-link]');
+        if (link && data.post) {
+          link.href = data.post;
+          link.hidden = false;
+        }
+        if (data.voted) {
+          renderResults(root, data.question, data.options, data.total, data.yourOption);
+        } else {
+          renderVoting(root, data.id, data.question, data.options, voterId);
+        }
+      })
+      .catch(function () {
+        box.remove();
+      });
+  }
+
   function init(root) {
     var pollId = root.dataset.pollId;
     if (!pollId || !API_BASE) return;
@@ -164,5 +201,6 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.tom-poll[data-poll-id]').forEach(init);
+    document.querySelectorAll('.tom-poll[data-poll-latest]').forEach(initLatest);
   });
 })();

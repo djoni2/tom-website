@@ -134,8 +134,12 @@ node C:/Users/samad/.claude/skills/bs2/scripts/add-poll.mjs trail-fee-level \
   --option free="Nothing, the trails should stay free" \
   --option same="The current fee is about right" \
   --option more="More, to fund maintenance and rangers" \
+  --post https://www.timesofmadeira.com/<article-slug> \
   --commit --wait
 ```
+
+`--post` is the live article URL (the slug is known before publishing); the
+footer "Reader poll" widget links to it once the poll has 6 votes.
 
 It validates the poll, writes `worker/src/polls.json`, commits and pushes,
 deploys the Worker with the local Wrangler login (the GitHub deploy action

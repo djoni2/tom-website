@@ -2,7 +2,7 @@
 // Registers a poll for a /bs2 article and prints the embed fence.
 //
 //   node add-poll.mjs <id> --question "..." --option key=Label --option key=Label [--option key=Label]
-//                     [--repo <website repo>] [--commit] [--wait]
+//                     [--post <article url>] [--repo <website repo>] [--commit] [--wait]
 //   node add-poll.mjs --list                 every poll in polls.json (to reuse an id)
 //   node add-poll.mjs <id> --check           is the Worker serving this id yet?
 //
@@ -10,7 +10,8 @@
 // words, no em dash, under about 90 characters) and the options (3-4, unique
 // lowercase keys, labels under about 45 characters), then writes
 // worker/src/polls.json. If the id already exists with the same question it
-// is reused and nothing is written.
+// is reused and nothing is written. --post records the live article URL the
+// poll is embedded in; the footer "Reader poll" widget links to it.
 //
 // --commit commits and pushes polls.json on the current branch, then deploys
 // the Worker from <repo>/worker with `npx wrangler deploy` (the local Wrangler
@@ -25,7 +26,7 @@ import { execSync } from 'child_process';
 
 const WORKER = 'https://tom-polls.timesofmadeira.workers.dev/polls/';
 const BANNED = /\b(boost|head(ing|ed)|spark|enhanc|mark(s|ed|ing)|bolster|equit(y|ies)|outpac|soar|disparit|propel|leverag|reflect|exacerbat|dampen)/i;
-const FLAGS_WITH_VALUE = new Set(['--question', '--option', '--repo']);
+const FLAGS_WITH_VALUE = new Set(['--question', '--option', '--repo', '--post']);
 
 class Fail extends Error {}
 const fail = (msg) => { throw new Fail(`add-poll: ${msg}`); };
@@ -116,6 +117,7 @@ async function main() {
     console.log(`reusing poll "${id}" (already in polls.json)`);
   } else {
     polls[id] = { question, options: options.map(({ key, label }) => ({ key, label })) };
+    if (val('--post')) polls[id].post = val('--post');
     fs.writeFileSync(file, JSON.stringify(polls, null, 2) + '\n');
     console.log(`added poll "${id}" to ${path.relative(process.cwd(), file) || file}`);
   }

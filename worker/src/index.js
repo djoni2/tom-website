@@ -59,6 +59,17 @@ async function getResults(db, pollId, poll, voterId) {
   return { question: poll.question, options, total, voted: !!yourOption, yourOption };
 }
 
+// The newest poll (last in polls.json, which add-poll.mjs appends to) with at
+// least `min` votes, so the footer widget never shows an empty-looking poll.
+async function getLatestId(db, min) {
+  const { results } = await db
+    .prepare('SELECT poll_id, COUNT(*) as n FROM votes GROUP BY poll_id')
+    .all();
+  const totals = {};
+  results.forEach((row) => { totals[row.poll_id] = row.n; });
+  return Object.keys(POLLS).reverse().find((id) => (totals[id] || 0) >= min) || null;
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get('Origin') || '';
@@ -71,6 +82,16 @@ export default {
 
     if (parts[0] !== 'polls' || !parts[1]) {
       return json({ error: 'not_found' }, 404, origin);
+    }
+
+    // GET /polls/latest?min=6&voterId=... -> the newest poll with >= min votes,
+    // plus its id and the article it is embedded in (`post` in polls.json).
+    if (request.method === 'GET' && parts[1] === 'latest' && parts.length === 2) {
+      const min = Math.max(0, Math.min(1000, parseInt(url.searchParams.get('min'), 10) || 0));
+      const id = await getLatestId(env.DB, min);
+      if (!id) return json({ error: 'not_found' }, 404, origin);
+      const data = await getResults(env.DB, id, POLLS[id], url.searchParams.get('voterId') || '');
+      return json(Object.assign({ id, post: POLLS[id].post || null }, data), 200, origin);
     }
 
     const pollId = parts[1];

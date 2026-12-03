@@ -322,3 +322,92 @@
     }
   }
 }
+/* Widget Reader Poll: the footer's compact .tom-poll (assets/poll.js fills
+   it with the newest poll that has at least 6 votes). The widget title says
+   "Reader Poll", so the card drops its cover header and eyebrow and sets the
+   question as plain text; the answer rows keep the article poll's look. */
+.widget-poll {
+  .tom-poll--widget {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+
+    .tom-poll__hero {
+      min-height: 0;
+      padding: 0 0 6px;
+      background: none;
+      color: var(--heading-font-color);
+
+      &::before {
+        display: none;
+      }
+    }
+
+    .tom-poll__eyebrow {
+      display: none;
+    }
+
+    .tom-poll__q {
+      font-size: 19px;
+      line-height: 1.35;
+      color: var(--heading-font-color);
+    }
+
+    .tom-poll__body {
+      padding: 0;
+    }
+
+    .tom-poll__opt {
+      gap: 12px;
+      padding: 11px 0;
+      font-size: 15px;
+    }
+
+    .tom-poll__row {
+      gap: 6px 12px;
+      padding: 10px 0;
+    }
+
+    .tom-poll__label {
+      font-size: 15px;
+    }
+
+    .tom-poll__letter {
+      width: 26px;
+      height: 26px;
+      font-size: 13px;
+    }
+
+    .tom-poll__pct {
+      min-width: 44px;
+      font-size: 17px;
+    }
+
+    .tom-poll__error {
+      padding: 0;
+    }
+  }
+
+  /* Empty until poll.js knows the poll, so the box doesn't flash a blank */
+  .tom-poll--widget:empty {
+    min-height: 180px;
+  }
+}
+
+.widget-poll__link {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-accent);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}

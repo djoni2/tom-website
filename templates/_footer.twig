@@ -8,32 +8,27 @@
         <div class="widget-box">
           <div class="row">
 
-            {% if (_config.settings.loop.authors) %}
-              <div class="col col-4 col-d-6 col-t-12">
-                <div class="widget widget-authors">
-                  <div class="widget__head">
-                    <h3 class="widget__title">{{ 'authors' | lang }}</h3>
-                    <div class="authors">
-                      {% set all_authors = data(endpoint="authors", keys="picture_url,name,url", limit="5").data %}
-                      <div class="authors__inner">
-                        {% for author in all_authors %}
-                          <a href="{{ author.url }}" class="author__image">
-                            {% if author.picture_url %}
-                              <img src="{{ author.picture_url }}" alt="{{ author.name }}">
-                            {% endif %}
-                          </a>
-                        {% endfor %}
-                      </div>
-                      <div class="author__name">
-                        {% for author in all_authors %}
-                          <a href="{{ author.url }}" class="author__link">{{ author.name }}</a>{% if not loop.last %}, {% endif %}
-                        {% endfor %}
-                      </div>
-                    </div>
-                  </div>
+            {# Reader poll: the newest poll with at least 6 votes, votable here,
+               linking to its article. poll.js fills it from the polls Worker
+               and removes the whole column when there is no such poll (or the
+               current article already embeds it). #}
+            <div class="col col-4 col-d-6 col-t-12" data-poll-widget>
+              <div class="widget widget-poll">
+                <div class="widget__head">
+                  <h3 class="widget__title">{{ 'reader_poll' | lang }}</h3>
                 </div>
+                <div class="tom-poll tom-poll--widget" data-poll-latest data-min-votes="6"></div>
+                <a class="widget-poll__link" data-poll-link hidden>{{ 'reader_poll_link' | lang }} &rarr;</a>
               </div>
-            {% endif %}
+            </div>
+
+            {# poll.js fills both the widget above and any .tom-poll[data-poll-id]
+               embedded in an article. data-api-base is the Cloudflare Worker
+               backing the polls (see worker/). poll.js is served with a 7-day
+               Cache-Control and no content hash in its URL (unlike styles.css,
+               which Hyvor auto-versions), so bump ?v= every time assets/poll.js
+               changes, or readers keep the old copy for up to a week. #}
+            <script src="{{ 'poll.js' | asset_url }}?v=4" data-api-base="https://tom-polls.timesofmadeira.workers.dev" defer></script>
 
             <div class="col col-4 col-d-6 col-t-12">
               <div class="widget widget-recent">

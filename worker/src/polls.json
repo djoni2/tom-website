@@ -14,7 +14,8 @@
         "key": "yes5",
         "label": "Yes — €5"
       }
-    ]
+    ],
+    "post": "https://www.timesofmadeira.com/jpp-rejects-paid-entry-pico-dos-barcelos"
   },
   "single-tourist-entry-fee": {
     "question": "Should Madeira replace its separate tourist, trail and diving fees with one single entry fee?",
@@ -31,7 +32,8 @@
         "key": "unsure",
         "label": "Not sure"
       }
-    ]
+    ],
+    "post": "https://www.timesofmadeira.com/tourism-sector-fears-booking-declines-for-next-year"
   },
   "home-vet-visits": {
     "question": "Would you consider home vet visits for your animal?",
@@ -48,7 +50,8 @@
         "key": "no",
         "label": "No, I prefer the clinic"
       }
-    ]
+    ],
+    "post": "https://www.timesofmadeira.com/biovetnatura-home-veterinary-visits-madeira"
   },
   "tourist-fees-evolution": {
     "question": "How should tourist fees in Madeira evolve?",
@@ -65,7 +68,8 @@
         "key": "same",
         "label": "It should stay as it is in 2026"
       }
-    ]
+    ],
+    "post": "https://www.timesofmadeira.com/albuquerque-open-to-adjusting-fees-if-tourism-drops"
   },
   "official-stats-app": {
     "question": "Would you use a free app to check Madeira's official statistics?",
@@ -82,7 +86,8 @@
         "key": "no",
         "label": "No, I get the numbers from the news"
       }
-    ]
+    ],
+    "post": "https://www.timesofmadeira.com/madeira-ramstats-app-300-statistical-indicators"
   },
   "buying-home-madeira-salary": {
     "question": "Can someone on a Madeira salary still afford to buy a home?",
@@ -99,7 +104,8 @@
         "key": "no",
         "label": "No, prices are out of reach now"
       }
-    ]
+    ],
+    "post": "https://www.timesofmadeira.com/madeira-house-prices-20-percent-above-national-median"
   },
   "rental-car-booking-method": {
     "question": "How do you prefer to book a rental car in Madeira?",
@@ -116,7 +122,8 @@
         "key": "counter",
         "label": "On arrival, at the counter"
       }
-    ]
+    ],
+    "post": "https://www.timesofmadeira.com/over-half-of-madeiras-independent-rent-a-cars-lack-online-booking"
   },
   "funchal-mega-yacht-dock": {
     "question": "Should Funchal port build a new dock for large yachts?",
@@ -133,7 +140,8 @@
         "key": "no",
         "label": "No, the port has other priorities"
       }
-    ]
+    ],
+    "post": "https://www.timesofmadeira.com/apram-to-study-new-marina-for-large-yachts-in-funchal-port"
   },
   "funchal-homeless-housing-or-treatment": {
     "question": "What should come first to get people off the streets of Funchal?",
@@ -150,7 +158,8 @@
         "key": "both",
         "label": "Both at the same time"
       }
-    ]
+    ],
+    "post": "https://www.timesofmadeira.com/alcohol-mental-health-make-leaving-funchal-streets-harder"
   },
   "madeira-rating-upgrade-next-step": {
     "question": "Madeira's credit rating went up. What should the region do next?",
@@ -167,7 +176,8 @@
         "key": "tax",
         "label": "Cut regional taxes"
       }
-    ]
+    ],
+    "post": "https://www.timesofmadeira.com/moodys-raises-madeira-credit-rating-baa2"
   },
   "domestic-violence-priority-madeira": {
     "question": "What would help most against domestic violence in Madeira?",
@@ -184,7 +194,8 @@
         "key": "justice",
         "label": "Faster police and court action"
       }
-    ]
+    ],
+    "post": "https://www.timesofmadeira.com/funchal-shoes-domestic-violence-victims"
   },
   "sesaram-waiting-list-fix": {
     "question": "What would cut Madeira's hospital waiting lists the most?",
@@ -201,7 +212,8 @@
         "key": "staff",
         "label": "Hiring more specialists for SESARAM"
       }
-    ]
+    ],
+    "post": "https://www.timesofmadeira.com/patients-waited-up-to-4-5-years-for-a-sesaram-consultation"
   },
   "cow-photo-distance": {
     "question": "How close would you get to a cow on Madeira's plateau for a photo?",
@@ -218,7 +230,8 @@
         "key": "away",
         "label": "I keep well away from cattle"
       }
-    ]
+    ],
+    "post": "https://www.timesofmadeira.com/tourist-injured-by-cow-photo-paul-da-serra"
   },
   "tourism-fees-residents-better-off": {
     "question": "Do Madeira's tourism fees leave residents better off?",
@@ -235,7 +248,8 @@
         "key": "no",
         "label": "No, visitors simply spend less in local shops"
       }
-    ]
+    ],
+    "post": "https://www.timesofmadeira.com/the-problem-with-tourism-fees"
   },
   "tourism-economy-living-standard": {
     "question": "Does Madeira's tourism economy raise your own standard of living?",
@@ -269,6 +283,25 @@
         "key": "prices",
         "label": "Lower prices for everyday goods"
       }
-    ]
+    ],
+    "post": "https://www.timesofmadeira.com/madeira-pay-pensions-trail-portugal-pordata"
+  },
+  "rental-car-deposit-priority": {
+    "question": "What matters most to you when renting a car in Madeira?",
+    "options": [
+      {
+        "key": "price",
+        "label": "The lowest daily price"
+      },
+      {
+        "key": "known",
+        "label": "A well-known firm, even if it costs more"
+      },
+      {
+        "key": "terms",
+        "label": "Clear deposit and insurance terms"
+      }
+    ],
+    "post": "https://www.timesofmadeira.com/madeira-rental-firm-faces-hundreds-of-deposit-complaints"
   }
 }
