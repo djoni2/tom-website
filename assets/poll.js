@@ -63,7 +63,7 @@
     foot.appendChild(el('span', '', note));
     var post = (root._pollMeta || {}).post;
     if (post) {
-      var link = el('a', 'tom-poll__more', 'Read the story →');
+      var link = el('a', 'tom-poll__more', 'Read the story');
       link.href = post;
       foot.appendChild(link);
     }
