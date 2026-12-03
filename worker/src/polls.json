@@ -15,7 +15,8 @@
         "label": "Yes — €5"
       }
     ],
-    "post": "https://www.timesofmadeira.com/jpp-rejects-paid-entry-pico-dos-barcelos"
+    "post": "https://www.timesofmadeira.com/jpp-rejects-paid-entry-pico-dos-barcelos",
+    "tag": "Funchal"
   },
   "single-tourist-entry-fee": {
     "question": "Should Madeira replace its separate tourist, trail and diving fees with one single entry fee?",
@@ -33,7 +34,8 @@
         "label": "Not sure"
       }
     ],
-    "post": "https://www.timesofmadeira.com/tourism-sector-fears-booking-declines-for-next-year"
+    "post": "https://www.timesofmadeira.com/tourism-sector-fears-booking-declines-for-next-year",
+    "tag": "Tourism"
   },
   "home-vet-visits": {
     "question": "Would you consider home vet visits for your animal?",
@@ -51,7 +53,8 @@
         "label": "No, I prefer the clinic"
       }
     ],
-    "post": "https://www.timesofmadeira.com/biovetnatura-home-veterinary-visits-madeira"
+    "post": "https://www.timesofmadeira.com/biovetnatura-home-veterinary-visits-madeira",
+    "tag": "Society"
   },
   "tourist-fees-evolution": {
     "question": "How should tourist fees in Madeira evolve?",
@@ -69,7 +72,8 @@
         "label": "It should stay as it is in 2026"
       }
     ],
-    "post": "https://www.timesofmadeira.com/albuquerque-open-to-adjusting-fees-if-tourism-drops"
+    "post": "https://www.timesofmadeira.com/albuquerque-open-to-adjusting-fees-if-tourism-drops",
+    "tag": "Tourism"
   },
   "official-stats-app": {
     "question": "Would you use a free app to check Madeira's official statistics?",
@@ -87,7 +91,8 @@
         "label": "No, I get the numbers from the news"
       }
     ],
-    "post": "https://www.timesofmadeira.com/madeira-ramstats-app-300-statistical-indicators"
+    "post": "https://www.timesofmadeira.com/madeira-ramstats-app-300-statistical-indicators",
+    "tag": "Society"
   },
   "buying-home-madeira-salary": {
     "question": "Can someone on a Madeira salary still afford to buy a home?",
@@ -105,7 +110,8 @@
         "label": "No, prices are out of reach now"
       }
     ],
-    "post": "https://www.timesofmadeira.com/madeira-house-prices-20-percent-above-national-median"
+    "post": "https://www.timesofmadeira.com/madeira-house-prices-20-percent-above-national-median",
+    "tag": "Real Estate"
   },
   "rental-car-booking-method": {
     "question": "How do you prefer to book a rental car in Madeira?",
@@ -123,7 +129,8 @@
         "label": "On arrival, at the counter"
       }
     ],
-    "post": "https://www.timesofmadeira.com/over-half-of-madeiras-independent-rent-a-cars-lack-online-booking"
+    "post": "https://www.timesofmadeira.com/over-half-of-madeiras-independent-rent-a-cars-lack-online-booking",
+    "tag": "Tourism"
   },
   "funchal-mega-yacht-dock": {
     "question": "Should Funchal port build a new dock for large yachts?",
@@ -141,7 +148,8 @@
         "label": "No, the port has other priorities"
       }
     ],
-    "post": "https://www.timesofmadeira.com/apram-to-study-new-marina-for-large-yachts-in-funchal-port"
+    "post": "https://www.timesofmadeira.com/apram-to-study-new-marina-for-large-yachts-in-funchal-port",
+    "tag": "Funchal"
   },
   "funchal-homeless-housing-or-treatment": {
     "question": "What should come first to get people off the streets of Funchal?",
@@ -159,7 +167,8 @@
         "label": "Both at the same time"
       }
     ],
-    "post": "https://www.timesofmadeira.com/alcohol-mental-health-make-leaving-funchal-streets-harder"
+    "post": "https://www.timesofmadeira.com/alcohol-mental-health-make-leaving-funchal-streets-harder",
+    "tag": "Funchal"
   },
   "madeira-rating-upgrade-next-step": {
     "question": "Madeira's credit rating went up. What should the region do next?",
@@ -177,7 +186,8 @@
         "label": "Cut regional taxes"
       }
     ],
-    "post": "https://www.timesofmadeira.com/moodys-raises-madeira-credit-rating-baa2"
+    "post": "https://www.timesofmadeira.com/moodys-raises-madeira-credit-rating-baa2",
+    "tag": "Economy"
   },
   "domestic-violence-priority-madeira": {
     "question": "What would help most against domestic violence in Madeira?",
@@ -195,7 +205,8 @@
         "label": "Faster police and court action"
       }
     ],
-    "post": "https://www.timesofmadeira.com/funchal-shoes-domestic-violence-victims"
+    "post": "https://www.timesofmadeira.com/funchal-shoes-domestic-violence-victims",
+    "tag": "Funchal"
   },
   "sesaram-waiting-list-fix": {
     "question": "What would cut Madeira's hospital waiting lists the most?",
@@ -213,7 +224,8 @@
         "label": "Hiring more specialists for SESARAM"
       }
     ],
-    "post": "https://www.timesofmadeira.com/patients-waited-up-to-4-5-years-for-a-sesaram-consultation"
+    "post": "https://www.timesofmadeira.com/patients-waited-up-to-4-5-years-for-a-sesaram-consultation",
+    "tag": "Society"
   },
   "cow-photo-distance": {
     "question": "How close would you get to a cow on Madeira's plateau for a photo?",
@@ -231,7 +243,8 @@
         "label": "I keep well away from cattle"
       }
     ],
-    "post": "https://www.timesofmadeira.com/tourist-injured-by-cow-photo-paul-da-serra"
+    "post": "https://www.timesofmadeira.com/tourist-injured-by-cow-photo-paul-da-serra",
+    "tag": "Tourism"
   },
   "tourism-fees-residents-better-off": {
     "question": "Do Madeira's tourism fees leave residents better off?",
@@ -249,7 +262,8 @@
         "label": "No, visitors simply spend less in local shops"
       }
     ],
-    "post": "https://www.timesofmadeira.com/the-problem-with-tourism-fees"
+    "post": "https://www.timesofmadeira.com/the-problem-with-tourism-fees",
+    "tag": "Tourism"
   },
   "tourism-economy-living-standard": {
     "question": "Does Madeira's tourism economy raise your own standard of living?",
@@ -284,7 +298,8 @@
         "label": "Lower prices for everyday goods"
       }
     ],
-    "post": "https://www.timesofmadeira.com/madeira-pay-pensions-trail-portugal-pordata"
+    "post": "https://www.timesofmadeira.com/madeira-pay-pensions-trail-portugal-pordata",
+    "tag": "Society"
   },
   "rental-firm-deposit-sanction": {
     "question": "What should happen to a rental firm that keeps deposits without proof of damage?",
@@ -302,6 +317,7 @@
         "label": "Lose its permit to operate"
       }
     ],
-    "post": "https://www.timesofmadeira.com/madeira-rental-firm-faces-hundreds-of-deposit-complaints"
+    "post": "https://www.timesofmadeira.com/madeira-rental-firm-faces-hundreds-of-deposit-complaints",
+    "tag": "Tourism"
   }
 }

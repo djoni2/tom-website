@@ -85,13 +85,14 @@ export default {
     }
 
     // GET /polls/latest?min=6&voterId=... -> the newest poll with >= min votes,
-    // plus its id and the article it is embedded in (`post` in polls.json).
+    // plus its id, the article it is embedded in and that article's first tag
+    // (`post` and `tag` in polls.json).
     if (request.method === 'GET' && parts[1] === 'latest' && parts.length === 2) {
       const min = Math.max(0, Math.min(1000, parseInt(url.searchParams.get('min'), 10) || 0));
       const id = await getLatestId(env.DB, min);
       if (!id) return json({ error: 'not_found' }, 404, origin);
       const data = await getResults(env.DB, id, POLLS[id], url.searchParams.get('voterId') || '');
-      return json(Object.assign({ id, post: POLLS[id].post || null }, data), 200, origin);
+      return json(Object.assign({ id, post: POLLS[id].post || null, tag: POLLS[id].tag || null }, data), 200, origin);
     }
 
     const pollId = parts[1];

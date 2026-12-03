@@ -18,7 +18,6 @@
                   <h3 class="widget__title">Reader Poll</h3>
                 </div>
                 <div class="tom-poll tom-poll--widget" data-poll-latest data-min-votes="6"></div>
-                <a class="widget-poll__link" data-poll-link hidden>Read the story &rarr;</a>
               </div>
             </div>
 
@@ -28,7 +27,7 @@
                Cache-Control and no content hash in its URL (unlike styles.css,
                which Hyvor auto-versions), so bump ?v= every time assets/poll.js
                changes, or readers keep the old copy for up to a week. #}
-            <script src="{{ 'poll.js' | asset_url }}?v=4" data-api-base="https://tom-polls.timesofmadeira.workers.dev" defer></script>
+            <script src="{{ 'poll.js' | asset_url }}?v=5" data-api-base="https://tom-polls.timesofmadeira.workers.dev" defer></script>
 
             <div class="col col-4 col-d-6 col-t-12">
               <div class="widget widget-recent">

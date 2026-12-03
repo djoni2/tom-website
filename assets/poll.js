@@ -35,14 +35,97 @@
     return n;
   }
 
-  function renderHero(root, question) {
+  function votesText(total) {
+    return total + (total === 1 ? ' vote' : ' votes');
+  }
+
+  /* The footer widget (.tom-poll--widget) carries its article's tag and URL
+     on root._pollMeta, set by initLatest, since the vote response has neither. */
+  function isWidget(root) {
+    return root.classList.contains('tom-poll--widget');
+  }
+
+  function renderHero(root, question, total) {
     var hero = el('div', 'tom-poll__hero');
-    hero.appendChild(el('span', 'tom-poll__eyebrow', 'Reader poll'));
+    var eyebrow = 'Reader poll';
+    if (isWidget(root)) {
+      var tag = (root._pollMeta || {}).tag;
+      eyebrow = (tag ? tag + ' · ' : '') + votesText(total);
+    }
+    hero.appendChild(el('span', 'tom-poll__eyebrow', eyebrow));
     hero.appendChild(el('p', 'tom-poll__q', question));
     root.appendChild(hero);
   }
 
+  // Widget footer: a short note on the left, "Read the story" on the right.
+  function renderWidgetFoot(parent, root, note) {
+    var foot = el('div', 'tom-poll__foot');
+    foot.appendChild(el('span', '', note));
+    var post = (root._pollMeta || {}).post;
+    if (post) {
+      var link = el('a', 'tom-poll__more', 'Read the story →');
+      link.href = post;
+      foot.appendChild(link);
+    }
+    parent.appendChild(foot);
+  }
+
+  /* Widget results: the leading answer as a big percentage, one split bar,
+     and a legend in vote order with the reader's own answer tagged "You". */
+  function renderWidgetResults(root, question, options, total, yourKey) {
+    root.textContent = '';
+    renderHero(root, question, total);
+
+    var pct = function (o) { return total > 0 ? Math.round((o.votes / total) * 100) : 0; };
+    var sorted = options.slice().sort(function (a, b) { return b.votes - a.votes; });
+    var top = sorted[0];
+    var tie = sorted.length > 1 && sorted[1].votes === top.votes;
+
+    var body = el('div', 'tom-poll__body');
+
+    var head = el('div', 'tom-poll__headline');
+    head.appendChild(el('span', 'tom-poll__big', pct(top) + '%'));
+    var headText = el('span', 'tom-poll__big-label');
+    headText.appendChild(el('span', 'tom-poll__kicker', tie ? 'Joint top answer' : 'Most readers say'));
+    headText.appendChild(document.createTextNode(top.label));
+    head.appendChild(headText);
+    body.appendChild(head);
+
+    var stack = el('div', 'tom-poll__stack');
+    stack.setAttribute('role', 'img');
+    stack.setAttribute('aria-label', sorted.map(function (o) { return pct(o) + '% ' + o.label; }).join(', '));
+    var legend = el('ul', 'tom-poll__legend');
+    var segs = [];
+
+    sorted.forEach(function (o, i) {
+      if (o.votes > 0) {
+        var seg = el('i', 'tom-poll__seg is-' + (i + 1));
+        stack.appendChild(seg);
+        segs.push([seg, pct(o)]);
+      }
+      var li = el('li', o.key === yourKey ? 'is-you' : '');
+      li.appendChild(el('i', 'tom-poll__swatch is-' + (i + 1)));
+      var label = el('span', 'tom-poll__label', o.label);
+      if (o.key === yourKey) label.appendChild(el('span', 'tom-poll__you', 'You'));
+      li.appendChild(label);
+      li.appendChild(el('b', 'tom-poll__pct', pct(o) + '%'));
+      legend.appendChild(li);
+    });
+
+    body.appendChild(stack);
+    body.appendChild(legend);
+    renderWidgetFoot(body, root, 'Thanks for voting');
+    root.appendChild(body);
+
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        segs.forEach(function (s) { s[0].style.width = s[1] + '%'; });
+      });
+    });
+  }
+
   function renderResults(root, question, options, total, yourKey) {
+    if (isWidget(root)) { renderWidgetResults(root, question, options, total, yourKey); return; }
     root.textContent = '';
     renderHero(root, question);
 
@@ -91,7 +174,7 @@
 
   function renderVoting(root, pollId, question, options, voterId) {
     root.textContent = '';
-    renderHero(root, question);
+    renderHero(root, question, options.reduce(function (sum, o) { return sum + (o.votes || 0); }, 0));
 
     var body = el('div', 'tom-poll__body');
     var list = el('div', 'tom-poll__options');
@@ -122,6 +205,7 @@
     });
 
     body.appendChild(list);
+    if (isWidget(root)) renderWidgetFoot(body, root, 'Tap an answer to vote');
     root.appendChild(body);
   }
 
@@ -154,8 +238,8 @@
 
   /* Footer widget: <div class="tom-poll" data-poll-latest data-min-votes="6">.
      Shows the newest poll with at least that many votes, votable in place,
-     and points the widget's [data-poll-link] at the article it comes from.
-     With no such poll, or no API, the whole widget column is removed. */
+     with its article's tag and a link to that article. With no such poll,
+     or no API, the whole widget column is removed. */
   function initLatest(root) {
     var box = root.closest('[data-poll-widget]') || root;
     if (!API_BASE) { box.remove(); return; }
@@ -165,11 +249,7 @@
       .then(function (data) {
         // The article that embeds this poll already shows it above.
         if (document.querySelector('.tom-poll[data-poll-id="' + data.id + '"]')) { box.remove(); return; }
-        var link = box.querySelector('[data-poll-link]');
-        if (link && data.post) {
-          link.href = data.post;
-          link.hidden = false;
-        }
+        root._pollMeta = { tag: data.tag || null, post: data.post || null };
         if (data.voted) {
           renderResults(root, data.question, data.options, data.total, data.yourOption);
         } else {
