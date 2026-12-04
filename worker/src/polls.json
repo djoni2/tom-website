@@ -319,5 +319,23 @@
     ],
     "post": "https://www.timesofmadeira.com/madeira-rental-firm-faces-hundreds-of-deposit-complaints",
     "tag": "Tourism"
+  },
+  "albuquerque-run-again": {
+    "question": "Should Miguel Albuquerque run again for regional president in 2029?",
+    "options": [
+      {
+        "key": "yes",
+        "label": "Yes, Albuquerque should run again"
+      },
+      {
+        "key": "no",
+        "label": "No, it is time for someone new"
+      },
+      {
+        "key": "unsure",
+        "label": "Not sure yet"
+      }
+    ],
+    "post": "https://www.timesofmadeira.com/albuquerque-leaves-bid-for-another-term-open-until-2028"
   }
 }
