@@ -337,5 +337,22 @@
       }
     ],
     "post": "https://www.timesofmadeira.com/albuquerque-leaves-bid-for-another-term-open-until-2028"
+  },
+  "ride-sharing-trust-strangers": {
+    "question": "Would ID and licence checks make you comfortable sharing a ride with a stranger?",
+    "options": [
+      {
+        "key": "enough",
+        "label": "Yes, that is enough for me"
+      },
+      {
+        "key": "ratings",
+        "label": "Only with ratings or reviews as well"
+      },
+      {
+        "key": "no",
+        "label": "No, I would not share with strangers"
+      }
+    ]
   }
 }
