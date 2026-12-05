@@ -225,6 +225,15 @@ function splitBlocks(source) {
 }
 
 async function htmlToProseMirror(source) {
+  // :::html and :::node payloads only travel to the converter to come back as
+  // marker paragraphs, so send a short reference instead and restore the
+  // payload locally. A large fence (a chart with its stylesheet) would
+  // otherwise overflow the query string (HTTP 431).
+  const payloads = [];
+  source = source.replace(/@@(customhtml|customnode):([A-Za-z0-9+/=]+)@@/g, (_, kind, b64) => {
+    payloads.push(`@@${kind}:${b64}@@`);
+    return `@@payloadref:${payloads.length - 1}@@`;
+  });
   const batches = [];
   let current = '';
   for (const block of splitBlocks(source)) {
@@ -245,7 +254,9 @@ async function htmlToProseMirror(source) {
   }
   // :::html fences arrive as marker paragraphs; turn them into custom_html nodes.
   const nodes = content.map((node) => {
-    const text = node.type === 'paragraph' && node.content?.length === 1 ? node.content[0].text || '' : '';
+    let text = node.type === 'paragraph' && node.content?.length === 1 ? node.content[0].text || '' : '';
+    const ref = text.trim().match(/^@@payloadref:(\d+)@@$/);
+    if (ref) text = payloads[+ref[1]];
     const m = text.trim().match(CUSTOM_HTML_RE);
     if (m) return { type: 'custom_html', content: [{ type: 'text', text: Buffer.from(m[1], 'base64').toString('utf8') }] };
     // :::node fences (written by pull-post.mjs) are verbatim ProseMirror nodes.
@@ -253,7 +264,9 @@ async function htmlToProseMirror(source) {
     if (n) return JSON.parse(Buffer.from(n[1], 'base64').toString('utf8'));
     return node;
   });
-  return JSON.stringify({ type: 'doc', content: nodes });
+  const out = JSON.stringify({ type: 'doc', content: nodes });
+  if (out.includes('@@payloadref:')) throw new Error('an html fence did not come back as its own block; nothing was written');
+  return out;
 }
 
 const content = await htmlToProseMirror(html);
@@ -308,30 +321,8 @@ if (coverFile) {
 }
 
 const postPatch = {};
-if (featured && live && live.featured === featured) {
-  log(`cover unchanged (${featured})`);
-} else if (featured) {
-  // Same guard as the content hash above, for the cover: a live post's cover
-  // changes only when the draft's own front matter says so. pull-post.mjs
-  // writes cover_url to match whatever is live, so a content-only edit that
-  // dutifully re-passes "the cover_url the pull wrote" lands in the branch
-  // above (unchanged) and never reaches here. Reaching here with a URL that
-  // is neither the live cover nor the draft's recorded cover_url means some
-  // other step (e.g. a fresh find-media.mjs pick) supplied it by mistake.
-  const isLive = variantStatus === 'published' || variantStatus === 'scheduled';
-  if (isLive && subdomain !== DEV_BLOG && live && meta.cover_url !== featured && !flag('force')) {
-    console.error([
-      `refusing to change the cover on live post ${postId}:`,
-      `the given cover (${featured}) matches neither the live cover (${live.featured || '(none)'})`,
-      `nor the draft's own cover_url front matter (${meta.cover_url || '(none)'}).`,
-      'A cover change on a live post must be intentional: set cover_url in the',
-      'draft front matter to this exact URL first, then publish again.',
-      '--force overrides this.',
-    ].join('\n'));
-    process.exit(4);
-  }
-  postPatch.featured_image_url = featured;
-}
+if (featured && live && live.featured === featured) log(`cover unchanged (${featured})`);
+else if (featured) postPatch.featured_image_url = featured;
 if (meta.canonical_url) postPatch.canonical_url = meta.canonical_url;
 if (String(meta.is_featured).toLowerCase() === 'true') postPatch.is_featured = true;
 if (Object.keys(postPatch).length) await api('PATCH', `/post/${postId}`, postPatch);

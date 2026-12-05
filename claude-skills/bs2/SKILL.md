@@ -1,6 +1,6 @@
 ---
 name: bs2
-description: Turn a source URL, PDF, screenshot or pasted text into a full Times of Madeira news article in New York Times style - B2 English, strictly fact-checked, data-rich H2s, figures shown in tables, the source's videos and embeds taken over - then publish it to the dev blog and the live timesofmadeira.com blog and return both links, the gaps, and Twitter/X and Facebook posts. Use when asked to "do the same with <link>", to write a full article (not a short summary) for Times of Madeira, or when the user types /bs2.
+description: Turn a source URL, PDF, screenshot or pasted text into a full Times of Madeira news article in New York Times style - B2 English, strictly fact-checked, data-rich H2s, statistics shown as mobile-friendly charts (tables only for mixed figures), the source's videos and embeds taken over - then publish it to the dev blog and the live timesofmadeira.com blog and return both links, the gaps, and Twitter/X and Facebook posts. Use when asked to "do the same with <link>", to write a full article (not a short summary) for Times of Madeira, or when the user types /bs2.
 ---
 
 # bs2
@@ -89,10 +89,55 @@ and the social posts.
   comes from the primary document or Wikipedia, quoted only where you can
   point to the page or section.
 
+## Charts
+
+Whenever a story has statistics, **show them as a chart, not a table**, if
+the figures fit one of the shapes below; the user asked for charts that add
+something for the reader. Pick the chart by the shape of the data:
+
+| The figures are...                                   | Chart      | Example |
+| ---------------------------------------------------- | ---------- | ------- |
+| One measure over 5+ years or months                   | `columns`  | Budget 2016-2027 |
+| A rate that can turn negative, or with forecasts      | `columns` (negatives hang below zero; `est: true` hatches estimates and forecasts) | GDP growth |
+| A few price or rule steps, uneven dates               | `columns` with `sub` lines; a related price as `ghost` | Trail fees, minimum wage |
+| A total split into parts over time ("who pays")       | `stacked`  | Doctor fee: patient vs IASAÚDE |
+| Shares of one whole (adds up to ~100%)                | `split`    | Electricity by source |
+| A ranking, or rises and falls by category or place    | `hbars`    | Change by customer type, by municipality |
+| Places compared on two measures at once               | `scatter`  | Price per m² vs annual change by region |
+| Before and after for a few places or groups           | `dumbbell` | Seat occupancy Oct 2025 vs Oct 2026 |
+
+Rules:
+
+- The chart **title states the finding** as a sentence ("Households used 9.2%
+  more power, while industry used less"), the `dek` says what is measured and
+  the unit. Both follow the writing rules (B2, no banned words, no em dash).
+- **Red marks the story's subject** (`hi: true`, usually one bar, dot or row),
+  everything else is grey. Never more than one or two red marks.
+- Only figures from the source. A source that names only some places or
+  categories says so in the `dek` ("DREM names only these municipalities").
+- Keep a **table** for mixed figures that share no unit (a "key figures" box
+  of GWh, consumers and euros) and for lists with text in the cells. Max one
+  or two tables per article; everything chartable becomes a chart.
+- One chart per H2 section at most, under the paragraph it illustrates. The
+  key figures still appear in the text.
+
+Write the spec (every type and field is documented at the top of the script)
+and generate:
+
+```bash
+node C:/Users/samad/.claude/skills/bs2/scripts/make-chart.mjs <scratchpad>/charts.json
+```
+
+It prints one `:::html` fence per chart: plain HTML and CSS with its own
+small stylesheet, no JavaScript. Charts follow the site's dark mode, show the
+exact value on hover or tap, carry the source link and a "Show the numbers"
+table, and are built for a 390px phone. After publishing, step 6's
+`check-page.cjs` must report a mobile `scrollWidth` of 390; also look at the
+charts on the mobile screenshot (labels not clipped or overlapping).
+
 ## Tables
 
-Whenever a story has more than a handful of numbers (statistics, budgets,
-comparisons, rankings), the figures go in **tables**; the user prefers this.
+For figures that do not fit a chart (see above), use **tables**.
 Write the spec (format documented at the top of the script) and generate:
 
 ```bash
@@ -214,7 +259,7 @@ iframe (`/p/<ID>/` instead of `/reel/<ID>/` for a photo post):
 
 1. **Read every source** and save the text to `articles/<date>-<slug>.source.txt`.
 2. **Plan.** Note the lead, every fact with its source line, the quotes
-   (original beside your translation), the figures for tables, the embeds,
+   (original beside your translation), the figures for charts or tables (and which chart type fits), the embeds,
    the poll question (only if the user asked for a poll), the related
    article, and what the source does **not** say.
 3. **Draft** `articles/<date>-<slug>.summary.md` with the `/bs` front matter
@@ -264,7 +309,7 @@ read it before touching a live post. Never use `--force` on your own.
    post id.
 3. The **sections**: a numbered list of the H2s.
 4. The **setup**: source and date, tags, cover, and any decisions such as
-   allegation wording, avoided pronouns, translated terms, tables, embeds, the
+   allegation wording, avoided pronouns, translated terms, charts (type each) and tables, embeds, the
    related card, and whether a comment prompt was added or skipped, and why.
 5. The **gaps**: what a reader might expect that the source does not give,
    derived figures, contradictions in the source, quotes or callouts left out
