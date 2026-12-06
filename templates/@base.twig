@@ -167,6 +167,15 @@
 
   <script src="{{ 'script.js' | asset_url }}" defer></script>
 
+  {# Christmas decorations, 1 December to 15 January (Santo Amaro). Like
+     poll.js these assets are cached for 7 days with no content hash, so bump
+     ?v= every time festive.js or festive.css changes. #}
+  {% set festive_md = "now"|date("md") %}
+  {% if festive_md >= "1201" or festive_md <= "0115" %}
+  <link rel="stylesheet" href="{{ 'festive.css' | asset_url }}?v=1">
+  <script src="{{ 'festive.js' | asset_url }}?v=1" defer></script>
+  {% endif %}
+
 
 </head>
 
