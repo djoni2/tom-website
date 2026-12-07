@@ -354,5 +354,23 @@
         "label": "No, I would not share with strangers"
       }
     ]
+  },
+  "madeira-foreign-workers-need": {
+    "question": "Does Madeira need more foreign workers than it attracts today?",
+    "options": [
+      {
+        "key": "yes",
+        "label": "Yes, for social security and labor force"
+      },
+      {
+        "key": "same",
+        "label": "About as many as now"
+      },
+      {
+        "key": "local",
+        "label": "No, local workers should come first"
+      }
+    ],
+    "post": "https://www.timesofmadeira.com/17000-foreigners-stop-paying-social-security-in-a-month"
   }
 }
