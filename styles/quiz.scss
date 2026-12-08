@@ -176,6 +176,59 @@
   }
 }
 
+/* "Read more" card under a solved question, linking the article that states the answer */
+.quiz__more {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-color);
+  text-decoration: none;
+
+  &:not([hidden]) {
+    animation: quiz-fade .3s ease both;
+  }
+
+  &:hover .quiz__more-title,
+  &:focus-visible .quiz__more-title {
+    color: var(--color-accent);
+  }
+}
+
+.quiz__more-image {
+  flex: 0 0 auto;
+  width: 120px;
+  aspect-ratio: 3 / 2;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.quiz__more-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.quiz__more-label {
+  font-family: var(--heading-font-family);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.quiz__more-title {
+  font-family: var(--heading-font-family);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--heading-font-color);
+  transition: color .2s;
+}
+
 .quiz__actions {
   display: flex;
   flex-wrap: wrap;
@@ -278,5 +331,9 @@
 
   .quiz__question {
     font-size: $font-size-h4;
+  }
+
+  .quiz__more-image {
+    width: 88px;
   }
 }
