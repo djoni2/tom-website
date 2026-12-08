@@ -64,7 +64,7 @@
 
           <noscript><p class="quiz__dek">Please enable JavaScript to take the quiz.</p></noscript>
 
-          <section class="quiz__card quiz__result" data-quiz-result hidden aria-live="polite">
+          <section class="quiz__card quiz__result" data-quiz-result tabindex="-1" hidden aria-live="polite">
             <p class="quiz__result-label">Your result</p>
             <p class="quiz__score"><span data-quiz-score>0</span><span class="quiz__score-of">/{{ per_round }}</span></p>
             <ol class="quiz__dots list-reset" data-quiz-dots aria-hidden="true"></ol>
@@ -555,7 +555,7 @@
       node.classList.remove('is-entering');
       void node.offsetWidth; // restart the entrance animation
       node.classList.add('is-entering');
-      var focusable = node.querySelector('.quiz__option, .quiz__next, .quiz__share-main');
+      var focusable = node.querySelector('.quiz__option, .quiz__next') || node;
       if (focusable) focusable.focus({ preventScroll: true });
     }
 
