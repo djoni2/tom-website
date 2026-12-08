@@ -293,83 +293,101 @@
   }
 }
 
+/* Result card: score in a display serif, a dash per question, rank, share row */
 .quiz__result {
+  --quiz-serif: 'Playfair Display', Georgia, serif;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 32px 36px 28px;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  background: var(--background-color);
+  box-shadow: 0 10px 30px rgba(5, 5, 28, .08);
   text-align: center;
+}
 
-  .quiz__actions {
-    justify-content: center;
-  }
+.mode-dark .quiz__result {
+  box-shadow: none;
+}
+
+.quiz__result-label,
+.quiz__share-label {
+  margin-bottom: 8px;
+  font-family: var(--heading-font-family);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  opacity: .7;
 }
 
 .quiz__score {
-  font-family: var(--heading-font-family);
-  font-size: 72px;
-  font-weight: 600;
-  line-height: 1.1;
+  margin: 0;
+  font-family: var(--quiz-serif);
+  font-size: 96px;
+  font-weight: 900;
+  line-height: 1;
   color: var(--heading-font-color);
 }
 
 .quiz__score-of {
-  font-size: 32px;
-  opacity: .5;
-}
-
-.quiz__verdict {
-  max-width: 480px;
-  margin: 12px auto 4px;
-  font-size: 21px;
-}
-
-.quiz__note {
-  font-size: 15px;
+  margin-left: 2px;
+  font-size: 40px;
+  font-weight: 700;
   opacity: .6;
 }
 
-/* Rank title for the score, with the ladder of ranks under it */
-.quiz__rank {
-  margin: 24px 0 12px;
-  font-size: $font-size-h3;
-  font-weight: 800;
-  color: var(--color-accent);
-  animation: quiz-pop .5s .15s cubic-bezier(.2, 1.4, .4, 1) both;
-}
-
-.quiz__ladder {
+.quiz__dots {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 6px 4px;
-  font-family: var(--heading-font-family);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+  gap: 6px;
+  margin: 18px 0 8px;
 }
 
-.quiz__ladder-step {
-  padding: 5px 10px;
-  border: 1.5px solid var(--border-color);
-  border-radius: 999px;
-  opacity: .45;
+.quiz__dot {
+  width: 22px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border-color);
+  animation: quiz-fade .3s ease both;
 
-  &.is-passed {
-    opacity: .8;
+  &.is-right {
+    background: var(--quiz-correct);
   }
+}
 
-  &.is-current {
-    border-color: var(--color-accent);
-    background: var(--color-accent);
-    color: var(--text-alt-color);
-    opacity: 1;
-  }
+.quiz__note {
+  margin: 0;
+  font-size: 14px;
+  opacity: .7;
+}
+
+.quiz__rank {
+  margin: 24px 0 8px;
+  font-family: var(--quiz-serif);
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--color-accent);
+  animation: quiz-pop .5s .3s cubic-bezier(.2, 1.4, .4, 1) both;
+}
+
+.quiz__verdict {
+  max-width: 340px;
+  margin: 0 auto;
+  font-size: 18px;
+  line-height: 1.5;
 }
 
 .quiz__best {
-  font-size: 15px;
+  margin: 10px 0 0;
+  font-size: 14px;
   font-weight: 500;
+  opacity: .7;
 
   &.is-new {
     color: var(--quiz-correct);
+    opacity: 1;
   }
 }
 
@@ -383,21 +401,14 @@
   pointer-events: none;
 }
 
-/* Share row on the result card */
 .quiz__share {
-  margin-top: 28px;
+  margin-top: 24px;
   padding-top: 24px;
   border-top: 1px solid var(--border-color);
 }
 
 .quiz__share-label {
-  margin-bottom: 12px;
-  font-family: var(--heading-font-family);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  opacity: .7;
+  margin-bottom: 14px;
 }
 
 .quiz__share-buttons {
@@ -408,29 +419,77 @@
   gap: 10px;
 }
 
+.quiz__share-main {
+  min-height: 44px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--text-alt-color);
+  font-family: var(--heading-font-family);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color .2s;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--link-color-hover);
+  }
+}
+
+/* Same brand colours and icons as the article share buttons, as round icon-only buttons */
 .quiz__share-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border: 1.5px solid var(--border-color);
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  color: var(--text-color);
-  transition: color .2s, border-color .2s;
+  color: #fff;
+  transition: $global-transition;
 
   &:hover,
   &:focus-visible {
-    border-color: var(--color-accent);
-    color: var(--color-accent);
+    color: #fff;
+    filter: brightness(.9);
   }
+
+  &--whatsapp { background: #25d366; }
+  &--facebook { background: #1877f2; }
+  &--x { background: #000; }
+}
+
+.mode-dark .quiz__share-icon--x {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25);
 }
 
 .quiz__share-status {
   min-height: 1.4em;
-  margin-top: 10px;
-  font-size: 15px;
+  margin: 10px 0 0;
+  font-size: 14px;
   overflow-wrap: anywhere;
+}
+
+.quiz__restart {
+  margin-top: 4px;
+  padding: 6px;
+  border: 0;
+  background: none;
+  color: var(--text-color);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  opacity: .75;
+  transition: color .2s, opacity .2s;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-accent);
+    opacity: 1;
+  }
 }
 
 /* Reading list under the result: the round's articles, missed questions first */
@@ -506,5 +565,25 @@
 
   .quiz__more-image {
     width: 88px;
+  }
+
+  .quiz__result {
+    padding: 28px 20px 22px;
+  }
+
+  .quiz__score {
+    font-size: 80px;
+  }
+
+  .quiz__dot {
+    width: 18px;
+  }
+
+  .quiz__rank {
+    font-size: 30px;
+  }
+
+  .quiz__verdict {
+    font-size: 17px;
   }
 }
