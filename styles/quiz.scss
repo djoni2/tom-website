@@ -143,6 +143,12 @@
   opacity: .45;
 }
 
+/* Preview page: the other options fade out once solved, then collapse */
+.quiz__options li.is-leaving {
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+
 .quiz__letter {
   display: inline-flex;
   flex: 0 0 auto;

@@ -561,6 +561,12 @@
             card.classList.add('is-solved');
             btn.classList.add('is-correct');
             list.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
+            // Keep only the right answer so the fact and article sit right under it
+            list.querySelectorAll('li').forEach(function (other) {
+              if (other === li) return;
+              other.classList.add('is-leaving');
+              setTimeout(function () { other.hidden = true; }, 250);
+            });
             if (!tries) score++;
             played.push({ r: item.r, first: !tries });
             feedback.className = 'quiz__feedback is-correct';
