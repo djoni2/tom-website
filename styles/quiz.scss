@@ -176,6 +176,28 @@
   }
 }
 
+/* "Did you know?" fact under a solved question (preview page) */
+.quiz__fact {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-left: 3px solid var(--color-accent);
+  border-radius: 0 8px 8px 0;
+  background: rgba(128, 128, 128, .08);
+  line-height: 1.5;
+  animation: quiz-fade .3s ease both;
+}
+
+.quiz__fact-label {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--heading-font-family);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
 /* "Read more" card under a solved question, linking the article that states the answer */
 .quiz__more {
   display: flex;
@@ -295,6 +317,86 @@
 .quiz__note {
   font-size: 15px;
   opacity: .6;
+}
+
+/* Share row on the result card (preview page) */
+.quiz__share {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-color);
+}
+
+.quiz__share-label {
+  margin-bottom: 12px;
+  font-family: var(--heading-font-family);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: .7;
+}
+
+.quiz__share-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.quiz__share-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 50%;
+  color: var(--text-color);
+  transition: color .2s, border-color .2s;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+}
+
+.quiz__share-status {
+  min-height: 1.4em;
+  margin-top: 10px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+/* Reading list under the result: the round's articles, missed questions first (preview page) */
+.quiz__reading {
+  margin-top: 44px;
+  animation: quiz-fade .4s ease both;
+
+  > div + div {
+    margin-top: 36px;
+  }
+}
+
+.quiz__reading-title {
+  margin-bottom: 4px;
+  font-size: $font-size-h4;
+  font-weight: 800;
+}
+
+.quiz__reading-dek {
+  margin-bottom: 14px;
+  opacity: .7;
+}
+
+.quiz__reading-list {
+  display: grid;
+  gap: 12px;
+
+  .quiz__more {
+    margin-top: 0;
+  }
 }
 
 @keyframes quiz-fade {
