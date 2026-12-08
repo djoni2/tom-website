@@ -596,7 +596,8 @@
       var data = load();
       var bestLine = root.querySelector('[data-quiz-best]');
       bestLine.classList.toggle('is-new', data.rounds > 0 && score > data.best);
-      bestLine.textContent = !data.rounds ? 'Your first round. Can you beat ' + score + '/' + perRound + '?'
+      bestLine.textContent = !data.rounds
+          ? (score === perRound ? 'A perfect first round.' : 'Your first round. Can you beat ' + score + '/' + perRound + '?')
         : score > data.best ? 'New personal best! Your previous best was ' + data.best + '/' + perRound + '.'
         : 'Your best: ' + data.best + '/' + perRound;
       data.best = Math.max(data.best, score);
