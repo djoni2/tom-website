@@ -2,7 +2,9 @@
 
 {# The Madeira Quiz at /madeira-quiz, linked from the header's "More" dropdown.
    Each round draws {{ per_round }} random questions from the pool in the
-   quiz-data script below and shuffles their options.
+   quiz-data script below and shuffles their options. The browser remembers which
+   questions a player has answered (localStorage) and draws unseen ones first,
+   along with their best score.
    Add a question: one line { "q": question, "o": [right answer, wrong, wrong] }.
    The right answer always goes first; the page shuffles the order.
    Keep all three options alike: no brackets, extra detail or length only on the right one.
@@ -61,8 +63,11 @@
           <section class="quiz__card quiz__result" data-quiz-result hidden aria-live="polite">
             <p class="quiz__count">Your result</p>
             <p class="quiz__score"><span data-quiz-score>0</span><span class="quiz__score-of">/{{ per_round }}</span></p>
-            <p class="quiz__verdict" data-quiz-verdict></p>
             <p class="quiz__note">Answers right at the first attempt.</p>
+            <h2 class="quiz__rank" data-quiz-rank></h2>
+            <ol class="quiz__ladder list-reset" data-quiz-ladder aria-label="Ranks"></ol>
+            <p class="quiz__verdict" data-quiz-verdict></p>
+            <p class="quiz__best" data-quiz-best></p>
 
             <div class="quiz__share">
               <p class="quiz__share-label">Challenge your friends</p>
@@ -432,7 +437,99 @@
       'Correct. You got it this time.', 'Got there in the end.', 'Second time lucky.',
       'Now you\'ve got it.', 'There it is.', 'Right. Remember that one.'
     ];
+    // Rank by first-try score, lowest first; the verdict follows the rank
+    var ranks = [
+      { min: 0, title: 'Fresh off the Plane', verdict: 'Plenty left to discover. The stories below are a good place to start.' },
+      { min: Math.ceil(perRound * .4), title: 'Levada Walker', verdict: 'A solid showing. The island still holds a few secrets for you.' },
+      { min: Math.ceil(perRound * .7), title: 'Poncha Expert', verdict: 'Impressive. You know the island better than most visitors.' },
+      { min: perRound, title: 'True Madeirense', verdict: 'Every answer right at the first try. The island is proud of you.' }
+    ];
+    var storeKey = 'tom-madeira-quiz';
     var cards, current, score, played, cheers;
+
+    // Seen questions and best score live in this browser only; private mode simply forgets them
+    function load() {
+      try {
+        var data = JSON.parse(localStorage.getItem(storeKey));
+        if (data && typeof data === 'object') return { seen: Array.isArray(data.seen) ? data.seen : [], best: +data.best || 0, rounds: +data.rounds || 0 };
+      } catch (e) {}
+      return { seen: [], best: 0, rounds: 0 };
+    }
+
+    function save(data) {
+      try { localStorage.setItem(storeKey, JSON.stringify(data)); } catch (e) {}
+    }
+
+    // A question's key is a hash of its text, so adding or reordering questions keeps a player's history
+    function key(item) {
+      var h = 5381;
+      for (var i = 0; i < item.q.length; i++) h = ((h << 5) + h + item.q.charCodeAt(i)) | 0;
+      return (h >>> 0).toString(36);
+    }
+
+    function markSeen(item) {
+      var data = load();
+      var k = key(item);
+      var at = data.seen.indexOf(k);
+      if (at > -1) data.seen.splice(at, 1);
+      data.seen.push(k); // oldest first
+      save(data);
+    }
+
+    // Unseen questions first, in random order; once they run out, the ones seen longest ago
+    function draw() {
+      var order = {};
+      load().seen.forEach(function (k, i) { order[k] = i; });
+      var unseen = [], seen = [];
+      shuffle(pool).forEach(function (item) { (key(item) in order ? seen : unseen).push(item); });
+      seen.sort(function (a, b) { return order[key(a)] - order[key(b)]; });
+      return shuffle(unseen.concat(seen).slice(0, perRound));
+    }
+
+    // Confetti over the page for a perfect round, in the accent colour and the Madeiran flag's blue and gold
+    function confetti() {
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var canvas = el('canvas', 'quiz__confetti');
+      canvas.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(canvas);
+      var ctx = canvas.getContext('2d');
+      var dpr = window.devicePixelRatio || 1;
+      var w = canvas.width = innerWidth * dpr;
+      var h = canvas.height = innerHeight * dpr;
+      var accent = getComputedStyle(root).getPropertyValue('--color-accent').trim() || '#c8102e';
+      var colors = [accent, '#0b4ea2', '#ffc400', '#1d6b3a', '#ffffff'];
+      var bits = [];
+      for (var i = 0; i < 160; i++) {
+        var fromLeft = i % 2 === 0;
+        var angle = (fromLeft ? -60 : -120) + (Math.random() * 40 - 20);
+        var speed = (9 + Math.random() * 9) * dpr;
+        bits.push({
+          x: fromLeft ? 0 : w, y: h * .75,
+          vx: Math.cos(angle * Math.PI / 180) * speed, vy: Math.sin(angle * Math.PI / 180) * speed,
+          size: (6 + Math.random() * 6) * dpr, spin: Math.random() * 6, turn: Math.random() * .3 - .15,
+          color: colors[i % colors.length]
+        });
+      }
+      var startAt = null;
+      (function frame(t) {
+        if (startAt === null) startAt = t;
+        var age = t - startAt;
+        ctx.clearRect(0, 0, w, h);
+        ctx.globalAlpha = Math.max(0, 1 - Math.max(0, age - 2200) / 800);
+        bits.forEach(function (b) {
+          b.vy += .28 * dpr; b.vx *= .985; b.vy *= .985;
+          b.x += b.vx; b.y += b.vy; b.spin += b.turn;
+          ctx.save();
+          ctx.translate(b.x, b.y);
+          ctx.rotate(b.spin);
+          ctx.fillStyle = b.color;
+          ctx.fillRect(-b.size / 2, -b.size / 4, b.size, b.size / 2 * Math.abs(Math.cos(b.spin * 2)) + 1);
+          ctx.restore();
+        });
+        if (age < 3000) requestAnimationFrame(frame);
+        else canvas.remove();
+      })(performance.now());
+    }
 
     function shuffle(list) {
       var a = list.slice();
@@ -483,11 +580,29 @@
 
     function showResult() {
       root.querySelector('[data-quiz-score]').textContent = score;
-      root.querySelector('[data-quiz-verdict]').textContent =
-        score === perRound ? 'A true Madeirense. Every answer right at the first try.'
-        : score >= perRound * .7 ? 'Impressive. You know the island better than most visitors.'
-        : score >= perRound * .4 ? 'A solid showing. The island still holds a few secrets for you.'
-        : 'Plenty left to discover. The stories below are a good place to start.';
+      var level = 0;
+      ranks.forEach(function (r, i) { if (score >= r.min) level = i; });
+      root.querySelector('[data-quiz-rank]').textContent = ranks[level].title;
+      root.querySelector('[data-quiz-verdict]').textContent = ranks[level].verdict;
+      var ladder = root.querySelector('[data-quiz-ladder]');
+      ladder.textContent = '';
+      ranks.forEach(function (r, i) {
+        var step = el('li', 'quiz__ladder-step' + (i < level ? ' is-passed' : i === level ? ' is-current' : ''), r.title);
+        if (i === level) step.setAttribute('aria-current', 'step');
+        ladder.appendChild(step);
+      });
+
+      // Personal best in this browser
+      var data = load();
+      var bestLine = root.querySelector('[data-quiz-best]');
+      bestLine.classList.toggle('is-new', data.rounds > 0 && score > data.best);
+      bestLine.textContent = !data.rounds ? 'Your first round. Can you beat ' + score + '/' + perRound + '?'
+        : score > data.best ? 'New personal best! Your previous best was ' + data.best + '/' + perRound + '.'
+        : 'Your best: ' + data.best + '/' + perRound;
+      data.best = Math.max(data.best, score);
+      data.rounds++;
+      save(data);
+      if (score === perRound) setTimeout(confetti, 250);
       shareStatus.textContent = '';
       var text = encodeURIComponent(shareText());
       var url = encodeURIComponent(shareUrl);
@@ -576,6 +691,7 @@
             });
             if (!tries) score++;
             played.push({ r: item.r, first: !tries });
+            markSeen(item);
             feedback.className = 'quiz__feedback is-correct';
             feedback.textContent = tries
               ? retryLines[Math.floor(Math.random() * retryLines.length)]
@@ -614,7 +730,7 @@
     function start(focus) {
       current = 0; score = 0; played = []; cheers = shuffle(rightLines);
       holder.textContent = '';
-      cards = shuffle(pool).slice(0, perRound).map(buildCard);
+      cards = draw().map(buildCard);
       cards.forEach(function (c) { holder.appendChild(c); });
       result.hidden = true;
       reading.hidden = true;

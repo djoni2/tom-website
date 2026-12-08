@@ -325,6 +325,64 @@
   opacity: .6;
 }
 
+/* Rank title for the score, with the ladder of ranks under it */
+.quiz__rank {
+  margin: 24px 0 12px;
+  font-size: $font-size-h3;
+  font-weight: 800;
+  color: var(--color-accent);
+  animation: quiz-pop .5s .15s cubic-bezier(.2, 1.4, .4, 1) both;
+}
+
+.quiz__ladder {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 4px;
+  font-family: var(--heading-font-family);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.quiz__ladder-step {
+  padding: 5px 10px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 999px;
+  opacity: .45;
+
+  &.is-passed {
+    opacity: .8;
+  }
+
+  &.is-current {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: var(--text-alt-color);
+    opacity: 1;
+  }
+}
+
+.quiz__best {
+  font-size: 15px;
+  font-weight: 500;
+
+  &.is-new {
+    color: var(--quiz-correct);
+  }
+}
+
+/* Full-window confetti on a 10/10; clicks pass through */
+.quiz__confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 /* Share row on the result card */
 .quiz__share {
   margin-top: 28px;
@@ -407,6 +465,11 @@
 
 @keyframes quiz-fade {
   from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes quiz-pop {
+  from { opacity: 0; transform: scale(.6); }
   to { opacity: 1; transform: none; }
 }
 
