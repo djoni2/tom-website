@@ -425,7 +425,25 @@
     var shareStatus = root.querySelector('[data-quiz-share-status]');
     var shareUrl = 'https://www.timesofmadeira.com/madeira-quiz';
     var wrongLines = ['Not quite. Try again.', 'Not this one. Have another go.', 'Close, but no. Pick again.'];
-    var cards, current, score, played;
+    // Right at the first try: a round takes 10 of these, never the same one twice
+    var rightLines = [
+      'Correct. Well done.', 'Spot on.', 'Exactly right.', 'Nailed it.', 'You know your Madeira.',
+      'Right first time.', 'Bang on.', 'Perfect.', 'That\'s the one.', 'Absolutely right.',
+      'Sharp as a Madeiran cliff.', 'Easy as a levada walk.', 'Spoken like a local.', 'A true Madeirense answer.', 'Correct. Impressive.',
+      'You clearly know the island.', 'Right on the money.', 'Couldn\'t be more right.', 'Top marks.', 'Brilliant.',
+      'Yes. Exactly that.', 'Well played.', 'Straight to the point.', 'Correct. Keep it going.', 'Nicely done.',
+      'Impressive.', 'A poncha for you.', 'Even the locals would nod.', 'Sharp answer.', 'Correct. You\'ve done your homework.',
+      'Right. Smooth as Malmsey.', 'Spot on. Onwards.', 'That\'s right.', 'Correct, no hesitation.', 'Quite right.',
+      'Got it in one.', 'Faultless.', 'Correct. The island approves.', 'Excellent.', 'Correct. Clear skies over Pico Ruivo.',
+      'Right answer, first try.', 'Lovely answer.','Textbook.', 'Correct. Well spotted.', 'Superb.',
+      'Right. Zarco would be proud.', 'Correct. Smart choice.', 'Exactly. Well done.', 'Right on target.', 'Correct. Next one\'s waiting.'
+    ];
+    // Right after a wrong try
+    var retryLines = [
+      'Correct. You got it this time.', 'There it is.', 'Got there in the end.', 'Second time lucky.', 'That\'s the one.',
+      'Yes, that\'s right.', 'Now you\'ve got it.', 'Correct this time.', 'Right. Remember that one.', 'Found it.'
+    ];
+    var cards, current, score, played, cheers;
 
     function shuffle(list) {
       var a = list.slice();
@@ -570,7 +588,9 @@
             if (!tries) score++;
             played.push({ r: item.r, first: !tries });
             feedback.className = 'quiz__feedback is-correct';
-            feedback.textContent = tries ? 'Correct. You got it this time.' : 'Correct. Well done.';
+            feedback.textContent = tries
+              ? retryLines[Math.floor(Math.random() * retryLines.length)]
+              : cheers.pop();
             if (fact) fact.hidden = false;
             if (more) more.hidden = false;
             next.hidden = false;
@@ -603,7 +623,7 @@
     }
 
     function start(focus) {
-      current = 0; score = 0; played = [];
+      current = 0; score = 0; played = []; cheers = shuffle(rightLines);
       holder.textContent = '';
       cards = shuffle(pool).slice(0, perRound).map(buildCard);
       cards.forEach(function (c) { holder.appendChild(c); });
