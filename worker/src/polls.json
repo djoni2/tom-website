@@ -372,5 +372,23 @@
       }
     ],
     "post": "https://www.timesofmadeira.com/17000-foreigners-stop-paying-social-security-in-a-month"
+  },
+  "madeira-trip-to-bulgaria": {
+    "question": "Would you travel from Madeira to Bulgaria for a holiday?",
+    "options": [
+      {
+        "key": "yes",
+        "label": "Yes, I would like to go"
+      },
+      {
+        "key": "direct",
+        "label": "Only with a direct flight"
+      },
+      {
+        "key": "no",
+        "label": "No, it does not appeal to me"
+      }
+    ],
+    "post": "https://www.timesofmadeira.com/bulgaria-ambassador-seeks-closer-tourism-links-madeira"
   }
 }
