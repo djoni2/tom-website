@@ -97,7 +97,7 @@ export default {
 
     // GET /polls/recent?days=60&voterId=... -> every poll with an article
     // whose `date` in polls.json is within the last `days` days, newest first,
-    // with the article's title, cover and tag. Feeds the /reader-polls page.
+    // with the article's title, cover and tags. Feeds the /reader-polls page.
     if (request.method === 'GET' && parts[1] === 'recent' && parts.length === 2) {
       const days = Math.max(1, Math.min(365, parseInt(url.searchParams.get('days'), 10) || 60));
       const since = new Date(Date.now() - days * 864e5).toISOString().slice(0, 10);
@@ -109,7 +109,7 @@ export default {
       const polls = await Promise.all(ids.map(async (id) => {
         const p = POLLS[id];
         return Object.assign(
-          { id, post: p.post, tag: p.tag || null, date: p.date, title: p.title || null, image: p.image || null },
+          { id, post: p.post, tag: p.tag || null, tags: p.tags || (p.tag ? [p.tag] : []), date: p.date, title: p.title || null, image: p.image || null },
           await getResults(env.DB, id, p, voterId)
         );
       }));

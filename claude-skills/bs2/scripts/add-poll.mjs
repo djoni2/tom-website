@@ -11,7 +11,8 @@
 // lowercase keys, labels under about 45 characters), then writes
 // worker/src/polls.json. If the id already exists with the same question it
 // is reused and nothing is written. --post records the live article URL the
-// poll is embedded in, plus that article's first tag, title and cover; the
+// poll is embedded in, plus that article's tags (first one as `tag`, all as
+// `tags`), title and cover; the
 // footer "Reader poll" widget and the /reader-polls cards use them. Every new
 // poll gets today's `date`, which decides whether /reader-polls lists it
 // (the last 60 days).
@@ -42,7 +43,7 @@ async function check(pollId) {
   } catch { return null; }
 }
 
-// The article's first tag, title and cover from its meta tags, for the
+// The article's tags (first as `tag`, all as `tags`), title and cover from its meta tags, for the
 // footer widget and the /reader-polls cards. Missing fields are left out.
 async function articleMeta(url) {
   try {
@@ -51,7 +52,9 @@ async function articleMeta(url) {
       const m = html.match(new RegExp(`<meta property="${prop}" content="([^"]*)"`));
       return m ? m[1].replace(/&#0?39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&') : null;
     };
-    const out = { tag: meta('article:section'), title: meta('og:title'), image: meta('og:image') };
+    const tags = [...html.matchAll(/<meta property="article:section" content="([^"]*)"/g)]
+      .map((m) => m[1].replace(/&#0?39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&'));
+    const out = { tag: tags[0] || null, tags: tags.length ? tags : null, title: meta('og:title'), image: meta('og:image') };
     for (const k of Object.keys(out)) if (!out[k]) delete out[k];
     return out;
   } catch { return {}; }

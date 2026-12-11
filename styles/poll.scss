@@ -267,3 +267,20 @@
     padding: 2px 18px 16px;
   }
 }
+
+/* Reader Polls cards: all the article's tags on the left, the poll date on
+   the right of the same line */
+.tom-poll-meta {
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 8px;
+
+  .article__tags {
+    min-width: 0;
+  }
+
+  .article__date {
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+}

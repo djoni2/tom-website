@@ -279,8 +279,8 @@
   /* Reader Polls page: <div class="row" data-poll-recent data-days="60">.
      One card per poll from the last `days` days, most votes first (newest
      first on a tie), in the
-     article card markup of _loop.twig: the article's cover, its tag and the
-     poll date, then the poll itself and a link to the article. */
+     article card markup of _loop.twig: the article's cover, all its tags with
+     the poll date on the right, then the poll itself and a link to the article. */
   function recentCard(poll, voterId) {
     var col = el('div', 'article col col-4 col-w-4 col-d-6 col-t-12');
 
@@ -297,12 +297,15 @@
 
     var inner = el('div', 'article__inner');
     var content = el('div', 'article__content');
-    var meta = el('div', 'article__meta');
-    if (poll.tag) {
+    var meta = el('div', 'article__meta tom-poll-meta');
+    var tagNames = poll.tags && poll.tags.length ? poll.tags : (poll.tag ? [poll.tag] : []);
+    if (tagNames.length) {
       var tags = el('div', 'article__tags');
-      var tag = el('a', 'article__tag', poll.tag);
-      tag.href = '/tag/' + poll.tag.toLowerCase().replace(/\s+/g, '-');
-      tags.appendChild(tag);
+      tagNames.forEach(function (name) {
+        var tag = el('a', 'article__tag', name);
+        tag.href = '/tag/' + name.toLowerCase().replace(/\s+/g, '-');
+        tags.appendChild(tag);
+      });
       meta.appendChild(tags);
     }
     var date = el('time', 'article__date', new Date(poll.date + 'T12:00:00Z')
