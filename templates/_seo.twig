@@ -69,7 +69,7 @@
 
 {% elseif _author is defined %}
   {# The bio is the description, cut to the last whole word before 155 characters. #}
-  {% set seo_bio = _author.bio ?? '' %}
+  {% set seo_bio = _author.bio ?: 'News, analysis and background stories on Madeira and Porto Santo by ' ~ _author.name ~ ', writing for Times of Madeira.' %}
   {% if seo_bio|length > 160 %}
     {% set seo_bio = (seo_bio|slice(0, 155)|split(' ')|slice(0, -1)|join(' '))|trim(' ,;:') ~ '…' %}
   {% endif %}
