@@ -109,6 +109,7 @@
     var ctx = cv.getContext('2d'), W, H, flakes = [], on = true;
     function fit() {
       var dpr = Math.min(window.devicePixelRatio || 1, 2), r = cv.getBoundingClientRect();
+      if (r.width === W && r.height === H && flakes.length) return;
       W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       flakes = [];
       for (var i = 0, n = Math.round(W / 26); i < n; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: 1.2 + Math.random() * 2.6, v: 10 + Math.random() * 18, p: Math.random() * 6.28, star: Math.random() < .22 });
@@ -132,6 +133,11 @@
       ctx.globalAlpha = 1;
     }
     fit();
+    // The masthead grows once the logo image loads (Firefox often runs this
+    // before that), and a canvas sized too short gets stretched into tall
+    // ovals - so measure again whenever the masthead changes size.
+    if ('ResizeObserver' in window) new ResizeObserver(function () { fit(); if (still) frame(0); }).observe(host);
+    else window.addEventListener('load', fit);
     var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (still) { frame(0); return { fit: fit }; }
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { on = es[0].isIntersecting; }).observe(cv);
