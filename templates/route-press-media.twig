@@ -1,5 +1,8 @@
 {% extends '@base.twig' %}
 
+{# This page writes its own title and share-card tags; @base.twig drops Hyvor's empty set. #}
+{% set theme_meta = true %}
+
 {# The Press & Media Kit at /press-media, linked from the header's main nav.
    Replaces the old Hyvor page (post id 36045) with a self-contained kit: logo
    and icon downloads, boilerplate text, brand colors and quick facts, each
@@ -7,7 +10,7 @@
    needs a server round trip. #}
 
 {% block head %}
-  <title>Press & Media Kit | Logos, Brand Assets & Contact - Times of Madeira</title>
+  <title>Press & Media Kit: Logos and Brand Assets | Times of Madeira</title>
   <meta name="description" content="Download the Times of Madeira logo and icon, copy our boilerplate text and brand colors, and find out how to get in touch for press and media use.">
 
   <meta property="og:type" content="website">

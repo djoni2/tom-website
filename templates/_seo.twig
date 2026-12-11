@@ -1,0 +1,94 @@
+{# Title, description and share-card tags (Open Graph, Twitter) for tag pages,
+   pages (About, Contact...) and the author page. Hyvor's own set for these
+   pages is mostly empty, so @base.twig drops it from _head (see "theme_meta")
+   and this partial writes the full set instead. Articles and the homepage keep
+   Hyvor's tags. Limits: title up to 60 characters, description 110-160. #}
+{% set seo_site_image = 'https://www.timesofmadeira.com/media/ghi5jpcsq8SK4z8R9nRy2q4VMkFY3WSKLSRTzwJR.jpg' %}
+
+{% if _tag is defined %}
+  {% set tag_seo = {
+    'accident': ['Accidents in Madeira | Road, Sea and Mountain News', 'Road crashes, falls and other accidents in Madeira and Porto Santo, with updates on victims, causes and the emergency response.'],
+    'airport': ['Madeira Airport News | Flight Status, Delays & Updates', 'Breaking news from Cristiano Ronaldo International Airport. Track flight updates, airport infrastructure news and travel alerts for Madeira.'],
+    'alojamento-local': ['Alojamento Local Madeira | Holiday Rental News', 'News on Alojamento Local, the short-term holiday rentals in Madeira: licences, rules, tourist taxes and how rentals affect housing.'],
+    'camara-de-lobos': ['Câmara de Lobos News | Local Updates from Madeira', 'The latest from Câmara de Lobos, Estreito and Curral das Freiras: local politics, housing, safety, events and life in the municipality.'],
+    'christmas': ['Christmas in Madeira | Lights, Markets and Fireworks', 'Christmas and New Year in Madeira: festive lights, markets, events, fireworks and the programme in Funchal and other municipalities.'],
+    'climate-transition': ['Climate Transition Madeira | Sustainability & Green Energy', 'Tracking Madeira’s path to sustainability. News on renewable energy, carbon footprints, electric transport and local environmental policies.'],
+    'co2-emission': ['CO2 Emissions in Madeira | Cutting the Carbon Footprint', 'How Madeira cuts its CO2 emissions: electric cars, cleaner transport, recycling and the work to reduce the airport’s carbon footprint.'],
+    'crime': ['Crime News Madeira | Public Safety & Local Incident Reports', 'Reports on public safety, police operations and court cases in Madeira. Stay informed on local security and investigations.'],
+    'culture': ['Culture in Madeira | Traditions, Arts & Local Heritage', 'News on Madeira’s festivals, traditional crafts such as embroidery, music, cinema and the heritage that shapes island life.'],
+    'economy': ['Madeira Economy | Business, Finance & Trade News', 'In-depth coverage of Madeira’s economy. Business news, local trade, employment trends and regional financial updates.'],
+    'education': ['Education in Madeira | Schools and University News', 'News on schools, the University of Madeira, international schools and students across the archipelago, from closures to new campuses.'],
+    'employment': ['Jobs in Madeira | Wages, Workers and Labour News', 'Wages, job numbers, foreign workers, strikes and labour shortages in Madeira, with the latest official figures and union views.'],
+    'funchal': ['Funchal News | Latest Updates from Madeira’s Capital', 'The latest news from Funchal. From local government to city events, stay informed about everything happening in the heart of Madeira.'],
+    'future': ['Madeira’s Future | Plans, Strategies and Trends', 'Long-term plans and trends for Madeira and Portugal: tourism strategy, electric cars, emergency planning and how island life may change.'],
+    'gastronomy': ['Madeira Food and Drink | Local Products and Producers', 'Madeira’s food and drink: local producers, wine and grape harvests, coffee, tea, sweets and traditional island flavours.'],
+    'hiking': ['Hiking in Madeira | Trails, Closures and Fees', 'News for hikers in Madeira: trail closures and reopenings, trail fees, access rules for places like Fanal and Pico do Areeiro, and safety.'],
+    'history': ['Madeira History | Exploring the Archipelago’s Rich Past', 'Stories that shaped Madeira, from its discovery in 1419 to modern times, and a look back at the people and places behind today’s news.'],
+    'housing': ['Housing in Madeira | Rents, Prices and Housing Policy', 'Madeira’s housing crisis in the news: rents, house prices, public housing plans, grants for buyers and protests for affordable homes.'],
+    'mortgage': ['Mortgages in Madeira | Interest Rates and Home Loans', 'Mortgage rates, home loans and the cost of buying a home in Madeira and Portugal, with the latest bank and housing market figures.'],
+    'nato': ['NATO and Madeira | Defence and Security News', 'Madeira’s place in NATO and European security: military missions, defence meetings and the debate on threats to the islands.'],
+    'natural-disaster': ['Madeira Natural Disasters | Alerts, Recovery & Safety', 'Essential alerts and news on natural events in Madeira, including storms, weather warnings, forest fires and recovery efforts.'],
+    'nature': ['Madeira Nature & Environment | Laurissilva Forest & Wildlife', 'Explore Madeira’s natural beauty. News on the Laurissilva forest, levadas, wildlife, environmental conservation and local biodiversity.'],
+    'politics': ['Politics in Madeira | Government News & Legislative Updates', 'Stay updated on Madeira’s political landscape, government decisions and regional assembly news, with context from Times of Madeira.'],
+    'porto-santo': ['Porto Santo News | Latest from Madeira’s Sister Island', 'News from Porto Santo: the Lobo Marinho ferry, flights, local projects, renewable energy and everyday life on the island.'],
+    'praia-formosa': ['Praia Formosa News | Beach and Promenade in Funchal', 'News from Praia Formosa in Funchal: the beach, the seafront promenade to Câmara de Lobos, repairs, closures and new plans.'],
+    'public-transport': ['Madeira Public Transport | Buses, Routes & Mobility News', 'Stay informed about public transport in Madeira, from bus schedules and routes to the Porto Santo ferry and new mobility services.'],
+    'real-estate': ['Madeira Real Estate Market | Property News & Investments', 'Follow the Madeira property market. Updates on house prices, rents, the housing crisis, real estate trends and short-term rentals.'],
+    'record': ['Madeira Records | Achievements & Historic Milestones', 'Records set in and by Madeira: tourism and passenger highs, awards, sporting milestones and the figures that made history.'],
+    'reform': ['Reforms in Madeira | New Rules, Laws and Policy Changes', 'New laws, rules and public policy changes in Madeira and Portugal, from housing and transport to health, and what they mean for residents.'],
+    'rescue': ['Rescue Operations Madeira | Emergency Services & Safety News', 'Updates on search and rescue missions in Madeira. News from civil protection, mountain rescues, lifeguards and emergency services.'],
+    'ronaldo': ['Cristiano Ronaldo News | Madeira’s Most Famous Son', 'News about Cristiano Ronaldo and his links to Madeira, from his career and records to his family and the island he comes from.'],
+    'sao-vicente': ['São Vicente News | Madeira’s North Coast', 'News from São Vicente on Madeira’s north coast: local events, new openings, accidents, rescues and life in the municipality.'],
+    'society': ['Madeira Society | Community News, People & Lifestyle', 'Everyday life in Madeira: community news, health, social issues, inequality, animal welfare and the people behind the stories.'],
+    'tourism': ['Madeira Tourism News | Travel Trends & Visitor Information', 'Madeira’s biggest industry in the news: visitor numbers, hotels, tourist taxes, new rules for travellers and the latest tourism figures.'],
+    'traffic': ['Madeira Traffic News | Roads, Cars and Road Safety', 'Traffic news from Madeira’s roads: the Via Rápida, road closures, crashes, speed cameras, rental cars and new ways to get around.'],
+    'ukraine': ['Ukraine News from Madeira | Solidarity and Security', 'Madeira’s links to the war in Ukraine: solidarity events in Funchal, the Ukrainian community on the island and Europe’s security debate.'],
+    'weather-forecast': ['Madeira Weather News | Storms, Alerts & Local Climate', 'Weather alerts, storms and rainfall records in Madeira and Porto Santo, with IPMA warnings and what they mean for daily life.']
+  } %}
+  {# A tag added later falls back to its own name until it gets an entry above. #}
+  {% set seo = tag_seo[_tag.slug] ?? [
+    _tag.name|capitalize ~ ' News from Madeira | Times of Madeira',
+    'The latest ' ~ _tag.name ~ ' news from Madeira and Porto Santo, collected in one place by Times of Madeira.'
+  ] %}
+  {% set seo_first = _posts is defined ? _posts|first : null %}
+  {% set seo_image = (seo_first and seo_first.featured_image_url) ? seo_first.featured_image_url : seo_site_image %}
+  {% set seo_url = _tag.url %}
+
+{% elseif _post is defined and _post.is_page %}
+  {% set page_seo = {
+    'about': ['About Times of Madeira | Independent Madeira News', 'Times of Madeira is an independent news site for Madeira and Porto Santo, launched in November 2023. Find us on X, Facebook and Instagram.'],
+    'contact': ['Contact Times of Madeira | Get in Touch With Mat', 'Times of Madeira began as Mat’s personal project to keep readers informed about the Madeira archipelago. Here is how to get in touch.'],
+    'privacy': ['Privacy Policy | Times of Madeira', 'How Times of Madeira handles your data: comments through Hyvor Talk, embedded content, Google analytics and advertising, and how to reach us.'],
+    'handpicked': ['Handpicked Madeira Projects | Times of Madeira', 'Local projects Times of Madeira readers may want to support, such as the Ajuda a Alimentar Cães dog rescue. Tell us about yours.'],
+    'editorial-standards': ['Editorial Standards | Times of Madeira', 'How Times of Madeira works: our mission to give news with context on the Madeira archipelago, our editorial standards and how we fix errors.']
+  } %}
+  {% set seo_slug = _post.url|trim('/', 'right')|split('/')|last %}
+  {% set seo = page_seo[seo_slug] ?? [_post.title, _post.description] %}
+  {% set seo_image = _post.featured_image_url ?: seo_site_image %}
+  {% set seo_url = _post.url %}
+
+{% elseif _author is defined %}
+  {# The bio is the description, cut to the last whole word before 155 characters. #}
+  {% set seo_bio = _author.bio ?? '' %}
+  {% if seo_bio|length > 160 %}
+    {% set seo_bio = (seo_bio|slice(0, 155)|split(' ')|slice(0, -1)|join(' '))|trim(' ,;:') ~ '…' %}
+  {% endif %}
+  {% set seo = [_author.name ~ ' | Times of Madeira', seo_bio] %}
+  {% set seo_image = _author.picture_url ?: seo_site_image %}
+  {% set seo_url = _author.url ?? '' %}
+{% endif %}
+
+{% if seo is defined %}
+  <title>{{ seo[0] }}</title>
+  <meta name="description" content="{{ seo[1] }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Times of Madeira">
+  {% if seo_url %}<meta property="og:url" content="{{ seo_url }}">{% endif %}
+  <meta property="og:title" content="{{ seo[0] }}">
+  <meta property="og:description" content="{{ seo[1] }}">
+  <meta property="og:image" content="{{ seo_image }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ seo[0] }}">
+  <meta name="twitter:description" content="{{ seo[1] }}">
+  <meta name="twitter:image" content="{{ seo_image }}">
+{% endif %}

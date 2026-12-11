@@ -1,5 +1,8 @@
 {% extends '@base.twig' %}
 
+{# This page writes its own title and share-card tags; @base.twig drops Hyvor's empty set. #}
+{% set theme_meta = true %}
+
 {# The Madeira Quiz at /madeira-quiz, linked from the header's "More" dropdown.
    Each round draws {{ per_round }} random questions from the pool in the
    quiz-data script below and shuffles their options. The browser remembers which
@@ -18,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap">
-  <title>Madeira Quiz | How Well Do You Know the Island? - Times of Madeira</title>
+  <title>Madeira Quiz: How Well Do You Know It? | Times of Madeira</title>
   <meta name="description" content="Test your knowledge of Madeira's history, nature, food and traditions with the Times of Madeira quiz.">
 
   <meta property="og:type" content="website">

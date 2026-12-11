@@ -1,5 +1,8 @@
 {% extends '@base.twig' %}
 
+{# This page writes its own title and share-card tags; @base.twig drops Hyvor's empty set. #}
+{% set theme_meta = true %}
+
 {# The Reader Polls page at /reader-polls: every poll from the last {{ days }}
    days, newest first, each in the article card of _loop.twig with its
    article's cover, tag and a "Read the story" link. assets/poll.js fills the

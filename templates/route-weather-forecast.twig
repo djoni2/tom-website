@@ -1,22 +1,25 @@
 {% extends '@base.twig' %}
 
+{# This page writes its own title and share-card tags; @base.twig drops Hyvor's empty set. #}
+{% set theme_meta = true %}
+
 {# The Weather Forecast page at /weather-forecast, linked from the header's "More" dropdown.
    Forecasts are fetched client-side from Open-Meteo (no API key, free, CORS-enabled) for
    all 11 municipalities of the Madeira autonomous region, using the location list below.
    Add or edit a location: one line { "name": label, "lat": latitude, "lon": longitude }. #}
 
 {% block head %}
-  <title>Madeira Weather Forecast | 7-Day Outlook for Funchal, Calheta & More - Times of Madeira</title>
+  <title>Madeira Weather Forecast: 7-Day Outlook | Times of Madeira</title>
   <meta name="description" content="Live 7-day weather forecasts for Funchal, Calheta, Câmara de Lobos, Porto Santo and every municipality in Madeira, updated from Open-Meteo.">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.timesofmadeira.com/weather-forecast">
   <meta property="og:site_name" content="Times of Madeira">
-  <meta property="og:title" content="Madeira Weather Forecast | 7-Day Outlook for Funchal, Calheta & More">
+  <meta property="og:title" content="Madeira Weather Forecast: 7-Day Outlook by Municipality">
   <meta property="og:description" content="Live 7-day weather forecasts for Funchal, Calheta, Câmara de Lobos, Porto Santo and every municipality in Madeira, updated from Open-Meteo.">
   <meta property="og:image" content="https://www.timesofmadeira.com/media/funchal-sunset-view.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Madeira Weather Forecast | 7-Day Outlook for Funchal, Calheta & More">
+  <meta name="twitter:title" content="Madeira Weather Forecast: 7-Day Outlook by Municipality">
   <meta name="twitter:description" content="Live 7-day weather forecasts for Funchal, Calheta, Câmara de Lobos, Porto Santo and every municipality in Madeira, updated from Open-Meteo.">
   <meta name="twitter:image" content="https://www.timesofmadeira.com/media/funchal-sunset-view.webp">
 {% endblock %}
