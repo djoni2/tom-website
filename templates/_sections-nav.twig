@@ -38,6 +38,7 @@
         <li><a href="{{ nav.url }}" class="nav-group__link{% if is_current_url(nav.url) %} is-active{% endif %}">{{ 'newsletter' in nav.url ? 'Subscribe to the Newsletter' : nav.name }}</a></li>
       {% endfor %}
       <li><a href="/madeira-quiz" class="nav-group__link{% if is_current_url('/madeira-quiz') %} is-active{% endif %}">Madeira Quiz</a></li>
+      <li><a href="/reader-polls" class="nav-group__link{% if is_current_url('/reader-polls') %} is-active{% endif %}">Reader Polls</a></li>
       <li><a href="/weather-forecast" class="nav-group__link{% if is_current_url('/weather-forecast') %} is-active{% endif %}">Weather Forecast</a></li>
     </ul>
   </div>
@@ -72,6 +73,9 @@
       {% endfor %}
       <li>
         <a href="/madeira-quiz" class="nav-dropdown__link{% if is_current_url('/madeira-quiz') %} is-active{% endif %}">Madeira Quiz</a>
+      </li>
+      <li>
+        <a href="/reader-polls" class="nav-dropdown__link{% if is_current_url('/reader-polls') %} is-active{% endif %}">Reader Polls</a>
       </li>
       <li>
         <a href="/weather-forecast" class="nav-dropdown__link{% if is_current_url('/weather-forecast') %} is-active{% endif %}">Weather Forecast</a>
