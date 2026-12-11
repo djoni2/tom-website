@@ -151,6 +151,21 @@ for (const m of masked.matchAll(/[—–]/g)) {
 for (const m of masked.matchAll(/\b\d{1,2}(?::\d{2})?\s?(?:a\.?m\.?|p\.?m\.?)\b/gi)) {
   errors.push({ line: lineOf(m.index), rule: 'time-format', msg: `"${m[0].trim()}" - use 24-hour European time (08:00, 20:00)` });
 }
+// Euro amounts take the symbol in front, English style: €14, €2.5 million.
+// Quotes are written as in the original: skip quote blocks and text inside "...".
+const inQuote = (i) => {
+  const start = masked.lastIndexOf('\n', i - 1) + 1;
+  const before = masked.slice(start, i);
+  return /^\s*>/.test(before) || (before.match(/"/g) || []).length % 2 === 1;
+};
+for (const m of masked.matchAll(/\b\d[\d.,]*(?:\s(?:thousand|million|billion))?[\s-](?:euros?|EUR)\b/gi)) {
+  if (inQuote(m.index)) continue;
+  errors.push({ line: lineOf(m.index), rule: 'euro', msg: `"${m[0]}" - write the amount with the symbol in front: €14, €2.5 million` });
+}
+for (const m of masked.matchAll(/\d\s?€/g)) {
+  if (inQuote(m.index)) continue;
+  errors.push({ line: lineOf(m.index), rule: 'euro', msg: `"${m[0]}" - the € sign goes before the number in English: €14` });
+}
 // No emoji at all, the callout fence included.
 for (const m of masked.matchAll(/\p{Extended_Pictographic}/gu)) {
   errors.push({ line: lineOf(m.index), rule: 'emoji', msg: `emoji "${m[0]}" - the post carries none, not even in a callout` });
@@ -314,6 +329,31 @@ if (long) {
   }
 } else if (polls.length || cards.length) {
   notes.push({ line: (polls[0] || cards[0]).line, rule: 'poll', msg: 'poll or related card found - lint with --long if this is a full article' });
+}
+
+// --- Google preferred-source box (articles) ---------------------------------
+// Three H2 sections in a row with nothing but text (no chart, table, embed,
+// card, poll, callout or image) get the box once, at the end of the third.
+// The box itself breaks the run, so a long article still carries only one.
+const gboxes = htmlBlocks.filter((b) => b.text.some((t) => /class="tomgs"/.test(t)));
+if (long) {
+  // h2 and source lines carry file line numbers; kinds[] is indexed by body line.
+  const idx = (lineNo) => lineNo - 1 - offset;
+  const firstSourceIdx = sourceLines.length ? idx(sourceLines[0].line) : lines.length;
+  let run = 0;
+  let due = null;
+  for (let s = 0; s < h2.length && !due; s++) {
+    const from = idx(h2[s].line) + 1;
+    const to = Math.min(s + 1 < h2.length ? idx(h2[s + 1].line) : lines.length, firstSourceIdx);
+    const plain = !kinds.slice(from, to).some((k) => k === 'html' || k === 'callout' || k === 'image');
+    run = plain ? run + 1 : 0;
+    if (run === 3) due = h2[s];
+  }
+  if (gboxes.length > 1) {
+    errors.push({ line: gboxes[1].line, rule: 'google-source', msg: `${gboxes.length} preferred-source boxes - one per article` });
+  } else if (due && !gboxes.length) {
+    warnings.push({ line: due.line, rule: 'google-source', msg: `three text-only H2 sections in a row end with "${due.text}" - put the preferred-source box at the end of that section (see /bs2 "Preferred source box")` });
+  }
 }
 
 // --- quotes -----------------------------------------------------------------

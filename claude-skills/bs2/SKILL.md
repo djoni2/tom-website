@@ -40,6 +40,7 @@ to an exact place in a source.
 | Allegations  | Crime and court stories: "according to the charges", "prosecutors say", "allegedly". Never state an accusation as fact. End with the presumption of innocence where it fits. |
 | People       | **They/them** or no pronoun when the source does not show someone's gender. A Portuguese title like "o presidente" is grammatically masculine and does **not** show it. Do not name someone the source does not name. |
 | Times        | 24-hour clock: `08:00`, `16:27`. |
+| Euros        | **Symbol in front, no space**, English style: `€14`, `€4.50`, `€2.5 million`, `€72 million hospital`. Never "14 euros", "14€" or "EUR 14". The same in headlines, H2s, charts, tables and social posts. **Quotes are the exception**: inside a quote, write the amount as the speaker said it in the original. The linter flags the rest. |
 | Dashes       | Plain hyphen `-`. **Never an em dash** (—) or en dash. |
 | Author       | `author: Mat` in the front matter only. **Never write "By Mat"** or any byline in the body. |
 | Emoji        | None in the article. |
@@ -50,6 +51,7 @@ to an exact place in a source.
 | Description  | 110-160 characters, factual, for search results. |
 | Poll         | **Only when the user asks for one** (they call it a survey: "add a survey", "with a poll"). Never add one on your own. When asked: right after the lead paragraph(s), before the first H2, one question, **3 answers (never more than 4)**. See "Poll". |
 | Related      | **One other Times of Madeira article** as a preview card (image, headline, one-sentence description). Two cards are fine on an article without a poll. Cards sit **inside the body**, each under the paragraph that raises its topic, spread through the article; never bunched at the end or parked after the Source line. See "Related article card". |
+| Google box   | When **three H2 sections in a row** carry only text (no chart, table, embed, related card, poll, callout or image), put the **preferred-source box** once at the end of the third. Never more than one. See "Preferred source box". |
 | Comments     | Where it genuinely fits, end with one short question that invites readers to the comments. Not on every article, and never the poll's question when there is a poll. See "Comment prompt". |
 
 ### Quote block
@@ -217,6 +219,30 @@ card only sits at the very end when no paragraph in the body relates to it.
 The user has sent cards back for being "awkward at the bottom". Skip the
 card only when nothing on the blog relates, and say so in the report.
 
+## Preferred source box
+
+A long run of plain text is where readers drift, so it gets a small box
+asking them to make Times of Madeira a preferred source on Google (the same
+idea as the button under every article, in the body's own style).
+
+**When:** walk the H2 sections in order. A section is text-only when nothing
+between its H2 and the next one is a chart, table, embed, video, related
+card, poll, callout or image (quote blocks and lists count as text). When
+three text-only sections follow each other, paste the fence after the last
+paragraph of the third, before the next H2 or the `Source:` line. The box
+breaks the run, and an article carries **at most one**. No such run, no box.
+`lint-summary.mjs --long` warns when one is due and errors on a second.
+
+```
+:::html
+<style>.tomgs{margin:1.4em 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-left:4px solid #c91400;background:rgba(201,20,0,.05);border-radius:0 14px 14px 0;padding:14px 16px;box-sizing:border-box}.mode-dark .tomgs{border-left-color:#ec4a3c;background:rgba(236,74,60,.09)}.tomgs svg{width:28px;height:28px;flex:0 0 auto}.tomgs-c{flex:1 1 220px;min-width:0}.tomgs-t{display:block;font-weight:700;font-size:1em;line-height:1.3}.tomgs-d{display:block;font-size:.85em;line-height:1.4;opacity:.75;margin-top:2px}.tomgs a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:30px;box-sizing:border-box;white-space:nowrap;text-decoration:none!important;color:#fff!important;background:#c91400;font-family:sans-serif;font-size:15px;font-weight:bold;line-height:1}.mode-dark .tomgs a{background:#ec4a3c}.tomgs a:hover{background:#f21b05;color:#fff!important}@media (max-width:520px){.tomgs a{flex:1 1 100%}}</style>
+<div class="tomgs"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span class="tomgs-c"><span class="tomgs-t">Make Times of Madeira a preferred source</span><span class="tomgs-d">See more of our Madeira news in Google's Top Stories.</span></span><a href="https://www.google.com/preferences/source?q=timesofmadeira.com" target="_blank" rel="noopener">Add on Google</a></div>
+:::
+```
+
+Paste it exactly as is: the text, link and look are fixed. Mention in the
+report whether the box went in and under which H2.
+
 ## Comment prompt
 
 The comments widget sits right under the article, so a closing question can
@@ -235,6 +261,36 @@ Take over the source's **videos, Instagram posts and charts** where they add
 something. Find them with
 `node C:/Users/samad/.claude/skills/bs2/scripts/find-embeds.cjs "<url>"`.
 Datawrapper, YouTube and other iframes go straight into a `:::html` fence.
+
+### Source videos (RTP Madeira and other broadcasters)
+
+**Whenever the source page or one of its iframes carries a video, always put
+it in the article as a playable `<video>`**, so readers can watch it on the
+article without leaving the page. Never embed the broadcaster's player iframe
+(RTP's player does not run on Hyvor) and never just link to the video.
+`find-embeds.cjs` catches the video file the player loads, prints `VIDEO`
+lines, and for a direct MP4 an `MP4 <url> [206 video/mp4]` line plus a ready
+fence. For RTP it turns the `streaming-vod.rtp.pt/hls/...mp4/master.m3u8`
+stream into the progressive file on `cdn-ondemand.rtp.pt`, the version that
+plays everywhere. Fill in the placeholders (title like `Gato Legal report by
+RTP Madeira`, broadcaster name as the link text) and paste it:
+
+```markdown
+:::html
+<figure style="max-width:720px;margin:1.2em auto"><video src="https://cdn-ondemand.rtp.pt/nas2.share/informacao/madeira/2026/<file>.mp4#t=0.5" title="<Subject> report by RTP Madeira" controls playsinline preload="metadata" style="display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:8px"></video><figcaption style="font-size:.85em;opacity:.7;margin-top:6px">Video: <a href="<source article url>" style="font-weight:700">RTP Madeira</a></figcaption></figure>
+:::
+```
+
+- `#t=0.5` makes the player show a frame instead of a black box;
+  `preload="metadata"` loads only the header until the reader presses play.
+- The caption credits the broadcaster and links the source article, bold.
+- Place it right after the lead paragraph(s), before the first H2 (after the
+  poll if there is one), unless the clip shows one specific section.
+- Only an MP4 that answers `200`/`206` with `video/...` goes in. If the script
+  finds only an HLS stream (`.m3u8`) and no MP4, a plain `<video>` will not
+  play it in Chrome, so say so in the report rather than embed a broken player.
+- In step 6, check the live page has the `<video` tag and that its `src`
+  still answers with `video/mp4`; list the video under "embeds" in the report.
 Instagram's `blockquote` + `embed.js` does **not** run on Hyvor; use a direct
 iframe (`/p/<ID>/` instead of `/reel/<ID>/` for a photo post):
 

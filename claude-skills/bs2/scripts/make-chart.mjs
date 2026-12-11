@@ -348,14 +348,16 @@ function hbars(c) {
   const f = c.fmt || {};
   const vals = c.rows.map((r) => r.value);
   const minV = Math.min(0, ...vals), maxV = Math.max(0, ...vals);
-  // value labels get fixed room (46px) at each end that has bars, so they never clip
+  // value labels get room at each end that has bars, sized to the longest label
+  // (about 7.5px a character at 12.5px bold, plus the 6px gap), so they never clip
+  const room = Math.max(46, Math.ceil(Math.max(...vals.map((v) => fmtNum(v, f).length)) * 7.5) + 8);
   const lo = minV, hi = maxV;
   const span = hi - lo || 1, z = ((0 - lo) / span) * 100;
   const rows = c.rows.map((r) => {
     const w = (Math.abs(r.value) / span) * 100;
     const pos = r.value < 0 ? `right:${pct(100 - z)}` : `left:${pct(z)}`;
     const lab = fmtNum(r.value, f);
-    return `<div class="tomc-hr${r.hi ? ' h' : ''}" tabindex="0"><span class="tomc-hl">${esc(r.label)}</span><div class="tomc-ht"><div class="tomc-hi" style="left:${minV < 0 ? 46 : 0}px;right:${maxV > 0 ? 46 : 0}px">${minV < 0 ? `<div class="tomc-hz" style="left:${pct(z)}"></div>` : ''}<div class="tomc-hb${r.value < 0 ? ' n' : ''}" style="${pos};width:${pct(w)}"><span class="tomc-hv">${lab}</span></div></div></div>${r.tip ? `<span class="tomc-tip"><b>${esc(r.label)}</b> · ${lab}<br>${esc(r.tip)}</span>` : ''}</div>`;
+    return `<div class="tomc-hr${r.hi ? ' h' : ''}" tabindex="0"><span class="tomc-hl">${esc(r.label)}</span><div class="tomc-ht"><div class="tomc-hi" style="left:${minV < 0 ? room : 0}px;right:${maxV > 0 ? room : 0}px">${minV < 0 ? `<div class="tomc-hz" style="left:${pct(z)}"></div>` : ''}<div class="tomc-hb${r.value < 0 ? ' n' : ''}" style="${pos};width:${pct(w)}"><span class="tomc-hv">${lab}</span></div></div></div>${r.tip ? `<span class="tomc-tip"><b>${esc(r.label)}</b> · ${lab}<br>${esc(r.tip)}</span>` : ''}</div>`;
   }).join('');
   const data = c.rows.map((r) => [r.label, fmtNum(r.value, f)]);
   return fig(c, `<div style="margin-top:4px">${rows}</div>` + legendHtml(c.legend) + footHtml(c, ['', c.valueHeader || 'Value'], data));
