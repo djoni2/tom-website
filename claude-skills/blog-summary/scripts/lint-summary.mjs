@@ -332,9 +332,9 @@ if (long) {
 }
 
 // --- Google preferred-source box (articles) ---------------------------------
-// Three H2 sections in a row with nothing but text (no chart, table, embed,
-// card, poll, callout or image) get the box once, at the end of the third.
-// The box itself breaks the run, so a long article still carries only one.
+// Two H2 sections in a row with nothing but text (no chart, table, embed,
+// card, poll, callout or image) get the box once, directly above the second
+// H2. The box itself breaks the run, so a long article still carries only one.
 const gboxes = htmlBlocks.filter((b) => b.text.some((t) => /class="tomgs"/.test(t)));
 if (long) {
   // h2 and source lines carry file line numbers; kinds[] is indexed by body line.
@@ -347,12 +347,12 @@ if (long) {
     const to = Math.min(s + 1 < h2.length ? idx(h2[s + 1].line) : lines.length, firstSourceIdx);
     const plain = !kinds.slice(from, to).some((k) => k === 'html' || k === 'callout' || k === 'image');
     run = plain ? run + 1 : 0;
-    if (run === 3) due = h2[s];
+    if (run === 2) due = h2[s];
   }
   if (gboxes.length > 1) {
     errors.push({ line: gboxes[1].line, rule: 'google-source', msg: `${gboxes.length} preferred-source boxes - one per article` });
   } else if (due && !gboxes.length) {
-    warnings.push({ line: due.line, rule: 'google-source', msg: `three text-only H2 sections in a row end with "${due.text}" - put the preferred-source box at the end of that section (see /bs2 "Preferred source box")` });
+    warnings.push({ line: due.line, rule: 'google-source', msg: `two text-only H2 sections in a row - put the preferred-source box directly above the H2 "${due.text}" (see /bs2 "Preferred source box")` });
   }
 }
 

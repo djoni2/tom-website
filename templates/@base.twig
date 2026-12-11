@@ -165,7 +165,13 @@
     
 
 
-  <script src="{{ 'script.js' | asset_url }}" defer></script>
+  {# Hides the "preferred source on Google" box and button for readers who
+     already clicked one (flag set in script.js). Inline in <head>, so the box
+     never flashes in first. script.js is cached for 7 days with no content
+     hash: bump ?v= on every change. #}
+  <style>.gs-added .tomgs,.gs-added .share__google{display:none!important}</style>
+  <script>try{if(localStorage.getItem('tom-gsource'))document.documentElement.classList.add('gs-added')}catch(e){}</script>
+  <script src="{{ 'script.js' | asset_url }}?v=2" defer></script>
 
   {# Christmas decorations, 1 December to 15 January (Santo Amaro). Like
      poll.js these assets are cached for 7 days with no content hash, so bump

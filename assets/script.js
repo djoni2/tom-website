@@ -152,6 +152,18 @@ document.addEventListener('flashload:navigationEnded', function() {
 });
 
 /* ================
+// Google preferred source: remember the click
+================ */
+// Google does not tell a site whether a reader has made it a preferred
+// source, so a click on "Add on Google" (the in-article box or Google's own
+// button under the article) stands in for it. The inline script in @base.twig
+// reads the flag and hides both from then on, in this browser only.
+document.addEventListener('click', function (e) {
+  if (!e.target.closest || !e.target.closest('.tomgs a, [google-add-preferred-source-btn]')) return;
+  try { localStorage.setItem('tom-gsource', '1'); } catch (err) {}
+});
+
+/* ================
 // Share: copy link
 ================ */
 // Delegated, so it keeps working after flashload swaps the page.

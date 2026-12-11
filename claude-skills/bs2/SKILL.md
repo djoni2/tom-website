@@ -51,7 +51,7 @@ to an exact place in a source.
 | Description  | 110-160 characters, factual, for search results. |
 | Poll         | **Only when the user asks for one** (they call it a survey: "add a survey", "with a poll"). Never add one on your own. When asked: right after the lead paragraph(s), before the first H2, one question, **3 answers (never more than 4)**. See "Poll". |
 | Related      | **One other Times of Madeira article** as a preview card (image, headline, one-sentence description). Two cards are fine on an article without a poll. Cards sit **inside the body**, each under the paragraph that raises its topic, spread through the article; never bunched at the end or parked after the Source line. See "Related article card". |
-| Google box   | When **three H2 sections in a row** carry only text (no chart, table, embed, related card, poll, callout or image), put the **preferred-source box** once at the end of the third. Never more than one. See "Preferred source box". |
+| Google box   | When **two H2 sections in a row** carry only text (no chart, table, embed, related card, poll, callout or image), put the **preferred-source box** once, **directly above the second H2**. Never more than one. See "Preferred source box". |
 | Comments     | Where it genuinely fits, end with one short question that invites readers to the comments. Not on every article, and never the poll's question when there is a poll. See "Comment prompt". |
 
 ### Quote block
@@ -228,9 +228,9 @@ idea as the button under every article, in the body's own style).
 **When:** walk the H2 sections in order. A section is text-only when nothing
 between its H2 and the next one is a chart, table, embed, video, related
 card, poll, callout or image (quote blocks and lists count as text). When
-three text-only sections follow each other, paste the fence after the last
-paragraph of the third, before the next H2 or the `Source:` line. The box
-breaks the run, and an article carries **at most one**. No such run, no box.
+two text-only sections follow each other, paste the fence after the last
+paragraph of the first one, directly above the second H2. The box breaks
+the run, and an article carries **at most one**. No such run, no box.
 `lint-summary.mjs --long` warns when one is due and errors on a second.
 
 ```
@@ -241,7 +241,7 @@ breaks the run, and an article carries **at most one**. No such run, no box.
 ```
 
 Paste it exactly as is: the text, link and look are fixed. Mention in the
-report whether the box went in and under which H2.
+report whether the box went in and above which H2.
 
 ## Comment prompt
 
