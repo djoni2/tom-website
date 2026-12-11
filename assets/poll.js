@@ -277,7 +277,8 @@
   }
 
   /* Reader Polls page: <div class="row" data-poll-recent data-days="60">.
-     One card per poll from the last `days` days, newest first, in the
+     One card per poll from the last `days` days, most votes first (newest
+     first on a tie), in the
      article card markup of _loop.twig: the article's cover, its tag and the
      poll date, then the poll itself and a link to the article. */
   function recentCard(poll, voterId) {
@@ -339,6 +340,9 @@
       })
       .then(function (data) {
         row.textContent = '';
+        // Most votes first; the Worker sends newest first, and the sort is
+        // stable, so polls with the same count stay newest first
+        data.polls.sort(function (a, b) { return (b.total || 0) - (a.total || 0); });
         data.polls.forEach(function (poll) { row.appendChild(recentCard(poll, voterId)); });
         var count = document.querySelector('[data-poll-count]');
         if (count) count.textContent = data.polls.length + (data.polls.length === 1 ? ' poll' : ' polls');
