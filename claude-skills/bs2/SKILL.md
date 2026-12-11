@@ -50,7 +50,7 @@ to an exact place in a source.
 | Cover        | An existing library image you have **looked at**, picked with `find-media.mjs` (see `/bs` "The cover image"), published with `--featured-url`. |
 | Description  | 110-160 characters, factual, for search results. |
 | Poll         | **Only when the user asks for one** (they call it a survey: "add a survey", "with a poll"). Never add one on your own. When asked: right after the lead paragraph(s), before the first H2, one question, **3 answers (never more than 4)**. See "Poll". |
-| Related      | **One other Times of Madeira article** as a preview card (image, headline, one-sentence description). Two cards are fine on an article without a poll. Cards sit **inside the body**, each under the paragraph that raises its topic, spread through the article; never bunched at the end or parked after the Source line. See "Related article card". |
+| Related      | **One other Times of Madeira article** as a preview card (image, headline, one-sentence description), **evergreen only**: never a past one-off event, cancellation or announcement. Two cards are fine on an article without a poll. Cards sit **inside the body**, each under the paragraph that raises its topic, spread through the article; never bunched at the end or parked after the Source line. See "Related article card". |
 | Google box   | When **two H2 sections in a row** carry only text (no chart, table, embed, related card, poll, callout or image), put the **preferred-source box** once, **directly above the second H2**. Never more than one. See "Preferred source box". |
 | Comments     | Where it genuinely fits, end with one short question that invites readers to the comments. Not on every article, and never the poll's question when there is a poll. See "Comment prompt". |
 
@@ -200,8 +200,17 @@ not on the Worker's allowlist), so check it on the live page.
 ## Related article card
 
 One other Times of Madeira article that genuinely relates (the story's
-follow-up, the policy it reacts to, the place or person). Prefer evergreen or
-statistics pieces over a past event announcement. Find candidates with
+follow-up, the policy it reacts to, the place or person).
+
+**Only pieces that are still true today.** Never a card for something that
+happened once and is over: a cancellation, a storm, an incident, a strike, a
+closure that has ended, an event or protest whose date has passed, or any
+"X will happen on <date>" announcement once that date is gone. The user sent
+back "Bad Weather Cancels Lobo Marinho Trips on 7 and 8 November" on a ferry
+article for this. Pick evergreen pieces instead: a lasting change (the ferry
+now runs on shore power), statistics, a guide, a policy or rule that still
+applies. If the only matches are past one-off news, use no card and say so
+in the report. Find candidates with
 `grep -rl` over `articles/*.summary.md` or `blog-summary/URLs.md`, then build
 the card **from the live page**, never from the local draft (posts get edited
 in Hyvor after drafting):
