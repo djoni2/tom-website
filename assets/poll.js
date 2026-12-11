@@ -45,7 +45,15 @@
     return root.classList.contains('tom-poll--widget');
   }
 
+  /* A card on the Reader Polls page (.tom-poll--card) sits inside the
+     article card markup of _loop.twig, so the question is the card title
+     instead of a cover-photo header. */
+  function isCard(root) {
+    return root.classList.contains('tom-poll--card');
+  }
+
   function renderHero(root, question, total) {
+    if (isCard(root)) { root.appendChild(el('h2', 'article__title', question)); return; }
     var hero = el('div', 'tom-poll__hero');
     var eyebrow = 'Reader poll';
     if (isWidget(root)) {
@@ -153,10 +161,7 @@
     });
     body.appendChild(list);
 
-    var foot = el('div', 'tom-poll__foot');
-    foot.appendChild(el('span', '', total + (total === 1 ? ' vote' : ' votes')));
-    foot.appendChild(el('span', '', 'Thanks for voting'));
-    body.appendChild(foot);
+    body.appendChild(renderFoot(votesText(total), 'Thanks for voting'));
 
     root.appendChild(body);
 
@@ -167,6 +172,14 @@
     });
   }
 
+  // Article poll and card footer: vote count left, a short note right.
+  function renderFoot(left, right) {
+    var foot = el('div', 'tom-poll__foot');
+    foot.appendChild(el('span', '', left));
+    foot.appendChild(el('span', '', right));
+    return foot;
+  }
+
   function renderError(root) {
     root.textContent = '';
     root.appendChild(el('p', 'tom-poll__error', 'This poll could not be loaded right now.'));
@@ -174,7 +187,8 @@
 
   function renderVoting(root, pollId, question, options, voterId) {
     root.textContent = '';
-    renderHero(root, question, options.reduce(function (sum, o) { return sum + (o.votes || 0); }, 0));
+    var total = options.reduce(function (sum, o) { return sum + (o.votes || 0); }, 0);
+    renderHero(root, question, total);
 
     var body = el('div', 'tom-poll__body');
     var list = el('div', 'tom-poll__options');
@@ -206,6 +220,7 @@
 
     body.appendChild(list);
     if (isWidget(root)) renderWidgetFoot(body, root, 'Tap an answer to vote');
+    if (isCard(root)) body.appendChild(renderFoot(votesText(total), 'Tap an answer to vote'));
     root.appendChild(body);
   }
 
@@ -247,8 +262,8 @@
 
     getLatest(root.dataset.minVotes || '6', voterId)
       .then(function (data) {
-        // The article that embeds this poll already shows it above.
-        if (document.querySelector('.tom-poll[data-poll-id="' + data.id + '"]')) { box.remove(); return; }
+        // The article that embeds this poll, or the Reader Polls page, already shows it above.
+        if (document.querySelector('.tom-poll[data-poll-id="' + data.id + '"], [data-poll-recent]')) { box.remove(); return; }
         root._pollMeta = { tag: data.tag || null, post: data.post || null };
         if (data.voted) {
           renderResults(root, data.question, data.options, data.total, data.yourOption);
@@ -258,6 +273,79 @@
       })
       .catch(function () {
         box.remove();
+      });
+  }
+
+  /* Reader Polls page: <div class="row" data-poll-recent data-days="60">.
+     One card per poll from the last `days` days, newest first, in the
+     article card markup of _loop.twig: the article's cover, its tag and the
+     poll date, then the poll itself and a link to the article. */
+  function recentCard(poll, voterId) {
+    var col = el('div', 'article col col-4 col-w-4 col-d-6 col-t-12');
+
+    if (poll.image) {
+      var imageLink = el('a', 'article__image');
+      imageLink.href = poll.post;
+      var img = el('img');
+      img.src = poll.image;
+      img.alt = poll.title || '';
+      img.loading = 'lazy';
+      imageLink.appendChild(img);
+      col.appendChild(imageLink);
+    }
+
+    var inner = el('div', 'article__inner');
+    var content = el('div', 'article__content');
+    var meta = el('div', 'article__meta');
+    if (poll.tag) {
+      var tags = el('div', 'article__tags');
+      var tag = el('a', 'article__tag', poll.tag);
+      tag.href = '/tag/' + poll.tag.toLowerCase().replace(/\s+/g, '-');
+      tags.appendChild(tag);
+      meta.appendChild(tags);
+    }
+    var date = el('time', 'article__date', new Date(poll.date + 'T12:00:00Z')
+      .toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }));
+    date.setAttribute('datetime', poll.date);
+    meta.appendChild(date);
+    content.appendChild(meta);
+
+    var root = el('div', 'tom-poll tom-poll--card');
+    content.appendChild(root);
+    if (poll.voted) {
+      renderResults(root, poll.question, poll.options, poll.total, poll.yourOption);
+    } else {
+      renderVoting(root, poll.id, poll.question, poll.options, voterId);
+    }
+
+    var story = el('p', 'article__description', 'Read the story: ');
+    var link = el('a');
+    link.href = poll.post;
+    link.appendChild(el('b', '', poll.title || 'the article'));
+    story.appendChild(link);
+    content.appendChild(story);
+
+    inner.appendChild(content);
+    col.appendChild(inner);
+    return col;
+  }
+
+  function initRecent(row) {
+    var voterId = getVoterId();
+    fetch(API_BASE + '/polls/recent?days=' + encodeURIComponent(row.dataset.days || '60') + '&voterId=' + encodeURIComponent(voterId))
+      .then(function (res) {
+        if (!res.ok) throw new Error('bad response');
+        return res.json();
+      })
+      .then(function (data) {
+        row.textContent = '';
+        data.polls.forEach(function (poll) { row.appendChild(recentCard(poll, voterId)); });
+        var count = document.querySelector('[data-poll-count]');
+        if (count) count.textContent = data.polls.length + (data.polls.length === 1 ? ' poll' : ' polls');
+      })
+      .catch(function () {
+        row.textContent = '';
+        row.appendChild(el('p', 'tom-poll__error', 'The polls could not be loaded right now.'));
       });
   }
 
@@ -282,5 +370,6 @@
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.tom-poll[data-poll-id]').forEach(init);
     document.querySelectorAll('.tom-poll[data-poll-latest]').forEach(initLatest);
+    if (API_BASE) document.querySelectorAll('[data-poll-recent]').forEach(initRecent);
   });
 })();

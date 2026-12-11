@@ -16,7 +16,10 @@
       }
     ],
     "post": "https://www.timesofmadeira.com/jpp-rejects-paid-entry-pico-dos-barcelos",
-    "tag": "Funchal"
+    "tag": "Funchal",
+    "title": "JPP Rejects Paid Entry Plan for Pico dos Barcelos",
+    "image": "https://www.timesofmadeira.com/media/funchal-pico-dos-barcelos.webp",
+    "date": "2026-11-22"
   },
   "single-tourist-entry-fee": {
     "question": "Should Madeira replace its separate tourist, trail and diving fees with one single entry fee?",
@@ -35,7 +38,10 @@
       }
     ],
     "post": "https://www.timesofmadeira.com/tourism-sector-fears-booking-declines-for-next-year",
-    "tag": "Tourism"
+    "tag": "Tourism",
+    "title": "Fear of Visitor Decline: Industry Wants Single Tourism Fee",
+    "image": "https://www.timesofmadeira.com/media/ryanair-plane-boarding.webp",
+    "date": "2026-11-23"
   },
   "home-vet-visits": {
     "question": "Would you consider home vet visits for your animal?",
@@ -54,7 +60,10 @@
       }
     ],
     "post": "https://www.timesofmadeira.com/biovetnatura-home-veterinary-visits-madeira",
-    "tag": "Society"
+    "tag": "Society",
+    "title": "Biovetnatura Expands Home Vet Visits Across Madeira",
+    "image": "https://www.timesofmadeira.com/media/cat-stroke-animal.webp",
+    "date": "2026-11-24"
   },
   "tourist-fees-evolution": {
     "question": "How should tourist fees in Madeira evolve?",
@@ -73,7 +82,10 @@
       }
     ],
     "post": "https://www.timesofmadeira.com/albuquerque-open-to-adjusting-fees-if-tourism-drops",
-    "tag": "Tourism"
+    "tag": "Tourism",
+    "title": "Albuquerque Open to Adjusting Fees if Tourism Drops",
+    "image": "https://www.timesofmadeira.com/media/albuquerque-camara-de-lobos.webp",
+    "date": "2026-11-24"
   },
   "official-stats-app": {
     "question": "Would you use a free app to check Madeira's official statistics?",
@@ -92,7 +104,10 @@
       }
     ],
     "post": "https://www.timesofmadeira.com/madeira-ramstats-app-300-statistical-indicators",
-    "tag": "Society"
+    "tag": "Society",
+    "title": "Madeira Launches Free App With 300 Statistical Indicators",
+    "image": "https://www.timesofmadeira.com/media/graph-economy-up.webp",
+    "date": "2026-11-24"
   },
   "buying-home-madeira-salary": {
     "question": "Can someone on a Madeira salary still afford to buy a home?",
@@ -111,7 +126,10 @@
       }
     ],
     "post": "https://www.timesofmadeira.com/madeira-house-prices-20-percent-above-national-median",
-    "tag": "Real Estate"
+    "tag": "Real Estate",
+    "title": "Pordata Compares Madeira With Portugal on 100 Indicators",
+    "image": "https://www.timesofmadeira.com/media/78i9UnqU1dLQAUbVyfRqileNbpDO1Vjkew5AH2BN.webp",
+    "date": "2026-11-25"
   },
   "rental-car-booking-method": {
     "question": "How do you prefer to book a rental car in Madeira?",
@@ -130,7 +148,10 @@
       }
     ],
     "post": "https://www.timesofmadeira.com/over-half-of-madeiras-independent-rent-a-cars-lack-online-booking",
-    "tag": "Tourism"
+    "tag": "Tourism",
+    "title": "Over Half of Madeira's Independent Rent-a-Cars Lack Online Booking",
+    "image": "https://www.timesofmadeira.com/media/rent-a-car-tax.webp",
+    "date": "2026-11-25"
   },
   "funchal-mega-yacht-dock": {
     "question": "Should Funchal port build a new dock for large yachts?",
@@ -149,7 +170,10 @@
       }
     ],
     "post": "https://www.timesofmadeira.com/apram-to-study-new-marina-for-large-yachts-in-funchal-port",
-    "tag": "Funchal"
+    "tag": "Funchal",
+    "title": "APRAM to Study New Marina for Large Yachts in Funchal Port",
+    "image": "https://www.timesofmadeira.com/media/mega-yacht.jpg",
+    "date": "2026-11-25"
   },
   "funchal-homeless-housing-or-treatment": {
     "question": "What should come first to get people off the streets of Funchal?",
@@ -168,7 +192,10 @@
       }
     ],
     "post": "https://www.timesofmadeira.com/alcohol-mental-health-make-leaving-funchal-streets-harder",
-    "tag": "Funchal"
+    "tag": "Funchal",
+    "title": "Homeless in Funchal: 37 Found a Way Off the Streets",
+    "image": "https://www.timesofmadeira.com/media/homeless-bench.webp",
+    "date": "2026-11-25"
   },
   "madeira-rating-upgrade-next-step": {
     "question": "Madeira's credit rating went up. What should the region do next?",
@@ -187,7 +214,10 @@
       }
     ],
     "post": "https://www.timesofmadeira.com/moodys-raises-madeira-credit-rating-baa2",
-    "tag": "Economy"
+    "tag": "Economy",
+    "title": "Moody's Raises Madeira's Credit Rating to Baa2",
+    "image": "https://www.timesofmadeira.com/media/madeira-moodys-baa2.webp",
+    "date": "2026-11-25"
   },
   "domestic-violence-priority-madeira": {
     "question": "What would help most against domestic violence in Madeira?",
@@ -206,7 +236,10 @@
       }
     ],
     "post": "https://www.timesofmadeira.com/funchal-shoes-domestic-violence-victims",
-    "tag": "Funchal"
+    "tag": "Funchal",
+    "title": "Over 200 Shoes Stand for Domestic Violence Victims in Funchal",
+    "image": "https://www.timesofmadeira.com/media/domestic-violence-portugal.jpg",
+    "date": "2026-11-25"
   },
   "sesaram-waiting-list-fix": {
     "question": "What would cut Madeira's hospital waiting lists the most?",
@@ -225,7 +258,10 @@
       }
     ],
     "post": "https://www.timesofmadeira.com/patients-waited-up-to-4-5-years-for-a-sesaram-consultation",
-    "tag": "Society"
+    "tag": "Society",
+    "title": "Patients Waited Up to 4.5 Years for a SESARAM Consultation",
+    "image": "https://www.timesofmadeira.com/media/hospital-patient-bed2.webp",
+    "date": "2026-11-25"
   },
   "cow-photo-distance": {
     "question": "How close would you get to a cow on Madeira's plateau for a photo?",
@@ -244,7 +280,10 @@
       }
     ],
     "post": "https://www.timesofmadeira.com/tourist-injured-by-cow-photo-paul-da-serra",
-    "tag": "Tourism"
+    "tag": "Tourism",
+    "title": "Tourist Injured by Cow's Horn While Taking Photos",
+    "image": "https://www.timesofmadeira.com/media/cow-fanal-madeira.webp",
+    "date": "2026-11-25"
   },
   "tourism-fees-residents-better-off": {
     "question": "Do Madeira's tourism fees leave residents better off?",
@@ -263,7 +302,10 @@
       }
     ],
     "post": "https://www.timesofmadeira.com/the-problem-with-tourism-fees",
-    "tag": "Tourism"
+    "tag": "Tourism",
+    "title": "Madeira's Tourism Fees: Not What You Think They Are?",
+    "image": "https://www.timesofmadeira.com/media/tourism-fees.webp",
+    "date": "2026-11-26"
   },
   "tourism-economy-living-standard": {
     "question": "Does Madeira's tourism economy raise your own standard of living?",
@@ -280,7 +322,8 @@
         "key": "mixed",
         "label": "Both, about equally"
       }
-    ]
+    ],
+    "date": "2026-11-26"
   },
   "living-standards-priority-madeira": {
     "question": "What would do most to raise living standards in Madeira?",
@@ -299,7 +342,10 @@
       }
     ],
     "post": "https://www.timesofmadeira.com/madeira-pay-pensions-trail-portugal-pordata",
-    "tag": "Society"
+    "tag": "Society",
+    "title": "Madeira's Purchasing Power 12% Below National Average",
+    "image": "https://www.timesofmadeira.com/media/puchasing-power12-percent-less-1.webp",
+    "date": "2026-11-26"
   },
   "rental-firm-deposit-sanction": {
     "question": "What should happen to a rental firm that keeps deposits without proof of damage?",
@@ -318,7 +364,10 @@
       }
     ],
     "post": "https://www.timesofmadeira.com/madeira-rental-firm-faces-hundreds-of-deposit-complaints",
-    "tag": "Tourism"
+    "tag": "Tourism",
+    "title": "Madeira Rental Car Company Faces Hundreds of Complaints",
+    "image": "https://www.timesofmadeira.com/media/car-front-blue.webp",
+    "date": "2026-12-02"
   },
   "albuquerque-run-again": {
     "question": "Should Miguel Albuquerque run again for regional president in 2029?",
@@ -336,7 +385,11 @@
         "label": "Not sure yet"
       }
     ],
-    "post": "https://www.timesofmadeira.com/albuquerque-leaves-bid-for-another-term-open-until-2028"
+    "post": "https://www.timesofmadeira.com/albuquerque-leaves-bid-for-another-term-open-until-2028",
+    "tag": "Politics",
+    "title": "Albuquerque Leaves Bid for Another Term Open Until 2028",
+    "image": "https://www.timesofmadeira.com/media/albuquerque-run-next-elections.webp",
+    "date": "2026-12-04"
   },
   "ride-sharing-trust-strangers": {
     "question": "Would ID and licence checks make you comfortable sharing a ride with a stranger?",
@@ -353,7 +406,8 @@
         "key": "no",
         "label": "No, I would not share with strangers"
       }
-    ]
+    ],
+    "date": "2026-12-05"
   },
   "madeira-foreign-workers-need": {
     "question": "Does Madeira need more foreign workers than it attracts today?",
@@ -371,7 +425,11 @@
         "label": "No, local workers should come first"
       }
     ],
-    "post": "https://www.timesofmadeira.com/17000-foreigners-stop-paying-social-security-in-a-month"
+    "post": "https://www.timesofmadeira.com/17000-foreigners-stop-paying-social-security-in-a-month",
+    "tag": "Economy",
+    "title": "Madeira Sees 30% Fewer New Foreign Workers as Exits Rise Nationwide",
+    "image": "https://www.timesofmadeira.com/media/social-security-workers.webp",
+    "date": "2026-12-07"
   },
   "madeira-trip-to-bulgaria": {
     "question": "Would you travel from Madeira to Bulgaria for a holiday?",
@@ -389,7 +447,11 @@
         "label": "No, it does not appeal to me"
       }
     ],
-    "post": "https://www.timesofmadeira.com/bulgaria-ambassador-seeks-closer-tourism-links-madeira"
+    "post": "https://www.timesofmadeira.com/bulgaria-ambassador-seeks-closer-tourism-links-madeira",
+    "tag": "Tourism",
+    "title": "Bulgaria’s Envoy Wants Increase in Madeira Tourism",
+    "image": "https://www.timesofmadeira.com/media/madeira-bulgaria-tourism.webp",
+    "date": "2026-12-09"
   },
   "praia-formosa-wastewater-site": {
     "question": "Should Funchal build its new wastewater plant at Praia Formosa?",
@@ -407,6 +469,10 @@
         "label": "Not sure, I need more details first"
       }
     ],
-    "post": "https://www.timesofmadeira.com/funchal-studies-praia-formosa-new-wastewater-plant"
+    "post": "https://www.timesofmadeira.com/funchal-studies-praia-formosa-new-wastewater-plant",
+    "tag": "Funchal",
+    "title": "Funchal Studies Praia Formosa for New Wastewater Plant",
+    "image": "https://www.timesofmadeira.com/media/praia-formosa-funchal.webp",
+    "date": "2026-12-11"
   }
 }

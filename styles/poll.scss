@@ -225,6 +225,28 @@
   color: var(--color-accent);
 }
 
+/* Reader Polls page (/reader-polls): the poll inside a _loop.twig article
+   card, so the card supplies the frame and poll.js puts the question in
+   the card title (.article__title) instead of the cover-photo header. */
+.tom-poll--card {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+
+  .article__title {
+    margin-bottom: 8px;
+  }
+
+  .tom-poll__body {
+    padding: 0;
+  }
+
+  .tom-poll__error {
+    padding: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tom-poll__fill {
     transition: none;

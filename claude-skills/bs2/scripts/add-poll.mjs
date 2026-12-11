@@ -11,7 +11,10 @@
 // lowercase keys, labels under about 45 characters), then writes
 // worker/src/polls.json. If the id already exists with the same question it
 // is reused and nothing is written. --post records the live article URL the
-// poll is embedded in; the footer "Reader poll" widget links to it.
+// poll is embedded in, plus that article's first tag, title and cover; the
+// footer "Reader poll" widget and the /reader-polls cards use them. Every new
+// poll gets today's `date`, which decides whether /reader-polls lists it
+// (the last 60 days).
 //
 // --commit commits and pushes polls.json on the current branch, then deploys
 // the Worker from <repo>/worker with `npx wrangler deploy` (the local Wrangler
@@ -37,6 +40,21 @@ async function check(pollId) {
     const r = await fetch(`${WORKER}${pollId}?voterId=check`);
     return r.status === 200 ? await r.json() : null;
   } catch { return null; }
+}
+
+// The article's first tag, title and cover from its meta tags, for the
+// footer widget and the /reader-polls cards. Missing fields are left out.
+async function articleMeta(url) {
+  try {
+    const html = await (await fetch(url)).text();
+    const meta = (prop) => {
+      const m = html.match(new RegExp(`<meta property="${prop}" content="([^"]*)"`));
+      return m ? m[1].replace(/&#0?39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&') : null;
+    };
+    const out = { tag: meta('article:section'), title: meta('og:title'), image: meta('og:image') };
+    for (const k of Object.keys(out)) if (!out[k]) delete out[k];
+    return out;
+  } catch { return {}; }
 }
 
 async function main() {
@@ -117,7 +135,11 @@ async function main() {
     console.log(`reusing poll "${id}" (already in polls.json)`);
   } else {
     polls[id] = { question, options: options.map(({ key, label }) => ({ key, label })) };
-    if (val('--post')) polls[id].post = val('--post');
+    if (val('--post')) {
+      polls[id].post = val('--post');
+      Object.assign(polls[id], await articleMeta(val('--post')));
+    }
+    polls[id].date = new Date().toISOString().slice(0, 10);
     fs.writeFileSync(file, JSON.stringify(polls, null, 2) + '\n');
     console.log(`added poll "${id}" to ${path.relative(process.cwd(), file) || file}`);
   }

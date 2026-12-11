@@ -95,6 +95,27 @@ export default {
       return json(Object.assign({ id, post: POLLS[id].post || null, tag: POLLS[id].tag || null }, data), 200, origin);
     }
 
+    // GET /polls/recent?days=60&voterId=... -> every poll with an article
+    // whose `date` in polls.json is within the last `days` days, newest first,
+    // with the article's title, cover and tag. Feeds the /reader-polls page.
+    if (request.method === 'GET' && parts[1] === 'recent' && parts.length === 2) {
+      const days = Math.max(1, Math.min(365, parseInt(url.searchParams.get('days'), 10) || 60));
+      const since = new Date(Date.now() - days * 864e5).toISOString().slice(0, 10);
+      const voterId = url.searchParams.get('voterId') || '';
+      // Newest added first among polls with the same date
+      const ids = Object.keys(POLLS).reverse()
+        .filter((id) => POLLS[id].post && POLLS[id].date >= since)
+        .sort((a, b) => POLLS[b].date.localeCompare(POLLS[a].date));
+      const polls = await Promise.all(ids.map(async (id) => {
+        const p = POLLS[id];
+        return Object.assign(
+          { id, post: p.post, tag: p.tag || null, date: p.date, title: p.title || null, image: p.image || null },
+          await getResults(env.DB, id, p, voterId)
+        );
+      }));
+      return json({ polls }, 200, origin);
+    }
+
     const pollId = parts[1];
     const poll = POLLS[pollId];
     if (!poll) return json({ error: 'not_found' }, 404, origin);

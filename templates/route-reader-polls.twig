@@ -1,0 +1,56 @@
+{% extends '@base.twig' %}
+
+{# The Reader Polls page at /reader-polls: every poll from the last {{ days }}
+   days, newest first, each in the article card of _loop.twig with its
+   article's cover, tag and a "Read the story" link. assets/poll.js fills the
+   row from the polls Worker (GET /polls/recent), which picks the polls by
+   their `date` in worker/src/polls.json. #}
+{% set days = 60 %}
+
+{% block head %}
+  <title>Reader Polls | What Madeira Readers Think - Times of Madeira</title>
+  <meta name="description" content="Vote in the Times of Madeira reader polls from the last {{ days }} days and see how other readers answered.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.timesofmadeira.com/reader-polls">
+  <meta property="og:site_name" content="Times of Madeira">
+  <meta property="og:title" content="Reader Polls | What Madeira Readers Think">
+  <meta property="og:description" content="Vote in the Times of Madeira reader polls from the last {{ days }} days and see how other readers answered.">
+  <meta property="og:image" content="https://www.timesofmadeira.com/media/madeira-flag.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Reader Polls | What Madeira Readers Think">
+  <meta name="twitter:description" content="Vote in the Times of Madeira reader polls from the last {{ days }} days and see how other readers answered.">
+  <meta name="twitter:image" content="https://www.timesofmadeira.com/media/madeira-flag.webp">
+{% endblock %}
+
+{% block body %}
+<main role="main" class="tag-page">
+
+  <!-- begin hero: same Times of Madeira logo as on / -->
+  <section class="hero">
+    <div class="container">
+      <div class="row">
+        <div class="col col-12">
+          <div class="hero__inner">
+            <div><a href="https://www.timesofmadeira.com" title="Madeira News | Times of Madeira">
+                <img src="https://www.timesofmadeira.com/media/times-of-madeira.svg" alt="Madeira News | Times of Madeira" fetchpriority="high">
+            </a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- end hero -->
+
+  <div class="container">
+    <section class="tag-head">
+      <h1 class="tag-title">Reader Polls</h1>
+      <div class="tag-description">What Madeira readers think. Vote, see how others answered, and read the story behind each question.</div>
+    </section>
+
+    <div class="section-title">Polls from the last {{ days }} days <span data-poll-count></span></div>
+    <div class="row" data-poll-recent data-days="{{ days }}"></div>
+    <noscript><p class="tag-description">Please enable JavaScript to vote in the polls.</p></noscript>
+  </div>
+</main>
+{% endblock %}
