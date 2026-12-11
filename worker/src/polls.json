@@ -390,5 +390,23 @@
       }
     ],
     "post": "https://www.timesofmadeira.com/bulgaria-ambassador-seeks-closer-tourism-links-madeira"
+  },
+  "praia-formosa-wastewater-site": {
+    "question": "Should Funchal build its new wastewater plant at Praia Formosa?",
+    "options": [
+      {
+        "key": "yes",
+        "label": "Yes, if built and run to modern standards"
+      },
+      {
+        "key": "no",
+        "label": "No, it should go away from the beach"
+      },
+      {
+        "key": "unsure",
+        "label": "Not sure, I need more details first"
+      }
+    ],
+    "post": "https://www.timesofmadeira.com/funchal-studies-praia-formosa-new-wastewater-plant"
   }
 }
