@@ -85,12 +85,13 @@
 // Newsletter box: the Hyvor form renders in an open shadow root, so its own
 // title is hidden (the box has its own heading) and the Subscribe button
 // moves under the email field, to keep the box as low as the Reader Polls box.
+// The field gets a dark border and our own placeholder text.
 (function () {
   var css = '.form .title,.form .description{display:none!important}' +
     '.form{width:100%}' +
     '.form .input{flex-direction:column;align-items:center;gap:10px;padding:0;border:0;box-shadow:none;background:transparent}' +
     '.form .input.focused{outline:none}' +
-    '.form .email-input{width:100%;box-sizing:border-box;padding:8px 16px;text-align:left;background-color:var(--hp-input);border:var(--hp-input-border);box-shadow:var(--hp-input-box-shadow);border-radius:var(--hp-border-radius)}' +
+    '.form .email-input{width:100%;box-sizing:border-box;padding:8px 16px;text-align:left;background-color:var(--hp-input);border:1px solid var(--text-color,#000);box-shadow:none;border-radius:999px}' +
     '.form .email-input:focus{outline:2px solid var(--hp-accent)}' +
     '.form button[type=submit]{padding:8px 20px;font-size:14px;line-height:1.4}';
   function restyle(el, tries) {
@@ -102,6 +103,13 @@
         st.textContent = css;
         root.appendChild(st);
       }
+      // Hyvor fills the placeholder from its settings, so set ours whenever it renders
+      var setPlaceholder = function () {
+        var input = root.querySelector('.email-input');
+        if (input && input.placeholder !== 'Add E-Mail Address') input.placeholder = 'Add E-Mail Address';
+      };
+      setPlaceholder();
+      new MutationObserver(setPlaceholder).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['placeholder'] });
       return;
     }
     if (tries > 0) setTimeout(function () { restyle(el, tries - 1); }, 100);
