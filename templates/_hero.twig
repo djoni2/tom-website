@@ -30,11 +30,12 @@
         <div class="strip-pair">
           <div class="strip-box strip-newsletter">
             <span class="strip-label">Newsletter</span>
+            <h3 class="strip-pair__title">Join the Newsletter</h3>
             <hyvor-post-form newsletter="times-of-madeira" lists-hidden></hyvor-post-form>
           </div>
           <div class="strip-box strip-vote">
             <span class="strip-label">Reader Polls</span>
-            <h3 class="strip-vote__title">Cast your Vote</h3>
+            <h3 class="strip-pair__title">Cast your Vote</h3>
             <p class="strip-vote__text">What do Times of Madeira readers think?</p>
             <a href="/reader-polls" class="strip-vote__btn">Cast your Vote &rarr;</a>
           </div>
@@ -79,6 +80,38 @@
   </div>
 </section>
 <!-- end hero strip -->
+
+<script>
+// Newsletter box: the Hyvor form renders in an open shadow root, so its own
+// title is hidden (the box has its own heading) and the Subscribe button
+// moves under the email field, to keep the box as low as the Reader Polls box.
+(function () {
+  var css = '.form .title,.form .description{display:none!important}' +
+    '.form{width:100%}' +
+    '.form .input{flex-direction:column;align-items:center;gap:10px;padding:0;border:0;box-shadow:none;background:transparent}' +
+    '.form .input.focused{outline:none}' +
+    '.form .email-input{width:100%;box-sizing:border-box;padding:8px 16px;text-align:left;background-color:var(--hp-input);border:var(--hp-input-border);box-shadow:var(--hp-input-box-shadow);border-radius:var(--hp-border-radius)}' +
+    '.form .email-input:focus{outline:2px solid var(--hp-accent)}' +
+    '.form button[type=submit]{padding:8px 20px;font-size:14px;line-height:1.4}';
+  function restyle(el, tries) {
+    var root = el.shadowRoot;
+    if (root && root.querySelector('.form')) {
+      if (!root.querySelector('style[data-tom]')) {
+        var st = document.createElement('style');
+        st.setAttribute('data-tom', '');
+        st.textContent = css;
+        root.appendChild(st);
+      }
+      return;
+    }
+    if (tries > 0) setTimeout(function () { restyle(el, tries - 1); }, 100);
+  }
+  if (!window.customElements) return;
+  customElements.whenDefined('hyvor-post-form').then(function () {
+    document.querySelectorAll('.strip-newsletter hyvor-post-form').forEach(function (el) { restyle(el, 50); });
+  });
+})();
+</script>
 
 <script>
 // Today in Madeira: live weather in Funchal, wind at the airport, sea state.

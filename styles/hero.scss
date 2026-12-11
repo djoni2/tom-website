@@ -139,6 +139,11 @@
 
   .strip-box {
     min-width: 0;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 24px 20px 20px;
+    text-align: center;
   }
 
   .strip-label {
@@ -151,14 +156,12 @@
   }
 }
 
-.strip-vote {
-  align-items: center;
-  gap: 10px;
-  padding: 24px 20px 20px;
-  text-align: center;
+.strip-newsletter hyvor-post-form {
+  display: block;
+  width: 100%;
 }
 
-.strip-vote__title {
+.strip-pair__title {
   margin: 0;
   font-size: 18px;
   font-weight: 700;
