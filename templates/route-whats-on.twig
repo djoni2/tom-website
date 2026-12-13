@@ -1,0 +1,67 @@
+{% extends '@base.twig' %}
+
+{# This page writes its own title and share-card tags; @base.twig drops Hyvor's empty set. #}
+{% set theme_meta = true %}
+
+{# The What's On page at /whats-on: a month grid and a day-by-day list of
+   Madeira events with a category filter. assets/whats-on.js fills it from the
+   polls Worker (GET /events), which serves worker/src/events.json. Each event
+   names its source; /whats-on#<event id> opens and highlights one event. #}
+
+{% block head %}
+  <title>What's On in Madeira | Events Calendar - Times of Madeira</title>
+  <meta name="description" content="Events in Madeira this week and this month: Christmas markets, concerts, festivals, races and traditions, with times, places and sources.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.timesofmadeira.com/whats-on">
+  <meta property="og:site_name" content="Times of Madeira">
+  <meta property="og:title" content="What's On in Madeira | Events Calendar">
+  <meta property="og:description" content="Events in Madeira this week and this month: Christmas markets, concerts, festivals, races and traditions.">
+  <meta property="og:image" content="https://www.timesofmadeira.com/media/madeira-flag.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What's On in Madeira | Events Calendar">
+  <meta name="twitter:description" content="Events in Madeira this week and this month: Christmas markets, concerts, festivals, races and traditions.">
+  <meta name="twitter:image" content="https://www.timesofmadeira.com/media/madeira-flag.webp">
+{% endblock %}
+
+{% block body %}
+<main role="main" class="tag-page">
+
+  <!-- begin hero: same Times of Madeira logo as on / -->
+  <section class="hero">
+    <div class="container">
+      <div class="row">
+        <div class="col col-12">
+          <div class="hero__inner">
+            <div><a href="https://www.timesofmadeira.com" title="Madeira News | Times of Madeira">
+                <img src="https://www.timesofmadeira.com/media/times-of-madeira.svg" alt="Madeira News | Times of Madeira" fetchpriority="high">
+            </a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- end hero -->
+
+  <div class="container">
+    <section class="tag-head">
+      <h1 class="tag-title">What's On in Madeira</h1>
+      <div class="tag-description">Markets, concerts, festivals, races and traditions across Madeira and Porto Santo. Dates and times come from the organisers and official listings; check the source before you go.</div>
+    </section>
+
+    <div class="wo-page" data-whats-on-calendar>
+      <div class="wo-toolbar">
+        <div class="wo-monthnav">
+          <button type="button" data-wo-prev aria-label="Previous month">&lsaquo;</button>
+          <h2 data-wo-month></h2>
+          <button type="button" data-wo-next aria-label="Next month">&rsaquo;</button>
+        </div>
+        <div class="wo-filters" data-wo-filters></div>
+      </div>
+      <div class="wo-grid" data-wo-grid></div>
+      <div data-wo-agenda></div>
+      <noscript><p class="tag-description">Please enable JavaScript to see the calendar.</p></noscript>
+    </div>
+  </div>
+</main>
+{% endblock %}

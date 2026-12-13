@@ -1,0 +1,18 @@
+{# What's On box on the homepage: the next 7 days of Madeira events, one day
+   at a time, plus the long-running ones (Christmas lights etc.). Included in
+   _loop.twig between two rows of cards; its CSS `order` (styles/whats-on.scss)
+   puts it after the 7th card, or after the 6th when there are 3 or 2 a row.
+   assets/whats-on.js fills it from the Worker (GET /events) and only then
+   shows it, so a Worker outage leaves no empty box. #}
+<section class="whats-on col col-12" data-whats-on-week aria-label="What's on in Madeira">
+  <div class="strip-box">
+    <span class="strip-label">What's On</span>
+    <div class="wo-head">
+      <h2>Events This Week <small data-wo-range></small></h2>
+      <a class="wo-btn" href="/whats-on">Full calendar &rarr;</a>
+    </div>
+    <div class="wo-tabs" data-wo-tabs></div>
+    <ul class="wo-list" data-wo-list></ul>
+    <div class="wo-ongoing" data-wo-ongoing hidden></div>
+  </div>
+</section>

@@ -1,4 +1,5 @@
 import POLLS from './polls.json';
+import EVENTS from './events.json';
 
 // Only these origins get a successful CORS response, so the vote endpoint
 // can't be casually hit from an unrelated site. Includes the dev blog
@@ -78,6 +79,17 @@ export default {
 
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: corsHeaders(origin) });
+    }
+
+    // GET /events -> the What's On calendar (worker/src/events.json), sorted
+    // by start date. Served from here rather than the theme's assets/ so a
+    // new event shows up as soon as the Worker deploys, without the 7-day
+    // asset cache. Feeds the homepage week box and /whats-on (assets/whats-on.js).
+    if (request.method === 'GET' && parts[0] === 'events' && parts.length === 1) {
+      const events = EVENTS.slice().sort((a, b) => a.start.localeCompare(b.start));
+      const res = json({ events }, 200, origin);
+      res.headers.set('Cache-Control', 'public, max-age=300');
+      return res;
     }
 
     if (parts[0] !== 'polls' || !parts[1]) {

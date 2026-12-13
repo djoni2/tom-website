@@ -1,5 +1,8 @@
+{# With whats_on (index.twig, page 1) the What's On box joins the row and the
+   cards get order 2, 4, 6 ... so the box's CSS order can slot it between rows. #}
 {% for post in _posts %}
-  <div class="article col {% if loop.index == 2 %}col-6 col-w-4 col-d-6 col-t-12 article--big{% else %}col-3 col-w-4 col-d-6 col-t-12{% endif %}">
+  {% if whats_on|default(false) and loop.index == 1 %}{% include '_whats-on.twig' %}{% endif %}
+  <div class="article col {% if loop.index == 2 %}col-6 col-w-4 col-d-6 col-t-12 article--big{% else %}col-3 col-w-4 col-d-6 col-t-12{% endif %}"{% if whats_on|default(false) %} style="order: {{ loop.index * 2 }}"{% endif %}>
 
     {% if post.featured_image_url and _config.settings.loop.featured_image %}
     <a href="{{ post.url }}" class="article__image">

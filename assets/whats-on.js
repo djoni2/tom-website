@@ -1,0 +1,331 @@
+// What's On: the Madeira events calendar.
+//
+// Fills these from the polls Worker (GET /events, which serves
+// worker/src/events.json):
+//   [data-whats-on-banner]    homepage banner (_hero.twig): today's date on a
+//                             calendar sheet and the next two events
+//   [data-whats-on-week]      homepage box: day tabs for the next 7 days and
+//                             that day's events, plus the long-running ones
+//   [data-whats-on-calendar]  the /whats-on page: month grid, category
+//                             filter and a day-by-day list
+// The Worker URL comes from this script tag's data-api-base. Dates are
+// Madeira dates (Atlantic/Madeira), so "today" is right for readers abroad.
+(function () {
+  var scriptEl = document.currentScript;
+  var API_BASE = scriptEl ? (scriptEl.dataset.apiBase || '').replace(/\/$/, '') : '';
+
+  var CATS = {
+    christmas: 'Christmas',
+    music: 'Music',
+    culture: 'Culture',
+    family: 'Family',
+    food: 'Food',
+    sport: 'Sport',
+    tradition: 'Tradition'
+  };
+  var WD = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+    'August', 'September', 'October', 'November', 'December'];
+  // Events running longer than this are "ongoing": listed once instead of
+  // filling every day of the week box and the month grid.
+  var LONG_DAYS = 4;
+  // The homepage box shows this many events and ongoing chips, then links to /whats-on
+  var BOX_MAX = 4;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function madeiraToday() {
+    try {
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Atlantic/Madeira' }).format(new Date());
+    } catch (e) {
+      return new Date().toISOString().slice(0, 10);
+    }
+  }
+
+  // ISO date helpers, done at noon UTC so no DST edge moves the day
+  function toDate(iso) { return new Date(iso + 'T12:00:00Z'); }
+  function addDays(iso, n) {
+    var d = toDate(iso);
+    d.setUTCDate(d.getUTCDate() + n);
+    return d.toISOString().slice(0, 10);
+  }
+  function daysBetween(a, b) { return Math.round((toDate(b) - toDate(a)) / 86400000); }
+  function weekday(iso) { return WD[(toDate(iso).getUTCDay() + 6) % 7]; }
+  function dayNum(iso) { return +iso.slice(8, 10); }
+  function monthShort(iso) { return MONTHS[+iso.slice(5, 7) - 1].slice(0, 3); }
+  function endOf(ev) { return ev.end || ev.start; }
+  // "20:00", "from 09:00", "10:00-20:00" sort by their first time; no time last
+  function timeKey(ev) {
+    var m = /(\d{1,2}):(\d{2})/.exec(ev.time || '');
+    if (/midnight/i.test(ev.time || '')) return '24:00';
+    return m ? (m[1].length < 2 ? '0' : '') + m[1] + ':' + m[2] : '99:99';
+  }
+  function byTime(a, b) { return timeKey(a).localeCompare(timeKey(b)); }
+  function isLong(ev) { return daysBetween(ev.start, endOf(ev)) + 1 > LONG_DAYS; }
+  function onDay(ev, iso) { return ev.start <= iso && endOf(ev) >= iso; }
+
+  function range(ev) {
+    var end = endOf(ev);
+    if (end === ev.start) return weekday(ev.start) + ' ' + dayNum(ev.start) + ' ' + monthShort(ev.start);
+    return dayNum(ev.start) + ' ' + monthShort(ev.start) + ' – ' + dayNum(end) + ' ' + monthShort(end);
+  }
+
+  function place(ev) {
+    return [ev.venue, ev.town].filter(Boolean).join(', ');
+  }
+
+  function cat(ev) {
+    return '<span class="wo-cat wo-cat--' + esc(ev.cat) + '">' + esc(CATS[ev.cat] || ev.cat) + '</span>';
+  }
+
+  function sourceHost(url) {
+    try { return new URL(url).hostname.replace(/^www\./, ''); } catch (e) { return ''; }
+  }
+
+  function loadEvents() {
+    if (window.TOM_EVENTS) return Promise.resolve(window.TOM_EVENTS);
+    return fetch(API_BASE + '/events')
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { return d.events || []; });
+  }
+
+  // ---------- Homepage week box ----------
+
+  function renderWeek(box, events, today) {
+    var days = [];
+    for (var i = 0; i < 7; i++) days.push(addDays(today, i));
+    var last = days[6];
+    var tabs = box.querySelector('[data-wo-tabs]');
+    var list = box.querySelector('[data-wo-list]');
+    var ongoing = box.querySelector('[data-wo-ongoing]');
+    var range7 = box.querySelector('[data-wo-range]');
+
+    if (range7) range7.textContent = dayNum(today) + ' ' + monthShort(today) + ' – ' + dayNum(last) + ' ' + monthShort(last);
+
+    var short = events.filter(function (e) { return !isLong(e); });
+    var long = events.filter(function (e) { return isLong(e) && e.start <= last && endOf(e) >= today; });
+
+    function item(ev, iso) {
+      return '<li class="wo-item">' +
+        '<div class="wo-when"><small>' + (iso === today ? 'Today' : weekday(iso)) + '</small><strong>' + dayNum(iso) + '</strong>' +
+        (ev.time ? '<em>' + esc(ev.time) + '</em>' : '') + '</div>' +
+        '<div class="wo-body"><a href="/whats-on#' + esc(ev.id) + '">' + esc(ev.title) + '</a>' +
+        '<p>' + esc(place(ev)) + '</p>' + cat(ev) + '</div></li>';
+    }
+
+    function show(sel) {
+      var rows = [];
+      if (sel === 'all') {
+        days.forEach(function (iso) {
+          short.filter(function (ev) { return ev.start === iso || (iso === today && onDay(ev, iso)); })
+            .sort(byTime).forEach(function (ev) { rows.push([ev, iso]); });
+        });
+      } else {
+        short.filter(function (ev) { return onDay(ev, sel); })
+          .sort(byTime).forEach(function (ev) { rows.push([ev, sel]); });
+      }
+      // a "+ 1 more" link would take the room of the event itself, so show that one
+      var cap = rows.length > BOX_MAX + 1 ? BOX_MAX : rows.length;
+      var html = rows.slice(0, cap).map(function (r) { return item(r[0], r[1]); }).join('');
+      if (rows.length > cap) {
+        html += '<li class="wo-item wo-item--more"><a class="wo-btn" href="/whats-on' + (sel === 'all' ? '' : '#day-' + sel) + '">' +
+          '+ ' + (rows.length - cap) + ' more ' + (sel === 'all' ? 'this week' : 'on this day') + '</a></li>';
+      }
+      list.innerHTML = html || '<li class="wo-item wo-item--empty">No one-off events listed for this day yet. The events below run every day.</li>';
+      [].forEach.call(tabs.children, function (b) {
+        var on = b.getAttribute('data-d') === sel;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        if (on) tabs.scrollLeft = b.offsetLeft - tabs.offsetLeft - 60;
+      });
+    }
+
+    tabs.innerHTML = days.map(function (iso) {
+      var has = short.some(function (ev) { return onDay(ev, iso); });
+      return '<button type="button" class="wo-tab" data-d="' + iso + '" aria-pressed="false">' +
+        '<small>' + (iso === today ? 'Today' : weekday(iso)) + '</small><strong>' + dayNum(iso) + '</strong>' +
+        (has ? '<i aria-hidden="true"></i>' : '') + '</button>';
+    }).join('') + '<button type="button" class="wo-tab wo-tab--all" data-d="all" aria-pressed="false">Next 7 days</button>';
+
+    tabs.addEventListener('click', function (e) {
+      var b = e.target.closest('.wo-tab');
+      if (b) show(b.getAttribute('data-d'));
+    });
+
+    if (ongoing) {
+      ongoing.innerHTML = long.length ? '<span class="wo-ongoing__label">Also on</span>' + long.slice(0, BOX_MAX).map(function (ev) {
+        return '<a href="/whats-on#' + esc(ev.id) + '">' + esc(ev.title.replace(/ \(.*\)$/, '')) + '</a>';
+      }).join('') + (long.length > BOX_MAX ? '<a class="wo-ongoing__more" href="/whats-on#ongoing">+ ' + (long.length - BOX_MAX) + ' more</a>' : '') : '';
+      ongoing.hidden = !long.length;
+    }
+
+    show(today);
+    box.classList.add('is-ready');
+  }
+
+  // ---------- /whats-on page ----------
+
+  function renderCalendar(root, events, today) {
+    var grid = root.querySelector('[data-wo-grid]');
+    var title = root.querySelector('[data-wo-month]');
+    var filters = root.querySelector('[data-wo-filters]');
+    var agenda = root.querySelector('[data-wo-agenda]');
+    var month = today.slice(0, 7);
+    var activeCat = 'all';
+
+    var firstMonth = events.length ? events.reduce(function (m, e) { return e.start < m ? e.start : m; }, events[0].start).slice(0, 7) : month;
+    var lastMonth = events.length ? events.reduce(function (m, e) { return e.start > m ? e.start : m; }, events[0].start).slice(0, 7) : month;
+    if (firstMonth < month) firstMonth = month;
+    if (lastMonth < month) lastMonth = month;
+
+    // Open on the month of a linked event (/whats-on#id)
+    var hashId = decodeURIComponent(location.hash.slice(1));
+    var linked = events.filter(function (e) { return e.id === hashId; })[0];
+    if (linked && endOf(linked) >= today) month = (linked.start < today ? today : linked.start).slice(0, 7);
+
+    function visible() {
+      return events.filter(function (e) { return activeCat === 'all' || e.cat === activeCat; });
+    }
+
+    function shiftMonth(m, n) {
+      var y = +m.slice(0, 4), mo = +m.slice(5, 7) - 1 + n;
+      y += Math.floor(mo / 12); mo = ((mo % 12) + 12) % 12;
+      return y + '-' + (mo < 9 ? '0' : '') + (mo + 1);
+    }
+
+    function card(ev) {
+      var host = sourceHost(ev.source);
+      return '<article class="wo-card" id="' + esc(ev.id) + '">' +
+        '<div class="wo-card__meta">' + cat(ev) + '<span>' + esc(range(ev)) + (ev.time ? ' · ' + esc(ev.time) : '') + '</span></div>' +
+        '<h3>' + esc(ev.title) + '</h3>' +
+        (place(ev) ? '<p class="wo-card__place">' + esc(place(ev)) + '</p>' : '') +
+        (ev.text ? '<p>' + esc(ev.text) + '</p>' : '') +
+        (host ? '<p class="wo-card__src">Source: <a href="' + esc(ev.source) + '" target="_blank" rel="noopener"><strong>' + esc(host) + '</strong></a></p>' : '') +
+        '</article>';
+    }
+
+    function render() {
+      var first = month + '-01';
+      var lastDay = addDays(shiftMonth(month, 1) + '-01', -1);
+      var evs = visible();
+      var short = evs.filter(function (e) { return !isLong(e); });
+      var long = evs.filter(function (e) { return isLong(e) && e.start <= lastDay && endOf(e) >= first && endOf(e) >= today; });
+
+      title.textContent = MONTHS[+month.slice(5, 7) - 1] + ' ' + month.slice(0, 4);
+      root.querySelector('[data-wo-prev]').disabled = month <= firstMonth;
+      root.querySelector('[data-wo-next]').disabled = month >= lastMonth;
+
+      // Month grid, Monday first
+      var lead = (toDate(first).getUTCDay() + 6) % 7;
+      var cells = WD.map(function (d) { return '<div class="wo-grid__wd">' + d + '</div>'; }).join('');
+      for (var i = 0; i < lead; i++) cells += '<div class="wo-grid__cell is-blank"></div>';
+      for (var iso = first; iso <= lastDay; iso = addDays(iso, 1)) {
+        var dayEvs = short.filter(function (e) { return onDay(e, iso); }).sort(byTime);
+        var cls = 'wo-grid__cell' + (iso < today ? ' is-past' : '') + (iso === today ? ' is-today' : '') + (dayEvs.length ? ' has-events' : '');
+        cells += '<a class="' + cls + '" href="#day-' + iso + '"' + (dayEvs.length ? '' : ' tabindex="-1"') + '>' +
+          '<span class="wo-grid__num">' + dayNum(iso) + '</span>' +
+          dayEvs.slice(0, 3).map(function (e) { return '<span class="wo-grid__ev wo-cat--' + esc(e.cat) + '">' + esc(e.title) + '</span>'; }).join('') +
+          (dayEvs.length > 3 ? '<span class="wo-grid__more">+' + (dayEvs.length - 3) + ' more</span>' : '') +
+          (dayEvs.length ? '<span class="wo-grid__dot" aria-hidden="true"></span>' : '') +
+          '</a>';
+      }
+      grid.innerHTML = cells;
+
+      // Agenda: each day from today (or the 1st), then the long-running ones;
+      // both as two columns of cards (one on phones)
+      var html = '';
+      var from = first < today ? today : first;
+      for (var d = from; d <= lastDay; d = addDays(d, 1)) {
+        var list = short.filter(function (e) { return e.start === d || (d === from && e.start < from && endOf(e) >= from); }).sort(byTime);
+        if (!list.length) continue;
+        html += '<section class="wo-day" id="day-' + d + '"><h2 class="wo-day__title">' +
+          (d === today ? 'Today, ' : '') + weekday(d) + ' ' + dayNum(d) + ' ' + MONTHS[+d.slice(5, 7) - 1] + '</h2>' +
+          '<div class="wo-day__cards">' + list.map(card).join('') + '</div></section>';
+      }
+      if (long.length) {
+        html += '<section class="wo-day wo-day--ongoing" id="ongoing"><h2 class="wo-day__title">Running through the month</h2>' +
+          '<div class="wo-day__cards">' + long.map(card).join('') + '</div></section>';
+      }
+      agenda.innerHTML = html || '<p class="wo-empty">No events listed for this month yet.</p>';
+    }
+
+    filters.innerHTML = '<button type="button" class="wo-filter is-active" data-cat="all">All</button>' +
+      Object.keys(CATS).filter(function (c) { return events.some(function (e) { return e.cat === c; }); }).map(function (c) {
+        return '<button type="button" class="wo-filter" data-cat="' + c + '">' + CATS[c] + '</button>';
+      }).join('');
+    filters.addEventListener('click', function (e) {
+      var b = e.target.closest('.wo-filter');
+      if (!b) return;
+      activeCat = b.getAttribute('data-cat');
+      [].forEach.call(filters.children, function (x) { x.classList.toggle('is-active', x === b); });
+      render();
+    });
+    root.querySelector('[data-wo-prev]').addEventListener('click', function () { month = shiftMonth(month, -1); render(); });
+    root.querySelector('[data-wo-next]').addEventListener('click', function () { month = shiftMonth(month, 1); render(); });
+
+    render();
+    if (linked) {
+      var el = document.getElementById(linked.id);
+      if (el) { el.classList.add('is-linked'); el.scrollIntoView({ block: 'center' }); }
+    }
+  }
+
+  // ---------- Homepage banner ----------
+
+  var WD_LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+  // The calendar sheet shows the Madeira date; the server's date is only a fallback
+  function bannerDate(box, today) {
+    var set = function (sel, text) { var el = box.querySelector(sel); if (el) el.textContent = text; };
+    set('[data-wo-mon]', monthShort(today));
+    set('[data-wo-day]', String(dayNum(today)));
+    set('[data-wo-wd]', WD_LONG[(toDate(today).getUTCDay() + 6) % 7]);
+  }
+
+  // The next two one-off events from today: "Today 09:00", "Tmrw 18:00", "Wed 16 21:00"
+  function renderBanner(box, events, today) {
+    var out = [];
+    var short = events.filter(function (e) { return !isLong(e); });
+    for (var i = 0; i < 60 && out.length < 2; i++) {
+      var iso = addDays(today, i);
+      short.filter(function (e) { return e.start === iso || (i === 0 && e.start < iso && endOf(e) >= iso); })
+        .sort(byTime)
+        .forEach(function (e) { if (out.length < 2) out.push([e, iso]); });
+    }
+    var list = box.querySelector('[data-wo-next]');
+    if (!list || !out.length) return;
+    list.innerHTML = out.map(function (r) {
+      var ev = r[0], iso = r[1], t = timeKey(ev);
+      var day = iso === today ? 'Today' : iso === addDays(today, 1) ? 'Tmrw' : weekday(iso) + ' ' + dayNum(iso);
+      var time = t !== '99:99' && t !== '24:00' ? ' ' + t : '';
+      return '<span class="quick__ev"><em>' + day + time + '</em><span>' + esc(ev.title.replace(/ \(.*\)$/, '')) + ' · ' + esc(ev.town) + '</span></span>';
+    }).join('');
+  }
+
+  function init() {
+    var banner = document.querySelectorAll('[data-whats-on-banner]');
+    var week = document.querySelectorAll('[data-whats-on-week]');
+    var cal = document.querySelectorAll('[data-whats-on-calendar]');
+    if (!banner.length && !week.length && !cal.length) return;
+    [].forEach.call(banner, function (box) { bannerDate(box, madeiraToday()); });
+    loadEvents().then(function (events) {
+      [].forEach.call(banner, function (box) { renderBanner(box, events, madeiraToday()); });
+      [].forEach.call(week, function (box) { renderWeek(box, events, box.getAttribute('data-today') || madeiraToday()); });
+      [].forEach.call(cal, function (root) { renderCalendar(root, events, root.getAttribute('data-today') || madeiraToday()); });
+    }).catch(function () {
+      // Without the Worker the homepage box stays hidden, the banner keeps its
+      // fallback line, and the calendar page says so
+      [].forEach.call(cal, function (root) {
+        var a = root.querySelector('[data-wo-agenda]');
+        if (a) a.innerHTML = '<p class="wo-empty">The calendar could not be loaded. Please try again later.</p>';
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();

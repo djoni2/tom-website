@@ -21,25 +21,29 @@
 </section>
 <!-- end hero -->
 
-<!-- begin hero strip: newsletter + reader polls left, Today in Madeira right -->
+<!-- begin hero strip: What's On banner + quick links left, Today in Madeira right -->
 <section class="hero-strip">
   <div class="container">
     <div class="row">
 
+      {# What's On banner over four pill links. The banner shows today's date and
+         the next two events; assets/whats-on.js fills both from the Worker
+         (GET /events), and until then the date is the server's and the line
+         below says what the calendar has. #}
       <div class="col col-6 col-t-12">
-        <div class="strip-pair">
-          <div class="strip-box strip-newsletter">
-            <span class="strip-label">Newsletter</span>
-            <h3 class="strip-pair__title">Join the Newsletter</h3>
-            <hyvor-post-form newsletter="times-of-madeira" lists-hidden></hyvor-post-form>
-          </div>
-          <div class="strip-box strip-vote">
-            <span class="strip-label">Reader Polls</span>
-            <h3 class="strip-pair__title">Where Do You Stand?</h3>
-            <p class="strip-vote__text">Vote and see what other readers think.</p>
-            <a href="/reader-polls" class="strip-vote__btn">Vote &amp; See Results</a>
-          </div>
-        </div>
+        <nav class="quick" aria-label="What's on and reader tools" data-whats-on-banner>
+          <a class="quick__cal" href="/whats-on">
+            <span class="quick__date" aria-hidden="true"><small data-wo-mon>{{ "now"|date("M") }}</small><b data-wo-day>{{ "now"|date("j") }}</b><span data-wo-wd>{{ "now"|date("l") }}</span></span>
+            <span class="quick__txt">
+              <b>What's On in Madeira</b>
+              <span data-wo-next><span class="quick__ev"><span>Markets, concerts, festivals and races across the island</span></span></span>
+            </span>
+          </a>
+          <a class="quick__btn" href="https://www.timesofmadeira.com/subscribe-to-the-times-of-madeira-newsletter"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>Newsletter</a>
+          <a class="quick__btn" href="/madeira-quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg>Quiz</a>
+          <a class="quick__btn" href="/reader-polls"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20v-9"/></svg>Polls</a>
+          <a class="quick__btn" href="/weather-forecast"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7z"/></svg>Weather</a>
+        </nav>
       </div>
 
       <div class="col col-6 col-t-12">
@@ -81,45 +85,6 @@
 </section>
 <!-- end hero strip -->
 
-<script>
-// Newsletter box: the Hyvor form renders in an open shadow root, so its own
-// title is hidden (the box has its own heading) and the Subscribe button
-// moves under the email field, to keep the box as low as the Reader Polls box.
-// The field gets a dark border and our own placeholder text.
-(function () {
-  var css = '.form .title,.form .description{display:none!important}' +
-    '.form{width:100%}' +
-    '.form .input{flex-direction:column;align-items:center;gap:10px;padding:0;border:0;box-shadow:none;background:transparent}' +
-    '.form .input.focused{outline:none}' +
-    '.form .email-input{width:100%;box-sizing:border-box;padding:8px 16px;text-align:left;background-color:var(--hp-input);border:1px solid var(--text-color,#000);box-shadow:none;border-radius:999px}' +
-    '.form .email-input:focus{outline:none}' +
-    '.form button[type=submit]{padding:8px 20px;font-size:14px;line-height:1.4}';
-  function restyle(el, tries) {
-    var root = el.shadowRoot;
-    if (root && root.querySelector('.form')) {
-      if (!root.querySelector('style[data-tom]')) {
-        var st = document.createElement('style');
-        st.setAttribute('data-tom', '');
-        st.textContent = css;
-        root.appendChild(st);
-      }
-      // Hyvor fills the placeholder from its settings, so set ours whenever it renders
-      var setPlaceholder = function () {
-        var input = root.querySelector('.email-input');
-        if (input && input.placeholder !== 'Add E-Mail Address') input.placeholder = 'Add E-Mail Address';
-      };
-      setPlaceholder();
-      new MutationObserver(setPlaceholder).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['placeholder'] });
-      return;
-    }
-    if (tries > 0) setTimeout(function () { restyle(el, tries - 1); }, 100);
-  }
-  if (!window.customElements) return;
-  customElements.whenDefined('hyvor-post-form').then(function () {
-    document.querySelectorAll('.strip-newsletter hyvor-post-form').forEach(function (el) { restyle(el, 50); });
-  });
-})();
-</script>
 
 <script>
 // Today in Madeira: live weather in Funchal, wind at the airport, sea state.

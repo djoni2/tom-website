@@ -130,74 +130,175 @@
   text-transform: uppercase;
 }
 
-/* Newsletter and Reader Polls boxes side by side in the left column; one column on phones */
-.strip-pair {
+/* Left of Today in Madeira: the What's On banner over four pill links (_hero.twig).
+   The banner is one link to /whats-on; assets/whats-on.js fills its date and the
+   next two events. On hover only the colour changes, to Times red. */
+$quick-red: #c91400;
+
+.quick {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto auto;
+  gap: 10px;
   width: 100%;
-
-  .strip-box {
-    min-width: 0;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 24px 20px 20px;
-    text-align: center;
-  }
-
-  .strip-label {
-    left: 24px;
-  }
 
   @media (max-width: $mobile) {
-    grid-template-columns: 1fr;
-    gap: 24px;
+    grid-template-columns: 1fr 1fr;
   }
 }
 
-.strip-newsletter hyvor-post-form {
-  display: block;
-  width: 100%;
-}
-
-.strip-pair__title {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-/* Same height as the newsletter's email field (38px), so the button lines up with Subscribe */
-.strip-vote__text {
+.quick__cal {
+  grid-column: 1 / -1;
   display: flex;
   align-items: center;
-  justify-content: center;
-  min-height: 38px;
-  margin: 0;
-  font-size: 14px;
-  font-weight: 300;
-  line-height: 19px;
-}
-
-.strip-vote__btn {
-  display: inline-flex;
-  align-items: center;
-  padding: 8px 20px;
-  border-radius: 999px;
+  gap: 16px;
+  min-width: 0;
+  padding: 12px 16px;
+  border-radius: $global-radius;
   background: var(--text-color);
   color: var(--background-color);
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 20px;
   text-decoration: none;
-  white-space: nowrap;
-  transition: $global-transition;
+  transition: background .15s, color .15s;
 
   &:hover,
   &:focus-visible {
-    color: var(--background-color);
-    opacity: .85;
+    background: $quick-red;
+    color: #fff;
+  }
+}
+
+/* Tear-off calendar sheet: month, day, weekday */
+.quick__date {
+  flex: none;
+  width: 64px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--background-color);
+  color: var(--text-color);
+  text-align: center;
+
+  small {
+    display: block;
+    padding: 3px 0;
+    background: $quick-red;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  b {
+    display: block;
+    padding-top: 2px;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  span {
+    display: block;
+    padding-bottom: 4px;
+    font-size: 11px;
+    font-weight: 300;
+  }
+}
+
+.quick__txt {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+
+  > b {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+}
+
+.quick__ev {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.35;
+
+  em {
+    flex: none;
+    min-width: 70px;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    letter-spacing: .3px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  span {
+    min-width: 0;
+    overflow: hidden;
+    font-weight: 300;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.quick__btn {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: var(--background-color);
+  box-shadow: 0 1px 1px rgba(5, 5, 28, .10), 0 1px 1px rgba(5, 5, 28, .10);
+  color: var(--text-color);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .15s, color .15s;
+
+  svg {
+    flex: none;
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: $quick-red;
+    color: #fff;
+  }
+}
+
+/* Dark mode: a white pill would vanish into the page, so give it a fill and an edge */
+.mode-dark .quick__btn {
+  background: var(--background-alt-color);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22);
+
+  &:hover,
+  &:focus-visible {
+    background: $quick-red;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quick__cal,
+  .quick__btn {
+    transition: none;
   }
 }
 
