@@ -554,5 +554,23 @@
     "title": "Funchal Studies Praia Formosa for New Wastewater Plant",
     "image": "https://www.timesofmadeira.com/media/praia-formosa-funchal.webp",
     "date": "2026-12-11"
+  },
+  "wta-public-money": {
+    "question": "Should Madeira keep spending public money on World Travel Awards campaigns and galas?",
+    "options": [
+      {
+        "key": "yes",
+        "label": "Yes, the publicity is worth the cost"
+      },
+      {
+        "key": "published",
+        "label": "Only if the spending is published in full"
+      },
+      {
+        "key": "no",
+        "label": "No, the money should go elsewhere"
+      }
+    ],
+    "post": "https://www.timesofmadeira.com/world-travel-awards-a-commercial-ecosystem-disguised-as-prestige"
   }
 }
