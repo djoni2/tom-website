@@ -4,9 +4,10 @@
 {% set theme_meta = true %}
 
 {# The Weather Forecast page at /weather-forecast, linked from the header's "More" dropdown.
-   Forecasts are fetched client-side from Open-Meteo (no API key, free, CORS-enabled) for
-   all 11 municipalities of the Madeira autonomous region, using the location list below.
-   Add or edit a location: one line { "name": label, "lat": latitude, "lon": longitude }. #}
+   An island map of all 11 municipalities plus Paul da Serra and Pico Ruivo, coloured by
+   temperature, rain or wind for the chosen day, with a panel and 48-hour strip for the chosen
+   place. Forecasts come client-side from Open-Meteo in one request (no API key, CORS-enabled),
+   warnings from IPMA. Places and their label positions live in the JSON list in the body. #}
 
 {% block head %}
   <title>Madeira Weather Forecast: 7-Day Outlook | Times of Madeira</title>
@@ -24,6 +25,7 @@
   <meta name="twitter:image" content="https://www.timesofmadeira.com/media/funchal-sunset-view.webp">
 {% endblock %}
 
+
 {% block body %}
 <main role="main" class="weather-page">
   <div class="container">
@@ -34,269 +36,276 @@
             <img src="https://www.timesofmadeira.com/media/times-of-madeira.svg" alt="Madeira News | Times of Madeira">
           </a>
           <h1 class="weather__title">Madeira Weather Forecast</h1>
-          <p class="weather__dek">The 7-day outlook for Funchal, Calheta and every other municipality on the island, straight from live forecast data. Pick an area below.</p>
+          <p class="weather__dek">Madeira's north and south coasts often get different weather on the same day. Pick a day, then tap any place on the island for its forecast.</p>
         </header>
 
-        <section class="weather__alerts" aria-live="polite">
-          <h2 class="weather__alerts-title">IPMA Weather Alerts</h2>
-          <div class="weather__alerts-grid" data-weather-alerts>
-            <p class="weather__alerts-status" data-weather-alerts-status>Checking IPMA warnings&hellip;</p>
-          </div>
-
-          <div class="weather__alerts-legend">
-            <h3 class="weather__alerts-legend-title">What yellow, orange and red mean</h3>
-            <dl class="weather__alerts-legend-list">
-              <div class="weather__alerts-legend-item weather__alerts-legend-item--yellow">
-                <dt>Yellow</dt>
-                <dd>Be aware. Weather could pose a risk for specific activities, such as hiking, boating or driving on exposed roads.</dd>
-              </div>
-              <div class="weather__alerts-legend-item weather__alerts-legend-item--orange">
-                <dt>Orange</dt>
-                <dd>Be prepared. Weather is dangerous. Expect damage, travel disruption and some risk to people and property.</dd>
-              </div>
-              <div class="weather__alerts-legend-item weather__alerts-legend-item--red">
-                <dt>Red</dt>
-                <dd>Take action. Extreme weather is expected, with a serious risk to life and property. Follow Civil Protection guidance.</dd>
-              </div>
-            </dl>
-            <p class="weather__alerts-source">Alerts are issued by <strong><a href="https://www.ipma.pt/en/" rel="noopener" target="_blank">IPMA</a></strong>, Portugal&rsquo;s state sea and weather institute (Instituto Português do Mar e Atmosfera). IPMA tracks conditions across Madeira&rsquo;s four forecast areas &mdash; the north coast, the south coast, the mountains and Porto Santo &mdash; and raises a yellow, orange or red warning whenever rain, wind, sea swell or another hazard is expected to cross that area&rsquo;s threshold.</p>
-          </div>
-        </section>
-
-        <div class="weather__tabs" role="tablist" aria-label="Choose an area" data-weather-tabs></div>
-
-        <div class="weather__days" data-weather-days aria-live="polite">
-          <p class="weather__status" data-weather-status>Loading forecast&hellip;</p>
+        <div class="wx" data-wx>
+          <p class="wx__status" data-wx-status>Loading the forecast&hellip;</p>
         </div>
 
-        <p class="weather__attribution">Weather data by <strong><a href="https://open-meteo.com/" rel="noopener" target="_blank">Open-Meteo.com</a></strong>. Forecasts can change; always check closer to your plans.</p>
+        <details class="weather__explain">
+          <summary>What IPMA's yellow, orange and red warnings mean</summary>
+          <dl>
+            <div><dt>Yellow:</dt> <dd>be aware. Weather could pose a risk for specific activities, such as hiking, boating or driving on exposed roads.</dd></div>
+            <div><dt>Orange:</dt> <dd>be prepared. Weather is dangerous. Expect damage, travel disruption and some risk to people and property.</dd></div>
+            <div><dt>Red:</dt> <dd>take action. Extreme weather is expected, with a serious risk to life and property. Follow Civil Protection guidance.</dd></div>
+          </dl>
+          <p>Warnings are issued by <strong><a href="https://www.ipma.pt/en/" rel="noopener" target="_blank">IPMA</a></strong>, Portugal&rsquo;s state sea and weather institute. IPMA tracks Madeira&rsquo;s four forecast areas (the north coast, the south coast, the mountains and Porto Santo) and raises a warning whenever rain, wind, sea swell or another hazard is expected to cross that area&rsquo;s threshold.</p>
+        </details>
+
+        <p class="weather__attribution">Weather data by <strong><a href="https://open-meteo.com/" rel="noopener" target="_blank">Open-Meteo.com</a></strong>, warnings by <strong><a href="https://www.ipma.pt/en/" rel="noopener" target="_blank">IPMA</a></strong>. Forecasts can change; always check closer to your plans.</p>
       </div>
     </div>
   </div>
 </main>
 
+{# Places on the map. "x"/"y" place the label bubble (lon/lat), so close neighbours don't overlap;
+   the dot sits on the real location. "mtn" marks a mountain station. #}
 <script type="application/json" id="weather-data">
 [
-  {"name":"Funchal","lat":32.6669,"lon":-16.9241},
-  {"name":"Câmara de Lobos","lat":32.6456,"lon":-16.9753},
-  {"name":"Ribeira Brava","lat":32.6578,"lon":-17.0656},
-  {"name":"Ponta do Sol","lat":32.6778,"lon":-17.1011},
-  {"name":"Calheta","lat":32.7167,"lon":-17.1833},
-  {"name":"Porto Moniz","lat":32.8667,"lon":-17.1667},
-  {"name":"São Vicente","lat":32.8,"lon":-17.05},
-  {"name":"Santana","lat":32.8028,"lon":-16.8822},
-  {"name":"Machico","lat":32.7167,"lon":-16.7667},
-  {"name":"Santa Cruz","lat":32.6883,"lon":-16.7883},
-  {"name":"Porto Santo","lat":33.0586,"lon":-16.3378}
+  {"name":"Porto Moniz","lat":32.8667,"lon":-17.1667,"x":-17.17,"y":32.9,"region":"North-west tip"},
+  {"name":"São Vicente","lat":32.8,"lon":-17.05,"x":-17.05,"y":32.86,"region":"North coast"},
+  {"name":"Santana","lat":32.8028,"lon":-16.8822,"x":-16.88,"y":32.865,"region":"North coast"},
+  {"name":"Calheta","lat":32.7167,"lon":-17.1833,"x":-17.215,"y":32.69,"region":"South-west coast"},
+  {"name":"Ponta do Sol","lat":32.6778,"lon":-17.1011,"x":-17.125,"y":32.645,"region":"South coast"},
+  {"name":"Ribeira Brava","lat":32.6578,"lon":-17.0656,"x":-17.045,"y":32.622,"region":"South coast"},
+  {"name":"Câmara de Lobos","lat":32.6456,"lon":-16.9753,"x":-16.975,"y":32.605,"region":"South coast"},
+  {"name":"Funchal","lat":32.6669,"lon":-16.9241,"x":-16.895,"y":32.613,"region":"South coast"},
+  {"name":"Santa Cruz","lat":32.6883,"lon":-16.7883,"x":-16.80,"y":32.63,"region":"East coast"},
+  {"name":"Machico","lat":32.7167,"lon":-16.7667,"x":-16.705,"y":32.69,"region":"East coast"},
+  {"name":"Paul da Serra","lat":32.7563,"lon":-17.0124,"x":-17.035,"y":32.75,"region":"Mountain plateau","mtn":true},
+  {"name":"Pico Ruivo","lat":32.7589,"lon":-16.9428,"x":-16.935,"y":32.77,"region":"Highest peak","mtn":true},
+  {"name":"Porto Santo","lat":33.0586,"lon":-16.3378,"region":"Neighbouring island","inset":true}
 ]
 </script>
 
 <script>
-  (function () {
-    var root = document.querySelector('.weather-page');
-    if (!root) return;
-    var locations = JSON.parse(document.getElementById('weather-data').textContent);
-    var tabs = root.querySelector('[data-weather-tabs]');
-    var days = root.querySelector('[data-weather-days]');
-    var status = root.querySelector('[data-weather-status]');
-    var cache = {};
-    var current = 0;
-
-    var weatherText = {
-      0: ['Clear sky', '☀️'],
-      1: ['Mainly clear', '🌤️'],
-      2: ['Partly cloudy', '⛅'],
-      3: ['Overcast', '☁️'],
-      45: ['Fog', '🌫️'],
-      48: ['Fog', '🌫️'],
-      51: ['Light drizzle', '🌦️'],
-      53: ['Drizzle', '🌦️'],
-      55: ['Dense drizzle', '🌦️'],
-      56: ['Freezing drizzle', '🌧️'],
-      57: ['Freezing drizzle', '🌧️'],
-      61: ['Light rain', '🌧️'],
-      63: ['Rain', '🌧️'],
-      65: ['Heavy rain', '🌧️'],
-      66: ['Freezing rain', '🌧️'],
-      67: ['Freezing rain', '🌧️'],
-      71: ['Light snow', '🌨️'],
-      73: ['Snow', '🌨️'],
-      75: ['Heavy snow', '🌨️'],
-      77: ['Snow grains', '🌨️'],
-      80: ['Rain showers', '🌦️'],
-      81: ['Rain showers', '🌦️'],
-      82: ['Violent showers', '⛈️'],
-      85: ['Snow showers', '🌨️'],
-      86: ['Snow showers', '🌨️'],
-      95: ['Thunderstorm', '⛈️'],
-      96: ['Thunderstorm, hail', '⛈️'],
-      99: ['Thunderstorm, hail', '⛈️']
-    };
-
-    function describe(code) {
-      return weatherText[code] || ['Mixed conditions', '🌤️'];
-    }
-
-    function el(tag, cls, text) {
-      var n = document.createElement(tag);
-      if (cls) n.className = cls;
-      if (text != null) n.textContent = text;
-      return n;
-    }
-
-    function dayLabel(dateStr, index) {
-      if (index === 0) return 'Today';
-      var d = new Date(dateStr + 'T12:00:00');
-      return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
-    }
-
-    function renderLocation(index) {
-      current = index;
-      tabs.querySelectorAll('.weather__tab').forEach(function (btn, i) {
-        var active = i === index;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-selected', active ? 'true' : 'false');
-      });
-
-      var loc = locations[index];
-      if (cache[loc.name]) {
-        renderDays(cache[loc.name]);
-        return;
-      }
-
-      days.innerHTML = '';
-      status.hidden = false;
-      status.textContent = 'Loading forecast for ' + loc.name + '…';
-
-      var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + loc.lat + '&longitude=' + loc.lon +
-        '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max' +
-        '&timezone=Atlantic%2FMadeira&forecast_days=7';
-
-      fetch(url)
-        .then(function (res) { if (!res.ok) throw new Error('bad response'); return res.json(); })
-        .then(function (data) {
-          cache[loc.name] = data.daily;
-          if (current === index) renderDays(data.daily);
-        })
-        .catch(function () {
-          if (current === index) {
-            status.hidden = false;
-            status.textContent = 'Could not load the forecast for ' + loc.name + '. Please try again shortly.';
-          }
-        });
-    }
-
-    function renderDays(daily) {
-      status.hidden = true;
-      days.innerHTML = '';
-      daily.time.forEach(function (date, i) {
-        var info = describe(daily.weather_code[i]);
-        var card = el('div', 'weather__day');
-        card.appendChild(el('p', 'weather__day-label', dayLabel(date, i)));
-        card.appendChild(el('p', 'weather__icon', info[1]));
-        card.appendChild(el('p', 'weather__condition', info[0]));
-        var temps = el('p', 'weather__temps');
-        temps.appendChild(el('span', 'weather__high', Math.round(daily.temperature_2m_max[i]) + '°'));
-        temps.appendChild(el('span', 'weather__low', Math.round(daily.temperature_2m_min[i]) + '°'));
-        card.appendChild(temps);
-        var rain = daily.precipitation_probability_max[i];
-        card.appendChild(el('p', 'weather__rain', '💧 ' + (rain == null ? '–' : rain + '%')));
-        days.appendChild(card);
-      });
-    }
-
-    locations.forEach(function (loc, i) {
-      var btn = el('button', 'weather__tab', loc.name);
-      btn.type = 'button';
-      btn.setAttribute('role', 'tab');
-      btn.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
-      btn.addEventListener('click', function () { renderLocation(i); });
-      tabs.appendChild(btn);
-    });
-    tabs.querySelector('.weather__tab').classList.add('is-active');
-
-    renderLocation(0);
-  })();
-</script>
-
-<script>
-// IPMA open-data warnings for Madeira's four forecast areas. Free, keyless, CORS-open.
-// Shows every active or upcoming (non-green) warning per area, with its own time window.
 (function () {
-  var grid = document.querySelector('[data-weather-alerts]');
-  if (!grid) return;
-  var status = grid.querySelector('[data-weather-alerts-status]');
+  var root = document.querySelector('[data-wx]');
+  if (!root) return;
+  var PLACES = JSON.parse(document.getElementById('weather-data').textContent);
+  var WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var WDL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var D = {};          // name -> { cur, h, d }
+  var alerts = [];
+  var nowHour = 0;
+  var S = { day: 0, metric: 'temp', sel: 'Funchal' };
+  try { var saved = localStorage.getItem('wx-place'); if (saved) S.sel = saved; } catch (e) {}
 
-  var AREAS = [
-    { code: 'MCN', name: 'North Coast' },
-    { code: 'MCS', name: 'South Coast' },
-    { code: 'MRM', name: 'Mountains' },
-    { code: 'MPS', name: 'Porto Santo' }
-  ];
-  var TYPE_NAME = {
-    'Precipitação': 'Rain', 'Vento': 'Wind', 'Agitação Marítima': 'Sea swell',
-    'Trovoada': 'Thunderstorms', 'Nevoeiro': 'Fog', 'Neve': 'Snow',
-    'Tempo Quente': 'Heat', 'Tempo Frio': 'Cold'
-  };
-  var LEVEL_NAME = { yellow: 'Yellow', orange: 'Orange', red: 'Red' };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function dt(s) { return new Date(s + 'T12:00:00'); }
+  function avgDays() { return D.Funchal.d.time; }
+  function dayShort(i) { return i === 0 ? 'Today' : i === 1 ? 'Tmrw' : WD[dt(avgDays()[i]).getDay()]; }
+  function dayLong(i) { return i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : WDL[dt(avgDays()[i]).getDay()]; }
+  function dateLab(i) { var d = dt(avgDays()[i]); return d.getDate() + ' ' + MON[d.getMonth()]; }
+  function elev(p) { return p.elev < 30 ? 'Sea level' : Math.round(p.elev) + ' m'; }
 
-  function fmt(date) {
-    var day = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-    var time = date.toTimeString().slice(0, 5);
-    return day + ', ' + time;
+  // ---- conditions and icons
+  var TXT = { 0: 'Clear', 1: 'Mainly clear', 2: 'Partly cloudy', 3: 'Cloudy', 45: 'Fog', 48: 'Fog', 51: 'Light drizzle', 53: 'Drizzle', 55: 'Heavy drizzle', 56: 'Freezing drizzle', 57: 'Freezing drizzle', 61: 'Light rain', 63: 'Rain', 65: 'Heavy rain', 66: 'Freezing rain', 67: 'Freezing rain', 71: 'Light snow', 73: 'Snow', 75: 'Heavy snow', 77: 'Snow grains', 80: 'Light showers', 81: 'Showers', 82: 'Heavy showers', 85: 'Snow showers', 86: 'Snow showers', 95: 'Thunderstorms', 96: 'Thunderstorms, hail', 99: 'Thunderstorms, hail' };
+  function say(c) { return TXT[c] || 'Mixed'; }
+  function kind(c) {
+    if (c <= 1) return 'clear'; if (c === 2) return 'partly'; if (c === 3) return 'cloud';
+    if (c === 45 || c === 48) return 'fog'; if (c >= 95) return 'thunder'; if (c >= 80 && c <= 82) return 'showers';
+    if (c >= 51 && c <= 67) return 'rain'; return 'cloud';
   }
-
-  function timeRange(start, end) {
-    var sameDay = start.toDateString() === end.toDateString();
-    if (sameDay) {
-      return start.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ', '
-        + start.toTimeString().slice(0, 5) + '–' + end.toTimeString().slice(0, 5);
+  var CL = 'M15 37H35A8 8 0 0 0 35 21A11 11 0 0 0 14.5 18.5A9.3 9.3 0 0 0 15 37Z';
+  function sunG(cx, cy, r) {
+    var s = '';
+    for (var k = 0; k < 8; k++) {
+      var a = k * Math.PI / 4;
+      s += '<line class="ray" x1="' + (cx + Math.cos(a) * (r + 4)).toFixed(1) + '" y1="' + (cy + Math.sin(a) * (r + 4)).toFixed(1) + '" x2="' + (cx + Math.cos(a) * (r + 8)).toFixed(1) + '" y2="' + (cy + Math.sin(a) * (r + 8)).toFixed(1) + '"/>';
     }
-    return fmt(start) + ' – ' + fmt(end);
+    return s + '<circle class="sun" cx="' + cx + '" cy="' + cy + '" r="' + r + '"/>';
+  }
+  function moon(cx, cy, r) { return '<path class="moon" d="M' + (cx + r * .3) + ' ' + (cy - r) + 'A' + r + ' ' + r + ' 0 1 0 ' + (cx + r) + ' ' + (cy + r * .45) + 'A' + (r * .8) + ' ' + (r * .8) + ' 0 0 1 ' + (cx + r * .3) + ' ' + (cy - r) + 'Z"/>'; }
+  function iconInner(code, night) {
+    var k = kind(code), sm = night ? moon(17, 15, 8) : sunG(17, 16, 6.5);
+    var drops = '<path class="drop" d="M19 40l-2 5M26 40l-2 5M33 40l-2 5"/>';
+    if (k === 'clear') return night ? moon(24, 24, 13) : sunG(24, 24, 9);
+    if (k === 'partly') return sm + '<path class="cl" transform="translate(5 3)" d="' + CL + '"/>';
+    if (k === 'fog') return '<path class="cl" transform="translate(0 -6)" d="' + CL + '"/><path class="fog" d="M10 37h28M14 43h22"/>';
+    if (k === 'rain') return '<path class="cl2" transform="translate(0 -4)" d="' + CL + '"/>' + drops;
+    if (k === 'showers') return sm + '<path class="cl" transform="translate(3 -1)" d="' + CL + '"/>' + drops;
+    if (k === 'thunder') return '<path class="cl2" transform="translate(0 -5)" d="' + CL + '"/><path class="bolt" d="M25 31l-6 9h5l-3 7 8-10h-5l3-6z"/>';
+    return '<path class="cl2" transform="translate(-4 -5) scale(.8)" d="' + CL + '"/><path class="cl" transform="translate(2 2)" d="' + CL + '"/>';
+  }
+  function icon(code, night, size) { return '<svg class="wx-ic" viewBox="0 0 48 48" width="' + size + '" height="' + size + '" aria-hidden="true">' + iconInner(code, night) + '</svg>'; }
+
+  // ---- colour scales
+  function hex(h) { return [1, 3, 5].map(function (i) { return parseInt(h.slice(i, i + 2), 16); }); }
+  function scale(stops, v) {
+    if (v <= stops[0][0]) return stops[0][1];
+    for (var i = 1; i < stops.length; i++) {
+      if (v <= stops[i][0]) {
+        var t = (v - stops[i - 1][0]) / (stops[i][0] - stops[i - 1][0]), A = hex(stops[i - 1][1]), B = hex(stops[i][1]);
+        return 'rgb(' + [0, 1, 2].map(function (j) { return Math.round(A[j] + (B[j] - A[j]) * t); }).join(',') + ')';
+      }
+    }
+    return stops[stops.length - 1][1];
+  }
+  var TEMP = [[0, '#7fa6f2'], [8, '#8fd0f0'], [14, '#a9e2c4'], [18, '#f4e28c'], [22, '#f7bd6c'], [27, '#f38a5c'], [32, '#e2584a']];
+  var RAIN = [[0, '#f2f5f9'], [20, '#d3e5f7'], [50, '#8dbdf0'], [80, '#4f8fe0'], [100, '#3c6fd0']];
+  var WIND = [[0, '#eef3ee'], [30, '#cfe8c9'], [45, '#f4e28c'], [60, '#f6a96a'], [80, '#ec6a58']];
+  var METRIC = {
+    temp: { label: 'Temperature', scale: TEMP, min: 0, max: 32, lo: '0°', hi: '32°', caption: 'Daytime high', val: function (p, i) { return p.d.max[i]; }, txt: function (v) { return v + '°'; } },
+    rain: { label: 'Rain', scale: RAIN, min: 0, max: 100, lo: '0%', hi: '100%', caption: 'Chance of rain', val: function (p, i) { return p.d.pp[i]; }, txt: function (v) { return v + '%'; } },
+    wind: { label: 'Wind', scale: WIND, min: 0, max: 80, lo: '0', hi: '80 km/h', caption: 'Strongest gust', val: function (p, i) { return p.d.g[i]; }, txt: function (v) { return v; } }
+  };
+  function grad(m) { return 'linear-gradient(90deg,' + m.scale.map(function (s) { return s[1] + ' ' + Math.round((s[0] - m.min) / (m.max - m.min) * 100) + '%'; }).join(',') + ')'; }
+
+  // ---- map geometry (lon/lat projected into a 572 x 360 box)
+  function prj(lon, lat) { return [(lon + 17.30) * 841, (32.93 - lat) * 1000]; }
+  function psPrj(lon, lat) { return [440 + (lon + 16.42) * 841, 8 + (33.11 - lat) * 1000]; }
+  var COAST = [[-17.266,32.808],[-17.245,32.838],[-17.21,32.856],[-17.17,32.872],[-17.13,32.845],[-17.095,32.826],[-17.05,32.806],[-17.0,32.826],[-16.96,32.83],[-16.92,32.835],[-16.885,32.818],[-16.85,32.795],[-16.81,32.775],[-16.77,32.76],[-16.73,32.752],[-16.69,32.75],[-16.655,32.745],[-16.685,32.738],[-16.72,32.736],[-16.755,32.72],[-16.775,32.70],[-16.795,32.68],[-16.83,32.652],[-16.87,32.642],[-16.92,32.643],[-16.965,32.642],[-17.0,32.655],[-17.04,32.665],[-17.075,32.672],[-17.11,32.683],[-17.15,32.705],[-17.19,32.73],[-17.225,32.755],[-17.255,32.78]];
+  var PS = [[-16.395,33.012],[-16.36,33.022],[-16.33,33.037],[-16.295,33.05],[-16.27,33.075],[-16.29,33.092],[-16.32,33.096],[-16.35,33.082],[-16.378,33.052],[-16.40,33.027]];
+  function smooth(pts) {
+    var n = pts.length, d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+    for (var i = 0; i < n; i++) {
+      var p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+      d += 'C' + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + ' ' + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + ' ' + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + ' ' + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + ' ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+    }
+    return d + 'Z';
+  }
+  var COAST_D = smooth(COAST.map(function (c) { return prj(c[0], c[1]); }));
+  var PS_D = smooth(PS.map(function (c) { return psPrj(c[0], c[1]); }));
+
+  // ---- IPMA warnings
+  var AREAS = [{ c: 'MCS', n: 'South coast' }, { c: 'MCN', n: 'North coast' }, { c: 'MRM', n: 'Mountains' }, { c: 'MPS', n: 'Porto Santo' }];
+  var TYPE = { 'Precipitação': 'Rain', 'Vento': 'Wind', 'Agitação Marítima': 'Sea swell', 'Trovoada': 'Thunderstorms', 'Nevoeiro': 'Fog', 'Neve': 'Snow', 'Tempo Quente': 'Heat', 'Tempo Frio': 'Cold' };
+  var LEVEL = { yellow: 'Yellow', orange: 'Orange', red: 'Red' };
+  function hm(d) { return d.toTimeString().slice(0, 5); }
+  function range(a, b) {
+    var day = function (d) { return d.getDate() + ' ' + MON[d.getMonth()]; };
+    return a.toDateString() === b.toDateString() ? day(a) + ', ' + hm(a) + '–' + hm(b) : day(a) + ' ' + hm(a) + ' – ' + day(b) + ' ' + hm(b);
+  }
+  function alertHtml() {
+    if (alerts === null) return '<div class="wx-alerts"><span class="wx-alert">IPMA warnings could not be loaded</span></div>';
+    if (!alerts.length) return '<div class="wx-alerts"><span class="wx-alert"><span class="wx-alert__dot"></span>No IPMA warnings for Madeira or Porto Santo</span></div>';
+    return '<div class="wx-alerts" aria-label="IPMA warnings">' + alerts.map(function (w) {
+      var area = AREAS.filter(function (a) { return a.c === w.idAreaAviso; })[0];
+      return '<span class="wx-alert wx-alert--' + w.awarenessLevelID + '"><span class="wx-alert__dot"></span>' + esc(LEVEL[w.awarenessLevelID]) + ': ' + esc(TYPE[w.awarenessTypeName] || w.awarenessTypeName) + ', ' + esc(area ? area.n : w.idAreaAviso) + ' <span class="wx-alert__time">' + esc(range(new Date(w.startTime), new Date(w.endTime))) + '</span></span>';
+    }).join('') + '</div>';
   }
 
-  fetch('https://api.ipma.pt/open-data/forecast/warnings/warnings_www.json').then(function (r) {
-    return r.json();
-  }).then(function (data) {
-    var now = new Date();
-    grid.innerHTML = '';
+  // ---- 48-hour strip
+  function isNight(p, t) {
+    var di = p.d.time.indexOf(t.slice(0, 10)), h = t.slice(11, 16);
+    if (di < 0) { var hh = +t.slice(11, 13); return hh < 8 || hh >= 18; }
+    return h < p.d.rise[di].slice(11, 16) || h >= p.d.set[di].slice(11, 16);
+  }
+  function hourly(p) {
+    var H = p.h, n = H.time.length, cw = 50, W = n * cw, Ht = 208;
+    var tMin = Math.min.apply(null, H.t), tMax = Math.max.apply(null, H.t), rng = Math.max(4, tMax - tMin);
+    var ty = function (v) { return 110 - ((v - tMin) / rng) * 44; };
+    var s = '<svg width="' + W + '" height="' + Ht + '" viewBox="0 0 ' + W + ' ' + Ht + '" role="img" aria-label="Hourly forecast for ' + esc(p.name) + ', next 48 hours">';
+    var pts = [], i;
+    for (i = 0; i < n; i++) if (isNight(p, H.time[i])) s += '<rect class="h-night" x="' + i * cw + '" y="0" width="' + cw + '" height="' + Ht + '"/>';
+    for (i = 0; i < n; i++) {
+      var t = H.time[i], x = i * cw, cx = x + cw / 2, h = +t.slice(11, 13);
+      if (h === 0 && i > 0) { var d = dt(t.slice(0, 10)); s += '<line class="h-sep" x1="' + x + '" y1="0" x2="' + x + '" y2="' + Ht + '"/><text class="h-day" x="' + (x + 6) + '" y="16">' + WD[d.getDay()].toUpperCase() + ' ' + d.getDate() + '</text>'; }
+      if (i === 0) s += '<text class="h-day" x="6" y="16">NOW</text>';
+      s += '<text class="h-hour" x="' + cx + '" y="36" text-anchor="middle">' + String(h).padStart(2, '0') + '</text>';
+      s += '<svg class="wx-ic" x="' + (cx - 14) + '" y="42" width="28" height="28" viewBox="0 0 48 48">' + iconInner(H.code[i], isNight(p, t)) + '</svg>';
+      pts.push(cx.toFixed(1) + ',' + ty(H.t[i]).toFixed(1));
+      if (i % 2 === 0 || i === n - 1) s += '<text class="h-tlab" x="' + cx + '" y="' + (ty(H.t[i]) - 9).toFixed(1) + '" text-anchor="middle">' + H.t[i] + '°</text>';
+      var pp = H.pp[i] || 0, bh = pp / 100 * 38;
+      s += '<rect class="h-bar-bg" x="' + (cx - 9) + '" y="134" width="18" height="38" rx="3"/><rect class="h-bar" x="' + (cx - 9) + '" y="' + (172 - bh).toFixed(1) + '" width="18" height="' + bh.toFixed(1) + '" rx="3"/>';
+      if (pp >= 20) s += '<text class="h-plab" x="' + cx + '" y="130" text-anchor="middle">' + pp + '%</text>';
+      s += '<text class="h-wind' + (H.g[i] >= 45 ? ' h-gust-hi' : '') + '" x="' + cx + '" y="194" text-anchor="middle">' + H.g[i] + '</text>';
+    }
+    s += '<polyline class="h-temp" points="' + pts.join(' ') + '"/></svg>';
+    return '<div class="wx-hourly__scroll" tabindex="0">' + s + '</div>' +
+      '<div class="wx-legend"><span><i></i>Temperature °C</span><span><i class="b"></i>Chance of rain</span><span>Bottom row: wind gusts in km/h, red from 45</span><span><i class="n"></i>Night</span></div>';
+  }
 
-    AREAS.forEach(function (area) {
-      var warnings = data
-        .filter(function (w) { return w.idAreaAviso === area.code && w.awarenessLevelID !== 'green' && new Date(w.endTime) > now; })
-        .sort(function (a, b) { return new Date(a.startTime) - new Date(b.startTime); });
+  // ---- render
+  function panel() {
+    var p = D[S.sel], f = D.Funchal, i = S.day, html = '';
+    html += '<div><h2>' + esc(p.name) + '</h2><p class="wx-panel__sub">' + esc(p.region) + ' · ' + elev(p) + ' · ' + dayLong(i) + ', ' + dateLab(i) + '</p></div>';
+    html += '<div class="wx-panel__big">' + icon(p.d.code[i], false, 58) + '<strong>' + p.d.max[i] + '°<small> / ' + p.d.min[i] + '°</small></strong></div>';
+    html += '<p><b>' + say(p.d.code[i]) + '</b>' + (p.d.pp[i] >= 20 ? ', ' + p.d.pp[i] + '% chance of rain.' : ', mostly dry.') + '</p>';
+    html += '<div class="wx-panel__kv"><div><span>Rain</span><b>' + p.d.pr[i] + ' mm</b></div><div><span>Gusts up to</span><b>' + p.d.g[i] + ' km/h</b></div><div><span>UV index</span><b>' + p.d.uv[i] + '</b></div><div><span>Daylight</span><b>' + p.d.rise[i].slice(11, 16) + '–' + p.d.set[i].slice(11, 16) + '</b></div></div>';
+    if (i === 0 || (i === 1 && nowHour >= 18)) html += '<p class="wx-panel__note"><b>Right now:</b> ' + p.cur.t + '°, ' + say(p.cur.code).toLowerCase() + ', feels like ' + p.cur.feels + '°. Wind ' + p.cur.wind + ' km/h.</p>';
+    if (p.name !== 'Funchal') {
+      var dT = p.d.max[i] - f.d.max[i], dR = p.d.pp[i] - f.d.pp[i];
+      html += '<p class="wx-panel__note">Compared with Funchal: <b>' + (dT === 0 ? 'same high' : Math.abs(dT) + '° ' + (dT > 0 ? 'warmer' : 'cooler')) + '</b>, ' + (dR === 0 ? 'same rain chance' : '<b>' + Math.abs(dR) + ' points ' + (dR > 0 ? 'wetter' : 'drier') + '</b>') + '.</p>';
+    }
+    return html;
+  }
 
-      var card = el('div', 'weather__alert-card');
-      var topLevel = warnings.length ? warnings.reduce(function (max, w) {
-        var rank = { yellow: 1, orange: 2, red: 3 };
-        return rank[w.awarenessLevelID] > rank[max] ? w.awarenessLevelID : max;
-      }, 'yellow') : 'green';
-      card.classList.add('weather__alert-card--' + topLevel);
-
-      var head = el('div', 'weather__alert-card-head');
-      head.appendChild(el('span', 'weather__alert-dot weather__alert-dot--' + topLevel));
-      head.appendChild(el('h3', 'weather__alert-card-name', area.name));
-      card.appendChild(head);
-
-      if (!warnings.length) {
-        card.appendChild(el('p', 'weather__alert-none', 'No warnings in place.'));
-      } else {
-        var list = el('ul', 'weather__alert-items');
-        warnings.forEach(function (w) {
-          var item = el('li', 'weather__alert-item weather__alert-item--' + w.awarenessLevelID);
-          item.appendChild(el('span', 'weather__alert-item-level', LEVEL_NAME[w.awarenessLevelID] || w.awarenessLevelID));
-          item.appendChild(el('span', 'weather__alert-item-type', TYPE_NAME[w.awarenessTypeName] || w.awarenessTypeName));
-          item.appendChild(el('span', 'weather__alert-item-time', timeRange(new Date(w.startTime), new Date(w.endTime))));
-          list.appendChild(item);
-        });
-        card.appendChild(list);
+  function render() {
+    var m = METRIC[S.metric], i = S.day, sel = D[S.sel];
+    var lead = '', mk = '', list = '';
+    PLACES.forEach(function (pl) {
+      var p = D[pl.name], v = m.val(p, i), xy;
+      if (pl.inset) xy = psPrj(pl.lon, pl.lat);
+      else {
+        var a = prj(pl.lon, pl.lat); xy = prj(pl.x, pl.y);
+        lead += '<line class="leader" x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + xy[0].toFixed(1) + '" y2="' + xy[1].toFixed(1) + '"/><circle class="pt" cx="' + a[0].toFixed(1) + '" cy="' + a[1].toFixed(1) + '" r="2.4"/>';
       }
-
-      grid.appendChild(card);
+      var on = pl.name === S.sel;
+      mk += '<button type="button" class="wx-mk' + (pl.mtn ? ' wx-mk--mtn' : '') + '" style="left:' + (xy[0] / 572 * 100).toFixed(2) + '%;top:' + (xy[1] / 360 * 100).toFixed(2) + '%" data-p="' + esc(pl.name) + '" aria-pressed="' + on + '" aria-label="' + esc(pl.name) + ': ' + m.txt(v) + '"><span class="wx-mk__v" style="background:' + scale(m.scale, v) + '">' + m.txt(v) + '</span><span class="wx-mk__n">' + esc(pl.name) + '</span></button>';
+      list += '<button type="button" data-p="' + esc(pl.name) + '" aria-pressed="' + on + '">' + esc(pl.name) + ' · ' + m.txt(v) + '</button>';
     });
+    var svg = '<svg viewBox="0 0 572 360" aria-hidden="true"><path class="land" d="' + COAST_D + '"/><path class="land" d="' + PS_D + '"/><rect class="inset" x="432" y="6" width="134" height="118" rx="8"/>' +
+      '<text class="zone" x="250" y="22">NORTH · WETTER</text><text class="zone" x="560" y="350" text-anchor="end">SOUTH · SUNNIER</text>' + lead + '</svg>';
+    var segs = Object.keys(METRIC).map(function (k) { return '<button type="button" data-m="' + k + '" aria-pressed="' + (k === S.metric) + '">' + METRIC[k].label + '</button>'; }).join('');
+    var chips = sel.d.time.map(function (_, k) { return '<button type="button" class="wx-day" data-day="' + k + '" aria-pressed="' + (k === i) + '"><b>' + dayShort(k) + '</b>' + icon(sel.d.code[k], false, 26) + '<span>' + sel.d.max[k] + '°</span></button>'; }).join('');
+
+    root.innerHTML =
+      '<div class="wx__top">' + alertHtml() + '</div>' +
+      '<div class="wx__controls"><div class="wx-seg" role="group" aria-label="Show on the map">' + segs + '</div></div>' +
+      '<div class="wx-days" role="group" aria-label="Choose a day">' + chips + '</div>' +
+      '<div class="wx__grid"><div><div class="wx-map">' + svg + mk + '</div><div class="wx-list">' + list + '</div>' +
+      '<div class="wx-scale"><span>' + m.caption + '</span><span>' + m.lo + '</span><span class="wx-scale__bar" style="background:' + grad(m) + '"></span><span>' + m.hi + '</span></div></div>' +
+      '<aside class="wx-panel" aria-live="polite">' + panel() + '</aside></div>' +
+      '<section class="wx-hourly"><div class="wx-hourly__head"><h2>Next 48 hours in ' + esc(S.sel) + '</h2><span>Scroll sideways for more</span></div>' + hourly(sel) + '</section>';
+
+    root.querySelectorAll('[data-p]').forEach(function (b) { b.onclick = function () { S.sel = b.dataset.p; try { localStorage.setItem('wx-place', S.sel); } catch (e) {} render(); }; });
+    root.querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { S.metric = b.dataset.m; render(); }; });
+    root.querySelectorAll('[data-day]').forEach(function (b) { b.onclick = function () { S.day = +b.dataset.day; render(); }; });
+  }
+
+  // ---- data
+  var r = function (a) { return a.map(function (v) { return v == null ? 0 : Math.round(v); }); };
+  var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + PLACES.map(function (p) { return p.lat; }).join(',') +
+    '&longitude=' + PLACES.map(function (p) { return p.lon; }).join(',') +
+    '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m' +
+    '&hourly=temperature_2m,precipitation_probability,weather_code,wind_gusts_10m' +
+    '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_gusts_10m_max,uv_index_max,sunrise,sunset' +
+    '&timezone=Atlantic%2FMadeira&forecast_days=7';
+
+  var forecast = fetch(url).then(function (res) { if (!res.ok) throw new Error('forecast'); return res.json(); });
+  var warnings = fetch('https://api.ipma.pt/open-data/forecast/warnings/warnings_www.json')
+    .then(function (res) { return res.json(); })
+    .then(function (all) {
+      var now = new Date(), rank = { yellow: 1, orange: 2, red: 3 };
+      return all.filter(function (w) { return /^M(CN|CS|RM|PS)$/.test(w.idAreaAviso) && rank[w.awarenessLevelID] && new Date(w.endTime) > now; })
+        .sort(function (a, b) { return new Date(a.startTime) - new Date(b.startTime); });
+    })
+    .catch(function () { return null; });
+
+  Promise.all([forecast, warnings]).then(function (res) {
+    var data = res[0];
+    alerts = res[1];
+    nowHour = +data[0].current.time.slice(11, 13);
+    PLACES.forEach(function (pl, k) {
+      var x = data[k], H = x.hourly, start = H.time.indexOf(x.current.time.slice(0, 13) + ':00');
+      if (start < 0) start = 0;
+      var end = start + 48;
+      D[pl.name] = {
+        name: pl.name, region: pl.region, elev: x.elevation,
+        cur: { t: Math.round(x.current.temperature_2m), feels: Math.round(x.current.apparent_temperature), code: x.current.weather_code, wind: Math.round(x.current.wind_speed_10m) },
+        h: { time: H.time.slice(start, end), t: r(H.temperature_2m.slice(start, end)), pp: r(H.precipitation_probability.slice(start, end)), code: H.weather_code.slice(start, end), g: r(H.wind_gusts_10m.slice(start, end)) },
+        d: { time: x.daily.time, code: x.daily.weather_code, max: r(x.daily.temperature_2m_max), min: r(x.daily.temperature_2m_min), pp: r(x.daily.precipitation_probability_max), pr: x.daily.precipitation_sum.map(function (v) { return Math.round((v || 0) * 10) / 10; }), g: r(x.daily.wind_gusts_10m_max), uv: r(x.daily.uv_index_max), rise: x.daily.sunrise, set: x.daily.sunset }
+      };
+    });
+    if (!D[S.sel]) S.sel = 'Funchal';
+    S.day = nowHour >= 18 ? 1 : 0; // in the evening, people are planning tomorrow
+    render();
   }).catch(function () {
-    status.hidden = false;
-    status.textContent = 'Could not load IPMA warnings right now.';
+    root.innerHTML = '<p class="wx__status">The forecast could not be loaded right now. Please refresh the page in a minute.</p>';
   });
 })();
 </script>
