@@ -572,5 +572,23 @@
       }
     ],
     "post": "https://www.timesofmadeira.com/world-travel-awards-a-commercial-ecosystem-disguised-as-prestige"
+  },
+  "new-year-fireworks-future": {
+    "question": "Should Madeira keep its New Year's fireworks in the years ahead?",
+    "options": [
+      {
+        "key": "keep",
+        "label": "Yes, a great tradition despite the smoke"
+      },
+      {
+        "key": "mix",
+        "label": "Partly, mix fireworks and drones"
+      },
+      {
+        "key": "drones",
+        "label": "No, switch to cleaner, modern drones"
+      }
+    ],
+    "post": "https://www.timesofmadeira.com/madeira-leads-portuguese-new-year-trips-as-prices-hold"
   }
 }
