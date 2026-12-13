@@ -130,22 +130,25 @@
   text-transform: uppercase;
 }
 
-/* Left of Today in Madeira: the What's On banner over four icon links (_hero.twig).
+/* Left of Today in Madeira: the What's On banner over four pill links (_hero.twig).
    The banner is one link to /whats-on; assets/whats-on.js fills its date and the
-   next two events. The links have no box: a red icon dot and the label, spread
-   evenly under the banner; on hover only the label turns Times red. */
+   next two events. On hover only the colour changes, to Times red. */
 $quick-red: #c91400;
 
 .quick {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 6px 12px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto auto;
+  gap: 10px;
   width: 100%;
+
+  @media (max-width: $mobile) {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 .quick__cal {
-  flex: 1 1 100%;
+  grid-column: 1 / -1;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -246,28 +249,28 @@ $quick-red: #c91400;
 .quick__btn {
   display: flex;
   align-items: center;
-  gap: 10px;
+  align-self: center;
+  justify-content: center;
+  gap: 8px;
   min-width: 0;
-  padding: 6px 4px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: var(--background-color);
+  box-shadow: 0 1px 1px rgba(5, 5, 28, .10), 0 1px 1px rgba(5, 5, 28, .10);
   color: var(--text-color);
-  font-size: 17px;
-  font-weight: 400;
+  font-size: 14px;
+  font-weight: 500;
   line-height: 1.3;
   text-decoration: none;
   white-space: nowrap;
-  transition: color .15s;
+  transition: background .15s, color .15s;
 
-  /* the icon sits in a red dot that stays red on hover */
   svg {
     flex: none;
-    box-sizing: content-box;
-    width: 14px;
-    height: 14px;
-    padding: 5px;
-    border-radius: 50%;
-    background: $quick-red;
+    width: 15px;
+    height: 15px;
     fill: none;
-    stroke: #fff;
+    stroke: currentColor;
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -275,12 +278,20 @@ $quick-red: #c91400;
 
   &:hover,
   &:focus-visible {
-    color: $quick-red;
+    background: $quick-red;
+    color: #fff;
   }
+}
 
-  /* phones: two links a row */
-  @media (max-width: $mobile) {
-    flex: 0 0 calc(50% - 6px);
+/* Dark mode: a white pill would vanish into the page, so give it a fill and an edge */
+.mode-dark .quick__btn {
+  background: var(--background-alt-color);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22);
+
+  &:hover,
+  &:focus-visible {
+    background: $quick-red;
+    box-shadow: none;
   }
 }
 
