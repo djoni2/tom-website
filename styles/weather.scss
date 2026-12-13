@@ -13,7 +13,7 @@
   --wx-go: #1e7a46;
   --wx-alert-bg: #f4f5f8;
   --wx-hi: #c91400;
-  padding: 40px 0 80px;
+  padding: 0 0 80px;
 }
 
 .mode-dark .weather-page {
@@ -34,15 +34,6 @@
   text-align: center;
 }
 
-.weather__logo {
-  display: inline-block;
-  margin-bottom: 14px;
-
-  img {
-    max-width: 220px;
-    height: auto;
-  }
-}
 
 .weather__title {
   margin-bottom: 10px;
@@ -475,8 +466,6 @@
 }
 
 @media (max-width: 600px) {
-  .weather-page { padding-top: 24px; }
   .weather__title { font-size: 32px; }
   .weather__dek { font-size: 17px; }
-  .weather__logo img { max-width: 180px; }
 }

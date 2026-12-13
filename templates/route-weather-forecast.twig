@@ -28,13 +28,26 @@
 
 {% block body %}
 <main role="main" class="weather-page">
+
+  <!-- begin hero: same Times of Madeira logo as on / -->
+  <section class="hero">
+    <div class="container">
+      <div class="row">
+        <div class="col col-12">
+          <div class="hero__inner">
+            <div><a href="https://www.timesofmadeira.com" title="Madeira News | Times of Madeira">
+                <img src="https://www.timesofmadeira.com/media/times-of-madeira.svg" alt="Madeira News | Times of Madeira" fetchpriority="high">
+            </a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- end hero -->
   <div class="container">
     <div class="row">
       <div class="col col-12">
         <header class="weather__masthead">
-          <a href="https://www.timesofmadeira.com" title="Madeira News | Times of Madeira" class="weather__logo">
-            <img src="https://www.timesofmadeira.com/media/times-of-madeira.svg" alt="Madeira News | Times of Madeira">
-          </a>
           <h1 class="weather__title">Madeira Weather Forecast</h1>
           <p class="weather__dek">Madeira's north and south coasts often get different weather on the same day. Pick a day, then tap any place on the island for its forecast.</p>
         </header>
