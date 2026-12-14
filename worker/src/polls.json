@@ -475,7 +475,15 @@
         "label": "No, I would not share with strangers"
       }
     ],
-    "date": "2026-12-05"
+    "date": "2026-12-05",
+    "post": "https://www.timesofmadeira.com/ride-sharing-app-vinda-passes-200-rides-in-madeira",
+    "tag": "Traffic",
+    "tags": [
+      "Traffic",
+      "Public Transport"
+    ],
+    "title": "Ride-Sharing App Vinda Passes 200 Rides in Madeira",
+    "image": "https://www.timesofmadeira.com/media/b93fd11392db55617a27e156ba73202b.jpg"
   },
   "madeira-foreign-workers-need": {
     "question": "Does Madeira need more foreign workers than it attracts today?",
@@ -571,7 +579,15 @@
         "label": "No, the money should go elsewhere"
       }
     ],
-    "post": "https://www.timesofmadeira.com/world-travel-awards-a-commercial-ecosystem-disguised-as-prestige"
+    "post": "https://www.timesofmadeira.com/world-travel-awards-a-commercial-ecosystem-disguised-as-prestige",
+    "date": "2026-12-13",
+    "tag": "Tourism",
+    "tags": [
+      "Tourism",
+      "Economy"
+    ],
+    "title": "World Travel Awards: A Commercial Ecosystem Disguised as Prestige",
+    "image": "https://www.timesofmadeira.com/media/world-travel-awards.webp"
   },
   "fireworks-worth-pollution": {
     "question": "Are Madeira's New Year fireworks worth the pollution?",
@@ -589,6 +605,14 @@
         "label": "Madeira needs both fireworks and drones"
       }
     ],
-    "post": "https://www.timesofmadeira.com/madeira-leads-portuguese-new-year-trips-as-prices-hold"
+    "post": "https://www.timesofmadeira.com/madeira-leads-portuguese-new-year-trips-as-prices-hold",
+    "date": "2026-12-13",
+    "tag": "Tourism",
+    "tags": [
+      "Tourism",
+      "Economy"
+    ],
+    "title": "Madeira Leads Portuguese New Year Trips as Prices Hold",
+    "image": "https://www.timesofmadeira.com/media/funchal-new-years-firework.webp"
   }
 }
