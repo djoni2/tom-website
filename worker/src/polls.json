@@ -640,5 +640,31 @@
     "title": "Porto Santo Hotels Close for Winter as Flights Dry Up",
     "image": "https://www.timesofmadeira.com/media/porto-santo-1.webp",
     "date": "2026-12-14"
+  },
+  "euro-banknote-design": {
+    "question": "Do you like the rivers and birds design for the new euro notes?",
+    "options": [
+      {
+        "key": "yes",
+        "label": "Yes, it is a good choice"
+      },
+      {
+        "key": "culture",
+        "label": "I preferred the European culture designs"
+      },
+      {
+        "key": "dontcare",
+        "label": "Don't care, as long as I have enough of them"
+      }
+    ],
+    "post": "https://www.timesofmadeira.com/ecb-picks-rivers-and-birds-new-euro-banknotes",
+    "tag": "Future",
+    "tags": [
+      "Future",
+      "Economy"
+    ],
+    "title": "A Kingfisher on Your €10: ECB Reveals New Banknotes",
+    "image": "https://www.timesofmadeira.com/media/banknotes-euros.jpg",
+    "date": "2026-12-14"
   }
 }
