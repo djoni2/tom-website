@@ -1,5 +1,8 @@
 {# Newsletter layer ("Island photo" design, Ken Burns animation): opens after
-   20 seconds without any reader activity (no scroll, mouse, key or touch).
+   20 seconds without any reader activity (no scroll, mouse, key or touch),
+   but only for interested readers: on an article once they have scrolled
+   through half of it, anywhere from the second page of a visit on
+   (sessionStorage tom-nl-pages).
    Shown at most once per visit. Once a reader closes it (any way), it never
    comes back for them (localStorage tom-nl-done); the same for readers who
    arrive from the newsletter itself (utm_medium=email). Not on the
@@ -40,6 +43,7 @@
 <script>
 (function () {
   var IDLE_MS = 20000;
+  var ARTICLE = {{ (_post is defined and not _post.is_page) ? 'true' : 'false' }};
   var pop = document.getElementById('nl-pop');
   if (!pop) return;
 
@@ -52,7 +56,24 @@
 
   // Readers who came in from the newsletter are already subscribed.
   if (/[?&]utm_medium=email\b/i.test(location.search)) store.set('tom-nl-done', '1');
+  // Pages seen in this visit, this one included.
+  var pages = Number(store.sget('tom-nl-pages') || 0) + 1;
+  store.sset('tom-nl-pages', String(pages));
+
   if (store.get('tom-nl-done') || store.sget('tom-nl-shown')) return;
+
+  // Only for interested readers: half an article read, or a second page.
+  var halfRead = false, body = ARTICLE && document.querySelector('.post-content');
+  function checkRead() {
+    if (halfRead || !body) return;
+    var r = body.getBoundingClientRect();
+    if (innerHeight - r.top >= r.height / 2) {
+      halfRead = true;
+      window.removeEventListener('scroll', checkRead);
+    }
+  }
+  function interested() { checkRead(); return pages >= 2 || halfRead; }
+  if (body) window.addEventListener('scroll', checkRead, { passive: true });
 
   var timer, lastFocus;
 
@@ -78,7 +99,7 @@
 
   function arm() {
     clearTimeout(timer);
-    timer = setTimeout(function () { busy() ? arm() : open(); }, IDLE_MS);
+    timer = setTimeout(function () { busy() || !interested() ? arm() : open(); }, IDLE_MS);
   }
 
   var activity = ['mousemove', 'mousedown', 'keydown', 'scroll', 'wheel', 'touchstart'];
