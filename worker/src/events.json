@@ -1,5 +1,113 @@
 [
   {
+    "id": "porta33-mudar-a-escola-2026",
+    "title": "Changing School to Change the World (Mudar a Escola para Mudar o Mundo)",
+    "start": "2026-09-12",
+    "end": "2027-03-06",
+    "time": "",
+    "venue": "Porta 33",
+    "town": "Funchal",
+    "cat": "culture",
+    "text": "Art and education project by Carlos Bunga and Ainhoa González with Porta 33. It shows works by Francis Alÿs, Túlia Saldanha and other artists, and design pieces made in workshops.",
+    "source": "https://cultura.madeira.gov.pt/index.php/agenda-cultural/exposicoes/mudar-a-escola-para-mudar-o-mundo"
+  },
+  {
+    "id": "imagens-memorias-porto-santo-2026",
+    "title": "Images and Memories of Porto Santo (Imagens e Memórias do Porto Santo)",
+    "start": "2026-09-14",
+    "end": "2026-12-31",
+    "time": "",
+    "venue": "Câmara Municipal do Porto Santo",
+    "town": "Porto Santo",
+    "cat": "culture",
+    "text": "More than 130 old photographs of island life, from the late 1800s to the 1970s. Free.",
+    "source": "https://cultura.madeira.gov.pt/index.php/agenda-cultural/exposicoes/imagens-e-memorias-do-porto-santo"
+  },
+  {
+    "id": "carla-cabral-caminho-nas-aguas-2026",
+    "title": "Carla Cabral: The Path on the Water (O Caminho nas Águas)",
+    "start": "2026-09-23",
+    "end": "2027-01-30",
+    "time": "",
+    "venue": "Núcleo Histórico de Santo Amaro – Torre do Capitão",
+    "town": "Funchal",
+    "cat": "culture",
+    "text": "Contemporary art exhibition by Carla Cabral, curated by Márcia de Sousa and presented with MUDAS.",
+    "source": "https://cultura.madeira.gov.pt/index.php/agenda-cultural/exposicoes/o-caminho-nas-aguas-depois-da-ultima-ceia"
+  },
+  {
+    "id": "blessed-ground-ricardo-lopes-2026",
+    "title": "Blessed Ground – Ricardo Lopes Photography",
+    "start": "2026-10-08",
+    "end": "2027-01-30",
+    "time": "",
+    "venue": "Museu de Fotografia da Madeira – Atelier Vicente's",
+    "town": "Funchal",
+    "cat": "culture",
+    "text": "25 colour photographs by photojournalist Ricardo Lopes. They show how gold mining has changed rural communities along two rivers in Mozambique.",
+    "source": "https://cultura.madeira.gov.pt/index.php/agenda-cultural/exposicoes/blessed-ground"
+  },
+  {
+    "id": "31-fevereiro-ribeira-seca-2026",
+    "title": "Rigo 23: 31 February with Ribeira Seca II (31 de Fevereiro com a Ribeira Seca)",
+    "start": "2026-10-16",
+    "end": "2027-01-09",
+    "time": "",
+    "venue": "Casa da Cultura de Santa Cruz",
+    "town": "Santa Cruz",
+    "cat": "culture",
+    "text": "Exhibition by Rigo 23 about the history of Ribeira Seca in Machico and Father José Martins Júnior. It includes murals by four Madeiran artists and weekend talks, films and music.",
+    "source": "https://cultura.madeira.gov.pt/index.php/agenda-cultural/exposicoes/31-de-fevereiro-com-a-ribeira-seca-ii"
+  },
+  {
+    "id": "espacomar-pequenos-rumores-2026",
+    "title": "Group Show at Galeria Espaçomar (Pequenos Rumores na Casa dos Pássaros)",
+    "start": "2026-11-03",
+    "end": "2027-02-12",
+    "time": "",
+    "venue": "Galeria Espaçomar, Escola Gonçalves Zarco",
+    "town": "Funchal",
+    "cat": "culture",
+    "text": "Group exhibition with about 54 works by more than 20 artists, marking the gallery's reopening.",
+    "source": "https://cultura.madeira.gov.pt/index.php/agenda-cultural/exposicoes/pequenos-rumores-na-casa-dos-passaros"
+  },
+  {
+    "id": "nuno-henrique-nuvole-2026",
+    "title": "Nuno Henrique: What Are Clouds? (Che Cosa Sono le Nuvole?)",
+    "start": "2026-11-05",
+    "end": "2027-02-28",
+    "time": "",
+    "venue": "Núcleo Histórico de Santo Amaro – Torre do Capitão",
+    "town": "Funchal",
+    "cat": "culture",
+    "text": "Sculptures and drawings inspired by a rare endemic snail from Porto Santo, about ecology and fragile beauty.",
+    "source": "https://cultura.madeira.gov.pt/index.php/agenda-cultural/exposicoes/che-cosa-sono-le-nuvole"
+  },
+  {
+    "id": "dear-lourdes-tratuario-2026",
+    "title": "Dear Lourdes – Leah Singer and Lee Ranaldo",
+    "start": "2026-11-05",
+    "end": "2027-01-08",
+    "time": "",
+    "venue": "Galeria Tratuário",
+    "town": "Funchal",
+    "cat": "culture",
+    "text": "Leah Singer and Lee Ranaldo (Sonic Youth) show work in a dialogue with Madeiran artist Lourdes Castro.",
+    "source": "https://cultura.madeira.gov.pt/index.php/agenda-cultural/exposicoes/dear-lourdes"
+  },
+  {
+    "id": "profundo-malcolm-dare-2026",
+    "title": "Profundo: Light, Layer & Form – Malcolm Dare",
+    "start": "2026-11-06",
+    "end": "2027-01-05",
+    "time": "",
+    "venue": "Galeria Restock",
+    "town": "Funchal",
+    "cat": "culture",
+    "text": "Photographs that Malcolm Dare paints on and builds into 3D objects, blurring the line between image, painting and object.",
+    "source": "https://cultura.madeira.gov.pt/index.php/agenda-cultural/exposicoes/profundo-light-layer-form"
+  },
+  {
     "id": "escola-artes-concerts-2026",
     "title": "Madeira Arts School Concerts",
     "start": "2026-11-13",
@@ -12,6 +120,30 @@
     "source": "https://eventsmadeira.com/evento/ciclo-de-concertos-escola-das-artes-da-madeira/"
   },
   {
+    "id": "joana-viveiros-fazenda-chocolates-2026",
+    "title": "Joana Viveiros: Does Your Farm Grow Chocolates Too? (A Tua Fazenda Também Dá Chocolates?)",
+    "start": "2026-11-13",
+    "end": "2027-01-22",
+    "time": "",
+    "venue": "Capela da Boa Viagem",
+    "town": "Funchal",
+    "cat": "culture",
+    "text": "Contemporary art about home, memory and working the land, by Madeira-based artist Joana Viveiros.",
+    "source": "https://cultura.madeira.gov.pt/index.php/agenda-cultural/exposicoes/a-tua-fazenda-tambem-da-chocolates"
+  },
+  {
+    "id": "outra-vez-alice-atef-2026",
+    "title": "Alice Again – Children's Theatre (Outra Vez Alice Que Chatice)",
+    "start": "2026-11-14",
+    "end": "2026-12-27",
+    "time": "",
+    "venue": "Cine Teatro de Santo António",
+    "town": "Funchal",
+    "cat": "family",
+    "text": "Teatro Experimental do Funchal retells Alice in Wonderland for children aged 3 and up. Saturdays and holidays at 17:00, Sundays 20 and 27 December at 11:00. Booking: 933 369 136.",
+    "source": "https://cultura.madeira.gov.pt/index.php/agenda-cultural/teatro/outra-vez-alice-que-chatice"
+  },
+  {
     "id": "santa-cruz-christmas-lights-2026",
     "title": "Santa Cruz Christmas Lights",
     "start": "2026-11-21",
@@ -22,6 +154,30 @@
     "cat": "christmas",
     "text": "Christmas lights, live music and entertainment in Santa Cruz.",
     "source": "https://www.madeira-web.com/en/whats-on/madeira-events.html"
+  },
+  {
+    "id": "mudas-scalariform-2026",
+    "title": "Scalariform – Nuno Henrique at MUDAS",
+    "start": "2026-11-24",
+    "end": "2027-03-31",
+    "time": "",
+    "venue": "MUDAS – Museu de Arte Contemporânea da Madeira",
+    "town": "Calheta",
+    "cat": "culture",
+    "text": "Exhibition by Madeiran artist Nuno Henrique across both of the museum's galleries, curated by Márcia de Sousa.",
+    "source": "https://cultura.madeira.gov.pt/index.php/agenda-cultural/exposicoes/scalariform-em-forma-de-escada"
+  },
+  {
+    "id": "arte-sacra-tracos-de-silencio-2026",
+    "title": "Traces of Silence (Traços de Silêncio)",
+    "start": "2026-11-26",
+    "end": "2027-01-30",
+    "time": "",
+    "venue": "Museu de Arte Sacra do Funchal",
+    "town": "Funchal",
+    "cat": "culture",
+    "text": "Drawings by Ricardo Veloza and Margarida Lemos Gomes shown next to works from the museum's collection.",
+    "source": "https://cultura.madeira.gov.pt/index.php/agenda-cultural/exposicoes/tracos-de-silencio"
   },
   {
     "id": "reids-afternoon-tea-2026",
@@ -84,6 +240,42 @@
     "source": "https://eventsmadeira.com/lista-de-eventos/"
   },
   {
+    "id": "ribeira-brava-nativity-exhibition-2026",
+    "title": "Nativity Scene Exhibition (Exposição de Presépios)",
+    "start": "2026-12-02",
+    "end": "2027-01-15",
+    "time": "09:00-17:00",
+    "venue": "Espaço do Artesão",
+    "town": "Ribeira Brava",
+    "cat": "tradition",
+    "text": "Local craftspeople show their nativity scenes. Open Monday to Friday, 09:00 to 17:00.",
+    "source": "https://visitmadeira.com/media/yjtosroj/iniciativas-municipios-2026-27_pt.pdf"
+  },
+  {
+    "id": "parque-tematico-natal-2026",
+    "title": "Christmas at Madeira Theme Park (Natal no Parque Temático)",
+    "start": "2026-12-02",
+    "end": "2027-01-05",
+    "time": "",
+    "venue": "Parque Temático da Madeira",
+    "town": "Santana",
+    "cat": "family",
+    "text": "Christmas traditions, culture and activities for children. Open until 21:00 on Fridays, Saturdays and Sundays during the season.",
+    "source": "https://www.dnoticias.pt/2026/12/1/514860-natal-no-parque-tematico-da-madeira-celebra-tradicoes-cultura-e-animacao/"
+  },
+  {
+    "id": "funchal-presepio-ecologico-2026",
+    "title": "Eco Nativity Scene (Presépio Ecológico)",
+    "start": "2026-12-03",
+    "end": "2027-01-08",
+    "time": "",
+    "venue": "Átrio da Câmara Municipal do Funchal",
+    "town": "Funchal",
+    "cat": "tradition",
+    "text": "A nativity scene made by schools, local groups and people who use the city's services, shown in the City Hall entrance hall.",
+    "source": "https://www.funchal.pt/natal-no-funchal-2/"
+  },
+  {
     "id": "funchal-christmas-village-2026",
     "title": "Christmas Village (Aldeia de Natal)",
     "start": "2026-12-04",
@@ -94,6 +286,30 @@
     "cat": "family",
     "text": "Christmas train, carousel, traditional games and Santa for children and families.",
     "source": "https://www.madeira-web.com/en/news/madeira-december.html"
+  },
+  {
+    "id": "natalizar-exhibition-camara-de-lobos-2026",
+    "title": "Natalizar Christmas Exhibition (Exposição Natalizar)",
+    "start": "2026-12-04",
+    "end": "2027-01-10",
+    "time": "",
+    "venue": "Casa da Cultura de Câmara de Lobos",
+    "town": "Câmara de Lobos",
+    "cat": "culture",
+    "text": "A Christmas-themed exhibition at the town's culture house, open through the whole festive season.",
+    "source": "https://visitmadeira.com/media/yjtosroj/iniciativas-municipios-2026-27_pt.pdf"
+  },
+  {
+    "id": "curral-das-freiras-christmas-village-2026",
+    "title": "Curral das Freiras Christmas Village (Aldeia de Natal)",
+    "start": "2026-12-06",
+    "end": "2027-01-17",
+    "time": "",
+    "venue": "",
+    "town": "Curral das Freiras",
+    "cat": "christmas",
+    "text": "A Christmas village in the mountain parish of Curral das Freiras, part of the Câmara de Lobos programme. A ComCordas music show takes place there on 3 January at 16:00.",
+    "source": "https://visitmadeira.com/media/yjtosroj/iniciativas-municipios-2026-27_pt.pdf"
   },
   {
     "id": "christmas-in-the-museums-2026",
@@ -108,6 +324,18 @@
     "source": "https://eventsmadeira.com/lista-de-eventos/"
   },
   {
+    "id": "sao-vicente-christmas-village-2026",
+    "title": "São Vicente Christmas Village (Aldeia do Natal)",
+    "start": "2026-12-07",
+    "end": "2027-01-09",
+    "time": "",
+    "venue": "Jardim das Grutas de São Vicente",
+    "town": "São Vicente",
+    "cat": "christmas",
+    "text": "A Christmas village with a nativity scene, lights, elves, live music and traditional games in the garden of the São Vicente caves. Entry costs €2 and is free for children under 13. A family day on 20 December brings Santa, a puppet show and a cooking workshop.",
+    "source": "https://www.dnoticias.pt/2026/12/7/515459-aldeia-do-natal-abre-hoje-na-vila-de-sao-vicente/"
+  },
+  {
     "id": "bordal-christmas-tables-2026",
     "title": "Christmas Tables with Madeira Embroidery",
     "start": "2026-12-11",
@@ -118,6 +346,18 @@
     "cat": "culture",
     "text": "Bordal's 11th exhibition of Christmas tables laid with hand-made Madeira embroidery.",
     "source": "https://eventsmadeira.com/lista-de-eventos/"
+  },
+  {
+    "id": "50-anos-poder-local-museu-imprensa-2026",
+    "title": "50 Years of Local Democracy in the Press (50 Anos do Poder Local)",
+    "start": "2026-12-11",
+    "end": "2027-02-12",
+    "time": "",
+    "venue": "Museu de Imprensa da Madeira",
+    "town": "Câmara de Lobos",
+    "cat": "culture",
+    "text": "Headlines, news stories and photos from Madeira's newspapers covering 14 local elections from 1976 to 2025. Free.",
+    "source": "https://www.dnoticias.pt/2026/12/7/515499-exposicao-em-camara-de-lobos-revisita-cinco-decadas-de-poder-local-em-toda-a-regiao/"
   },
   {
     "id": "tangerine-show-santa-cruz-2026",
@@ -178,6 +418,18 @@
     "source": "https://eventsmadeira.com/lista-de-eventos/"
   },
   {
+    "id": "camara-de-lobos-natal-na-praca-market-2026",
+    "title": "Câmara de Lobos Christmas Market (Natal na Praça)",
+    "start": "2026-12-12",
+    "end": "2027-01-06",
+    "time": "",
+    "venue": "Praça da Autonomia",
+    "town": "Câmara de Lobos",
+    "cat": "christmas",
+    "text": "A small Christmas market in the main square, with live music on 13 and 27 December and on 2 and 3 January. A closing concert takes place on 6 January at 17:00.",
+    "source": "https://visitmadeira.com/media/yjtosroj/iniciativas-municipios-2026-27_pt.pdf"
+  },
+  {
     "id": "camacha-day-market-2026",
     "title": "Camacha Christmas Day Market",
     "start": "2026-12-13",
@@ -234,6 +486,17 @@
     "source": "https://www.madeiraconcerts.com/products/fado-e-fado-6-pm"
   },
   {
+    "id": "porto-santo-auto-de-natal-2026",
+    "title": "Porto Santo Nativity Play and Santa's Arrival (Auto de Natal)",
+    "start": "2026-12-14",
+    "time": "14:30",
+    "venue": "Largo das Palmeiras",
+    "town": "Porto Santo",
+    "cat": "family",
+    "text": "An afternoon with a music show by Vanuska, the arrival of Santa Claus and a theatre show by Bolo do Caco, until 17:00.",
+    "source": "https://visitmadeira.com/media/yjtosroj/iniciativas-municipios-2026-27_pt.pdf"
+  },
+  {
     "id": "mc-the-swinging-60s-2026-12-15",
     "title": "The Swinging 60s",
     "start": "2026-12-15",
@@ -265,6 +528,17 @@
     "cat": "music",
     "text": "Ensemble concert under artistic director Norberto Gomes, part of the orchestra's season.",
     "source": "https://eventsmadeira.com/lista-de-eventos/"
+  },
+  {
+    "id": "pequenos-jovens-avessos-lombada-2026",
+    "title": "Pequenos e Jovens Avessos Christmas Tradition",
+    "start": "2026-12-15",
+    "time": "20:00",
+    "venue": "Igreja da Lombada",
+    "town": "Ponta do Sol",
+    "cat": "tradition",
+    "text": "Ponta do Sol stages its local Christmas tradition 'Pequenos e Jovens Avessos' at the Lombada church.",
+    "source": "https://visitmadeira.com/media/yjtosroj/iniciativas-municipios-2026-27_pt.pdf"
   },
   {
     "id": "mc-broadway-musicals-2026-12-16",
@@ -324,6 +598,17 @@
     "source": "https://madeirainfo.com/events/missas-do-parto"
   },
   {
+    "id": "maritimo-lusitania-lourosa-taca-2026",
+    "title": "Marítimo v Lusitânia de Lourosa – Portuguese Cup",
+    "start": "2026-12-16",
+    "time": "18:00",
+    "venue": "Estádio do Marítimo (Barreiros)",
+    "town": "Funchal",
+    "cat": "sport",
+    "text": "Marítimo play Lusitânia de Lourosa at home in the round of 16 of the Taça de Portugal. Live on Canal 11.",
+    "source": "https://www.abola.pt/noticias/taca-de-portugal-ja-sao-conhecidas-datas-horarios-e-transmissoes-dos-oitavos-de-final-2026112519364923125"
+  },
+  {
     "id": "mc-the-beatles-in-a-classical-way-2026-12-17",
     "title": "The Beatles in a Classical Way",
     "start": "2026-12-17",
@@ -377,6 +662,30 @@
     "cat": "food",
     "text": "The weekly Thursday fair, this week with regional food.",
     "source": "https://eventsmadeira.com/evento/feiras-tematicas-gastronomia/"
+  },
+  {
+    "id": "porto-santo-christmas-market-2026",
+    "title": "Porto Santo Christmas Market (Mercadinho de Natal)",
+    "start": "2026-12-17",
+    "end": "2026-12-19",
+    "time": "21:00",
+    "venue": "",
+    "town": "Porto Santo",
+    "cat": "christmas",
+    "text": "A three-night Christmas market with live music every evening. Tiago Sena plays 'A Merry Funkin' Christmas' at Largo das Palmeiras on 19 December at 22:00.",
+    "source": "https://visitmadeira.com/media/yjtosroj/iniciativas-municipios-2026-27_pt.pdf"
+  },
+  {
+    "id": "funchal-theatre-ja-e-meia-noite-2026",
+    "title": "Christmas Play 'Is It Midnight Yet?' (Já é Meia-noite?)",
+    "start": "2026-12-17",
+    "end": "2026-12-20",
+    "time": "19:00",
+    "venue": "Teatro Municipal Baltazar Dias",
+    "town": "Funchal",
+    "cat": "culture",
+    "text": "Students of the Conservatório perform a play about Christmas memories and traditions. Shows are at 19:00 from 17 to 19 December and at 18:00 on 20 December. Tickets €10, age 6+.",
+    "source": "https://www.funchal.pt/natal-no-funchal-2/"
   },
   {
     "id": "market-night-santo-antonio-serra-2026",
@@ -434,6 +743,28 @@
     "source": "https://www.madeiraconcerts.com/products/mandolin-orchestra-christmas-special-9-pm"
   },
   {
+    "id": "ponta-do-sol-music-school-christmas-show-2026",
+    "title": "Ponta do Sol Music School Christmas Show (Espetáculo de Natal)",
+    "start": "2026-12-18",
+    "time": "18:30",
+    "venue": "Centro Cultural John dos Passos",
+    "town": "Ponta do Sol",
+    "cat": "music",
+    "text": "The music school of the Casa do Povo da Ponta do Sol puts on its Christmas show.",
+    "source": "https://visitmadeira.com/media/yjtosroj/iniciativas-municipios-2026-27_pt.pdf"
+  },
+  {
+    "id": "ribeira-brava-fado-christmas-night-2026",
+    "title": "Christmas Fado Night (Natal em Tons de Fado)",
+    "start": "2026-12-18",
+    "time": "19:00",
+    "venue": "Frente-mar da Ribeira Brava",
+    "town": "Ribeira Brava",
+    "cat": "music",
+    "text": "The Associação de Fados da Madeira gives a night of fado on the seafront.",
+    "source": "https://visitmadeira.com/media/yjtosroj/iniciativas-municipios-2026-27_pt.pdf"
+  },
+  {
     "id": "mc-ragtime-1900-1920-old-jazz-2026-12-19",
     "title": "Ragtime & Old Jazz 1900–1920",
     "start": "2026-12-19",
@@ -478,6 +809,17 @@
     "source": "https://www.madeira-web.com/en/news/madeira-december.html"
   },
   {
+    "id": "santa-cruz-municipal-band-anniversary-concert-2026",
+    "title": "Santa Cruz Municipal Band 139th Anniversary Concert",
+    "start": "2026-12-19",
+    "time": "20:00",
+    "venue": "Salão Paroquial da Igreja Matriz de Santa Cruz",
+    "town": "Santa Cruz",
+    "cat": "music",
+    "text": "The Santa Cruz Municipal Band celebrates its 139th anniversary with a concert.",
+    "source": "https://visitmadeira.com/media/yjtosroj/iniciativas-municipios-2026-27_pt.pdf"
+  },
+  {
     "id": "natal-na-praca-20-dec-2026",
     "title": "Christmas in the Square (Natal na Praça)",
     "start": "2026-12-20",
@@ -520,6 +862,61 @@
     "cat": "music",
     "text": "Olga Samara (violin) and András Hennel (piano) play Beethoven sonatas, the Egmont overture and the Violin Concerto. Tickets €20.",
     "source": "https://www.madeiraconcerts.com/products/beethoven-the-immortal-genius-6pm"
+  },
+  {
+    "id": "machico-santa-arrival-2026",
+    "title": "Santa Arrives in Machico (Chegada do Pai Natal)",
+    "start": "2026-12-20",
+    "time": "16:00",
+    "venue": "Aldeia Natal, Praça do Fórum",
+    "town": "Machico",
+    "cat": "family",
+    "text": "Santa Claus arrives at Machico's Christmas village in the Forum square.",
+    "source": "https://visitmadeira.com/media/yjtosroj/iniciativas-municipios-2026-27_pt.pdf"
+  },
+  {
+    "id": "ponta-do-sol-orfeao-da-feira-concert-2026",
+    "title": "Orfeão da Feira Christmas Concert",
+    "start": "2026-12-20",
+    "time": "20:15",
+    "venue": "Igreja Matriz da Ponta do Sol",
+    "town": "Ponta do Sol",
+    "cat": "music",
+    "text": "The Orfeão da Feira choir gives a concert in Ponta do Sol's main church.",
+    "source": "https://visitmadeira.com/media/yjtosroj/iniciativas-municipios-2026-27_pt.pdf"
+  },
+  {
+    "id": "ponta-do-sol-grinch-cinema-2026",
+    "title": "The Grinch at the Cinema (Cinema Grinch)",
+    "start": "2026-12-20",
+    "time": "16:00",
+    "venue": "Centro Cultural John dos Passos",
+    "town": "Ponta do Sol",
+    "cat": "family",
+    "text": "A Christmas screening of the animated film The Grinch (2018). The day before, at 18:00, a Grinch street show takes place in the town.",
+    "source": "https://visitmadeira.com/media/yjtosroj/iniciativas-municipios-2026-27_pt.pdf"
+  },
+  {
+    "id": "gp-arca-ajuda-2026",
+    "title": "ARCA d'Ajuda Road Race (Grande Prémio da ARCA d'Ajuda)",
+    "start": "2026-12-20",
+    "time": "08:30",
+    "venue": "",
+    "town": "São Martinho",
+    "cat": "sport",
+    "text": "A road race in São Martinho, Funchal, with a kids' race. Part of the regional 'Madeira a Correr' series.",
+    "source": "https://atletismodamadeira.pt/event/grande-premio-da-arca-dajuda-6/"
+  },
+  {
+    "id": "nacional-moreirense-2026",
+    "title": "CD Nacional v Moreirense – Liga Portugal",
+    "start": "2026-12-20",
+    "time": "15:30",
+    "venue": "Estádio da Madeira (Choupana)",
+    "town": "Funchal",
+    "cat": "sport",
+    "text": "Nacional host Moreirense in round 15 of the top division. Live on Sport TV.",
+    "source": "https://www.cdnacional.pt/liga-portugal-betclic-com-horarios-definidos-ate-a-18-a-jornada/"
   },
   {
     "id": "mc-violin-serenades-2026-12-21",
@@ -577,6 +974,17 @@
     "source": "https://www.madeiraconcerts.com/products/madeira-guitar-nights-funchal-guitar-quartet-9pm"
   },
   {
+    "id": "madalena-do-mar-voam-vozes-2026",
+    "title": "Children's Choir Voam Vozes (Coro Infantil Voam Vozes)",
+    "start": "2026-12-22",
+    "time": "20:30",
+    "venue": "Igreja da Madalena do Mar",
+    "town": "Madalena do Mar",
+    "cat": "music",
+    "text": "A Christmas performance by the Voam Vozes children's choir in the church of Madalena do Mar.",
+    "source": "https://visitmadeira.com/media/yjtosroj/iniciativas-municipios-2026-27_pt.pdf"
+  },
+  {
     "id": "mc-elton-john-special-christmas-2026-12-23",
     "title": "Elton John – Christmas Special",
     "start": "2026-12-23",
@@ -608,6 +1016,17 @@
     "cat": "tradition",
     "text": "Christmas Eve midnight mass.",
     "source": "https://www.madeira-web.com/en/news/madeira-december.html"
+  },
+  {
+    "id": "machico-arruada-da-festa-2026",
+    "title": "Christmas Eve Street Parade (Arruada da Festa)",
+    "start": "2026-12-24",
+    "time": "08:30",
+    "venue": "Baixa da Cidade",
+    "town": "Machico",
+    "cat": "tradition",
+    "text": "The Machico Municipal Band and the Casa do Povo de Machico parade through the town centre on Christmas Eve morning.",
+    "source": "https://visitmadeira.com/media/yjtosroj/iniciativas-municipios-2026-27_pt.pdf"
   },
   {
     "id": "mc-open-air-classical-2026-12-25",
@@ -643,6 +1062,28 @@
     "source": "https://www.madeiraconcerts.com/products/romantic-winter-wonderland"
   },
   {
+    "id": "machico-os-mascarados-2026",
+    "title": "The Masked Ones Street Show (Os Mascarados)",
+    "start": "2026-12-26",
+    "time": "15:00",
+    "venue": "Baixa da Cidade",
+    "town": "Machico",
+    "cat": "tradition",
+    "text": "A street show by the Machico Municipal Band and the Casa do Povo de Machico in the town centre.",
+    "source": "https://visitmadeira.com/media/yjtosroj/iniciativas-municipios-2026-27_pt.pdf"
+  },
+  {
+    "id": "ponta-do-sol-duendes-natalinos-2026",
+    "title": "Christmas Elves Street Theatre (Duendes Natalinos)",
+    "start": "2026-12-26",
+    "time": "17:30",
+    "venue": "Town streets",
+    "town": "Ponta do Sol",
+    "cat": "family",
+    "text": "Teatro Bolo do Caco brings Christmas elves to the streets, 17:30–19:00. The same company brings 'Giant Cooks' on 27 December at 18:00.",
+    "source": "https://visitmadeira.com/media/yjtosroj/iniciativas-municipios-2026-27_pt.pdf"
+  },
+  {
     "id": "mc-favorite-romantic-works-2026-12-27",
     "title": "Romantic Piano",
     "start": "2026-12-27",
@@ -663,6 +1104,62 @@
     "cat": "music",
     "text": "Piazzolla's tangos for violin, piano, accordion and bass. Tickets €5.60.",
     "source": "https://www.madeiraconcerts.com/products/tango-astor-piazzolla-tribute-6pm-2026-10-11"
+  },
+  {
+    "id": "ribeira-brava-church-christmas-concert-2026",
+    "title": "Ribeira Brava Church Christmas Concert (Concerto de Natal)",
+    "start": "2026-12-27",
+    "time": "20:00",
+    "venue": "Igreja Matriz da Ribeira Brava",
+    "town": "Ribeira Brava",
+    "cat": "music",
+    "text": "Several music groups from the council sing in a Christmas concert at the main church.",
+    "source": "https://visitmadeira.com/media/yjtosroj/iniciativas-municipios-2026-27_pt.pdf"
+  },
+  {
+    "id": "ribeira-brava-seafront-concerts-2026",
+    "title": "Ribeira Brava Seafront Christmas Concerts (Mercadinho de Natal)",
+    "start": "2026-12-27",
+    "end": "2027-01-03",
+    "time": "19:00",
+    "venue": "Frente-mar da Ribeira Brava",
+    "town": "Ribeira Brava",
+    "cat": "music",
+    "text": "Concerts at the seafront Christmas market on 27 December (Os Lordes, Roberto Jardim), 2 January (Diogo Abreu Jazz, Spot the Difference) and 3 January (Catarina Melim, Cool Night).",
+    "source": "https://visitmadeira.com/media/yjtosroj/iniciativas-municipios-2026-27_pt.pdf"
+  },
+  {
+    "id": "4litro-20-anos-calheta-2026",
+    "title": "4litro 20th Anniversary Comedy Show (Especial 20 Anos)",
+    "start": "2026-12-27",
+    "time": "20:00",
+    "venue": "Pavilhão Gimnodesportivo dos Prazeres",
+    "town": "Calheta",
+    "cat": "culture",
+    "text": "The Calheta comedy group celebrates 20 years with guests and a live recording of the Leite Naite Show. In Portuguese. Tickets €12, 50% off for Calheta residents, age 12+.",
+    "source": "https://www.ticketline.pt/evento/especial-20-anos-4litro-110053"
+  },
+  {
+    "id": "rota-dos-presepios-2026",
+    "title": "Nativity Scene Tour (Rota dos Presépios)",
+    "start": "2026-12-27",
+    "time": "14:00-22:00",
+    "venue": "Departs from Seixal Church",
+    "town": "Seixal",
+    "cat": "tradition",
+    "text": "An afternoon tour of nativity scenes in Funchal, Machico, Porto da Cruz, Santana, Faial and Fajã do Penedo. Free, but places are limited: register with Seixal parish council (291 845 320).",
+    "source": "https://cultura.madeira.gov.pt/index.php/agenda-cultural/atividades/rota-dos-presepios-2026"
+  },
+  {
+    "id": "sao-vicente-magic-show-2026",
+    "title": "Family Magic Show at the Christmas Village (Espetáculo de Magia)",
+    "start": "2026-12-27",
+    "time": "16:00",
+    "venue": "Aldeia de Natal, Jardim das Grutas",
+    "town": "São Vicente",
+    "cat": "family",
+    "text": "A magic show for families, followed by traditional music and games.",
+    "source": "https://www.dnoticias.pt/2026/11/27/514490-estatuas-vivas-e-aldeia-natal-marcam-quadra-natalicia-em-sao-vicente/"
   },
   {
     "id": "mc-violin-serenades-2026-12-28",
@@ -698,6 +1195,17 @@
     "source": "https://www.madeira-web.com/en/whats-on/madeira-events.html"
   },
   {
+    "id": "maritimo-braga-2026",
+    "title": "CS Marítimo v SC Braga – Liga Portugal",
+    "start": "2026-12-28",
+    "time": "18:00",
+    "venue": "Estádio do Marítimo (Barreiros)",
+    "town": "Funchal",
+    "cat": "sport",
+    "text": "Marítimo host Braga in round 16 of the top division.",
+    "source": "https://www.zerozero.pt/competicao/liga-portuguesa?fase=217930&jornada_in=16"
+  },
+  {
     "id": "mc-the-swinging-60s-2026-12-29",
     "title": "The Swinging 60s",
     "start": "2026-12-29",
@@ -731,6 +1239,17 @@
     "source": "https://www.madeiraconcerts.com/products/madeira-guitar-nights-funchal-guitar-quartet-9pm"
   },
   {
+    "id": "machico-band-christmas-new-year-concert-2026",
+    "title": "Christmas and New Year Concert (Espetáculo de Natal e Fim-de-Ano)",
+    "start": "2026-12-29",
+    "time": "20:30",
+    "venue": "Auditório do Fórum Machico",
+    "town": "Machico",
+    "cat": "music",
+    "text": "The Machico Municipal Band plays its Christmas and New Year concert.",
+    "source": "https://visitmadeira.com/media/yjtosroj/iniciativas-municipios-2026-27_pt.pdf"
+  },
+  {
     "id": "mc-mamma-mia-2026-12-30",
     "title": "Mamma Mia – ABBA Songs",
     "start": "2026-12-30",
@@ -751,6 +1270,17 @@
     "cat": "music",
     "text": "The Funchal Guitar Quartet plays classical guitar in many styles. Tickets €25.",
     "source": "https://www.madeiraconcerts.com/products/madeira-guitar-nights-funchal-guitar-quartet-9pm"
+  },
+  {
+    "id": "reids-madeiran-gala-vespera-da-vespera-2026",
+    "title": "Madeiran Gala Dinner at Reid's (Véspera da Véspera)",
+    "start": "2026-12-30",
+    "time": "19:30",
+    "venue": "The Dining Room, Reid's Palace",
+    "town": "Funchal",
+    "cat": "food",
+    "text": "A Madeiran-themed gala buffet on the night before New Year's Eve, with a welcome aperitif in the lobby. Booking required.",
+    "source": "https://eventsmadeira.com/evento/reids-palace-jantar-de-gala-madeirense-vespera-da-vespera-the-dining-room/"
   },
   {
     "id": "mc-rock-style-arrangements-2026-12-31",
@@ -784,6 +1314,50 @@
     "cat": "christmas",
     "text": "Eight minutes of fireworks with music over the Funchal amphitheatre, the seafront and the sea. Free.",
     "source": "https://eventsmadeira.com/lista-de-eventos/"
+  },
+  {
+    "id": "machico-new-years-eve-2026",
+    "title": "Machico New Year's Eve Show and Fireworks (Espetáculo de Fim-de-Ano)",
+    "start": "2026-12-31",
+    "time": "22:00",
+    "venue": "Praça do Fórum",
+    "town": "Machico",
+    "cat": "christmas",
+    "text": "A New Year's Eve show with fireworks in Machico's Forum square.",
+    "source": "https://visitmadeira.com/media/yjtosroj/iniciativas-municipios-2026-27_pt.pdf"
+  },
+  {
+    "id": "porto-santo-new-years-eve-party-2026",
+    "title": "Porto Santo New Year's Eve Party",
+    "start": "2026-12-31",
+    "time": "23:15",
+    "venue": "Largo das Palmeiras",
+    "town": "Porto Santo",
+    "cat": "christmas",
+    "text": "Grupo Gaudim plays before and after midnight, then DJ Michael takes over from 01:30.",
+    "source": "https://visitmadeira.com/media/yjtosroj/iniciativas-municipios-2026-27_pt.pdf"
+  },
+  {
+    "id": "funchal-new-years-eve-concert-2026",
+    "title": "Funchal New Year's Eve Concert (Espetáculo Fim de Ano)",
+    "start": "2026-12-31",
+    "time": "22:00",
+    "venue": "Parque de Santa Catarina",
+    "town": "Funchal",
+    "cat": "christmas",
+    "text": "Kora, the casino show 'Smooth Criminal' and DJ Bibox play from 22:00 to 02:00, around the midnight fireworks.",
+    "source": "https://visitmadeira.com/media/yjtosroj/iniciativas-municipios-2026-27_pt.pdf"
+  },
+  {
+    "id": "reids-new-years-eve-gala-2026",
+    "title": "New Year's Eve Gala Dinner at Reid's",
+    "start": "2026-12-31",
+    "time": "19:30",
+    "venue": "The Dining Room, Reid's Palace",
+    "town": "Funchal",
+    "cat": "food",
+    "text": "A five-course dinner with live entertainment and Veuve Clicquot champagne, on an enchanted forest theme. Booking required.",
+    "source": "https://eventsmadeira.com/evento/reids-palace-jantar-de-gala-de-vespera-de-ano-novo-the-dining-room/"
   },
   {
     "id": "madeira-plunge-2027",
@@ -852,6 +1426,28 @@
     "source": "https://www.madeiraconcerts.com/products/tango-astor-piazzolla-tribute-6pm-2026-10-11"
   },
   {
+    "id": "camara-de-lobos-mega-bolo-rei-2027",
+    "title": "Giant King Cake (Mega Bolo-Rei)",
+    "start": "2027-01-03",
+    "time": "11:00",
+    "venue": "Mercado Municipal de Câmara de Lobos",
+    "town": "Câmara de Lobos",
+    "cat": "food",
+    "text": "A giant Bolo-Rei, the traditional Portuguese king cake, is shared at the municipal market.",
+    "source": "https://visitmadeira.com/media/yjtosroj/iniciativas-municipios-2026-27_pt.pdf"
+  },
+  {
+    "id": "gp-dos-reis-camacha-2027",
+    "title": "Kings' Road Race (Grande Prémio dos Reis)",
+    "start": "2027-01-03",
+    "time": "09:00",
+    "venue": "",
+    "town": "Camacha",
+    "cat": "sport",
+    "text": "A road race in Camacha with a kids' race, part of the 'Madeira a Correr' series.",
+    "source": "https://atletismodamadeira.pt/event/grande-premio-dos-reis-11/"
+  },
+  {
     "id": "cantar-dos-reis-2027",
     "title": "Singing of the Kings (Cantar dos Reis)",
     "start": "2027-01-05",
@@ -872,6 +1468,39 @@
     "cat": "music",
     "text": "The Funchal Guitar Quartet plays classical guitar in many styles. Tickets €25.",
     "source": "https://www.madeiraconcerts.com/products/madeira-guitar-nights-funchal-guitar-quartet-9pm"
+  },
+  {
+    "id": "machico-cantar-dos-reis-2027",
+    "title": "Machico Singing of the Kings (Cantar dos Reis)",
+    "start": "2027-01-05",
+    "time": "22:00",
+    "venue": "",
+    "town": "Machico",
+    "cat": "tradition",
+    "text": "Machico marks Epiphany Eve with the traditional singing of the Kings.",
+    "source": "https://visitmadeira.com/media/yjtosroj/iniciativas-municipios-2026-27_pt.pdf"
+  },
+  {
+    "id": "ponta-do-sol-cantar-dos-reis-2027",
+    "title": "Ponta do Sol Singing of the Kings (Cantar dos Reis)",
+    "start": "2027-01-05",
+    "time": "21:30",
+    "venue": "Avenida 1º de Maio",
+    "town": "Ponta do Sol",
+    "cat": "tradition",
+    "text": "The Ponta do Sol Folk Group leads an Epiphany Eve show from 21:30 to 00:30. RTP-Madeira broadcasts it live.",
+    "source": "https://visitmadeira.com/media/yjtosroj/iniciativas-municipios-2026-27_pt.pdf"
+  },
+  {
+    "id": "porto-santo-cantar-dos-reis-2027",
+    "title": "Porto Santo Singing of the Kings (Cantar dos Reis)",
+    "start": "2027-01-05",
+    "time": "21:00",
+    "venue": "Largo das Palmeiras",
+    "town": "Porto Santo",
+    "cat": "tradition",
+    "text": "Tenor João Mendonza sings with the Amigos do Cantar, followed by other invited groups.",
+    "source": "https://visitmadeira.com/media/yjtosroj/iniciativas-municipios-2026-27_pt.pdf"
   },
   {
     "id": "mc-mandolin-orchestra-2027-01-06",
@@ -906,6 +1535,73 @@
     "cat": "sport",
     "text": "Sprint and middle-distance orienteering races across the island.",
     "source": "https://www.madeira-web.com/en/whats-on/madeira-events.html"
+  },
+  {
+    "id": "canico-reis-magos-2027",
+    "title": "Three Kings in Caniço (Reis Magos)",
+    "start": "2027-01-08",
+    "time": "18:30",
+    "venue": "Promenade dos Reis Magos",
+    "town": "Caniço",
+    "cat": "tradition",
+    "text": "Pupils of the Caniço basic school mark the Three Kings tradition on the Reis Magos promenade.",
+    "source": "https://visitmadeira.com/media/yjtosroj/iniciativas-municipios-2026-27_pt.pdf"
+  },
+  {
+    "id": "maos-minhas-baltazar-dias-2027",
+    "title": "My Hands – Theatre in Sign Language (Mãos Minhas)",
+    "start": "2027-01-08",
+    "end": "2027-01-09",
+    "time": "20:00",
+    "venue": "Teatro Municipal Baltazar Dias",
+    "town": "Funchal",
+    "cat": "culture",
+    "text": "A play in Portuguese Sign Language about deaf culture and history, with subtitles at every show. Friday at 20:00, Saturday at 18:00. €11, age 12+.",
+    "source": "https://www.ticketline.pt/evento/maos-minhas-106766"
+  },
+  {
+    "id": "estreito-janeiras-2027",
+    "title": "January Carols at Estreito Market (Janeiras)",
+    "start": "2027-01-09",
+    "time": "19:00",
+    "venue": "Mercado do Estreito de Câmara de Lobos",
+    "town": "Estreito de Câmara de Lobos",
+    "cat": "tradition",
+    "text": "Groups sing the Janeiras, the traditional New Year carols, at the Estreito market.",
+    "source": "https://visitmadeira.com/media/yjtosroj/iniciativas-municipios-2026-27_pt.pdf"
+  },
+  {
+    "id": "bordado-vilhoes-workshop-2027",
+    "title": "Madeira Embroidery Workshop (Borda os Vilhões)",
+    "start": "2027-01-09",
+    "time": "10:00",
+    "venue": "",
+    "town": "Estreito de Câmara de Lobos",
+    "cat": "culture",
+    "text": "A three-hour beginners' class in Madeira embroidery: you stitch the 'Vilhões' motif on a cotton handkerchief. In Portuguese and English, adults only, book by 31 December.",
+    "source": "https://www.viralagenda.com/pt/events/1898813/dias-abertos-artes-oficios-novo-design-oficina-de-bordado-madeira-borda-os-vilhoes-no-lenco-de-bolso"
+  },
+  {
+    "id": "nacional-gil-vicente-2027",
+    "title": "CD Nacional v Gil Vicente – Liga Portugal",
+    "start": "2027-01-10",
+    "time": "15:30",
+    "venue": "Estádio da Madeira (Choupana)",
+    "town": "Funchal",
+    "cat": "sport",
+    "text": "Nacional host Gil Vicente in round 17 of the top division. Live on Sport TV.",
+    "source": "https://www.cdnacional.pt/liga-portugal-betclic-com-horarios-definidos-ate-a-18-a-jornada/"
+  },
+  {
+    "id": "classica-camara-de-lobos-funchal-2027",
+    "title": "Câmara de Lobos – Funchal Classic Race",
+    "start": "2027-01-10",
+    "time": "09:00",
+    "venue": "",
+    "town": "Câmara de Lobos – Funchal",
+    "cat": "sport",
+    "text": "A point-to-point road race of about 10 km from Câmara de Lobos to Funchal, part of the 'Madeira a Correr' series.",
+    "source": "https://atletismodamadeira.pt/event/classica-camara-de-lobos-funchal/"
   },
   {
     "id": "mc-madeira-guitar-nights-funchal-guitar-qua-2027-01-12",
@@ -951,6 +1647,62 @@
     "cat": "music",
     "text": "The Funchal Guitar Quartet plays classical guitar in many styles. Tickets €25.",
     "source": "https://www.madeiraconcerts.com/products/madeira-guitar-nights-funchal-guitar-quartet-9pm"
+  },
+  {
+    "id": "santo-amaro-curral-das-freiras-2027",
+    "title": "Santo Amaro in Curral das Freiras (Festa de Santo Amaro)",
+    "start": "2027-01-15",
+    "time": "",
+    "venue": "",
+    "town": "Curral das Freiras",
+    "cat": "tradition",
+    "text": "Curral das Freiras celebrates Santo Amaro, the day that traditionally closes the Madeiran Christmas season.",
+    "source": "https://visitmadeira.com/media/yjtosroj/iniciativas-municipios-2026-27_pt.pdf"
+  },
+  {
+    "id": "festa-sao-sebastiao-camara-de-lobos-2027",
+    "title": "Feast of Saint Sebastian (Festa de São Sebastião)",
+    "start": "2027-01-16",
+    "end": "2027-01-17",
+    "time": "",
+    "venue": "Igreja Matriz and Praça da Autonomia",
+    "town": "Câmara de Lobos",
+    "cat": "tradition",
+    "text": "Câmara de Lobos honours its patron saint with a two-day feast at the main church and on Praça da Autonomia.",
+    "source": "https://visitmadeira.com/media/yjtosroj/iniciativas-municipios-2026-27_pt.pdf"
+  },
+  {
+    "id": "nacional-santa-clara-2027",
+    "title": "CD Nacional v Santa Clara – Liga Portugal",
+    "start": "2027-01-16",
+    "time": "15:30",
+    "venue": "Estádio da Madeira (Choupana)",
+    "town": "Funchal",
+    "cat": "sport",
+    "text": "Nacional host Santa Clara in round 18 of the top division. Live on Sport TV.",
+    "source": "https://www.cdnacional.pt/liga-portugal-betclic-com-horarios-definidos-ate-a-18-a-jornada/"
+  },
+  {
+    "id": "gp-santo-amaro-2027",
+    "title": "Santo Amaro Road Race (Grande Prémio de Santo Amaro)",
+    "start": "2027-01-16",
+    "time": "16:30",
+    "venue": "Caniço church to Santa Cruz Town Hall",
+    "town": "Caniço – Santa Cruz",
+    "cat": "sport",
+    "text": "A 10.3 km road race from Caniço to Santa Cruz during the Santo Amaro festivities. Free, for federated athletes.",
+    "source": "https://www.portugalrunning.com/eventos/grande-premio-de-santo-amaro/"
+  },
+  {
+    "id": "trail-boa-ventura-2027",
+    "title": "Boa Ventura Trail (Trail da Boa Ventura)",
+    "start": "2027-01-17",
+    "time": "09:00",
+    "venue": "Caminho da Beira da Achada",
+    "town": "Boaventura",
+    "cat": "sport",
+    "text": "A 27.5 km long trail (from €28) and an 11 km short trail (from €17, starts 09:15) on levadas and old paths. Free for Boaventura residents.",
+    "source": "https://www.portugalrunning.com/eventos/trail-boa-ventura/"
   },
   {
     "id": "mc-madeira-guitar-nights-funchal-guitar-qua-2027-01-19",
@@ -1063,5 +1815,107 @@
     "cat": "sport",
     "text": "Marathon, half marathon and mini marathon through Funchal.",
     "source": "https://eventsmadeira.com/evento/maratona-do-funchal/"
+  },
+  {
+    "id": "mercadinho-carnaval-funchal-2027",
+    "title": "Carnival Market (Mercadinho de Carnaval)",
+    "start": "2027-02-03",
+    "end": "2027-02-14",
+    "time": "from 10:00",
+    "venue": "",
+    "town": "Funchal",
+    "cat": "food",
+    "text": "Small decorated stalls sell Madeira wine, sugar-cane honey, fresh fruit and typical Carnival treats, with Carnival music around them.",
+    "source": "https://eventsmadeira.com/evento/mercadinho-de-carnaval/"
+  },
+  {
+    "id": "carnaval-das-criancas-2027",
+    "title": "Children's Carnival Parade (Carnaval das Crianças)",
+    "start": "2027-02-04",
+    "time": "10:30",
+    "venue": "Avenida Arriaga",
+    "town": "Funchal",
+    "cat": "family",
+    "text": "About a thousand children from Funchal schools parade in costume through the city centre, 10:30–13:00. At 14:30 a solidarity Carnival parade follows, from Avenida Arriaga to the Municipal Garden.",
+    "source": "https://eventsmadeira.com/evento/carnaval-das-criancas/"
+  },
+  {
+    "id": "nos-sozinhas-baltazar-dias-2027",
+    "title": "We, Alone – Sara Barros Leitão (Nós, Sozinhas)",
+    "start": "2027-02-05",
+    "end": "2027-02-06",
+    "time": "19:00",
+    "venue": "Teatro Municipal Baltazar Dias",
+    "town": "Funchal",
+    "cat": "culture",
+    "text": "A one-woman play about the history of abortion law in Portugal. Friday at 19:00, Saturday at 18:00 with sign language and audio description. €11, age 14+.",
+    "source": "https://www.ticketline.pt/evento/nos-sozinhas-110102"
+  },
+  {
+    "id": "carnival-allegoric-parade-2027",
+    "title": "Carnival Allegoric Parade (Cortejo Alegórico)",
+    "start": "2027-02-05",
+    "end": "2027-02-06",
+    "time": "20:00",
+    "venue": "Avenida Francisco Sá Carneiro to Praça da Autonomia",
+    "town": "Funchal",
+    "cat": "tradition",
+    "text": "For the first time, Madeira's big Carnival parade takes place on two nights in a row. About 1,500 costumed revellers and more than a dozen floats follow the seafront avenue to Praça da Autonomia.",
+    "source": "https://eventsmadeira.com/evento/cortejo-alegorico-carnaval/"
+  },
+  {
+    "id": "gp-agua-de-pena-2027",
+    "title": "Água de Pena Road Race (Grande Prémio de Água de Pena)",
+    "start": "2027-02-07",
+    "time": "09:00",
+    "venue": "Água de Pena Sports Park",
+    "town": "Machico",
+    "cat": "sport",
+    "text": "A 5 km road race that also decides the regional 5 km championship. For federated athletes.",
+    "source": "https://www.portugalrunning.com/eventos/grande-premio-de-agua-de-pena/"
+  },
+  {
+    "id": "cortejo-trapalhao-2027",
+    "title": "Carnival Tuesday Satirical Parade (Cortejo Trapalhão)",
+    "start": "2027-02-09",
+    "time": "16:00",
+    "venue": "",
+    "town": "Funchal",
+    "cat": "tradition",
+    "text": "Funchal's satirical street parade on Carnival Tuesday. Anyone can join in costume, often with jokes about local and world news.",
+    "source": "https://www.madeira.gov.pt/drt/pesquisar/ctl/ReadInformcao/mid/13262/InformacaoId/135852/UnidadeOrganicaId/52/LiveSearch/Cortejo%20de%20Carnaval"
+  },
+  {
+    "id": "trail-porto-moniz-2027",
+    "title": "Porto Moniz Trail (Trail do Porto Moniz)",
+    "start": "2027-02-14",
+    "time": "07:00",
+    "venue": "",
+    "town": "Porto Moniz",
+    "cat": "sport",
+    "text": "The 13th edition has a 46.1 km ultra (€48.50, 07:00), a 26 km long trail (€30, 09:00) and a 13.2 km short trail (€20, 11:00). The ultra is a UTMB World Series qualifier.",
+    "source": "https://www.portugalrunning.com/eventos/trail-do-porto-moniz/"
+  },
+  {
+    "id": "nacional-sporting-2027",
+    "title": "CD Nacional v Sporting CP – Liga Portugal",
+    "start": "2027-02-14",
+    "time": "",
+    "venue": "Estádio da Madeira (Choupana)",
+    "town": "Funchal",
+    "cat": "sport",
+    "text": "Nacional host champions Sporting in round 22. The round is listed for the weekend of 14 February; the exact day and kick-off are not set yet.",
+    "source": "https://www.zerozero.pt/competicao/liga-portuguesa?fase=217930&jornada_in=22"
+  },
+  {
+    "id": "estafeta-camara-de-lobos-funchal-2027",
+    "title": "Câmara de Lobos – Funchal Relay (Estafeta)",
+    "start": "2027-02-21",
+    "time": "09:00",
+    "venue": "Largo da República to Avenida das Comunidades Madeirenses",
+    "town": "Câmara de Lobos – Funchal",
+    "cat": "sport",
+    "text": "Club teams of five runners race a 9.4 km relay along the coast road from Câmara de Lobos to Funchal.",
+    "source": "https://www.portugalrunning.com/eventos/estafeta-camara-de-lobos-funchal/"
   }
 ]
