@@ -1,5 +1,41 @@
 [
   {
+    "id": "escola-artes-concerts-2026",
+    "title": "Madeira Arts School Concerts",
+    "start": "2026-11-13",
+    "end": "2026-12-18",
+    "time": "20:30",
+    "venue": "",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "A concert series by students of the Conservatório – Escola das Artes da Madeira.",
+    "source": "https://eventsmadeira.com/evento/ciclo-de-concertos-escola-das-artes-da-madeira/"
+  },
+  {
+    "id": "santa-cruz-christmas-lights-2026",
+    "title": "Santa Cruz Christmas Lights",
+    "start": "2026-11-21",
+    "end": "2027-01-17",
+    "time": "",
+    "venue": "Town centre",
+    "town": "Santa Cruz",
+    "cat": "christmas",
+    "text": "Christmas lights, live music and entertainment in Santa Cruz.",
+    "source": "https://www.madeira-web.com/en/whats-on/madeira-events.html"
+  },
+  {
+    "id": "reids-afternoon-tea-2026",
+    "title": "Festive Afternoon Tea at Reid's",
+    "start": "2026-12-01",
+    "end": "2027-01-06",
+    "time": "17:00",
+    "venue": "Reid's Palace",
+    "town": "Funchal",
+    "cat": "food",
+    "text": "A Christmas edition of the hotel's famous afternoon tea.",
+    "source": "https://eventsmadeira.com/evento/reids-palace-afternoon-tea-special-edition/"
+  },
+  {
     "id": "funchal-christmas-lights-2026",
     "title": "Christmas Lights in Funchal",
     "start": "2026-12-01",
@@ -12,18 +48,6 @@
     "source": "https://www.madeira-web.com/en/news/madeira-december.html"
   },
   {
-    "id": "funchal-christmas-market-2026",
-    "title": "Christmas Market (Mercadinho de Natal)",
-    "start": "2026-12-01",
-    "end": "2027-01-10",
-    "time": "from 10:00",
-    "venue": "Avenida Arriaga",
-    "town": "Funchal",
-    "cat": "christmas",
-    "text": "Wooden stalls with regional fruit, plants, bolo do caco, poncha, Madeira wine and sugar-cane honey.",
-    "source": "https://eventsmadeira.com/lista-de-eventos/"
-  },
-  {
     "id": "funchal-ethnographic-village-2026",
     "title": "Ethnographic Village (Aldeia Etnográfica)",
     "start": "2026-12-01",
@@ -33,6 +57,18 @@
     "town": "Funchal",
     "cat": "culture",
     "text": "A recreated traditional Madeiran village with food, crafts, folk music and dance.",
+    "source": "https://eventsmadeira.com/lista-de-eventos/"
+  },
+  {
+    "id": "funchal-christmas-market-2026",
+    "title": "Christmas Market (Mercadinho de Natal)",
+    "start": "2026-12-01",
+    "end": "2027-01-10",
+    "time": "from 10:00",
+    "venue": "Avenida Arriaga",
+    "town": "Funchal",
+    "cat": "christmas",
+    "text": "Wooden stalls with regional fruit, plants, bolo do caco, poncha, Madeira wine and sugar-cane honey.",
     "source": "https://eventsmadeira.com/lista-de-eventos/"
   },
   {
@@ -84,16 +120,28 @@
     "source": "https://eventsmadeira.com/lista-de-eventos/"
   },
   {
-    "id": "santa-cruz-christmas-lights-2026",
-    "title": "Santa Cruz Christmas Lights",
-    "start": "2026-11-21",
-    "end": "2027-01-17",
+    "id": "tangerine-show-santa-cruz-2026",
+    "title": "Tangerine Show (Mostra da Tangerina)",
+    "start": "2026-12-12",
+    "end": "2026-12-13",
     "time": "",
-    "venue": "Town centre",
+    "venue": "",
     "town": "Santa Cruz",
-    "cat": "christmas",
-    "text": "Christmas lights, live music and entertainment in Santa Cruz.",
-    "source": "https://www.madeira-web.com/en/whats-on/madeira-events.html"
+    "cat": "food",
+    "text": "Local tangerines on show alongside the Santa Cruz market night.",
+    "source": "https://www.madeira-web.com/en/news/madeira-december.html"
+  },
+  {
+    "id": "ocm-dn-christmas-concert-2026",
+    "title": "Christmas Concert – Orquestra Clássica da Madeira",
+    "start": "2026-12-12",
+    "end": "2026-12-13",
+    "time": "18:00",
+    "venue": "",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "The yearly Christmas concert of the Madeira Classical Orchestra and Diário de Notícias, with Madeiran talent.",
+    "source": "https://eventsmadeira.com/lista-de-eventos/"
   },
   {
     "id": "market-night-santa-cruz-santana-2026",
@@ -118,30 +166,6 @@
     "source": "https://eventsmadeira.com/lista-de-eventos/"
   },
   {
-    "id": "ocm-dn-christmas-concert-2026",
-    "title": "Christmas Concert – Orquestra Clássica da Madeira",
-    "start": "2026-12-12",
-    "end": "2026-12-13",
-    "time": "18:00",
-    "venue": "",
-    "town": "Funchal",
-    "cat": "music",
-    "text": "The yearly Christmas concert of the Madeira Classical Orchestra and Diário de Notícias, with Madeiran talent.",
-    "source": "https://eventsmadeira.com/lista-de-eventos/"
-  },
-  {
-    "id": "tangerine-show-santa-cruz-2026",
-    "title": "Tangerine Show (Mostra da Tangerina)",
-    "start": "2026-12-12",
-    "end": "2026-12-13",
-    "time": "",
-    "venue": "",
-    "town": "Santa Cruz",
-    "cat": "food",
-    "text": "Local tangerines on show alongside the Santa Cruz market night.",
-    "source": "https://www.madeira-web.com/en/news/madeira-december.html"
-  },
-  {
     "id": "christmas-delicacies-boaventura-2026",
     "title": "Traditional Christmas Delicacies Show",
     "start": "2026-12-12",
@@ -152,17 +176,6 @@
     "cat": "food",
     "text": "Seasonal products and Christmas food from the north coast.",
     "source": "https://eventsmadeira.com/lista-de-eventos/"
-  },
-  {
-    "id": "natal-na-praca-2026",
-    "title": "Christmas in the Square (Natal na Praça)",
-    "start": "2026-12-13",
-    "time": "09:00-20:00",
-    "venue": "Fish market, Mercado dos Lavradores",
-    "town": "Funchal",
-    "cat": "christmas",
-    "text": "Stalls with crafts, gifts, decorations and seasonal treats in the Farmers' Market.",
-    "source": "https://www.madeira-web.com/en/news/madeira-december.html"
   },
   {
     "id": "camacha-day-market-2026",
@@ -187,6 +200,62 @@
     "source": "https://www.madeira-web.com/en/news/madeira-december.html"
   },
   {
+    "id": "natal-na-praca-2026",
+    "title": "Christmas in the Square (Natal na Praça)",
+    "start": "2026-12-13",
+    "time": "09:00-20:00",
+    "venue": "Fish market, Mercado dos Lavradores",
+    "town": "Funchal",
+    "cat": "christmas",
+    "text": "Stalls with crafts, gifts, decorations and seasonal treats in the Farmers' Market.",
+    "source": "https://www.madeira-web.com/en/news/madeira-december.html"
+  },
+  {
+    "id": "mc-violin-serenades-2026-12-14",
+    "title": "Violin Serenades",
+    "start": "2026-12-14",
+    "time": "17:30-18:30",
+    "venue": "English Church",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "A violin recital: Sibelius's Violin Concerto, Grieg's Violin Sonata No. 3 and The Lark Ascending by Vaughan Williams. Tickets €20.",
+    "source": "https://www.madeiraconcerts.com/products/violin-serenades-5-30pm"
+  },
+  {
+    "id": "fado-e-fado-2026",
+    "title": "Fado & Fado",
+    "start": "2026-12-14",
+    "end": "2027-01-09",
+    "time": "18:00-19:00",
+    "venue": "Rua do Castanheiro 4",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "An hour of live fado with Portuguese guitar, almost every evening (not 24, 25 and 31 December). The musicians explain the songs and the instruments. Tickets €25.",
+    "source": "https://www.madeiraconcerts.com/products/fado-e-fado-6-pm"
+  },
+  {
+    "id": "mc-the-swinging-60s-2026-12-15",
+    "title": "The Swinging 60s",
+    "start": "2026-12-15",
+    "time": "17:30-18:30",
+    "venue": "English Church",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "A string quartet plays songs by the Rolling Stones, Simon & Garfunkel, the Temptations and the Monkees. Tickets €20.",
+    "source": "https://www.madeiraconcerts.com/products/the-swinging-60s-5-30pm"
+  },
+  {
+    "id": "mc-madeira-guitar-nights-funchal-guitar-qua-2026-12-15",
+    "title": "Madeira Guitar Nights – Funchal Guitar Quartet",
+    "start": "2026-12-15",
+    "time": "21:00-22:00",
+    "venue": "St Andrew's Presbyterian Church",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "The Funchal Guitar Quartet plays classical guitar in many styles. Tickets €25.",
+    "source": "https://www.madeiraconcerts.com/products/madeira-guitar-nights-funchal-guitar-quartet-9pm"
+  },
+  {
     "id": "madeira-camerata-reids-2026",
     "title": "Madeira Camerata in Concert",
     "start": "2026-12-15",
@@ -195,6 +264,51 @@
     "town": "Funchal",
     "cat": "music",
     "text": "Ensemble concert under artistic director Norberto Gomes, part of the orchestra's season.",
+    "source": "https://eventsmadeira.com/lista-de-eventos/"
+  },
+  {
+    "id": "mc-broadway-musicals-2026-12-16",
+    "title": "Broadway Musicals",
+    "start": "2026-12-16",
+    "time": "18:00-19:00",
+    "venue": "English Church",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "Well-known songs from Broadway musicals. Tickets €4.50.",
+    "source": "https://www.madeiraconcerts.com/products/broadway-musicals"
+  },
+  {
+    "id": "mc-jazz-divas-2026-12-16",
+    "title": "Jazz Divas",
+    "start": "2026-12-16",
+    "time": "18:30-19:30",
+    "venue": "MAMMA Museum",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "A tribute to the great female voices of jazz. Tickets €5.60.",
+    "source": "https://www.madeiraconcerts.com/products/jazz-divas-6-30-pm-2026-10-08"
+  },
+  {
+    "id": "madeira-wine-christmas-2026",
+    "title": "Madeira Wine & Christmas Delicacies",
+    "start": "2026-12-16",
+    "end": "2026-12-17",
+    "time": "19:00",
+    "venue": "",
+    "town": "Funchal",
+    "cat": "food",
+    "text": "Madeira wine paired with Christmas food. Limited places, book and pay ahead via promocao.ivbam@madeira.gov.pt.",
+    "source": "https://eventsmadeira.com/evento/vinho-madeira-iguarias-de-natal/"
+  },
+  {
+    "id": "atlantico-string-quartet-2026",
+    "title": "Atlântico String Quartet",
+    "start": "2026-12-16",
+    "time": "21:00",
+    "venue": "Royal Savoy Hotel",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "A concert by the Madeira Classical Orchestra's string quartet.",
     "source": "https://eventsmadeira.com/lista-de-eventos/"
   },
   {
@@ -210,27 +324,37 @@
     "source": "https://madeirainfo.com/events/missas-do-parto"
   },
   {
-    "id": "atlantico-string-quartet-2026",
-    "title": "Atlântico String Quartet",
-    "start": "2026-12-16",
-    "time": "21:00",
-    "venue": "Royal Savoy Hotel",
+    "id": "mc-the-beatles-in-a-classical-way-2026-12-17",
+    "title": "The Beatles in a Classical Way",
+    "start": "2026-12-17",
+    "time": "17:30-18:30",
+    "venue": "English Church",
     "town": "Funchal",
     "cat": "music",
-    "text": "A concert by the Madeira Classical Orchestra's string quartet.",
-    "source": "https://eventsmadeira.com/lista-de-eventos/"
+    "text": "A string trio plays 20 Beatles hits from all their years. Tickets €20.",
+    "source": "https://www.madeiraconcerts.com/products/the-beatles-in-a-classical-way-17-30pm"
   },
   {
-    "id": "madeira-wine-christmas-2026",
-    "title": "Madeira Wine & Christmas Delicacies",
-    "start": "2026-12-16",
-    "end": "2026-12-17",
-    "time": "19:00",
-    "venue": "",
+    "id": "mc-amy-winehouse-2026-12-17",
+    "title": "Amy Winehouse Tribute",
+    "start": "2026-12-17",
+    "time": "18:00-19:00",
+    "venue": "MAMMA Museum",
     "town": "Funchal",
-    "cat": "food",
-    "text": "Madeira wine paired with Christmas food. Limited places, book and pay ahead via promocao.ivbam@madeira.gov.pt.",
-    "source": "https://eventsmadeira.com/evento/vinho-madeira-iguarias-de-natal/"
+    "cat": "music",
+    "text": "Joana Roque and band sing the songs of Amy Winehouse. Tickets €5.60.",
+    "source": "https://www.madeiraconcerts.com/products/amy-winehouse-6-pm-2026-11-26"
+  },
+  {
+    "id": "mc-madeira-guitar-nights-funchal-guitar-qua-2026-12-17",
+    "title": "Madeira Guitar Nights – Funchal Guitar Quartet",
+    "start": "2026-12-17",
+    "time": "21:00-22:00",
+    "venue": "St Andrew's Presbyterian Church",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "The Funchal Guitar Quartet plays classical guitar in many styles. Tickets €25.",
+    "source": "https://www.madeiraconcerts.com/products/madeira-guitar-nights-funchal-guitar-quartet-9pm"
   },
   {
     "id": "winter-quartet-2026",
@@ -242,6 +366,105 @@
     "cat": "music",
     "text": "A chamber concert by the Madeira Classical Orchestra's Winter Quartet.",
     "source": "https://eventsmadeira.com/lista-de-eventos/"
+  },
+  {
+    "id": "feira-gastronomia-17-dec-2026",
+    "title": "Thematic Fair – Food",
+    "start": "2026-12-17",
+    "time": "from 09:00",
+    "venue": "",
+    "town": "Funchal",
+    "cat": "food",
+    "text": "The weekly Thursday fair, this week with regional food.",
+    "source": "https://eventsmadeira.com/evento/feiras-tematicas-gastronomia/"
+  },
+  {
+    "id": "market-night-santo-antonio-serra-2026",
+    "title": "Market Night",
+    "start": "2026-12-18",
+    "time": "",
+    "venue": "",
+    "town": "Santo António da Serra",
+    "cat": "christmas",
+    "text": "A Christmas market night in Santo António da Serra.",
+    "source": "https://madeirainfo.com/events/noite-do-mercado-santo-antonio-da-serra"
+  },
+  {
+    "id": "mc-open-air-classical-2026-12-18",
+    "title": "Morning Garden Classics",
+    "start": "2026-12-18",
+    "time": "11:00-12:00",
+    "venue": "English Church",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "Waltz of the Flowers, Pachelbel's Canon, Vivaldi's Storm, the Figaro overture and Bach's Double Concerto. Tickets €20.",
+    "source": "https://www.madeiraconcerts.com/products/open-air-classical-11-am"
+  },
+  {
+    "id": "mc-rock-orchestra-quartet-2026-12-18",
+    "title": "Rock Orchestra Quartet",
+    "start": "2026-12-18",
+    "time": "16:00-17:00",
+    "venue": "English Church",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "A string quartet plays classic rock songs. Tickets €20.",
+    "source": "https://www.madeiraconcerts.com/products/rock-orchestra-quartet-6-pm"
+  },
+  {
+    "id": "mc-tony-bennett-tribute-2026-12-18",
+    "title": "Tony Bennett Tribute",
+    "start": "2026-12-18",
+    "time": "17:30-18:30",
+    "venue": "MAMMA Museum",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "The jazz and American songbook classics made famous by Tony Bennett. Tickets €5.60.",
+    "source": "https://www.madeiraconcerts.com/products/tony-bennett-tribute-5-30pm-2026-10-23"
+  },
+  {
+    "id": "mc-mandolin-orchestra-christmas-special-2026-12-18",
+    "title": "Mandolin Orchestra – Christmas Special",
+    "start": "2026-12-18",
+    "time": "21:00-22:00",
+    "venue": "Regional Parliament (Assembleia Legislativa)",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "The Madeira Mandolin Orchestra plays a Christmas programme, with music by Ketèlbey, Vivaldi and others. Tickets €30.",
+    "source": "https://www.madeiraconcerts.com/products/mandolin-orchestra-christmas-special-9-pm"
+  },
+  {
+    "id": "mc-ragtime-1900-1920-old-jazz-2026-12-19",
+    "title": "Ragtime & Old Jazz 1900–1920",
+    "start": "2026-12-19",
+    "time": "14:00-15:00",
+    "venue": "English Church",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "Ragtime and early jazz from 1900 to 1920, from Scott Joplin to Gershwin. Tickets €4.50.",
+    "source": "https://www.madeiraconcerts.com/products/ragtime-1900-1920-old-jazz"
+  },
+  {
+    "id": "mc-christmas-choral-concert-2026-12-19",
+    "title": "Christmas Choral Concert",
+    "start": "2026-12-19",
+    "time": "18:00-19:00",
+    "venue": "English Church",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "The Regina Pacis vocal ensemble sings \"The Story of a Choral Christmas\". Tickets €20.",
+    "source": "https://www.madeiraconcerts.com/products/christmas-choral-concert-6pm"
+  },
+  {
+    "id": "mc-rock-in-mamma-2026-12-19",
+    "title": "Rock in MAMMA",
+    "start": "2026-12-19",
+    "time": "18:00-19:00",
+    "venue": "MAMMA Museum",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "Rock classics with Alberto TC, Joaquim Machado, Ricardo Dias, Estanislau Gouveia and Nuno Nicolau. Tickets €5.60.",
+    "source": "https://www.madeiraconcerts.com/products/rock-in-mamma-6-pm"
   },
   {
     "id": "market-nights-19-dec-2026",
@@ -266,6 +489,72 @@
     "source": "https://www.madeira-web.com/en/news/madeira-december.html"
   },
   {
+    "id": "mc-favorite-romantic-works-2026-12-20",
+    "title": "Romantic Piano",
+    "start": "2026-12-20",
+    "time": "16:30-17:30",
+    "venue": "English Church",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "Pianist Andrei Ladeschikov plays Brahms, Beethoven, Chopin and Liszt. Tickets €20.",
+    "source": "https://www.madeiraconcerts.com/products/favorite-romantic-works-4-30pm"
+  },
+  {
+    "id": "mc-buena-vista-social-club-tribute-2026-12-20",
+    "title": "Buena Vista Social Club Tribute",
+    "start": "2026-12-20",
+    "time": "18:00-19:00",
+    "venue": "MAMMA Museum",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "Cuban son with Gabriel Gonzalez, Anibal de Corral, Oswald Verde and Rafael Andrade. Tickets €5.60.",
+    "source": "https://www.madeiraconcerts.com/products/buena-vista-social-club-tribute-6pm-2026-10-25"
+  },
+  {
+    "id": "mc-beethoven-the-immortal-genius-2026-12-20",
+    "title": "Beethoven – The Immortal Genius",
+    "start": "2026-12-20",
+    "time": "18:00-19:00",
+    "venue": "English Church",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "Olga Samara (violin) and András Hennel (piano) play Beethoven sonatas, the Egmont overture and the Violin Concerto. Tickets €20.",
+    "source": "https://www.madeiraconcerts.com/products/beethoven-the-immortal-genius-6pm"
+  },
+  {
+    "id": "mc-violin-serenades-2026-12-21",
+    "title": "Violin Serenades",
+    "start": "2026-12-21",
+    "time": "17:30-18:30",
+    "venue": "English Church",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "A violin recital: Sibelius's Violin Concerto, Grieg's Violin Sonata No. 3 and The Lark Ascending by Vaughan Williams. Tickets €20.",
+    "source": "https://www.madeiraconcerts.com/products/violin-serenades-5-30pm"
+  },
+  {
+    "id": "mc-the-swinging-60s-2026-12-22",
+    "title": "The Swinging 60s",
+    "start": "2026-12-22",
+    "time": "17:30-18:30",
+    "venue": "English Church",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "A string quartet plays songs by the Rolling Stones, Simon & Garfunkel, the Temptations and the Monkees. Tickets €20.",
+    "source": "https://www.madeiraconcerts.com/products/the-swinging-60s-5-30pm"
+  },
+  {
+    "id": "mc-christmas-musicals-broadway-west-end-2026-12-22",
+    "title": "Christmas Musicals – Broadway & West End",
+    "start": "2026-12-22",
+    "time": "18:00-19:00",
+    "venue": "MAMMA Museum",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "Christmas songs from Broadway and West End shows with Vânia Fernandes, Cláudia Sousa, Paulo Soares and Anikó Harangi. Tickets €5.60.",
+    "source": "https://www.madeiraconcerts.com/products/christmas-musicals-broadway-west-end-6-pm"
+  },
+  {
     "id": "market-night-estreito-2026",
     "title": "Market Night",
     "start": "2026-12-22",
@@ -275,6 +564,28 @@
     "cat": "christmas",
     "text": "A Christmas market night in Estreito de Câmara de Lobos.",
     "source": "https://www.madeira-web.com/en/news/madeira-december.html"
+  },
+  {
+    "id": "mc-madeira-guitar-nights-funchal-guitar-qua-2026-12-22",
+    "title": "Madeira Guitar Nights – Funchal Guitar Quartet",
+    "start": "2026-12-22",
+    "time": "21:00-22:00",
+    "venue": "St Andrew's Presbyterian Church",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "The Funchal Guitar Quartet plays classical guitar in many styles. Tickets €25.",
+    "source": "https://www.madeiraconcerts.com/products/madeira-guitar-nights-funchal-guitar-quartet-9pm"
+  },
+  {
+    "id": "mc-elton-john-special-christmas-2026-12-23",
+    "title": "Elton John – Christmas Special",
+    "start": "2026-12-23",
+    "time": "17:30-18:30",
+    "venue": "MAMMA Museum",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "The Miguel Pires Band plays Elton John, with a Christmas touch. Tickets €5.60.",
+    "source": "https://www.madeiraconcerts.com/products/elton-john-special-christmas-5-30-pm"
   },
   {
     "id": "noite-do-mercado-funchal-2026",
@@ -299,6 +610,72 @@
     "source": "https://www.madeira-web.com/en/news/madeira-december.html"
   },
   {
+    "id": "mc-open-air-classical-2026-12-25",
+    "title": "Morning Garden Classics",
+    "start": "2026-12-25",
+    "time": "11:00-12:00",
+    "venue": "English Church",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "Waltz of the Flowers, Pachelbel's Canon, Vivaldi's Storm, the Figaro overture and Bach's Double Concerto. Tickets €20.",
+    "source": "https://www.madeiraconcerts.com/products/open-air-classical-11-am"
+  },
+  {
+    "id": "mc-dire-straits-2026-12-26",
+    "title": "Dire Straits Tribute",
+    "start": "2026-12-26",
+    "time": "18:00-19:00",
+    "venue": "MAMMA Museum",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "The songs of Dire Straits with Alberto TC, Ricardo Dias, Estanislau Gouveia and Nuno Nicolau. Tickets €5.60.",
+    "source": "https://www.madeiraconcerts.com/products/dire-straits-6-pm"
+  },
+  {
+    "id": "mc-romantic-winter-wonderland-2026-12-26",
+    "title": "Romantic Winter Wonderland",
+    "start": "2026-12-26",
+    "time": "19:00-21:00",
+    "venue": "Madeira Congress Centre",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "The Empress Sissy Salon Orchestra, five singers and dancers with Christmas songs and music from Aladdin, Wicked and The Lion King. Tickets €30.",
+    "source": "https://www.madeiraconcerts.com/products/romantic-winter-wonderland"
+  },
+  {
+    "id": "mc-favorite-romantic-works-2026-12-27",
+    "title": "Romantic Piano",
+    "start": "2026-12-27",
+    "time": "16:30-17:30",
+    "venue": "English Church",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "Pianist Andrei Ladeschikov plays Brahms, Beethoven, Chopin and Liszt. Tickets €20.",
+    "source": "https://www.madeiraconcerts.com/products/favorite-romantic-works-4-30pm"
+  },
+  {
+    "id": "mc-tango-astor-piazzolla-tribute-2026-12-27",
+    "title": "Tango – Astor Piazzolla Tribute",
+    "start": "2026-12-27",
+    "time": "18:00-19:00",
+    "venue": "MAMMA Museum",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "Piazzolla's tangos for violin, piano, accordion and bass. Tickets €5.60.",
+    "source": "https://www.madeiraconcerts.com/products/tango-astor-piazzolla-tribute-6pm-2026-10-11"
+  },
+  {
+    "id": "mc-violin-serenades-2026-12-28",
+    "title": "Violin Serenades",
+    "start": "2026-12-28",
+    "time": "17:30-18:30",
+    "venue": "English Church",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "A violin recital: Sibelius's Violin Concerto, Grieg's Violin Sonata No. 3 and The Lark Ascending by Vaughan Williams. Tickets €20.",
+    "source": "https://www.madeiraconcerts.com/products/violin-serenades-5-30pm"
+  },
+  {
     "id": "ocm-year-end-concert-2026",
     "title": "Year-End Concert – Orquestra Clássica da Madeira",
     "start": "2026-12-28",
@@ -319,6 +696,83 @@
     "cat": "sport",
     "text": "The 6 km night race through Funchal, first run in 1958. Children's races from 18:00, walk at 19:00. Entries close on 27 December.",
     "source": "https://www.madeira-web.com/en/whats-on/madeira-events.html"
+  },
+  {
+    "id": "mc-the-swinging-60s-2026-12-29",
+    "title": "The Swinging 60s",
+    "start": "2026-12-29",
+    "time": "17:30-18:30",
+    "venue": "English Church",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "A string quartet plays songs by the Rolling Stones, Simon & Garfunkel, the Temptations and the Monkees. Tickets €20.",
+    "source": "https://www.madeiraconcerts.com/products/the-swinging-60s-5-30pm"
+  },
+  {
+    "id": "mc-latin-jazz-2026-12-29",
+    "title": "Latin Jazz",
+    "start": "2026-12-29",
+    "time": "18:00-19:00",
+    "venue": "MAMMA Museum",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "Latin jazz with Francisco Andrade and friends. Tickets €5.60.",
+    "source": "https://www.madeiraconcerts.com/products/latin-jazz-6-pm"
+  },
+  {
+    "id": "mc-madeira-guitar-nights-funchal-guitar-qua-2026-12-29",
+    "title": "Madeira Guitar Nights – Funchal Guitar Quartet",
+    "start": "2026-12-29",
+    "time": "21:00-22:00",
+    "venue": "St Andrew's Presbyterian Church",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "The Funchal Guitar Quartet plays classical guitar in many styles. Tickets €25.",
+    "source": "https://www.madeiraconcerts.com/products/madeira-guitar-nights-funchal-guitar-quartet-9pm"
+  },
+  {
+    "id": "mc-mamma-mia-2026-12-30",
+    "title": "Mamma Mia – ABBA Songs",
+    "start": "2026-12-30",
+    "time": "18:00-19:00",
+    "venue": "MAMMA Museum",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "Vânia Fernandes, Cláudia Sousa and Paulo Soares sing ABBA, with Anikó Harangi on piano. Tickets €5.60.",
+    "source": "https://www.madeiraconcerts.com/products/mamma-mia-6-pm"
+  },
+  {
+    "id": "mc-madeira-guitar-nights-funchal-guitar-qua-2026-12-30",
+    "title": "Madeira Guitar Nights – Funchal Guitar Quartet",
+    "start": "2026-12-30",
+    "time": "21:00-22:00",
+    "venue": "St Andrew's Presbyterian Church",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "The Funchal Guitar Quartet plays classical guitar in many styles. Tickets €25.",
+    "source": "https://www.madeiraconcerts.com/products/madeira-guitar-nights-funchal-guitar-quartet-9pm"
+  },
+  {
+    "id": "mc-rock-style-arrangements-2026-12-31",
+    "title": "Rock Style Arrangements",
+    "start": "2026-12-31",
+    "time": "16:30-17:30",
+    "venue": "English Church",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "Robin Hird, Olga Samara, Andrei Ladeschikov and Georgi Titov play opera, musicals and classics as rock. Tickets €20.",
+    "source": "https://www.madeiraconcerts.com/products/rock-style-arrangements-2pm"
+  },
+  {
+    "id": "mc-the-beatles-in-a-classical-way-2026-12-31",
+    "title": "The Beatles in a Classical Way",
+    "start": "2026-12-31",
+    "time": "17:30-18:30",
+    "venue": "English Church",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "A string trio plays 20 Beatles hits from all their years. Tickets €20.",
+    "source": "https://www.madeiraconcerts.com/products/the-beatles-in-a-classical-way-17-30pm"
   },
   {
     "id": "new-year-fireworks-2026",
@@ -343,15 +797,59 @@
     "source": "https://eventsmadeira.com/lista-de-eventos/"
   },
   {
+    "id": "mc-new-year-concert-2027-01-01",
+    "title": "New Year Concert – Violin & Piano",
+    "start": "2027-01-01",
+    "time": "16:00-17:00",
+    "venue": "English Church",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "Olga Samara (violin) and Andrei Ladeschikov (piano) play Viennese waltzes and polkas. Tickets €20.",
+    "source": "https://www.madeiraconcerts.com/products/new-year-concert-4pm"
+  },
+  {
     "id": "ocm-new-year-concert-2027",
     "title": "New Year Concert – Orquestra Clássica da Madeira",
     "start": "2027-01-01",
-    "time": "17:00",
-    "venue": "",
+    "time": "17:00 and 20:00",
+    "venue": "Teatro Municipal Baltazar Dias",
     "town": "Funchal",
     "cat": "music",
-    "text": "Waltzes and polkas to open the year.",
+    "text": "Strauss waltzes and polkas to open the year, in two performances.",
     "source": "https://eventsmadeira.com/lista-de-eventos/"
+  },
+  {
+    "id": "mc-mandolin-orchestra-happy-new-year-2027-01-01",
+    "title": "Mandolin Orchestra – Happy New Year!",
+    "start": "2027-01-01",
+    "time": "18:00-19:00",
+    "venue": "Regional Parliament (Assembleia Legislativa)",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "The Madeira Mandolin Orchestra's New Year concert, with music by Ketèlbey, Vivaldi and others. Tickets €30.",
+    "source": "https://www.madeiraconcerts.com/products/mandolin-orchestra-happy-new-year-6pm"
+  },
+  {
+    "id": "mc-aretha-franklin-motown-tribute-2027-01-02",
+    "title": "Aretha Franklin & Motown Tribute",
+    "start": "2027-01-02",
+    "time": "18:00-19:00",
+    "venue": "MAMMA Museum",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "The Vânia Fernandes quartet sings Aretha Franklin and Motown. Tickets €5.60.",
+    "source": "https://www.madeiraconcerts.com/products/aretha-franklin-motown-tribute-6-pm"
+  },
+  {
+    "id": "mc-tango-astor-piazzolla-tribute-2027-01-03",
+    "title": "Tango – Astor Piazzolla Tribute",
+    "start": "2027-01-03",
+    "time": "18:00-19:00",
+    "venue": "MAMMA Museum",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "Piazzolla's tangos for violin, piano, accordion and bass. Tickets €5.60.",
+    "source": "https://www.madeiraconcerts.com/products/tango-astor-piazzolla-tribute-6pm-2026-10-11"
   },
   {
     "id": "cantar-dos-reis-2027",
@@ -363,6 +861,39 @@
     "cat": "tradition",
     "text": "Regional groups sing the traditional Epiphany carols. Open to the public.",
     "source": "https://eventsmadeira.com/lista-de-eventos/"
+  },
+  {
+    "id": "mc-madeira-guitar-nights-funchal-guitar-qua-2027-01-05",
+    "title": "Madeira Guitar Nights – Funchal Guitar Quartet",
+    "start": "2027-01-05",
+    "time": "21:00-22:00",
+    "venue": "St Andrew's Presbyterian Church",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "The Funchal Guitar Quartet plays classical guitar in many styles. Tickets €25.",
+    "source": "https://www.madeiraconcerts.com/products/madeira-guitar-nights-funchal-guitar-quartet-9pm"
+  },
+  {
+    "id": "mc-mandolin-orchestra-2027-01-06",
+    "title": "Mandolin Orchestra",
+    "start": "2027-01-06",
+    "time": "21:00-22:00",
+    "venue": "English Church",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "The Madeira Mandolin Orchestra plays music by Ketèlbey, Vivaldi and others. Tickets €30.",
+    "source": "https://www.madeiraconcerts.com/products/mandolin-orchestra-9-pm-2026-09-23"
+  },
+  {
+    "id": "mc-madeira-guitar-nights-funchal-guitar-qua-2027-01-07",
+    "title": "Madeira Guitar Nights – Funchal Guitar Quartet",
+    "start": "2027-01-07",
+    "time": "21:00-22:00",
+    "venue": "St Andrew's Presbyterian Church",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "The Funchal Guitar Quartet plays classical guitar in many styles. Tickets €25.",
+    "source": "https://www.madeiraconcerts.com/products/madeira-guitar-nights-funchal-guitar-quartet-9pm"
   },
   {
     "id": "madeira-orienteering-festival-2027",
@@ -377,6 +908,28 @@
     "source": "https://www.madeira-web.com/en/whats-on/madeira-events.html"
   },
   {
+    "id": "mc-madeira-guitar-nights-funchal-guitar-qua-2027-01-12",
+    "title": "Madeira Guitar Nights – Funchal Guitar Quartet",
+    "start": "2027-01-12",
+    "time": "21:00-22:00",
+    "venue": "St Andrew's Presbyterian Church",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "The Funchal Guitar Quartet plays classical guitar in many styles. Tickets €25.",
+    "source": "https://www.madeiraconcerts.com/products/madeira-guitar-nights-funchal-guitar-quartet-9pm"
+  },
+  {
+    "id": "mc-madeira-mandolin-orchestra-2027-01-13",
+    "title": "Mandolin Orchestra",
+    "start": "2027-01-13",
+    "time": "21:00-22:00",
+    "venue": "Regional Parliament (Assembleia Legislativa)",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "The Madeira Mandolin Orchestra plays music by Ketèlbey, Vivaldi and others. Tickets €30.",
+    "source": "https://www.madeiraconcerts.com/products/madeira-mandolin-orchestra-9pm"
+  },
+  {
     "id": "santo-amaro-santa-cruz-2027",
     "title": "Santo Amaro Festival",
     "start": "2027-01-14",
@@ -387,5 +940,128 @@
     "cat": "tradition",
     "text": "The traditional end of the Christmas season, with stalls, music, food and a candlelit procession to the parish church.",
     "source": "https://www.madeira-web.com/en/whats-on/madeira-events.html"
+  },
+  {
+    "id": "mc-madeira-guitar-nights-funchal-guitar-qua-2027-01-14",
+    "title": "Madeira Guitar Nights – Funchal Guitar Quartet",
+    "start": "2027-01-14",
+    "time": "21:00-22:00",
+    "venue": "St Andrew's Presbyterian Church",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "The Funchal Guitar Quartet plays classical guitar in many styles. Tickets €25.",
+    "source": "https://www.madeiraconcerts.com/products/madeira-guitar-nights-funchal-guitar-quartet-9pm"
+  },
+  {
+    "id": "mc-madeira-guitar-nights-funchal-guitar-qua-2027-01-19",
+    "title": "Madeira Guitar Nights – Funchal Guitar Quartet",
+    "start": "2027-01-19",
+    "time": "21:00-22:00",
+    "venue": "St Andrew's Presbyterian Church",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "The Funchal Guitar Quartet plays classical guitar in many styles. Tickets €25.",
+    "source": "https://www.madeiraconcerts.com/products/madeira-guitar-nights-funchal-guitar-quartet-9pm"
+  },
+  {
+    "id": "mc-mandolin-orchestra-2027-01-20",
+    "title": "Mandolin Orchestra",
+    "start": "2027-01-20",
+    "time": "21:00-22:00",
+    "venue": "English Church",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "The Madeira Mandolin Orchestra plays music by Ketèlbey, Vivaldi and others. Tickets €30.",
+    "source": "https://www.madeiraconcerts.com/products/mandolin-orchestra-9-pm-2026-09-23"
+  },
+  {
+    "id": "mc-madeira-guitar-nights-funchal-guitar-qua-2027-01-21",
+    "title": "Madeira Guitar Nights – Funchal Guitar Quartet",
+    "start": "2027-01-21",
+    "time": "21:00-22:00",
+    "venue": "St Andrew's Presbyterian Church",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "The Funchal Guitar Quartet plays classical guitar in many styles. Tickets €25.",
+    "source": "https://www.madeiraconcerts.com/products/madeira-guitar-nights-funchal-guitar-quartet-9pm"
+  },
+  {
+    "id": "mc-madeira-guitar-nights-funchal-guitar-qua-2027-01-26",
+    "title": "Madeira Guitar Nights – Funchal Guitar Quartet",
+    "start": "2027-01-26",
+    "time": "21:00-22:00",
+    "venue": "St Andrew's Presbyterian Church",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "The Funchal Guitar Quartet plays classical guitar in many styles. Tickets €25.",
+    "source": "https://www.madeiraconcerts.com/products/madeira-guitar-nights-funchal-guitar-quartet-9pm"
+  },
+  {
+    "id": "mc-mandolin-orchestra-2027-01-27",
+    "title": "Mandolin Orchestra",
+    "start": "2027-01-27",
+    "time": "21:00-22:00",
+    "venue": "English Church",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "The Madeira Mandolin Orchestra plays music by Ketèlbey, Vivaldi and others. Tickets €30.",
+    "source": "https://www.madeiraconcerts.com/products/mandolin-orchestra-9-pm-2026-09-23"
+  },
+  {
+    "id": "mc-madeira-guitar-nights-funchal-guitar-qua-2027-01-28",
+    "title": "Madeira Guitar Nights – Funchal Guitar Quartet",
+    "start": "2027-01-28",
+    "time": "21:00-22:00",
+    "venue": "St Andrew's Presbyterian Church",
+    "town": "Funchal",
+    "cat": "music",
+    "text": "The Funchal Guitar Quartet plays classical guitar in many styles. Tickets €25.",
+    "source": "https://www.madeiraconcerts.com/products/madeira-guitar-nights-funchal-guitar-quartet-9pm"
+  },
+  {
+    "id": "festa-dos-compadres-2027",
+    "title": "Festa dos Compadres",
+    "start": "2027-01-28",
+    "end": "2027-02-04",
+    "time": "from 12:00",
+    "venue": "",
+    "town": "Santana",
+    "cat": "tradition",
+    "text": "The start of the Carnival season: floats, satire and the burning of the giant compadre and comadre figures.",
+    "source": "https://eventsmadeira.com/evento/festa-dos-compadres/"
+  },
+  {
+    "id": "poncha-honey-serra-de-agua-2027",
+    "title": "Poncha & Honey Festival (Mostra da Poncha e do Mel)",
+    "start": "2027-01-30",
+    "end": "2027-01-31",
+    "time": "from 09:00",
+    "venue": "Serra de Água",
+    "town": "Ribeira Brava",
+    "cat": "food",
+    "text": "The 11th festival of poncha and the honey and fruit it is made with.",
+    "source": "https://eventsmadeira.com/evento/ix-mostra-da-poncha-e-do-mel-da-serra-de-agua/"
+  },
+  {
+    "id": "panelo-festival-2027",
+    "title": "Panelo Festival",
+    "start": "2027-01-31",
+    "time": "",
+    "venue": "Chão da Ribeira",
+    "town": "Seixal",
+    "cat": "food",
+    "text": "A big communal stew cooked over open fires in the Chão da Ribeira valley.",
+    "source": "https://www.madeira-web.com/en/whats-on/madeira-events.html"
+  },
+  {
+    "id": "funchal-marathon-2027",
+    "title": "Funchal Marathon",
+    "start": "2027-01-31",
+    "time": "09:00",
+    "venue": "",
+    "town": "Funchal",
+    "cat": "sport",
+    "text": "Marathon, half marathon and mini marathon through Funchal.",
+    "source": "https://eventsmadeira.com/evento/maratona-do-funchal/"
   }
 ]
