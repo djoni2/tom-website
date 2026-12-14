@@ -1,0 +1,136 @@
+{# Newsletter layer: opens after 20 seconds without any reader activity (no
+   scroll, mouse, key or touch). Shown at most once per visit. Once a reader
+   closes it (any way), it never comes back for them (localStorage
+   tom-nl-done); the same for readers who arrive from the newsletter itself
+   (utm_medium=email). Not on the subscribe page. The Hyvor Post form script loads only when the layer
+   opens. Everything is inline, so there is no cached asset to version. #}
+{% set nl_slug = 'subscribe-to-the-times-of-madeira-newsletter' %}
+{% if not (_post is defined and _post.slug == nl_slug) %}
+<div class="nl-pop" id="nl-pop" role="dialog" aria-modal="true" aria-labelledby="nl-pop-title" aria-describedby="nl-pop-text" hidden>
+  <div class="nl-pop__backdrop" data-nl-close></div>
+  <div class="nl-pop__card">
+    <button type="button" class="nl-pop__close" data-nl-close aria-label="Close"></button>
+
+    <div class="nl-pop__head">
+      <span class="nl-pop__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>
+      </span>
+      <span class="nl-pop__kicker">Free newsletter</span>
+    </div>
+
+    <h2 class="nl-pop__title" id="nl-pop-title">Still here? Get Madeira's news before everyone else.</h2>
+    <p class="nl-pop__text" id="nl-pop-text">The day's biggest stories from Madeira, in clear English, straight to your inbox.</p>
+
+    <ul class="nl-pop__perks list-reset">
+      <li>Politics, prices, property and travel news</li>
+      <li>Short, fact-checked and easy to read</li>
+      <li>Free, and you can unsubscribe in one click</li>
+    </ul>
+
+    <div class="nl-pop__form">
+      <hyvor-post-form newsletter="times-of-madeira"></hyvor-post-form>
+    </div>
+
+    <button type="button" class="nl-pop__later" data-nl-close>No thanks</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var IDLE_MS = 20000;
+  var pop = document.getElementById('nl-pop');
+  if (!pop) return;
+
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    sget: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+    sset: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  };
+
+  // Readers who came in from the newsletter are already subscribed.
+  if (/[?&]utm_medium=email\b/i.test(location.search)) store.set('tom-nl-done', '1');
+  if (store.get('tom-nl-done') || store.sget('tom-nl-shown')) return;
+
+  var timer, lastFocus;
+
+  function busy() {
+    var a = document.activeElement;
+    return document.hidden
+      || document.body.classList.contains('search-active')
+      || document.querySelector('.nav-dropdown[open]')
+      || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))
+      || (a && a.isContentEditable);
+  }
+
+  function arm() {
+    clearTimeout(timer);
+    timer = setTimeout(function () { busy() ? arm() : open(); }, IDLE_MS);
+  }
+
+  var activity = ['mousemove', 'mousedown', 'keydown', 'scroll', 'wheel', 'touchstart'];
+  function stop() {
+    clearTimeout(timer);
+    activity.forEach(function (ev) { window.removeEventListener(ev, arm, { passive: true }); });
+    document.removeEventListener('visibilitychange', onVis);
+  }
+  function onVis() { document.hidden ? clearTimeout(timer) : arm(); }
+
+  function open() {
+    stop();
+    store.sset('tom-nl-shown', '1');
+    if (!window.customElements || !customElements.get('hyvor-post-form')) {
+      var s = document.createElement('script');
+      s.type = 'module';
+      s.src = 'https://post.hyvor.com/form/form.js';
+      document.head.appendChild(s);
+    }
+    styleForm();
+    lastFocus = document.activeElement;
+    pop.hidden = false;
+    document.documentElement.classList.add('nl-pop-lock');
+    requestAnimationFrame(function () { pop.classList.add('is-open'); });
+    pop.querySelector('.nl-pop__close').focus({ preventScroll: true });
+    document.addEventListener('keydown', onKey);
+  }
+
+  // The form's own title repeats ours; its button takes the site red. Its
+  // shadow root is open, so a style can go in once the form has rendered.
+  function styleForm(n) {
+    var root = pop.querySelector('hyvor-post-form').shadowRoot;
+    if (!root || !root.querySelector('.form')) {
+      if ((n || 0) < 50) setTimeout(function () { styleForm((n || 0) + 1); }, 200);
+      return;
+    }
+    var st = document.createElement('style');
+    st.textContent = '.form .title,.form .description{display:none}'
+      + '.form button{background-color:#c91400!important;color:#fff!important;font-weight:600}';
+    root.appendChild(st);
+  }
+
+  function close() {
+    store.set('tom-nl-done', '1');
+    pop.classList.remove('is-open');
+    document.documentElement.classList.remove('nl-pop-lock');
+    document.removeEventListener('keydown', onKey);
+    setTimeout(function () { pop.hidden = true; }, 250);
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+
+  function onKey(e) {
+    if (e.key === 'Escape') return close();
+    if (e.key !== 'Tab') return;
+    // Keep Tab inside the card (the form's own fields live in its shadow root).
+    var first = pop.querySelector('.nl-pop__close'), last = pop.querySelector('.nl-pop__later');
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+
+  pop.querySelectorAll('[data-nl-close]').forEach(function (el) { el.addEventListener('click', close); });
+
+  activity.forEach(function (ev) { window.addEventListener(ev, arm, { passive: true }); });
+  document.addEventListener('visibilitychange', onVis);
+  arm();
+})();
+</script>
+{% endif %}
