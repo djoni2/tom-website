@@ -319,6 +319,10 @@
       if (iso.slice(0, 7) !== month) month = iso.slice(0, 7);
       render();
       if (drawer.hidden) {
+        // AdSense side rails share the drawer's top z-index and are added
+        // after it; moving the drawer last makes it paint above them
+        document.body.appendChild(scrim);
+        document.body.appendChild(drawer);
         drawer.hidden = false;
         drawer.offsetWidth; // let the slide-in transition start from off screen
         document.documentElement.classList.add('wo-drawer-open');

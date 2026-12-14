@@ -692,7 +692,7 @@ $wo-drawer-w: clamp(340px, 30vw, 480px);
 
 .wo-drawer {
   position: fixed;
-  z-index: 1500;
+  z-index: 2147483647; // level with AdSense side rails; opening re-appends it so it paints above them
   top: 0;
   bottom: 0;
   left: 0;
@@ -839,7 +839,7 @@ $wo-drawer-w: clamp(340px, 30vw, 480px);
 // Below that the drawer lies over the page; a light scrim closes it on tap
 .wo-scrim {
   position: fixed;
-  z-index: 1400;
+  z-index: 2147483646;
   inset: 0;
   background: rgba(0, 0, 0, .25);
   opacity: 0;
