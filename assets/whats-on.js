@@ -7,7 +7,7 @@
 //   [data-whats-on-week]      homepage box: day tabs for the next 7 days and
 //                             that day's events, plus the long-running ones
 //   [data-whats-on-calendar]  the /whats-on page: month grid, category
-//                             filter and a day-by-day list
+//                             chips, a day drawer and a day-by-day list
 // The Worker URL comes from this script tag's data-api-base. Dates are
 // Madeira dates (Atlantic/Madeira), so "today" is right for readers abroad.
 (function () {
@@ -20,8 +20,17 @@
     culture: 'Culture',
     family: 'Family',
     food: 'Food',
-    sport: 'Sport',
-    tradition: 'Tradition'
+    sport: 'Sport'
+  };
+  // Filter chip icons, drawn in the category colour
+  var CAT_ICONS = {
+    all: '<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>',
+    christmas: '<path d="M12 3l4.5 6h-2.5l4 6H6l4-6H7.5z"/><path d="M12 15v5"/>',
+    music: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+    culture: '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-1.2-1-1.6-1-2.6 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/>',
+    family: '<circle cx="9" cy="7" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17.5" cy="9.5" r="2.5"/><path d="M16 14.2A4.5 4.5 0 0 1 21.5 19"/>',
+    food: '<path d="M7 3v18"/><path d="M4 3v5a3 3 0 0 0 6 0V3"/><path d="M18 21V3c-2.5 1.5-4 4.5-4 8h4"/>',
+    sport: '<path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 6h3a3 3 0 0 1-3 4M7 6H4a3 3 0 0 0 3 4"/>'
   };
   var WD = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
@@ -179,16 +188,20 @@
     var agenda = root.querySelector('[data-wo-agenda]');
     var month = today.slice(0, 7);
     var activeCat = 'all';
+    var selDay = null;     // the day open in the drawer
+    var lastCell = null;   // focus goes back here when the drawer closes
 
     var firstMonth = events.length ? events.reduce(function (m, e) { return e.start < m ? e.start : m; }, events[0].start).slice(0, 7) : month;
     var lastMonth = events.length ? events.reduce(function (m, e) { return e.start > m ? e.start : m; }, events[0].start).slice(0, 7) : month;
     if (firstMonth < month) firstMonth = month;
     if (lastMonth < month) lastMonth = month;
 
-    // Open on the month of a linked event (/whats-on#id)
+    // Open on the month of a linked event (/whats-on#id) or day (/whats-on#day-2026-12-18)
     var hashId = decodeURIComponent(location.hash.slice(1));
     var linked = events.filter(function (e) { return e.id === hashId; })[0];
+    var linkedDay = /^day-(\d{4}-\d{2}-\d{2})$/.exec(hashId);
     if (linked && endOf(linked) >= today) month = (linked.start < today ? today : linked.start).slice(0, 7);
+    if (linkedDay) month = linkedDay[1].slice(0, 7);
 
     function visible() {
       return events.filter(function (e) { return activeCat === 'all' || e.cat === activeCat; });
@@ -198,6 +211,10 @@
       var y = +m.slice(0, 4), mo = +m.slice(5, 7) - 1 + n;
       y += Math.floor(mo / 12); mo = ((mo % 12) + 12) % 12;
       return y + '-' + (mo < 9 ? '0' : '') + (mo + 1);
+    }
+
+    function dayEvents(iso) {
+      return visible().filter(function (e) { return !isLong(e) && onDay(e, iso); }).sort(byTime);
     }
 
     // Date tile: the weekday for a one-day event; "From" the start for a
@@ -225,6 +242,112 @@
         '</div></article>';
     }
 
+    // ----- Filter chips: icon, name and this month's count -----
+
+    function renderFilters() {
+      var first = month + '-01';
+      var lastDay = addDays(shiftMonth(month, 1) + '-01', -1);
+      var inMonth = events.filter(function (e) { return e.start <= lastDay && endOf(e) >= first; });
+      filters.innerHTML = ['all'].concat(Object.keys(CATS)).filter(function (c) {
+        return c === 'all' || events.some(function (e) { return e.cat === c; });
+      }).map(function (c) {
+        var n = inMonth.filter(function (e) { return c === 'all' || e.cat === c; }).length;
+        var on = c === activeCat;
+        return '<button type="button" class="wo-filter wo-filter--' + c + (on ? ' is-active' : '') + '" data-cat="' + c + '" aria-pressed="' + on + '">' +
+          '<svg class="wo-filter__ico" viewBox="0 0 24 24" aria-hidden="true">' + CAT_ICONS[c] + '</svg>' +
+          (c === 'all' ? 'All' : CATS[c]) + '<i>' + n + '</i></button>';
+      }).join('');
+    }
+
+    // ----- Day drawer: slides in from the left, a bottom sheet on phones -----
+
+    var drawer = document.createElement('aside');
+    drawer.className = 'wo-drawer';
+    drawer.setAttribute('aria-label', 'Events on the selected day');
+    drawer.setAttribute('tabindex', '-1');
+    drawer.hidden = true;
+    var scrim = document.createElement('div');
+    scrim.className = 'wo-scrim';
+    document.body.appendChild(scrim);
+    document.body.appendChild(drawer);
+
+    function drawerCard(ev) {
+      var t = timeKey(ev);
+      var badge = t === '99:99' ? '<small>All</small>day'
+        : t === '24:00' ? '<small>at</small>00:00'
+        : '<small>' + (/from/i.test(ev.time) ? 'from' : 'at') + '</small>' + t;
+      var host = sourceHost(ev.source);
+      // The badge has the start time; this line adds an end time or the dates of a multi-day event
+      var extra = /\d{1,2}:\d{2}\s*[-–]\s*\d{1,2}:\d{2}/.test(ev.time || '') ? ev.time : '';
+      var when = [endOf(ev) !== ev.start ? range(ev) : '', extra].filter(Boolean).join(' · ');
+      return '<article class="wo-dcard" data-id="' + esc(ev.id) + '">' +
+        '<div class="wo-dcard__time wo-bg--' + esc(ev.cat) + '">' + badge + '</div>' +
+        '<div class="wo-dcard__body"><h3>' + esc(ev.title) + '</h3>' +
+        (place(ev) ? '<p class="wo-dcard__place">' + esc(place(ev)) + '</p>' : '') +
+        (when ? '<p class="wo-dcard__place">' + esc(when) + '</p>' : '') +
+        cat(ev) +
+        (ev.text || host ? '<details><summary>Details</summary>' + (ev.text ? '<p>' + esc(ev.text) + '</p>' : '') +
+          (host ? '<p>Source: <a href="' + esc(ev.source) + '" target="_blank" rel="noopener"><strong>' + esc(host) + '</strong></a></p>' : '') +
+          '</details>' : '') +
+        '</div></article>';
+    }
+
+    function renderDrawer() {
+      if (!selDay) return;
+      var list = dayEvents(selDay);
+      var also = visible().filter(function (e) { return isLong(e) && onDay(e, selDay); });
+      var count = list.length + ' event' + (list.length === 1 ? '' : 's');
+      var kicker = selDay === today ? 'Today · ' + count : selDay === addDays(today, 1) ? 'Tomorrow · ' + count : count;
+      drawer.innerHTML = '<div class="wo-drawer__head"><div>' +
+        '<div class="wo-drawer__kicker">' + kicker + '</div>' +
+        '<h2 class="wo-drawer__title">' + WD_LONG[(toDate(selDay).getUTCDay() + 6) % 7] + '<br>' + dayNum(selDay) + ' ' + MONTHS[+selDay.slice(5, 7) - 1] + '</h2></div>' +
+        '<div class="wo-drawer__nav">' +
+        '<button type="button" data-wo-step="-1" aria-label="Previous day">&lsaquo;</button>' +
+        '<button type="button" data-wo-step="1" aria-label="Next day">&rsaquo;</button>' +
+        '<button type="button" class="wo-drawer__close" data-wo-close aria-label="Close">&times;</button></div></div>' +
+        (list.length ? '<div class="wo-drawer__list">' + list.map(drawerCard).join('') + '</div>'
+          : '<p class="wo-drawer__empty">No one-off events listed for this day' + (also.length ? '. These run all day:' : ' yet.') + '</p>') +
+        (also.length ? '<div class="wo-drawer__also"><b>Also on all day</b>' + also.map(function (e) {
+          return '<a href="#' + esc(e.id) + '" data-wo-close>' + esc(e.title.replace(/ \(.*\)$/, '')) + '</a>';
+        }).join('') + '</div>' : '');
+      drawer.scrollTop = 0;
+    }
+
+    function openDay(iso, cell) {
+      selDay = iso;
+      if (cell) lastCell = cell;
+      if (iso.slice(0, 7) !== month) month = iso.slice(0, 7);
+      render();
+      if (drawer.hidden) {
+        drawer.hidden = false;
+        drawer.offsetWidth; // let the slide-in transition start from off screen
+        document.documentElement.classList.add('wo-drawer-open');
+        drawer.focus({ preventScroll: true });
+      }
+    }
+
+    function closeDrawer() {
+      if (drawer.hidden) return;
+      selDay = null;
+      document.documentElement.classList.remove('wo-drawer-open');
+      render();
+      setTimeout(function () { if (!selDay) drawer.hidden = true; }, 350);
+      if (lastCell && document.body.contains(lastCell)) lastCell.focus({ preventScroll: true });
+    }
+
+    drawer.addEventListener('click', function (e) {
+      var step = e.target.closest('[data-wo-step]');
+      if (step) return openDay(addDays(selDay, +step.getAttribute('data-wo-step')));
+      if (e.target.closest('[data-wo-close]')) closeDrawer();
+    });
+    scrim.addEventListener('click', closeDrawer);
+    document.addEventListener('keydown', function (e) {
+      if (!selDay || e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+      if (e.key === 'Escape') closeDrawer();
+      else if (e.key === 'ArrowRight') { e.preventDefault(); openDay(addDays(selDay, 1)); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); openDay(addDays(selDay, -1)); }
+    });
+
     function render() {
       var first = month + '-01';
       var lastDay = addDays(shiftMonth(month, 1) + '-01', -1);
@@ -235,22 +358,30 @@
       title.textContent = MONTHS[+month.slice(5, 7) - 1] + ' ' + month.slice(0, 4);
       root.querySelector('[data-wo-prev]').disabled = month <= firstMonth;
       root.querySelector('[data-wo-next]').disabled = month >= lastMonth;
+      renderFilters();
 
-      // Month grid, Monday first
+      // Month grid, Monday first; a day opens the drawer
       var lead = (toDate(first).getUTCDay() + 6) % 7;
       var cells = WD.map(function (d) { return '<div class="wo-grid__wd">' + d + '</div>'; }).join('');
       for (var i = 0; i < lead; i++) cells += '<div class="wo-grid__cell is-blank"></div>';
       for (var iso = first; iso <= lastDay; iso = addDays(iso, 1)) {
-        var dayEvs = short.filter(function (e) { return onDay(e, iso); }).sort(byTime);
-        var cls = 'wo-grid__cell' + (iso < today ? ' is-past' : '') + (iso === today ? ' is-today' : '') + (dayEvs.length ? ' has-events' : '');
-        cells += '<a class="' + cls + '" href="#day-' + iso + '"' + (dayEvs.length ? '' : ' tabindex="-1"') + '>' +
+        var dayEvs = dayEvents(iso);
+        var cls = 'wo-grid__cell' + (iso < today ? ' is-past' : '') + (iso === today ? ' is-today' : '') +
+          (dayEvs.length ? ' has-events' : '') + (iso === selDay ? ' is-selected' : '');
+        cells += '<button type="button" class="' + cls + '" data-d="' + iso + '" aria-label="' +
+          weekday(iso) + ' ' + dayNum(iso) + ' ' + MONTHS[+iso.slice(5, 7) - 1] + ', ' + dayEvs.length + ' event' + (dayEvs.length === 1 ? '' : 's') + '"' +
+          (iso === selDay ? ' aria-current="date"' : '') + '>' +
           '<span class="wo-grid__num">' + dayNum(iso) + '</span>' +
           dayEvs.slice(0, 3).map(function (e) { return '<span class="wo-grid__ev wo-cat--' + esc(e.cat) + '">' + esc(e.title) + '</span>'; }).join('') +
           (dayEvs.length > 3 ? '<span class="wo-grid__more">+' + (dayEvs.length - 3) + ' more</span>' : '') +
           (dayEvs.length ? '<span class="wo-grid__dot" aria-hidden="true"></span>' : '') +
-          '</a>';
+          '</button>';
       }
       grid.innerHTML = cells;
+      if (selDay) {
+        var selCell = grid.querySelector('[data-d="' + selDay + '"]');
+        if (selCell) lastCell = selCell;
+      }
 
       // Agenda: each day from today (or the 1st), then the long-running ones;
       // both as two columns of cards (one on phones)
@@ -268,24 +399,33 @@
           '<div class="wo-day__cards">' + long.map(card).join('') + '</div></section>';
       }
       agenda.innerHTML = html || '<p class="wo-empty">No events listed for this month yet.</p>';
+      renderDrawer();
     }
 
-    filters.innerHTML = '<button type="button" class="wo-filter is-active" data-cat="all">All</button>' +
-      Object.keys(CATS).filter(function (c) { return events.some(function (e) { return e.cat === c; }); }).map(function (c) {
-        return '<button type="button" class="wo-filter" data-cat="' + c + '">' + CATS[c] + '</button>';
-      }).join('');
     filters.addEventListener('click', function (e) {
       var b = e.target.closest('.wo-filter');
       if (!b) return;
       activeCat = b.getAttribute('data-cat');
-      [].forEach.call(filters.children, function (x) { x.classList.toggle('is-active', x === b); });
       render();
+    });
+    grid.addEventListener('click', function (e) {
+      var c = e.target.closest('[data-d]');
+      if (c) openDay(c.getAttribute('data-d'), c);
     });
     root.querySelector('[data-wo-prev]').addEventListener('click', function () { month = shiftMonth(month, -1); render(); });
     root.querySelector('[data-wo-next]').addEventListener('click', function () { month = shiftMonth(month, 1); render(); });
 
     render();
-    if (linked) {
+
+    // A linked day opens the drawer; a linked one-off event opens its day
+    // with the event highlighted; a long-running one is shown in the list
+    var linkedOpen = linkedDay ? linkedDay[1]
+      : linked && !isLong(linked) && endOf(linked) >= today ? (linked.start < today ? today : linked.start) : null;
+    if (linkedOpen) {
+      openDay(linkedOpen);
+      var hit = linked && drawer.querySelector('[data-id="' + linked.id + '"]');
+      if (hit) { hit.classList.add('is-linked'); hit.scrollIntoView({ block: 'center' }); }
+    } else if (linked) {
       var el = document.getElementById(linked.id);
       if (el) { el.classList.add('is-linked'); el.scrollIntoView({ block: 'center' }); }
     }

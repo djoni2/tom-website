@@ -2,6 +2,9 @@
    page (route-whats-on.twig). assets/whats-on.js fills both. */
 
 $wo-red: #c91400;
+// Category colours: tags, grid bars, filter chips and the drawer's time badges
+$wo-cats: (christmas: $wo-red, music: #7a3cd6, culture: #0b5fb0, family: #a0006b, food: #b35c00, sport: #0a7a3d);
+$wo-ease: cubic-bezier(.2, .8, .2, 1);
 
 .wo-cat {
   display: inline-block;
@@ -21,7 +24,6 @@ $wo-red: #c91400;
 .wo-cat--family { color: #a0006b; }
 .wo-cat--food { color: #b35c00; }
 .wo-cat--sport { color: #0a7a3d; }
-.wo-cat--tradition { color: #5c6b00; }
 
 .wo-btn {
   display: inline-block;
@@ -306,24 +308,92 @@ $wo-red: #c91400;
 .wo-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
+
+  /* phones: one row to swipe through */
+  @media (max-width: $tablet) {
+    flex-wrap: nowrap;
+    width: calc(100% + 32px);
+    margin: 0 -16px;
+    padding: 2px 16px 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
 }
 
+// Colour chips: icon in the category colour and this month's count; the
+// active chip fills with its colour
 .wo-filter {
-  padding: 4px 12px;
+  --c: var(--text-color);
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px 7px 10px;
   border: 1px solid var(--border-color);
-  border-radius: 20px;
-  background: none;
+  border-radius: 999px;
+  background: var(--background-color);
   color: var(--text-color);
   font-family: inherit;
   font-size: 14px;
+  font-weight: 500;
   cursor: pointer;
+  transition: background .2s, border-color .2s, color .2s, transform .15s;
+
+  &__ico {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+    color: var(--c);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  i {
+    min-width: 20px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--background-alt-color);
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  &:hover {
+    border-color: var(--c);
+    transform: translateY(-1px);
+  }
 
   &.is-active {
-    border-color: var(--text-color);
-    background: var(--text-color);
+    border-color: var(--c);
+    background: var(--c);
+    color: #fff;
+
+    .wo-filter__ico {
+      color: inherit;
+    }
+
+    i {
+      background: rgba(255, 255, 255, .25);
+    }
+  }
+
+  &--all.is-active {
     color: var(--background-color);
   }
+}
+
+@each $name, $c in $wo-cats {
+  .wo-filter--#{$name} { --c: #{$c}; }
+  .wo-bg--#{$name} { background: $c; }
 }
 
 .wo-grid {
@@ -345,13 +415,19 @@ $wo-red: #c91400;
     display: flex;
     flex-direction: column;
     gap: 3px;
+    min-width: 0;
     min-height: 104px;
     padding: 6px;
     border: 1px solid var(--border-color);
     border-radius: 12px;
+    background: var(--background-color);
     color: var(--text-color);
+    font: inherit;
+    text-align: left;
     text-decoration: none;
     overflow: hidden;
+    cursor: pointer;
+    transition: border-color .15s, box-shadow .2s, transform .15s;
 
     &.is-blank {
       border: 0;
@@ -369,8 +445,19 @@ $wo-red: #c91400;
       }
     }
 
-    &.has-events:hover {
+    &:not(.is-blank):hover {
       border-color: var(--text-color);
+    }
+
+    // The day open in the drawer
+    &.is-selected {
+      border: 2px solid var(--text-color);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .12);
+      transform: translateY(-1px);
+    }
+
+    &.is-selected.is-today {
+      border-color: $wo-red;
     }
   }
 
@@ -435,7 +522,6 @@ $wo-red: #c91400;
 .wo-grid__ev.wo-cat--family { border-left-color: #a0006b; }
 .wo-grid__ev.wo-cat--food { border-left-color: #b35c00; }
 .wo-grid__ev.wo-cat--sport { border-left-color: #0a7a3d; }
-.wo-grid__ev.wo-cat--tradition { border-left-color: #5c6b00; }
 
 .wo-day {
   margin-bottom: 30px;
@@ -595,4 +681,279 @@ $wo-red: #c91400;
 
 .wo-empty {
   font-weight: 300;
+}
+
+/* ---------- Day drawer ----------
+   Clicking a day in the grid opens it. On wide screens it takes the left 30%
+   and the page moves right, so the whole month stays visible and clickable;
+   below that it lies over the page, and on phones it is a bottom sheet. */
+
+$wo-drawer-w: clamp(340px, 30vw, 480px);
+
+.wo-drawer {
+  position: fixed;
+  z-index: 1500;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: $wo-drawer-w;
+  padding: 28px 24px 30px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--background-color);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .18), 0 2px 8px rgba(0, 0, 0, .08);
+  transform: translateX(-105%);
+  transition: transform .35s $wo-ease;
+  outline: none;
+
+  .wo-drawer-open & {
+    transform: none;
+  }
+
+  @media (max-width: $tablet) {
+    top: auto;
+    right: 0;
+    width: auto;
+    height: 78vh;
+    padding: 26px 16px 24px;
+    border-radius: 22px 22px 0 0;
+    transform: translateY(105%);
+
+    // grab handle
+    &::before {
+      content: "";
+      position: absolute;
+      top: 9px;
+      left: 50%;
+      width: 40px;
+      height: 4px;
+      margin-left: -20px;
+      border-radius: 4px;
+      background: var(--border-color);
+    }
+  }
+
+  &__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  &__kicker {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: .65;
+  }
+
+  &__title {
+    margin: 2px 0 0;
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1.1;
+  }
+
+  &__nav {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 6px;
+
+    button {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--border-color);
+      border-radius: 50%;
+      background: var(--background-color);
+      color: var(--text-color);
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+
+      &:hover {
+        border-color: var(--text-color);
+      }
+    }
+  }
+
+  &__close {
+    font-size: 20px !important;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  &__empty {
+    margin: 18px 0 0;
+    padding: 16px;
+    border: 1px dashed var(--border-color);
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 300;
+  }
+
+  &__also {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-color);
+    font-size: 13px;
+
+    b {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    a {
+      display: inline-block;
+      margin: 0 6px 6px 0;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: var(--background-alt-color);
+      color: var(--text-color);
+      font-weight: 300;
+      text-decoration: none;
+
+      &:hover {
+        color: var(--link-color-hover);
+      }
+    }
+  }
+}
+
+// Page moves right of the drawer where there is room for both
+@media (min-width: 1100px) {
+  body {
+    transition: padding-left .35s $wo-ease;
+  }
+
+  .wo-drawer-open body {
+    padding-left: $wo-drawer-w;
+  }
+}
+
+// Below that the drawer lies over the page; a light scrim closes it on tap
+.wo-scrim {
+  position: fixed;
+  z-index: 1400;
+  inset: 0;
+  background: rgba(0, 0, 0, .25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s;
+
+  @media (max-width: 1099px) {
+    .wo-drawer-open & {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+}
+
+// One event in the drawer: time badge in the category colour, title, place,
+// category tag and the details on request
+.wo-dcard {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  animation: wo-rise .35s both;
+
+  @for $i from 2 through 6 {
+    &:nth-child(#{$i}) { animation-delay: ($i - 1) * .03s; }
+  }
+
+  &.is-linked {
+    border: 2px solid $wo-red;
+  }
+
+  &__time {
+    align-self: start;
+    padding: 6px 0;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.1;
+    text-align: center;
+
+    small {
+      display: block;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      opacity: .85;
+    }
+  }
+
+  h3 {
+    margin: 0 0 4px;
+    font-size: 17px;
+    line-height: 1.3;
+  }
+
+  &__place {
+    margin: 0 0 6px;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.4;
+  }
+
+  details {
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.5;
+
+    p {
+      margin: 6px 0 0;
+    }
+
+    a {
+      color: var(--text-color);
+    }
+  }
+
+  summary {
+    font-size: 13px;
+    font-weight: 500;
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: " +";
+    }
+  }
+
+  details[open] summary::after {
+    content: " \2212";
+  }
+}
+
+@keyframes wo-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wo-drawer,
+  .wo-scrim,
+  .wo-dcard,
+  body {
+    animation: none !important;
+    transition: none !important;
+  }
 }
