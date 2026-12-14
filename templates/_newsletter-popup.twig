@@ -62,7 +62,18 @@
       || document.body.classList.contains('search-active')
       || document.querySelector('.nav-dropdown[open]')
       || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))
-      || (a && a.isContentEditable);
+      || (a && a.isContentEditable)
+      || covered();
+  }
+
+  // Something fixed over the middle of the screen: the cookie consent
+  // dialog, the mobile menu or a full-screen ad. Wait until it is gone.
+  function covered() {
+    var n = document.elementFromPoint(innerWidth / 2, innerHeight / 2);
+    for (; n && n !== document.body && n !== document.documentElement; n = n.parentElement) {
+      if (getComputedStyle(n).position === 'fixed') return true;
+    }
+    return false;
   }
 
   function arm() {
