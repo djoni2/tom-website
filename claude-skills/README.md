@@ -11,6 +11,7 @@ would live under `.claude/skills/`), so there is no duplicate-skill conflict.
 | `bs2/` | `/bs2` | Full New York Times style article from a URL, PDF, screenshot or text, with poll, tables, embeds and a related card; publishes to dev and live |
 | `blog-summary/` | `/bs` | Short summary post; also holds the cover-picking and tag rules and `URLs.md` (evergreen links) |
 | `blog-writer/` | `blog-writer` | Shared scripts: `publish.mjs` (create or update a Hyvor post), `pull-post.mjs` (pull a live post back into its draft before editing), `fetch-source.mjs`, `make-cover.mjs`, and the Hyvor API notes in `references/` |
+| `news-scout/` | `/news-scout` | Fetches dnoticias, JM, RTP/Antena 1 Madeira and Google News, ranks stories by popularity (most-read, comments, outlets) and reader fit, suggests a yes/no list; `seen.json` (decisions) is not backed up |
 
 No API keys are stored here. The scripts read them from `~/.hyvor/console-key`
 (dev) and `~/.hyvor/console-key-prod` (live).
@@ -20,7 +21,7 @@ inside `bs2/scripts/`.
 
 ## Restore
 
-Copy the three folders back to `C:\Users\samad\.claude\skills\` (overwriting),
+Copy the four folders back to `C:\Users\samad\.claude\skills\` (overwriting),
 then run `npm install` in `bs2/scripts/`.
 
 ## Keeping it current

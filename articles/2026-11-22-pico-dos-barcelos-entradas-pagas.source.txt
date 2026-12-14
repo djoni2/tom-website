@@ -1,0 +1,43 @@
+URL: https://www.jm-madeira.pt/not%C3%ADcias/regi-o/30009852/pico-dos-barcelos-vai-ter-entradas-pagas.html
+Title: Pico dos Barcelos vai ter entradas pagas - JM Madeira
+Author: Carla Sousa
+Published: 22/11/2026, 07:55
+
+NOTE: This URL serves only JM's paywalled "Primeira Página" front-page teaser
+for today's print edition, not the full article. Confirmed via rendered fetch
+(Playwright) and raw HTML (JSON-LD articleBody) - both return the same short
+text, and the page contains paywall/login markup. No fuller version of this
+story was found elsewhere (web search for other Madeira outlets covering this
+specific Pico dos Barcelos story turned up nothing; a similar but unrelated
+2024 story exists about Pico do Areeiro/Miradouro do Juncal fees, not used here).
+
+Full available text (Portuguese):
+
+PRIMEIRA PÁGINA
+
+Pico dos Barcelos vai ter entradas pagas
+Temas em destaque no seu Jornal de hoje.
+
+Carla Sousa
+22/11/2026
+
+O Governo Regional recebe ainda este ano a prometida proposta da Junta de Freguesia de Santo António para assumir a gestão do Miradouro. O local oferece uma alargada vista sobre a cidade, mas está ao abandono. Marcelo Gouveia revela ao JM ideias para dinamizar o espaço, com acesso pago para viabilizar o investimento.
+
+Esta é a notícia que faz a manchete de hoje do seu JM, numa Primeira Página que destaca a Festa. Já é Natal em Santa Cruz. Em Câmara de Lobos, gambiarra atinge 60 quilómetros.
+
+Saiba ainda que Diabetes tipo 2 cresce entre os jovens e que quase metade já usou Inteligência Artificial. Estatística mostra como a Internet chega a mais de 90% das famílias.
+
+Tudo isto e muito mais no seu JM deste domingo.
+
+TAGS: Primeira Página
+
+English translation of the relevant paragraph (used for the article; the
+rest of the teaser covers unrelated front-page items - Christmas lights in
+Santa Cruz, a Câmara de Lobos light display, diabetes, AI use and internet
+access statistics - and is not used):
+
+"The Regional Government will receive, still this year, the proposal
+promised by the Junta de Freguesia de Santo António to take over management
+of the Miradouro [viewpoint]. The site offers a wide view over the city but
+is neglected. Marcelo Gouveia reveals to JM ideas to revitalize the space,
+with paid access to make the investment viable."

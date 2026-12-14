@@ -1,0 +1,19 @@
+URL:        https://tek.sapo.pt/noticias/internet/artigos/amazon-pt-chega-oficialmente-em-2027-e-vai-substituir-a-loja-espanhola-em-portugal/
+TITLE:      Amazon.pt chega oficialmente em 2027. Parceiros podem preparar-se para vender na futura loja
+SITE:       Tek Notícias
+AUTHOR:     Gustavo Dias
+PUBLISHED:  2026-12-10T11:02:55+00:00
+LANGUAGE:   pt-PT
+WORDS:      59
+OG IMAGE:   https://cdn.teknoticias.pt/uploads/2026/12/Entregas-Amazon.jpg
+
+QUOTED PASSAGES IN SOURCE: none detected
+
+--- TEXT ---
+Internet
+•
+10 Dez
+16:07
+Estudo
+14% dos sites portugueses analisados arriscam aviso de bloqueio no Chrome em 2027
+Um estudo exploratório da InovTrust mostra que 25 em 179 domínios públicos nacionais ainda dependem de certificados digitais que a Google vai deixar de aceitar a partir de março de 2027. O retalho e media lideram a lista de exposição.

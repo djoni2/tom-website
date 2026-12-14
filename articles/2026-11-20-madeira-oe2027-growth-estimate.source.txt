@@ -1,0 +1,23 @@
+URL: https://madeira.rtp.pt/politica/regiao-estima-um-crescimento-economico-de-18-no-proximo-ano-audio/
+SECTION: POLÍTICA
+PUBLISHED: 20 nov, 2026, 20:52
+
+HEADLINE: Região estima um crescimento económico de 1,8% no próximo ano (áudio)
+STANDFIRST: Mantém redução da fiscalidade e aposta num investimento perto do valor do ano passado, apesar de deixar de ter verbas do PRR.
+
+LEAD TEXT (rendered page, no further body text besides video):
+São números revelados esta tarde pelo Secretário Regional das Finanças na apresentação do Orçamento Regional.
+Duarte Freitas prioriza as áreas onde o Orçamento canaliza mais verbas.
+
+--- AUDIO TRANSCRIPT (user-provided, video length 02:24) ---
+(0:00) Temos no topo a saúde e a educação, em termos dos assuntos económicos e o estímulo à economia surgem em terceiro lugar, (0:13) bem como a habitação e as festejarias coletivas com números acima dos 200 milhões. (0:20) Em termos do Programa de Investimentos e Despesas de Desenvolvimento da região, ele soma um total de 821 milhões de euros, distribuído por 711 projetos. (0:37) A redução fiscal é para manter, dentro do diferencial possível, pode resultar em 234 milhões de euros que ficam na economia.
+(0:45) Continuaremos com a redução transversal naquilo que é os impostos sobre as pessoas singulares e traremos a taxa geral de IRC para um nível de 12,6% (0:59) e continuaremos, neste caso também, aplicando a taxa reduzida de 4% no que ao IVA diz respeito, (1:09) beneficiando desta forma o cabalge mais essencial que abrange um conjunto de cerca de 100 produtos. (1:18) Aquilo que a região abdica fruto das reduções fiscais que faz ascende a mais de 234 milhões de euros, (1:27) colocando por este dia mais dinheiro, mais rendimento nas famílias e nas empresas. (1:32) As obras do novo hospital têm alocado 72 milhões de euros.
+A região vai também amortizar dívida. (1:38) Quanto à habitação, Duarte Freitas explica o que está previsto. (1:41) Estão reservados cerca de 50 milhões de euros para a habitação.
+(1:48) Esta continuará a ser uma prioridade do Governo Regional (1:53) e o Governo Regional já entregou um pouco acima de 810 fogos, continuará a fazê-lo, (2:04) tem projetos em curso, tem outros a lançar, está empenhado em conseguir trazer, (2:12) quer através de fundo de investimento privado ou de cooperativas, (2:18) mais fogos ao mercado respondendo a uma necessidade que é manifesta.
+
+NOTES:
+- Speaker throughout is Duarte Freitas, Secretário Regional das Finanças (Regional Secretary for Finance), presenting the OE2027 draft.
+- "festejarias coletivas" (0:13-0:20) is unclear/likely a transcription artifact of the automated audio-to-text tool; meaning not confirmed against any clean text source. Treat as unverifiable and do not state a specific name for this second budget area.
+- "cabalge" (1:09-1:18) is very likely a mis-transcription of "cabaz" (basket), i.e. "cabaz [alimentar] mais essencial" (the most essential [food] basket) - consistent with "a set of about 100 products" and the reduced 4% VAT rate context. Paraphrased as "essential goods" rather than quoted directly.
+- "Governo Junal" (1:48-1:53) is almost certainly a mis-transcription of "Governo Regional" (Regional Government) - there is no such entity as "Governo Junal"; corrected in the working transcript above.
+- 821 million euros / 711 projects (this transcript) vs. 822 million euros investment plan (official RTP text, council conclusions, used in sibling article 2026-11-20-madeira-budget-2027-2414-million.summary.md, source: https://www.rtp.pt/noticias/economia/madeira-aprovou-orcamento-regional-para-2027-de-2-414-milhoes-de-euros_n1780328) - likely the same investment plan (PIDDAR) with a 1-million-euro rounding/transcription difference between the two sources. Reported as stated in this transcript (821M/711 projects); flagged as a gap.

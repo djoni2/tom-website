@@ -1,0 +1,21 @@
+URL:        https://www.jm-madeira.pt/not%C3%ADcias/in-cio/30010391/consultas-sobem-para-70-euros-amanha.html
+TITLE:      Consultas sobem para 70 euros amanhã
+SITE:       JM Madeira (Capas)
+AUTHOR:     Alberto Pita
+PUBLISHED:  2026-11-30T07:30:00+01:00
+
+--- TEXT ---
+Os madeirenses passam a pagar mais cinco euros a partir de dezembro pelas consultas médicas convencionadas. O preço máximo sobe de 65 para 70 euros. Apesar do reforço da comparticipação pública, os utentes terão de suportar parte do aumento. Este tema faz a manchete de hoje do JM.
+
+=== Additional sources ===
+[DIÁRIO front page, 2026-11-30] https://www.dnoticias.pt/2026/11/29/514723-saude-custa-mais-21-na-madeira/ (see articles/2026-11-30-saude-custa-mais-21.source.txt)
+Saúde custa mais 21% na Madeira ... Estudo universitário quantifica os encargos adicionais da insularidade e sustenta o agravamento dos preços do SESARAM. Compensação financeira do Estado tarda em chegar. Ainda no campo da saúde, mais de metade das primeiras consultas hospitalares são realizadas fora do prazo.
+
+[Resolução 938/2024, JORAM 15 Nov 2024] https://iasaude.pt/attachments/article/9727/resolucao_938_2024_determina_atualizacao_valores_maximos_consultas_medicas.pdf
+Ano 2024 60,00 €; 2025 65,00 €; 2026 70,00 €; efeitos a partir de 1 de dezembro do ano correspondente. "volvidos 15 anos da estipulação do valor máximo". Revoga Resolução 1536/2008. Convenção 1/2020 entre SRSPC e Conselho Médico da RAM da Ordem dos Médicos. Assinada pelo Presidente do Governo Regional, Miguel Albuquerque. Conselho do Governo 15 nov 2024.
+
+[DNOTICIAS 2024-11-29] https://www.dnoticias.pt/2024/11/29/429040-saiba-quanto-e-que-vai-receber-por-cada-consulta-com-a-nova-actualizacao-de-precos/
+Investimento de quase dois milhões de euros (IASAÚDE) nos próximos três anos. Escalão A (pensionistas, pensão <= salário mínimo regional, isentos IRS): 27,50 (2024), 30,00 (2025), 32,50 (2026). Escalão B (beneficiários rendimentos <= salário mínimo regional, isentos IRS): 25,63 / 28,13 / 30,63. Escalão C (todos os outros): 13,25 / 15,75 / 18,25.
+
+[DNOTICIAS 2024-12-05, nota IASAÚDE] https://www.dnoticias.pt/2024/12/5/429800-iasaude-oficializa-reforco-da-comparticipacao-das-consultas-medicas/
+60 euros (antes 55) desde 1 dez 2024; aumento de 5€ integralmente assumido pelo IASAÚDE; comparticipação 8,25€ -> 13,25€. Cartão de Reembolso Especial: 26,63€ Escalão A e 27,50€ Escalão B (contradiz o explicador). Rubina Silva, presidente do IASAÚDE: valor não era alterado há vários anos; negociação procurou ir ao encontro das expetativas dos profissionais e sobretudo salvaguardar os interesses dos utentes, reduzindo o impacto. ~680 médicos convencionados; Medicina Geral e Familiar com mais médicos aderentes.

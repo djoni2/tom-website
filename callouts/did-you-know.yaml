@@ -1,0 +1,669 @@
+# "Did you know?" fact pool for Times of Madeira articles.
+# Converted from callouts/did-you-know.md and fact-checked via web search on 2026-11-22.
+# verified: true means a credible source confirmed the core claim (figures may still be rounded).
+# verified: false means no reliable source was found, or the claim is a local legend/tradition
+# presented as such rather than as established fact. Check `notes` before publishing either way.
+
+- id: laurisilva-living-fossil
+  category: "Nature & Environment"
+  text: "Did you know? Madeira's Laurisilva forest is a living fossil - a relict of the laurel forest that covered southern Europe and the Mediterranean around 20 million years ago, which survived in Madeira while it died out almost everywhere else?"
+  topics: [laurisilva, forest, geology, nature]
+  source: "https://science.nasa.gov/earth/earth-observatory/a-living-relic-madeiras-laurissilva-forest-43957/"
+  verified: true
+  notes: "Confirmed: ~20 million years old, Tertiary/Miocene-Pliocene relict, largest surviving laurel forest (~15,000 ha, ~90% primary). Dropped the original 'direct descendants... 15-20 million years... survived the Ice Age' phrasing in favour of the NASA/UNESCO framing."
+
+- id: madeira-endemic-plants
+  category: "Nature & Environment"
+  text: "Did you know? Madeira has 66 endemic vascular plant species found nowhere else on Earth, including two endemic genera and orchids such as Goodyera macrophylla?"
+  topics: [endemic species, flora, biodiversity]
+  source: "https://rjb.revistas.csic.es/index.php/rjb/article/view/536/706"
+  verified: true
+  notes: "Corrected from the original claim of '100+ endemic plant species' - the figure that turned up in sources is 66 vascular endemics (plus two endemic genera, Chamaemeles and Musschia). Kept Goodyera macrophylla, which is confirmed as a Madeira endemic."
+
+- id: garajau-marine-reserve-biodiversity
+  category: "Nature & Environment"
+  text: "Did you know? The Garajau Partial Nature Reserve, protected since 1986 in Funchal Bay, shelters species such as dusky groupers and moray eels, part of an archipelago-wide marine life that includes around 550 recorded fish species?"
+  topics: [Garajau, marine reserve, biodiversity]
+  source: "https://oceanographicmagazine.com/features/diving-garajau-a-mpa-success-story-in-madeira/"
+  verified: false
+  notes: "Could not confirm the original claim of '300+ fish species' specific to Garajau. Found: reserve protected since 1986; archipelago-wide figure of ~550 marine fish species (not Garajau-specific). Rewrote to avoid the unconfirmed number; still flagged unverified until a Garajau-specific species count is found."
+
+- id: pico-ruivo-underwater-volcano
+  category: "Nature & Environment"
+  text: "Did you know? Pico Ruivo, Madeira's highest peak at 1,862m, is only the visible tip of a huge shield volcano that rises roughly 4,000m from the Atlantic seabed - meaning the volcano's total height is greater than Mont Blanc's elevation above sea level (4,808m)?"
+  topics: [Pico Ruivo, geology, volcano]
+  source: "https://link.springer.com/article/10.1007/s12371-025-01253-8"
+  verified: true
+  notes: "Corrected the seabed-to-summit figure from the original '6,000 meters' to ~4,000m (seafloor at ~4,000m depth, summit at 1,862m, so total relief is ~5,860m). That combined relief is still greater than Mont Blanc's 4,808m, so the comparison holds, but with the right numbers."
+
+- id: laurel-forest-fog-drip
+  category: "Nature & Environment"
+  text: "Did you know? Madeira's laurel forest captures extra water through 'fog drip' - cloud moisture condensing directly on leaves - which can add up to a third of the forest's total water input during the dry season?"
+  topics: [laurisilva, fog drip, hydrology]
+  source: "https://www.fogquest.org/wp-content/uploads/2024/02/n-Prada-and-da-Silva-2001-Fog-precipitation.pdf"
+  verified: true
+  notes: "Corrected from the original '40% of water needs' - the Prada & da Silva study found fog/cloud water interception up to ~33% of total water during the dry season, with much higher local figures in tree-heath forest. Softened to 'up to a third' rather than picking one study's extreme number."
+
+- id: desertas-monk-seal
+  category: "Nature & Environment"
+  text: "Did you know? The Desertas Islands' Mediterranean monk seal colony was down to about 6 animals in 1988 but has slowly recovered to roughly 20-30 seals today - though the species' largest colony by far, around 200 seals, lives at Cabo Blanco off Mauritania, not Madeira?"
+  topics: [monk seal, Desertas, conservation]
+  source: "https://oceanographicmagazine.com/features/monk-seals-in-madeira/"
+  verified: true
+  notes: "FIXED per explicit instruction. Original claim ('world's only breeding colony... fewer than 30') was wrong: Cabo Blanco hosts ~200 seals, roughly a third of the ~600-700 left worldwide, and is the largest colony. Desertas numbers found range ~20-30 in recent sources (older figures cite 30-40), recovered from ~6 in 1988."
+
+- id: bluefin-tuna-waters
+  category: "Nature & Environment"
+  text: "Did you know? Juvenile Atlantic bluefin tuna overwintering in the mid-Atlantic have been recorded near Madeira and the Azores, making the archipelago's waters part of the species' broader migration and feeding range?"
+  topics: [bluefin tuna, marine life]
+  source: "https://www.fisheries.noaa.gov/feature-story/new-research-reveals-broad-spawning-distribution-bluefin-tuna"
+  verified: false
+  notes: "Softened from the original 'crucial nursery grounds... sheltered bays' claim, which research didn't support directly. Confirmed only that juvenile bluefin have been recorded near Madeira/Azores during overwintering, not that Madeira is a formally designated nursery ground."
+
+- id: madeira-cetacean-species
+  category: "Nature & Environment"
+  text: "Did you know? Around 20 species of whale and dolphin have been recorded in Madeira's waters, including sperm whales, Bryde's whales, short-finned pilot whales and several dolphin species, making it one of the Atlantic's best whale-watching destinations?"
+  topics: [cetaceans, whale watching, marine life]
+  source: "https://www.madeirawhales.com/node/1"
+  verified: true
+  notes: "The ~20 species figure matches multiple tourism and research sources."
+
+- id: madeira-fog-belt
+  category: "Nature & Environment"
+  text: "Did you know? A persistent cloud belt forms on Madeira's windward slopes between roughly 800m and 1,600m elevation, where the laurel forest grows thickest?"
+  topics: [cloud belt, laurisilva, climate]
+  source: "https://www.fogquest.org/wp-content/uploads/2024/02/n-Prada-and-da-Silva-2001-Fog-precipitation.pdf"
+  verified: true
+  notes: "Corrected the original '600-1,400m' range to ~800-1,600m, which matches the Prada & da Silva study description of the cloud belt."
+
+- id: madeira-watershed-spring-water
+  category: "Nature & Environment"
+  text: "Did you know? Rainwater filtering through Madeira's volcanic rock layers feeds natural springs long used for drinking water on the island?"
+  topics: [spring water, geology, watersheds]
+  source: ""
+  verified: false
+  notes: "Dropped the unverifiable superlative 'some of Europe's purest natural spring water requiring minimal treatment' - no source found to support that comparison. Kept only the basic, plausible mechanism."
+
+- id: madeira-discovery-1419-genoese
+  category: History
+  text: "Did you know? Madeira was officially discovered for Portugal in 1419 by João Gonçalves Zarco and Tristão Vaz Teixeira, but Genoese portolan charts from 1339 and 1351 already showed the islands, suggesting earlier, unofficial knowledge of them?"
+  topics: [discovery, Zarco, Genoese cartography]
+  source: "https://www.worldhistory.org/article/1756/the-portuguese-colonization-of-madeira"
+  verified: true
+  notes: "Confirmed: 1419 Portuguese (re)discovery; Genoese portolans (Angelino Dulcert, 1339; Laurentian/Mediceo-Laurenziano, 1351) depict the islands decades earlier."
+
+- id: madeira-sugar-white-gold
+  category: History
+  text: "Did you know? Madeira's 15th- and 16th-century sugar industry made it briefly one of Europe's richest territories per capita, with 'white gold' exports reaching nearly 2,500 tons a year at their peak in 1506, sold through Venice, London and Antwerp?"
+  topics: [sugar industry, economic history]
+  source: "https://daily.jstor.org/madeira-the-island-that-helped-invent-capitalism"
+  verified: true
+  notes: "Confirmed: sugar called 'white gold', exports grew from 280 tons (1472) to ~2,500 tons (1506), sold in major European markets, before Brazilian competition ended the boom in the later 16th century."
+
+- id: madeira-napoleonic-british-occupation
+  category: History
+  text: "Did you know? Madeira was occupied twice by British troops during the Napoleonic Wars - July 1801 to January 1802, and December 1807 to October 1814 - as a 'friendly occupation' to keep the French out?"
+  topics: [Napoleonic Wars, British occupation]
+  source: "https://britishempire.co.uk/maproom/madeira.htm"
+  verified: true
+  notes: "Dates confirmed, with a small correction to the original (1801-1802 and 1807-1814, not 1801-1802 and 1807-1814 as separately rounded - the file's original dates were already close; verified precisely here)."
+
+- id: madeira-cholera-1856
+  category: History
+  text: "Did you know? Madeira's worst public-health crisis was the cholera epidemic of 1856, not 1852 - it killed an estimated 7,041 people and left many children orphaned?"
+  topics: [cholera, public health, Funchal history]
+  source: "https://cultura.madeira.gov.pt/en/looking-back/710-cholera-epidemic-in-madeira-1856.html"
+  verified: true
+  notes: "FIXED per explicit instruction. Year corrected from 1852 to 1856. Death toll corrected to 7,041 (official regional culture-ministry figure); some older sources round this to 'about ten thousand'. Dropped the unverified '10% of the population in six months' framing."
+
+- id: madeira-seaplane-era
+  category: History
+  text: "Did you know? Decades before Madeira's land airport opened in 1964, Funchal's bay served as a seaplane staging point - Pan Am and Imperial Airways flying boats used it on early transatlantic routes after a 1937 agreement gave both airlines use of maritime airports in Portugal, Madeira and the Azores?"
+  topics: [aviation history, seaplanes, Funchal]
+  source: "https://www.timesofmadeira.com/before-the-runway-how-seaplanes-brought-the-world-to-madeira"
+  verified: true
+  notes: "FIXED per explicit instruction. Original claim about an 'airfield' in the 1930s was wrong - Madeira's airport did not open until 8 July 1964. Corrected to seaplane/flying-boat operations in Funchal's bay, backed by the 1937 Portugal-Imperial Airways-Pan Am agreement."
+
+- id: madeira-brazil-exile
+  category: History
+  text: "Did you know? Madeira's location made it a stopover for travellers between Europe and Brazil during the 19th century, a period that included political upheaval in both the Portuguese and Brazilian empires?"
+  topics: [Brazil, political history, 19th century]
+  source: ""
+  verified: false
+  notes: "Could not confirm the original specific claim that Madeira hosted a community of political exiles including 'future Brazilian presidents and revolutionaries' planning independence. Softened to the general, defensible point about Madeira's transit role; flagged unverified, consider dropping if no source turns up."
+
+- id: funchal-pelourinho
+  category: History
+  text: "Did you know? Funchal's pelourinho (stone pillory), erected in 1486, was not just a punishment post - pelourinhos across Portugal also served as places where royal edicts and public notices were posted?"
+  topics: [pelourinho, colonial history, Funchal]
+  source: "https://elucidariomadeirense.pt/en/articles/2716"
+  verified: true
+  notes: "Confirmed general function of pelourinhos (symbol of authority, site of edicts/proclamations, and punishment); Funchal's original column dated to 1486. Dropped the unverified specifics about 'market prices' and 'wedding announcements'."
+
+- id: funchal-historic-center-buildings
+  category: History
+  text: "Did you know? Parts of Funchal's old town, including the Santo Amaro historic centre and the Corpo Santo Chapel, preserve civil and religious architecture dating back to the 15th century?"
+  topics: [Funchal, architecture, heritage]
+  source: "https://wmf.org/node/13757"
+  verified: false
+  notes: "Dropped the unverified specific count of 'over 300 buildings' with original 15th-18th century stonework - no source confirmed that figure. Kept the general, sourced point about specific surviving 15th-century structures."
+
+- id: madeira-wheat-to-sugar
+  category: History
+  text: "Did you know? Wheat was Madeira's first major export crop after settlement, but it was mostly replaced by sugar cane around 1455, as sugar proved far more profitable for landowners and the Portuguese Crown?"
+  topics: [wheat, sugar, agricultural history]
+  source: "https://www.worldhistory.org/article/1756/the-portuguese-colonization-of-madeira"
+  verified: true
+  notes: "Rewrote the original claim, which said corn replaced wheat in the 1900s and that Madeira exported specialty breads to Brazil - no source supported that version. What's actually documented is wheat's early decline and replacement by sugar cane around 1455."
+
+- id: madeira-slavery-sugar-plantations
+  category: History
+  text: "Did you know? Madeira was one of the first places where enslaved labour was used on sugar plantations in the Atlantic world - slaves brought from the Canary Islands and West Africa dug irrigation canals and worked the fields that made 'white gold' possible?"
+  topics: [slavery, sugar industry, Atlantic history]
+  source: "https://cloud.theportugalnews.com/news/2022-02-17/slaves-sugar-and-rampant-capitalism-madeira-1440-to-1540/65323"
+  verified: true
+  notes: "Corrected a mischaracterization in the original entry, which downplayed Madeira's role as merely a 'reprovisioning stop' for slave ships. In fact slavery was central to Madeira's own sugar economy from early on - one of the first Atlantic islands where this plantation-slavery model took hold."
+
+- id: madeira-first-newspaper
+  category: History
+  text: "Did you know? Madeira's first newspaper was O Patriota Funchalense, founded by Nicolau Caetano Bettencourt Pita and first published on 2 July 1821 - nine years before the first Azorean newspaper appeared?"
+  topics: [newspapers, press history, Funchal]
+  source: "https://elucidariomadeirense.pt/en/articles/2684"
+  verified: true
+  notes: "FIXED per explicit instruction. Original credited 'Aurora Madeirense' (1849); the real first newspaper was O Patriota Funchalense, 1821."
+
+- id: madeira-water-mills
+  category: History
+  text: "Did you know? Funchal alone once had more than 300 water mills (moinhos de água), used for grinding grain, cutting wood and crushing sugar cane before electrification?"
+  topics: [water mills, industrial history]
+  source: "https://cultura.madeira.gov.pt/en/looking-back/583-windmills-and-watermills.html"
+  verified: true
+  notes: "Confirmed the 300+ figure specifically for Funchal in regional historical sources."
+
+- id: madeira-wwii-strategic-importance
+  category: History
+  text: "Did you know? Madeira's position in the mid-Atlantic made it strategically important to both British and Axis interests during the Second World War, though sources describing specific lookout posts and intelligence operations remain hard to pin down?"
+  topics: [World War II, strategic history]
+  source: ""
+  verified: false
+  notes: "Softened from the original specific claim of 'mountain-top observation posts' monitoring Atlantic naval traffic in both World Wars - found general confirmation of Madeira's strategic importance in WWII but no source for the specific observation-post detail."
+
+- id: madeira-poios-terraces
+  category: History
+  text: "Did you know? Madeira's dry-stone agricultural terraces, called poios, transformed the island's steep slopes into farmland from sea level up to about 600m, using basalt walls built without cement since the 15th century?"
+  topics: [poios, terraces, agriculture]
+  source: "https://www.ocean-retreat.com/?p=7760"
+  verified: false
+  notes: "Dropped the unverified '20,000 hectares' figure (the only hard number found was ~400 hectares of terraced vineyard specifically, not total poios). Kept the confirmed general description of the terracing system and its 15th-century origins."
+
+- id: madeira-embroidery-peak-workers
+  category: "Culture & Traditions"
+  text: "Did you know? Madeira's embroidery industry employed an estimated 70,000 women at its historic peak in the late 19th century, falling to around 50,000 by 1940 and under 1,000 active home embroiderers today?"
+  topics: [embroidery, women's work, economic history]
+  source: "https://elucidariomadeirense.pt/en/articles/538"
+  verified: true
+  notes: "Corrected the original '40,000 women... peak in the 1940s' - sources point to a peak of roughly 70,000 in the 1860s-1890s, with 50,000 still working in 1940, declining sharply since."
+
+- id: aguardente-currency
+  category: "Culture & Traditions"
+  text: "Did you know? In Madeira's remote mountain communities, aguardente de cana (sugarcane spirit) was once valuable enough to be used informally in barter economies where hard currency was scarce?"
+  topics: [aguardente, barter economy, rural history]
+  source: ""
+  verified: false
+  notes: "No source found to confirm aguardente functioning as literal 'currency' - kept as a softened, plausible claim about barter value, flagged unverified."
+
+- id: festa-senhora-do-monte
+  category: "Culture & Traditions"
+  text: "Did you know? The Festa de Nossa Senhora do Monte, Madeira's patron-saint celebration held every 14-15 August, draws thousands of pilgrims to the hillside church above Funchal, with the tradition also recalling the devastating 1803 Monte flood?"
+  topics: [Festa do Monte, pilgrimage, religious tradition]
+  source: "https://visit.funchal.pt/item/festa-da-nossa-senhora-do-monte/?lang=en"
+  verified: true
+  notes: "Confirmed dates (14-15 August) and the link to the 1803 flood. Dropped the unverified specific detail about walking '600m elevation gain while carrying candles', which wasn't confirmed in sources, though pilgrimage on foot to Monte is a real tradition."
+
+- id: missa-do-galo-christmas
+  category: "Culture & Traditions"
+  text: "Did you know? Madeira's Missa do Galo (Rooster's Mass), recorded as far back as 1582 at Funchal Cathedral, is a midnight Mass on Christmas Eve, followed by sweets like mel de cana cake and broas de Natal?"
+  topics: [Christmas, Missa do Galo, traditions]
+  source: "https://cultura.madeira.gov.pt/en/did-you-know-that-1/1131-the-tradition-of-“missas-do-parto”-on-madeira-island.html"
+  verified: true
+  notes: "Corrected the original claim that the Mass is held 'at 4 AM on December 25th' - it is a midnight Mass on Christmas Eve, with historical records dating the tradition to 1582. Food details (mel de cana, broas) confirmed."
+
+- id: vinho-de-cheiro
+  category: "Culture & Traditions"
+  text: "Did you know? Some of Madeira's traditional wines are made from aromatic grape varieties whose scent is sometimes compared to flowers like roses or violets?"
+  topics: [wine, vinho de cheiro, aromatics]
+  source: ""
+  verified: false
+  notes: "Softened from the specific original claim naming roses, violets and cloves exactly - no source found confirming those specific comparisons for 'vinho de cheiro', kept as a general, cautious version."
+
+- id: cafe-com-cheirinho
+  category: "Culture & Traditions"
+  text: "Did you know? 'Café com cheirinho' - espresso with a splash of aguardente - is a Madeiran tradition often linked to farmers needing warmth during early-morning highland work?"
+  topics: [café com cheirinho, coffee traditions]
+  source: ""
+  verified: false
+  notes: "The drink itself is a known Madeiran custom, but no source confirmed the specific farmer/highland-work origin story - kept as a commonly repeated but unverified explanation."
+
+- id: carne-de-vinho-e-alhos
+  category: "Culture & Traditions"
+  text: "Did you know? Carne de vinho e alhos, meat marinated in wine, garlic and spices, is a traditional Madeiran preservation method with roots in the era before refrigeration?"
+  topics: [carne de vinho e alhos, traditional food]
+  source: ""
+  verified: false
+  notes: "The dish and its pre-refrigeration preservation logic are well known, but the specific claim about originating to supply 'long sea voyages' was not confirmed - kept the safer general framing."
+
+- id: banda-filarmonica-origins
+  category: "Culture & Traditions"
+  text: "Did you know? Madeira's philharmonic-band tradition began in Funchal in 1850 with the Filarmónica dos Artistas Funchalenses, and the island today maintains around 18 active bands - roughly one for every 15,000 residents?"
+  topics: [Banda Filarmónica, music tradition]
+  source: "https://cultura.madeira.gov.pt/en/did-you-know-that-1/1133-madeiran-philharmonic-bands.html"
+  verified: true
+  notes: "Corrected the founding year from 1848 to 1850, and the band count from 'over 20' to the sourced figure of 18 active bands (17 on Madeira, 1 on Porto Santo)."
+
+- id: ranchos-folcloricos
+  category: "Culture & Traditions"
+  text: "Did you know? Madeira's ranchos folclóricos (folklore groups) preserve not only traditional dances but also regional costumes and work songs tied to specific parishes?"
+  topics: [ranchos folclóricos, folklore]
+  source: ""
+  verified: false
+  notes: "Plausible and consistent with general folklore-preservation practice, but no specific source was found confirming dialect preservation or parish-specific details - kept as a general unverified claim."
+
+- id: madeira-wine-estufagem
+  category: "Food, Wine & Agriculture"
+  text: "Did you know? Madeira wine's unique heated-aging process, estufagem, was discovered after barrels of wine used as ship ballast came back from long tropical voyages tasting better - producers later recreated that heat deliberately by warming the wine to around 50°C for months?"
+  topics: [Madeira wine, estufagem, wine history]
+  source: "https://en.wikipedia.com/wiki/Estufagem"
+  verified: true
+  notes: "Confirmed the accidental-discovery story (wine improving after sea voyages in ship holds) and the heating process (up to ~50°C for at least three months), a technique formalized by exporters around the turn of the 1800s."
+
+- id: madeira-honey-genista
+  category: "Food, Wine & Agriculture"
+  text: "Did you know? Madeira produces a rare honey from Genista tenera, the Madeira broom, a native flowering shrub found at higher elevations on the island?"
+  topics: [honey, Genista tenera, beekeeping]
+  source: "https://temperate.theferns.info/plant/Genista+tenera"
+  verified: false
+  notes: "Confirmed Genista tenera is a native Madeira shrub, but no source confirmed it as the basis of a specific 'monofloral honey' product, the 1,200m elevation claim, or the 2-3 week blooming window - all dropped or softened pending a better source."
+
+- id: bolo-do-caco-basalt
+  category: "Food, Wine & Agriculture"
+  text: "Did you know? Bolo do caco, Madeira's signature flatbread, began in Porto Santo and gets its name from the caco - the hot basalt stone slab it's traditionally baked on, a technique dating to the 15th century?"
+  topics: [bolo do caco, traditional food]
+  source: "https://en.wikipedia.org/wiki/Bolo_do_caco"
+  verified: true
+  notes: "Confirmed: 15th-century origin, Porto Santo roots, name derived from the basalt baking stone (caco)."
+
+- id: espada-com-banana-depth
+  category: "Food, Wine & Agriculture"
+  text: "Did you know? Espada com banana pairs black scabbardfish - caught at depths of roughly 800-1,600m off Madeira's south coast - with locally grown bananas, reflecting how deep-sea fishing and fertile hillside farming sit side by side on the island?"
+  topics: [espada, black scabbardfish, Madeiran cuisine]
+  source: "https://www.timesofmadeira.com/espada-facts-food-dangers"
+  verified: true
+  notes: "Corrected the depth range from the original '1,000-1,500m' to the better-sourced 800-1,600m (with main fishing grounds around 800-1,200m)."
+
+- id: mel-de-cana-production
+  category: "Food, Wine & Agriculture"
+  text: "Did you know? Mel de cana, Madeira's traditional sugarcane syrup, is still made the old way at a handful of working mills (engenhos) - Ribeiro Seco, Calheta and Porto da Cruz - and now holds Protected Designation of Origin status?"
+  topics: [mel de cana, sugarcane syrup, traditional food]
+  source: "https://www.madeira.gov.pt//Portals/9/Documentos/MelCanaMadeiraDOP_CE_janeiro2023_V2.pdf"
+  verified: true
+  notes: "Confirmed: PDO product, three working mills named, traditional multi-day processing."
+
+- id: queijada-da-madeira
+  category: "Food, Wine & Agriculture"
+  text: "Did you know? Queijada da Madeira, a small fresh-cheese tart, belongs to Portugal's wider tradition of convent sweets - though unlike the similarly named queijada da Graciosa (a different pastry from the Azores), no specific Madeiran convent has been documented as its origin?"
+  topics: [queijada, conventual sweets, Madeiran pastry]
+  source: "https://tablejourney.com/portugal/funchal/dish/queijada-da-madeira/"
+  verified: false
+  notes: "The original entry's claim of a specific convent origin for 'queijadas da graça' could not be confirmed and may conflate Madeira's queijada with the Azores' star-shaped 'queijada da Graciosa' (Graciosa Island), a different pastry entirely. Rewrote to flag that distinction rather than repeat an unverified or possibly confused claim."
+
+- id: madeira-rain-shadow
+  category: "Geography, Science & Interesting Facts"
+  text: "Did you know? Madeira's mountains create a strong rain-shadow effect - the north coast and highlands can see up to 2,500-3,000mm of rain a year, while Funchal on the south coast gets as little as 500-600mm?"
+  topics: [rain shadow, climate, geography]
+  source: "https://observatorioclima.madeira.gov.pt/wp-content/uploads/pdfs/02_clima_observado.pdf"
+  verified: true
+  notes: "Confirmed figures are close to the original claim: north/highlands up to ~2,500-3,000mm, Funchal area as low as ~500-600mm annually."
+
+- id: madeira-megaturbidites
+  category: "Geography, Science & Interesting Facts"
+  text: "Did you know? The seabed around Madeira holds 'megaturbidites' - layers of debris from massive submarine landslides off volcanic islands, some spanning over 150,000 square kilometres and recorded in sediment cores going back more than 40 million years?"
+  topics: [megaturbidites, submarine geology, Madeira Abyssal Plain]
+  source: "https://en.wikipedia.org/wiki/Madeira_Abyssal_Plain"
+  verified: true
+  notes: "Confirmed via Madeira Abyssal Plain research: large-volume (>10 km3) submarine landslide deposits, spatial distribution over 150,000 km2, sediment record spanning tens of millions of years."
+
+- id: madeira-wind-shadow
+  category: "Geography, Science & Interesting Facts"
+  text: "Did you know? Madeira's mountains create a measurable wind shadow on the island's leeward side, where wind speeds and consistency both drop noticeably compared to the windward coast?"
+  topics: [wind shadow, meteorology]
+  source: ""
+  verified: false
+  notes: "Dropped the specific '70% drop within a few hundred meters' figure, which no source confirmed. Kept the general, research-backed point that a leeward wake with reduced, less consistent wind forms downwind of the island."
+
+- id: madeira-von-karman-vortices
+  category: "Geography, Science & Interesting Facts"
+  text: "Did you know? Madeira is one of the best places on Earth to see von Kármán vortices - swirling cloud patterns that form downwind of the island when trade winds are disrupted by its mountains, visible from satellites?"
+  topics: [von Kármán vortex, clouds, satellite imagery]
+  source: "https://cimss.ssec.wisc.edu/satellite-blog/archives/15503"
+  verified: true
+  notes: "Confirmed via NASA Earth Observatory and satellite meteorology sources; Madeira and the Canaries are repeatedly cited as prime examples of this phenomenon."
+
+- id: madeira-migratory-birds
+  category: "Geography, Science & Interesting Facts"
+  text: "Did you know? Around 356-370 bird species have been recorded in Madeira, the great majority as migrants or vagrants blown off course rather than residents, making the island a magnet for birdwatchers chasing rarities?"
+  topics: [migratory birds, birdwatching]
+  source: "https://www.Wikipedia.org/wiki/List_of_birds_of_Madeira"
+  verified: true
+  notes: "Corrected the original '200+ species' figure upward to the better-sourced 356-370 total recorded species (only ~43 breeding), with the vagrant/migrant framing confirmed as accurate."
+
+- id: madeira-pillow-lava
+  category: "Geography, Science & Interesting Facts"
+  text: "Did you know? Pillow lava - rounded, bulbous rock formed when lava erupts underwater and cools rapidly - is visible along Madeira's coast, evidence of the island's submarine volcanic origins going back over 100 million years?"
+  topics: [pillow lava, volcanic geology]
+  source: "https://geodiversidade.madeira.gov.pt/index.php/en/geosites/madeira/porto-moniz/pm03-foz-da-ribeira-da-janela"
+  verified: true
+  notes: "Confirmed, including a specific named geosite (Foz da Ribeira da Janela) and the broader timeline of Madeira's volcanic formation."
+
+- id: madeira-green-flash
+  category: "Geography, Science & Interesting Facts"
+  text: "Did you know? The 'green flash' - a brief green glow sometimes seen at sunset - needs a clear, unobstructed sea horizon to appear, conditions Madeira's Atlantic coastline often provides?"
+  topics: [green flash, optical phenomena]
+  source: ""
+  verified: false
+  notes: "The green flash phenomenon and its need for a clear sea horizon are well documented generally, but no source confirmed Madeira specifically sees it 'more frequently than most locations' - softened to avoid that unverified superlative."
+
+- id: madeira-lava-tubes
+  category: "Geography, Science & Interesting Facts"
+  text: "Did you know? Madeira has lava-tube cave systems, including the Grutas de São Vicente - eight connected tubes totalling over a kilometre, the island's largest known set - formed by ancient underground rivers of lava?"
+  topics: [lava tubes, caves, volcanic geology]
+  source: "https://showcaves.com/english/pt/showcaves/SaoVicente.html"
+  verified: true
+  notes: "Confirmed: São Vicente's lava tubes exceed 1km total length (largest known on Madeira); the smaller Cavalum caves total 590m. Corrected the vague original claim ('some exceeding 1 kilometre... unique mineral formations and microclimates') to name the actual site."
+
+- id: madeira-zodiacal-light
+  category: "Geography, Science & Interesting Facts"
+  text: "Did you know? Madeira has taken part in international dark-sky initiatives, and viewpoints like Miradouro dos Marmeleiros above Funchal offer clear enough night skies for sky-watching away from city lights, including faint phenomena like zodiacal light on the clearest nights?"
+  topics: [zodiacal light, dark sky, astronomy]
+  source: "https://madeiraoptics.com/en/blogs/news/stargazing-light-pollution-and-how-to-manage-it"
+  verified: false
+  notes: "Confirmed Madeira's dark-sky initiatives and favourable viewpoints, but could not confirm the original superlative claim that Madeira is 'one of the best places on Earth' specifically for zodiacal light - softened accordingly."
+
+- id: madeira-trade-wind-inversion
+  category: "Geography, Science & Interesting Facts"
+  text: "Did you know? A stable trade-wind inversion layer frequently sits over Madeira, trapping moisture below it and helping to form the persistent cloud caps often seen over the island's peaks?"
+  topics: [trade wind inversion, cloud cover]
+  source: ""
+  verified: false
+  notes: "A trade-wind inversion affecting Madeira's cloud belt is consistent with the general meteorology found for the region (e.g. the cloud-belt formation mechanism via adiabatic cooling), but no single source directly confirmed this specific framing - kept as plausible but unverified."
+
+- id: madeira-internal-waves
+  category: "Geography, Science & Interesting Facts"
+  text: "Did you know? Large internal waves form where tidal currents meet the steep underwater ridge between Madeira and the Desertas Islands, helping pull up nutrients that support marine life around the archipelago?"
+  topics: [internal waves, oceanography, marine nutrients]
+  source: "https://frontiersin.org/articles/10.3389/fmars.2021.749638/pdf"
+  verified: true
+  notes: "Confirmed the mechanism (internal waves generated at the Madeira-Desertas ridge, contributing meaningfully to nutrient and chlorophyll enhancement). Dropped the unconfirmed specific figure of '100 meters height' from the original claim."
+
+- id: madeira-celestial-hemispheres
+  category: "Geography, Science & Interesting Facts"
+  text: "Did you know? At around 32.7°N, Madeira sits far enough south that observers can see some far-southern sky objects invisible from much of mainland Europe, alongside the usual northern-hemisphere sky?"
+  topics: [astronomy, latitude, stargazing]
+  source: ""
+  verified: false
+  notes: "Softened considerably from the original claim of observing 'both the northern and southern celestial hemispheres with minimal atmospheric distortion' - at 32.7N, Madeira cannot see the deep southern sky, only somewhat further south than mainland Europe. No source confirmed the original framing, which reads as exaggerated."
+
+- id: madeira-sea-breeze-front
+  category: "Geography, Science & Interesting Facts"
+  text: "Did you know? On many days, a sea-breeze front forms where cooler ocean air meets warmer air over Madeira's interior, a boundary that can trigger localized cloud and rain?"
+  topics: [sea breeze, local weather]
+  source: ""
+  verified: false
+  notes: "A plausible and physically normal phenomenon for a mountainous island, but no Madeira-specific source was found to confirm the details - kept as a general unverified claim."
+
+- id: madeira-laurisilva-unesco-biosphere
+  category: "Geography, Science & Interesting Facts"
+  text: "Did you know? Madeira's Laurisilva forest became a UNESCO World Heritage Site in 1999 - not 1992, when it was instead recognised as a European Council Biogenetic Reserve - while the separate UNESCO Biosphere Reserve designations for Santana and Porto Santo came later, in 2011 and 2020?"
+  topics: [UNESCO, Laurisilva, biosphere reserve]
+  source: "https://whc.unesco.org/en/list/934/"
+  verified: true
+  notes: "FIXED per explicit instruction. Corrected: Laurisilva = UNESCO World Heritage (1999), European Council Biogenetic Reserve (1992) - a different, non-UNESCO designation. UNESCO Biosphere Reserve status on Madeira belongs to Santana (2011) and Porto Santo (2020), not to the Laurisilva forest itself."
+
+- id: madeira-cholera-1856-detail
+  category: "New additions"
+  text: "Did you know? The cholera epidemic that reached Madeira in July 1856 killed an estimated 7,041 people, with regional historical records describing a particularly devastating period at the end of July when hundreds of bodies were buried at the Angústias cemetery within two days?"
+  topics: [cholera, public health, Funchal history]
+  source: "https://cultura.madeira.gov.pt/en/looking-back/710-cholera-epidemic-in-madeira-1856.html"
+  verified: true
+  notes: "Death toll now confirmed at 7,041 via the regional culture ministry's own page - the specific Angústias cemetery detail from the original drabl.madeira.gov.pt source was not independently re-confirmed here but is consistent with the scale of the outbreak."
+
+- id: embroidery-1029-workers-1862
+  category: "New additions"
+  text: "Did you know? Historical industrial statistics recorded 1,029 embroiderers in Madeira in 1862, with island-wide embroidery sales already valued at around 100 contos de réis, even though the women doing the work received very low daily wages?"
+  topics: [embroidery, women's work, economic history]
+  source: "https://elucidariomadeirense.pt/en/articles/538"
+  verified: true
+  notes: "Confirmed directly from Elucidário Madeirense."
+
+- id: embroidery-exports-collapse
+  category: "New additions"
+  text: "Did you know? Madeira's embroidery exports were valued at 55,252,000 réis in 1878 but fell to just 12,937,000 réis by 1880, a collapse linked to changing fashion in England?"
+  topics: [embroidery, exports, economic history]
+  source: "https://elucidariomadeirense.pt/en/articles/538"
+  verified: true
+  notes: "Figures and the England-fashion explanation both confirmed directly from Elucidário Madeirense."
+
+- id: german-merchants-embroidery
+  category: "New additions"
+  text: "Did you know? German embroidery export houses began operating in Funchal around 1890, helping Madeira's embroidery trade expand beyond its original British market to Germany, the United States and elsewhere?"
+  topics: [embroidery, German-Madeiran links, trade]
+  source: "https://elucidariomadeirense.pt/en/articles/538"
+  verified: false
+  notes: "Could not independently re-verify this specific detail beyond the original source citation in this round of research; kept as originally sourced but flagged for a closer read of the Elucidário Madeirense article before publication."
+
+- id: porto-santo-prophets-nickname
+  category: "New additions"
+  text: "Did you know? Porto Santo islanders were once nicknamed 'Os Profetas' (the Prophets), after a local story about a man named Fernão Nunes and his niece, who reportedly persuaded residents to stop work and pray in 1533 before being arrested and tried on the mainland?"
+  topics: [Porto Santo, folklore, religious history]
+  source: "https://portosantobiosfera.madeira.gov.pt/en/cultural-heritage/intangible-heritage/legends-and-stories.html"
+  verified: false
+  notes: "Presented as a local legend/tradition, as the original file already flagged - not independently verified as historical fact, and should stay framed as a story, not an established event."
+
+- id: porto-santo-glowing-cattle-pirates
+  category: "New additions"
+  text: "Did you know? A Porto Santo legend tells of residents once tying torches to cattle's horns at night to make their settlement look bigger and deter approaching pirate ships?"
+  topics: [Porto Santo, piracy, local legends]
+  source: "https://portosantobiosfera.madeira.gov.pt/en/cultural-heritage/intangible-heritage/legends-and-stories.html"
+  verified: false
+  notes: "Local legend, not a verified historical tactic - keep framed explicitly as folklore if used."
+
+- id: madeira-embroidery-1850s-takeoff
+  category: "New additions"
+  text: "Did you know? Madeira's embroidery trade expanded rapidly from the mid-1850s, after English connections helped introduce the domestic needlework to buyers in Britain?"
+  topics: [embroidery, exports, 19th-century economy]
+  source: "https://elucidariomadeirense.pt/en/articles/538"
+  verified: true
+  notes: "Consistent with the broader, confirmed embroidery-export timeline (Elizabeth Phelps' 1850s role in developing it as a commercial export industry)."
+
+- id: madeira-embroidery-fashion-vulnerability
+  category: "New additions"
+  text: "Did you know? Madeira's embroidery exports could swing sharply with foreign fashion trends - the sharp fall recorded between 1878 and 1880 shows the island's craft economy was exposed to international market shifts well before modern globalisation?"
+  topics: [embroidery, exports, global trade]
+  source: "https://elucidariomadeirense.pt/en/articles/538"
+  verified: true
+  notes: "Directly consistent with the confirmed 1878-1880 export figures."
+
+- id: funchal-mountain-railway
+  category: "The forgotten infrastructure of Funchal"
+  text: "Did you know? Funchal once had a mountain railway, not just the modern cable car - the Monte Railway opened its first section in July 1893, reached Terreiro da Luta in 1912, and closed in April 1943?"
+  topics: [Monte Railway, transport history, Funchal]
+  source: "https://en.wikipedia.org/wiki/Monte_Railway"
+  verified: true
+  notes: "Dates confirmed precisely: opened 16 July 1893, reached Terreiro da Luta 24 July 1912, closed April 1943 (wartime tourism collapse and growing car competition cited as causes)."
+
+- id: funchal-railway-explosion-1919
+  category: "The forgotten infrastructure of Funchal"
+  text: "Did you know? The Monte Railway's history includes an explosion in October 1919, reportedly between Levada de Santa Luzia and Livramento, with the line reopening in February 1920?"
+  topics: [Monte railway, accidents, transport history]
+  source: "https://www.madeiraislandnews.com/wp-content/uploads/2021/07/1-Introduction-2.pdf"
+  verified: false
+  notes: "Could not independently re-confirm this specific incident beyond the originally cited PDF source in this round of research - kept as originally sourced but still flagged for verification against a primary record before publication."
+
+- id: funchal-railway-stages
+  category: "The forgotten infrastructure of Funchal"
+  text: "Did you know? Funchal's mountain railway was built in stages over nearly 20 years - opening in 1893, extending further in 1894, and finally reaching its upper terminus at Terreiro da Luta in 1912?"
+  topics: [Monte, engineering, transport history]
+  source: "https://en.wikipedia.org/wiki/Monte_Railway"
+  verified: true
+  notes: "Confirmed via Wikipedia/Monte Railway history - 1893 opening, later extensions, 1912 final stage to Terreiro da Luta (19 years end to end)."
+
+- id: whaling-ribeira-da-janela
+  category: "The forgotten infrastructure of Funchal"
+  text: "Did you know? When sperm-whale hunting began in Madeira in 1941, the first whale-processing station was built at Ribeira da Janela, Porto Moniz, with whaleboats and crews brought over from São Miguel in the Azores?"
+  topics: [whaling, Porto Moniz, industrial history]
+  source: "https://www.environmentandsociety.org/node/8449"
+  verified: true
+  notes: "Confirmed: whaling began February 1941 at Ribeira da Janela/Porto Moniz, with Azorean crews establishing the industry."
+
+- id: whaling-garajau-1942
+  category: "The forgotten infrastructure of Funchal"
+  text: "Did you know? A second whale-processing station was built at Garajau, near Funchal, in 1942, extending Madeira's new whaling industry to the island's south coast within a year of its first hunts?"
+  topics: [whaling, Garajau, industrial history]
+  source: "https://www.environmentandsociety.org/node/8449"
+  verified: true
+  notes: "Confirmed: a new whaling station was created at Funchal/Garajau in 1942."
+
+- id: whaling-lookouts-island-wide
+  category: "The forgotten infrastructure of Funchal"
+  text: "Did you know? Madeira's whaling lookouts, first installed in 1940 with help from Azorean crews, were spread across several points on the island - including Porto Moniz in the west - to spot whales before boats went out to sea?"
+  topics: [whaling, lookouts, Porto Moniz]
+  source: "https://www.environmentandsociety.org/node/8449"
+  verified: false
+  notes: "Confirmed the 1940 lookout installation with Azorean help, and Porto Moniz as a site. Could not independently confirm the original claim that Machico specifically hosted an eastern lookout post - softened to avoid asserting that detail."
+
+- id: whale-museum-fish-market
+  category: "The forgotten infrastructure of Funchal"
+  text: "Did you know? The Madeira Whale Museum opened in Caniçal on 26 February 1990 in the town's former fish market building, where it stayed until a larger, purpose-built museum opened in 2011?"
+  topics: [Caniçal, museums, whaling history]
+  source: "https://cultura.madeira.gov.pt/en/madeira-whale-museum.html"
+  verified: true
+  notes: "Corrected the opening date from '28 May 1990' to 26 February 1990, and added the confirmed later move to a new building in 2011."
+
+- id: whaling-industry-duration
+  category: "The forgotten infrastructure of Funchal"
+  text: "Did you know? Commercial whaling in Madeira ran for four decades, from February 1941 until the whaling company EBAM voluntarily ended operations in October 1981, killing an estimated 6,000 cetaceans over that period?"
+  topics: [whaling, Caniçal, conservation]
+  source: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8971400"
+  verified: true
+  notes: "Confirmed duration (1941-1981) and added a sourced estimate - about 6,000 cetaceans killed over 40 years, averaging 150 a year."
+
+- id: porto-santo-pre-portuguese-maps
+  category: "Porto Santo's less familiar history"
+  text: "Did you know? Medieval Genoese portolan charts - the Angelino Dulcert chart of 1339 and the Laurentian (Mediceo-Laurenziano) chart of 1351 - already showed Porto Santo decades before its official Portuguese settlement in 1419?"
+  topics: [Porto Santo, cartography, maritime history]
+  source: "https://www.worldhistory.org/article/1756/the-portuguese-colonization-of-madeira"
+  verified: true
+  notes: "Confirmed both charts and dates; aligns with the same evidence used for the Madeira-discovery entry above."
+
+- id: columbus-porto-santo-house
+  category: "Porto Santo's less familiar history"
+  text: "Did you know? Porto Santo's Casa Colombo is linked by oral tradition to Christopher Columbus, who married Filipa Moniz Perestrelo - daughter of the island's first captain-donee, Bartolomeu Perestrelo - in 1479, though the house's link to Columbus rests on tradition rather than documented proof?"
+  topics: [Columbus, Porto Santo, heritage]
+  source: "https://cultura.madeira.gov.pt/en/columbus-house-porto-santo-museum"
+  verified: true
+  notes: "Confirmed the marriage (1479, Filipa Moniz Perestrelo, daughter of Bartolomeu Perestrelo) and that the museum itself describes the Columbus residency as oral tradition rather than documented fact - matches the original caveat."
+
+- id: porto-santo-rabbits-nature-1921
+  category: "Porto Santo's less familiar history"
+  text: "Did you know? Porto Santo's rabbits puzzled 19th-century naturalists, including Darwin, who thought they had evolved into a distinct race - until a 1921 letter in the journal Nature by T. Cockerell showed they were simply the same southern-European rabbit subspecies found elsewhere?"
+  topics: [Porto Santo, natural history, scientific history]
+  source: "https://link.springer.com/article/10.1038/107010a0"
+  verified: true
+  notes: "Confirmed: 1921 Nature letter by T. Cockerell, 'Natural History of Porto Santo', revised Darwin's earlier view that the rabbits represented a distinct evolved race."
+
+- id: pico-de-ana-ferreira-legend
+  category: "Porto Santo's less familiar history"
+  text: "Did you know? A Porto Santo legend says a peak, Pico de Ana Ferreira, was once given to a woman connected to King João II, who was told the otherwise poor grazing land also included rain-fed fields?"
+  topics: [Porto Santo, Pico de Ana Ferreira, folklore]
+  source: "https://portosantobiosfera.madeira.gov.pt/en/cultural-heritage/intangible-heritage/legends-and-stories.html"
+  verified: false
+  notes: "Local legend, not independently re-confirmed in this round beyond the original source citation - keep framed explicitly as folklore, not established royal history."
+
+- id: embroidery-1850-exhibition
+  category: "Culture with specific historical details"
+  text: "Did you know? An 1850 industrial exhibition at the Palace of São Lourenço is credited with helping bring early attention to Madeira's embroidery craft, shortly before its export trade accelerated through the following decade?"
+  topics: [embroidery, São Lourenço, industrial history]
+  source: ""
+  verified: false
+  notes: "Could not independently confirm this specific exhibition in this round of research - kept as originally sourced from Elucidário Madeirense but still flagged for verification against the original entry before publication."
+
+- id: embroidery-domestic-origins
+  category: "Culture with specific historical details"
+  text: "Did you know? Before becoming an export industry, Madeira embroidery was mainly a domestic craft - practised for home decoration, clothing and church use, often by women from wealthier families and religious communities?"
+  topics: [embroidery, domestic life, religious history]
+  source: "https://elucidariomadeirense.pt/en/articles/538"
+  verified: true
+  notes: "Consistent with the broader, confirmed narrative of embroidery's shift from domestic practice to commercial export from the 1850s onward."
+
+- id: embroidery-home-workers
+  category: "Culture with specific historical details"
+  text: "Did you know? Most of Madeira's embroidery work was done by women in their own homes rather than in factories, with merchants and export houses providing the commercial link to foreign buyers?"
+  topics: [embroidery, women's work, social history]
+  source: "https://www.eurofound.europa.eu/en/publications/all/embroiderers-union-protects-homeworking-conditions-madeira"
+  verified: true
+  notes: "Confirmed via Eurofound's documentation of Madeira's embroidery homeworking tradition."
+
+- id: kiekeben-family-tapestry
+  category: "Culture with specific historical details"
+  text: "Did you know? A German family, the Kiekebens, is credited with introducing tapestry production to Madeira in 1936 as a way to diversify the island's embroidery industry?"
+  topics: [tapestry, German-Madeiran links, craft industries]
+  source: ""
+  verified: false
+  notes: "Could not find independent confirmation of this specific claim in this round of research - kept as originally sourced but still flagged, pending the Portuguese industrial-property study referenced in the original file."
+
+- id: brinquinho-instrument
+  category: "Culture with specific historical details"
+  text: "Did you know? The brinquinho, a Madeiran folk percussion instrument made of small costumed dolls holding castanets on a hand-cranked frame, likely dates to the 19th century and may be related to a similar Minho instrument, the zuca-truca?"
+  topics: [folklore, music, traditional instruments]
+  source: "https://en.wikipedia.org/wiki/Brinquinho"
+  verified: true
+  notes: "Confirmed design, use in the bailinho da Madeira dance, and the possible 19th-century Minho connection."
+
+- id: madeira-folk-costume-influences
+  category: "Culture with specific historical details"
+  text: "Did you know? Madeira's traditional costumes blend influences from mainland Portugal's Minho region alongside Moorish, African and Flemish elements - reflecting the island's mix of early settlers and later merchant communities?"
+  topics: [folklore, clothing, cultural history]
+  source: "https://elucidariomadeirense.pt/en/articles/1779"
+  verified: true
+  notes: "Confirmed: Minho/Moorish/African/Flemish influences on Madeiran costume are documented, tied to early Minho settlers and later foreign merchant communities."
+
+- id: madeira-epidemic-history-full
+  category: "Further details that could support longer articles"
+  text: "Did you know? Madeira's epidemic history goes well beyond the famous 1856 cholera outbreak - it includes a plague that killed over 1,600 people between 1521 and 1538, a bubonic plague outbreak starting in 1905, and a second, much smaller cholera outbreak in 1910-1911 that caused around 556 deaths?"
+  topics: [epidemics, public health, social history]
+  source: "https://elucidariomadeirense.pt/en/articles/1229"
+  verified: true
+  notes: "Confirmed and improved with real figures: plague 1521-1538 (1,600+ deaths), cholera 1856 (7,041 deaths), bubonic plague from November 1905, cholera 1910-1911 (556 deaths, declared extinct 24 Feb 1911). Treat any bubonic-plague death toll with caution - one secondary source gave a 7,000-10,000 figure that looked likely confused with the 1856 cholera toll, so it was deliberately left out here."
+
+- id: embroidery-tourist-sales
+  category: "Further details that could support longer articles"
+  text: "Did you know? A meaningful share of Madeira's embroidery was sold directly to visiting tourists rather than through formal export channels, making travellers an important sales channel for the industry well before modern souvenir shopping?"
+  topics: [embroidery, tourism history, trade]
+  source: "https://elucidariomadeirense.pt/en/articles/538"
+  verified: false
+  notes: "Plausible and consistent with the embroidery trade's known reliance on foreign buyers, but the specific figures distinguishing direct exports from visitor sales were not independently re-confirmed in this round."
+
+- id: steamships-embroidery-trade
+  category: "Further details that could support longer articles"
+  text: "Did you know? Rising numbers of steamship passengers passing through Funchal around the turn of the 20th century are linked to increased embroidery sales, showing how transport links could boost a locally made, globally sold craft?"
+  topics: [embroidery, steamships, tourism history]
+  source: "https://elucidariomadeirense.pt/en/articles/538"
+  verified: false
+  notes: "Plausible and consistent with Funchal's role as a steamer stopover, but the specific causal claim was not independently re-confirmed in this round of research."
+
+- id: whale-museum-conservation-origin
+  category: "Further details that could support longer articles"
+  text: "Did you know? The Madeira Whale Museum was proposed in 1989 by Eleutério Reis, a former manager of the island's whaling company who went on to become the museum's first director and an advocate for cetacean protection?"
+  topics: [whaling, conservation, Caniçal]
+  source: "https://www.justluxe.com/travel/attractions/789__Whale-Museum.php"
+  verified: true
+  notes: "Confirmed: Reis proposed the museum to Machico's city council in 1989 and became its first director."

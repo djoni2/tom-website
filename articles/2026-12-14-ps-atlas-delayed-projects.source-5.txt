@@ -1,0 +1,398 @@
+
+RAM · PIDDAR 2016–2027
+Atlas dos Projetos Adiados
+PROJETOS NO FILTRO
+382
+POR EXECUTAR 2026
+249,56 M€
+PROGRAMADO 2027
+359,83 M€
+ATRASO MÉDIO
++1,7 anos
+Atlas Geográfico
+Observatório
+Adiados ou 0 €
+382
+Críticos (Prazo + 0 €)
+194
+Nunca Exec. (≤2023)
+29
+Crónicos <10% (≤2022)
+29
+Prazo Adiado
+295
+Execução Zero 2026
+281
+Com Portaria Reprog.
+47
+Rebatizados / Recodif.
+13
+Todos no Atlas
+477
+Secretaria: Todas (9)
+PGR — Presidência do Governo Regional
+SRTAC — Turismo, Ambiente e Cultura
+SRE — Economia
+SREC — Educação, Ciência e Tecnologia
+SRS — Saúde e Proteção Civil
+SRF — Finanças
+SRAP — Agricultura e Pescas
+SRITJ — Inclusão, Trabalho e Juventude
+SREI — Equipamentos e Infraestruturas
+Território: Toda a RAM
+Âmbito Regional (RAM)
+Funchal
+Câmara de Lobos
+Ribeira Brava
+Ponta do Sol
+Calheta
+Porto Moniz
+São Vicente
+Santana
+Machico
+Santa Cruz
+Porto Santo
+Financiamento: Todos
+Comunitário (UE)
+Nacional (OE)
+Regional (RAM)
+PRR (Explícito)
+Atraso: Qualquer
+Atraso ≥ +1 ano
+Atraso ≥ +2 anos
+Atraso ≥ +3 anos
+Atraso ≥ +4 anos
+CALHETA
+4
+CÂMARA DE LOBOS
+2
+FUNCHAL
+15
+MACHICO
+6
+PONTA DO SOL
+3
+PORTO MONIZ
+6
+RIBEIRA BRAVA
+9
+SANTA CRUZ
+1
+SANTANA
+7
+SÃO VICENTE
+6
+PORTO SANTO
+12 proj.
+33°04'N · 16°20'W
+32°45'N 17°00'W · CAOP / DGT · WGS84
+TODOS OS CONCELHOS
+382
+Só RAM
+Ordenar: Derrapagem
+Hospital Central da Madeira
+SREI
+Funchal
++4a
+Portaria
++237,14 M€
+Unidade Local de Saúde - Porto Santo
+SREI
+Porto Santo
++1a
+0 €
+Portaria
++29,36 M€
+Infraestruturas Desportivas
+SRE
++3a
++18,87 M€
+Remodelação do Entreposto Frigorífico do Funchal
+SRAP
+Funchal
++1a
+0 €
++15,19 M€
+Infraestruturas de Acesso e de Segurança nas Zonas Altas do Funchal
+SREI
+Funchal
++1a
+0 €
++12,57 M€
+Programa Ages - Apoio à Garantia de Estabilidade Social
+SRITJ
++3a
+0 €
++11,26 M€
+Pavilhão Gimnodesportivo de Machico
+SREI
+Machico
++2a
+0 €
++10,98 M€
+Apoio as Casas do Povo e Associacoes Casas do Povo
+SRAP
++1a
++10,94 M€
+Gestão e Manutenção dos Edificios
+SRF
++5a
++10,75 M€
+Nova Ligação Quebradas/amparo
+SREI
++1a
+Portaria
++10,17 M€
+Nó de Santo António
+SREI
+Funchal
+0 €
+Portaria
++9,46 M€
+Investigacao 2030
+SREC
+0 €
++8,25 M€
+Reabilitação do Passeio Marítimo da Praia Formosa - Socorridos
+SREI
+Funchal
++2a
+0 €
+Portaria
++8,22 M€
+Beneficiação e Conservação de Equipamentos/infraestrutura S Cívicas e Sócio-culturais
+SREI
++1a
+0 €
++8,13 M€
+Revitalização da Frente Mar da Ribeira Brava
+SREI
+Ribeira Brava
++1a
+0 €
++7,95 M€
+Construção da Lagoa da Ponta do Pargo
+SRAP
+Calheta
+0 €
++7,55 M€
+Conetividade Ampliada Terrestre
+SREI
++1a
+0 €
++6,97 M€
+Centro de Floricultura da Madeira
+SRAP
++3a
+0 €
++6,58 M€
+Equipamento Basico para SESARAM
+SRS
++2a
++6,09 M€
+Reabilitação de Infraestruturas e Equipamentos da Smd, Sa
+SREI
++2a
+0 €
++5,89 M€
+Beneficiação/conservação de Pavilhões Gimnodesportivos, Polidesportivos e Outras Infraestruturas Desportivas e de Recreio
+SREI
++1a
+0 €
+Portaria
++5,77 M€
+Empreitada de Reabilitação da Quinta Valentim
+SRF
++1a
+0 €
++5,72 M€
+Via Expresso Arco de Sao Jorge - Boaventura
+SREI
+São Vicente
++1a
+0 €
++5,53 M€
+Centro de Experimentação Hortofrutícola da RAM
+SRAP
++2a
+0 €
++4,57 M€
+Programa Ingress@
+SRITJ
++3a
++4,41 M€
+Beneficiação de Edifícios e Equipamentos Públicos
+SREI
++1a
+0 €
++4,01 M€
+A Quinta
+SRAP
+Santana
++4a
+0 €
++3,96 M€
+Estruturas Porticadas de Proteçao a Er 101 - Seixal
+SREI
+Porto Moniz
+0 €
++3,75 M€
+Edíficios e Instalações da Drabm
+SRTAC
++3a
+Portaria
++3,42 M€
+Museu do Romantismo Quinta do Monte
+SRTAC
+Funchal
++3a
++3,39 M€
+Recuperação, Sinalização de Veredas e Valorização do Património Cultural
+SRTAC
++1a
++3,38 M€
+Estagios de Verao
+SRITJ
++3a
++3,37 M€
+Otimização da Frente de Proteção Marítima do Depósito de Inertes, Criada a Nascente do Cais da Cidade do Funchal
+SREC
+Funchal
++1a
+0 €
+Portaria
++3,15 M€
+Cais do Porto Santo - Reabilitação e Conservação de Elementos Estruturais
+SREI
+Porto Santo
++1a
+0 €
+Portaria
++3,06 M€
+Beneficiação do Centro da Juventude
+SRF
++3a
+0 €
++2,88 M€
+Modernização das Tecnologias Hortofrutícolas dos Mercados Abastecedores da RAM
+SRAP
++1a
++2,80 M€
+Impulso Económico - Diversificação e Valorização de Nichos Estratégicos
+SREC
++3a
++2,71 M€
+Açoes de Apoio Junto das Comunidades Madeirenses
+PGR
++3a
++2,32 M€
+Reserva Estratégica de Cereais
+SREC
++1a
++2,27 M€
+Sistema de Deteção Precoce de Incêndios em Zonas de Orografia Complexa 2.º Fase
+SREI
+0 €
++2,22 M€
+Ações de Prevenção Rodoviária e de Promoção do Setor dos Transportes Terrestres
+SREI
++1a
+0 €
++2,01 M€
+Apoio aos Manuais de 1º Ciclo
+SRE
++1a
+0 €
++2,01 M€
+Equipamento Informatico
+SRS
++2a
+Portaria
++2,00 M€
+Festival Colombo
+SRTAC
++2a
+0 €
++1,97 M€
+Aolem - Ações de Ordenamento, Gestão e Monitorização do Litoral e Espaço Marítimo.
+SRTAC
+0 €
++1,96 M€
+Eficiencia Energetica 2030
+SREC
+0 €
++1,90 M€
+Contrução do Eficio Complementar ao Edificio de Apoio à Componente Operacional e à Divisão de Formação do Srpc, Ip-ram
+SRS
++2a
+0 €
++1,78 M€
+Ligação Rodoviária do Jardim da Serra ao Curral das Freiras
+SREI
+Câmara de Lobos
++1a
+Portaria
++1,74 M€
+Museu de Arqueologia da Madeira
+SRTAC
++3a
++1,72 M€
+Reformulação do Nó do Cortado
+SREI
++1a
+0 €
++1,56 M€
+Instrumentos Financeiros/reembolsos
+SREC
++8a
++1,54 M€
+Arquivo e Biblioteca da Madeira
+SRTAC
++2a
++1,53 M€
+Implementaçao de Um Sistema de Alerta de Aluvioes - Fase 2 Modernizaçao e Otimizaçao da Rede Metereologica Automatica
+SREI
+0 €
++1,48 M€
+Programa Energia RAM
+SREI
++1a
+0 €
++1,46 M€
+Ribeira da Amexieira - Construção de Açudes
+SREI
+0 €
++1,44 M€
+Estação de Tratamento de Águas Residuais do Seixal
+SREI
+Porto Moniz
++1a
+0 €
+Portaria
++1,43 M€
+Revitalização das Infraestruturas e Equipamentos - Fórum Machico
+SREI
+Machico
++1a
+0 €
++1,41 M€
+Recuperaçao Conservaçao Patrimonio Movel e Imovel
+SRTAC
++3a
+0 €
++1,32 M€
+Remodelação e Beneficiação de Infraestruturas de Saúde
+SREI
++1a
+0 €
+Portaria
++1,31 M€
+Empreitada de Ampliação das Instalações da Direção Regional do Património no Prédio Sito à Rua Alferes Veiga Pestana, N.º 3, 3a e 3b
+SRF
++1a
++1,27 M€
+A mostrar os top 60 de 382 projetos. Use a vista Observatório (100%) para explorar todos.
+SEVERIDADE DO ADIAMENTO
+Adiamento Crítico (Prazo + 0 €)
+Derrapagem Severa (+3 a +8 anos)
+Prazo Adia

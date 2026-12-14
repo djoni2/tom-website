@@ -1,0 +1,62 @@
+SOURCE: https://madeira.rtp.pt/sociedade/nascimento-de-cachalote-surpreende-turistas-durante-passeio-maritimo-audio/
+(Transcript originally pasted via a TurboScribe transcript of the same report;
+the user later supplied the real publisher URL above, confirmed by fetching
+the page: title "Nascimento de cachalote surpreende turistas durante passeio
+marítimo (áudio) – RTP Madeira", site madeira.rtp.pt, og:image
+https://madeira.rtp.pt/wp-content/uploads/2026/11/baleias.png. The page is
+JS-rendered/audio-only, so the pasted transcript below remains the full text
+source.)
+Page/video timestamp: 22 Nov 2026, 15:23
+Headline (PT): Nascimento de cachalote surpreende turistas durante passeio marítimo
+Video length: 2:12
+
+VIDEO TRANSCRIPT (user-pasted, with timestamps):
+
+(0:00) Os cetáceos são habituais nos mares da Madeira, mas este ano, o aparecimento de centenas de
+(0:05) baleias despertou a atenção da comunidade científica. Philippe Verborg, biólogo do Museu da Baleia
+(0:09) no Caniçal, diz que algumas até são raras. A baleia mais comum aqui é a baleia tropical.
+(0:17) Depois temos a baleia comum, apenas vêm-se poucas vezes. As outras baleias são muito raras, que
+(0:21) pode ser a baleia-de-boça, a baleia azul, a baleia (0:27) sardineira e a baleia anã, que também
+(0:31) pode ser vista aqui. Mas todas estas, normalmente, temos muito poucos avistamentos cada ano.
+(0:36) As alterações climáticas podem explicar a inusitada presença e também as enxurradas
+(0:41) da terra para o mar beneficiam as baleias. Ao redor da Madeira quase não há produção primária e então
+(0:44) aqui temos uma porte de (0:50) terra que vai permitir que estes animais sejam atraídos por aqui.
+(0:55) O número de cetáceos que habitualmente permanecem ou atravessam a Madeira fomenta também as
+(1:00) atividades marítimo-turísticas.
+(1:02) Na embarcação Ventura Nature Emotions estava a bióloga Francisca Fernandes, que assistiu
+(1:08) ao nascimento de um cachalote. Na zona da Ribeira Brava, onde encontramos um grupo
+(1:11) relativamente grande de cachalotes, (1:17) eu diria que tinha para aí uns 15, mais ou menos,
+cachalotes. (1:21) O que nós juntimos eram várias fêmeas com juvenis.
+(1:24) Quando eu tive mesmo a certeza de que era um nascimento foi quando nós vimos aquela
+(1:28) mancha de sangue a vir à superfície e várias foram remexidas na água dos cachalotes a
+(1:34) ajudar a mãe a ter o parto e depois uns minutos da última mancha de sangue conseguimos ver
+(1:40) o cachalote bebé a vir à superfície pela primeira vez para respirar com a ajuda das
+(1:47) outras fêmeas. O último nascimento registado foi em 2013, o que torna este acontecimento raro, como
+(1:52) explica a Francisca Fernandes. (1:54) Isto é uma situação muito, muito rara de acontecer.
+(1:57) Só nove das espécies de golfinhos e baleias no mundo foram assistidas a um parto em mar
+(2:03) aberto. (2:04) É um acontecimento mesmo muito, muito raro. (2:06) Depois de anos a serem
+caçadas, a Madeira torna-se agora mar de acolhimento e de berço (2:11) das novas baleias.
+
+NOTES:
+- Philippe Verborg: biologist at the Madeira Whale Museum (Museu da Baleia), Caniçal.
+- Francisca Fernandes: biologist aboard the Ventura Nature Emotions whale-watching boat.
+- "baleia tropical" = tropical whale (species not further specified, per prior article on this
+  topic - do not invent a species name).
+- "baleia comum" = fin whale (Balaenoptera physalus), per madeirawhales.com Portuguese naming,
+  confirmed in articles/2026-11-21-whale-numbers-increasing-madeira.source.txt.
+- "baleia-de-boça" = humpback whale (Megaptera novaeangliae), confirmed via web search (also
+  known as baleia-de-bossa, baleia-corcunda, baleia-jubarte).
+- "baleia azul" = blue whale; "baleia sardineira" = sei whale; "baleia anã" = minke whale (dwarf
+  whale), all standard Portuguese cetacean names.
+- "cachalote" = sperm whale (Physeter macrocephalus).
+- The paragraph at 0:36-0:55 (climate change / land runoff explanation, cetacean numbers feeding
+  tourism) has no clear speaker tag ("diz"/"explica") immediately before it in the transcript -
+  unclear if still Verborg's words or narrator voiceover continuing from his interview. Treated
+  as the report's own explanation, not placed in quotation marks.
+- The passage at 1:57-2:04 ("only nine species... very rare") has no explicit "she said" marker
+  continuing from Fernandes' 1:54 quote - treated as the report's narration, not a direct quote,
+  to avoid misattribution.
+- No exact date given for when the sperm whale group/birth was observed, only the video's
+  publish timestamp (22 Nov 2026). Treated as unknown and not invented.
+- Closing line ("Depois de anos a serem caçadas...") is narrator commentary, not attributed to
+  either biologist by name.

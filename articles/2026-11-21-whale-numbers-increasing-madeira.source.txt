@@ -1,0 +1,33 @@
+SOURCE: https://madeira.rtp.pt/ciencia/numero-de-baleias-a-volta-da-ilha-da-madeira-esta-a-aumentar-video/
+RTP Madeira video, published 21 Nov 2026, 21:59 (page timestamp) / 22:03 (video widget timestamp)
+Headline (PT): Número de baleias à volta da ilha da Madeira está a aumentar (vídeo)
+Dek (PT): Este ano já é considerado um ano especial para os biólogos do Museu da Baleia que observaram centenas de cetáceos.
+og:image: https://madeira.rtp.pt/wp-content/uploads/2026/11/vsde.png
+
+VIDEO TRANSCRIPT (user-pasted, with timestamps):
+
+(0:00) São imagens das baleias filmadas pela equipa de biólogos do Museu da Baleia da Madeira.
+(0:08) Esse ano foi um ano espetacular para as baleias comuns que ficaram mais de um mês, havia
+(0:14) dezenas de animais aqui à frente a alimentar-se durante todo o mês de abril e normalmente
+(0:21) apenas apareciam dois indivíduos por ano, então foi um ano especial para essa espécie.
+(0:28) Há uma explicação para o aumento do número de baleias que estão a ser observadas no
+(0:33) mar à volta da ilha.
+(0:36) São mudanças da quantidade de baleias tropicais que antigamente não havia aqui e que hoje
+(0:43) em dia está a crescer cada vez mais, tanto que são mais talvez um problema de mudança
+(0:50) climática e que elas estão a chegar cada vez mais ao norte.
+(0:53) Nesse último verão chegaram até Lisboa, onde antes nunca teriam visto nessa altura.
+(1:00) Para as baleias tropicais, que são as mais comuns normalmente aqui nos últimos anos,
+(1:06) estamos com centos de indivíduos que estão a passar aqui.
+(1:10) Para as baleias pilotas também temos grupos que são mais residentes, que ficam aqui quase
+(1:15) o ano todo, que são um bocadinho mais de 100 indivíduos e nesse momento do ano temos
+(1:21) os que chamamos de visitantes, que são animais que vão para alguns meses do ano.
+(1:27) Desde 1981, que é proibida a caça da baleia na madeira, para já não existem relatos
+(1:33) de que tenham sido vistas baleias na costa ou nas praias da ilha.
+
+NOTES:
+- Speakers are not named in the transcript; both appear to be biologists from Museu da Baleia da Madeira (Madeira Whale Museum), not individually identified.
+- "baleias comuns" = fin whales (Balaenoptera physalus), confirmed via madeirawhales.com species page (Portuguese name "Baleia-Comum").
+- "baleias tropicais" = tropical whale species (not further specified in source - no species name given, so do not invent one).
+- "baleias pilotas" = pilot whales (Globicephala spp., resident population known in Madeira).
+- Line about 1981 ban and "no reports of whales being seen on the coast or beaches" is ambiguous/garbled in the transcript - treat as paraphrase, not direct quote, and flag as a gap.
+- No figures given for exact dates beyond "April" and "last summer"; no named officials; no specific count beyond "dozens", "hundreds", "a bit more than 100".

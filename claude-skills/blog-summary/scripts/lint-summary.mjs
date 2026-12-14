@@ -170,6 +170,18 @@ for (const m of masked.matchAll(/\d\s?€/g)) {
 for (const m of masked.matchAll(/\p{Extended_Pictographic}/gu)) {
   errors.push({ line: lineOf(m.index), rule: 'emoji', msg: `emoji "${m[0]}" - the post carries none, not even in a callout` });
 }
+// Same-day references read "today" (or "tonight", "this morning"): the post
+// goes out today, and a bare weekday sounds like some other day. Madeira time.
+const todayName = new Intl.DateTimeFormat('en-GB', { weekday: 'long', timeZone: 'Atlantic/Madeira' }).format(new Date());
+for (const m of masked.matchAll(new RegExp(`\\b${todayName}s?\\b`, 'g'))) {
+  if (inQuote(m.index)) continue;
+  warnings.push({ line: lineOf(m.index), rule: 'today', msg: `"${m[0]}" - today is ${todayName}: write "today" / "tonight" / "this morning", unless it means a different ${todayName}` });
+}
+for (const key of ['title', 'description']) {
+  if (new RegExp(`\\b${todayName}s?\\b`).test(meta[key] || '')) {
+    warnings.push({ line: 1, rule: 'today', msg: `${key} names ${todayName}, which is today: write "today" / "tonight" instead` });
+  }
+}
 for (const m of masked.matchAll(/[“”‘’]/g)) {
   warnings.push({ line: lineOf(m.index), rule: 'quote-mark', msg: 'curly quote - use straight quotes so the editor does not double-convert' });
 }

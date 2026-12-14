@@ -1,0 +1,31 @@
+SOURCE 1: https://madeira.rtp.pt/sociedade/tempestade-deixa-promenade-intransitavel-video/
+Rendered page text (fetched via Playwright, 2026-11-20):
+
+SOCIEDADE 19 nov, 2026, 21:11
+Tempestade deixa promenade intransitável (vídeo)
+
+Não há uma data para reabrir o passeio marítimo, mas muitas pessoas ignoram a interdição e passam mesmo assim.
+
+A tempestade Charles causou estragos na promenade entre a Praia Formosa e Câmara de Lobos.
+
+A grande quantidade de troncos e madeiras acumulada na praia deve demorar meses até ser retirada.
+
+og:image = https://madeira.rtp.pt/wp-content/uploads/2026/11/Design-sem-nome-3.png
+
+SOURCE 2: video transcript (pasted by user), same page, 20 Nov 2026 00:07 display timestamp:
+
+(0:00) Há muito material para retirar no passeio marítimo entre Câmara de Lobos e a Praia Flormosa [sic, =Formosa].
+(0:08) Todos os dias costumo andar aqui na Promenade, mesmo assim eu passo por cima dos pós e vai-se (0:14) desarrascando.
+(0:15) Perigoso?
+(0:16) Não, quer dizer, perigoso, pode cair alguma pedra que este come em gas, as terras estão (0:21) molhadas, pode calhar cair alguma coisa, mas estão afastadas da poceia. [GARBLED - transcription errors, paraphrase only]
+(0:27) O maior prejuízo foi neste troço depois da Praia Flormosa.
+(0:32) A agitação marítima forte vira um tabuleiro da Promenade.
+(0:37) Isto tem de ser arranjado, mas é assim, olha, a gente tem sempre paciência e vai-se ver.
+(0:45) Mas olha ali o tabuleiro, só que a seguir ali, ali em frente ao hotel, está muita lenha (0:48) acumulada e não dá para passar, só se for para baixo pelo morro.
+(0:53) Muito bonito, é pena estar assim sujo.
+(0:55) Falta limpar para voltar os turistas a andarem aqui e nós a passear.
+(0:59) Uma semana depois da passagem da tempestade pela Madeira, ainda não há uma data para (1:05) reabrir o passeio marítimo.
+
+CONTEXT (background, already published on Times of Madeira, NOT primary source for this article):
+- articles/2026-11-11-tempestade-charles-concelhos-afetados.summary.md: storm Charles hit Madeira night of 10-11 Nov 2026 (IPMA red warning from ~21:00 Tue), Câmara de Lobos logged 32 occurrences.
+- articles/2026-11-11-praia-formosa-promenade-encerrada.summary.md: on 11 Nov 2026, Sociedades de Desenvolvimento (via dnoticias.pt) said the Praia Formosa promenade would likely stay shut about two more weeks pending damage assessment.

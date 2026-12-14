@@ -1,0 +1,17 @@
+===== https://psmadeira.pt/ps-madeira-lanca-atlas-das-obras-adiadas/ 
+ PS-Madeira lança Atlas das obras adiadas - PS Madeira 
+ O Grupo Parlamentar do Partido Socialista (PS) lança hoje o Atlas Interativo dos Projetos Adiados da Região Autónoma da Madeira (PIDDAR 2016–2027), uma ferramenta digital aberta a todos os cidadãos que permite consultar, concelho a concelho, o estado real de execução dos investimentos públicos regionais.
+Disponível gratuitamente em computador e telemóvel através do endereço https://atlas-piddar.pages.dev/, a plataforma cruza 12 anos de documentos oficiais apresentados de forma compreensível sobre a cartografia oficial dos 11 concelhos da Madeira e do Porto Santo.
+Os números oficiais reunidos no Atlas evidenciam a dimensão da derrapagem no investimento público regional:
+– 381 projetos adiados ou com execução zero, apurados a partir dos 592 projetos comuns analisados entre 2026 e 2027;
+– 189,57 milhões de euros por executar: é o montante que ficou por concretizar em 2026 nestes 381 projetos, enquanto 289,85 milhões de euros transitam para a programação de 2027;
+– 281 projetos com 0 € executados em 2026 e 294 projetos com prazo adiado (com um atraso médio de +1,7 anos);
+– 194 projetos em estado crítico, acumulando simultaneamente adiamento do prazo de conclusão e execução zero em 2026;
+– 47 projetos com portarias de reprogramação plurianual registadas;
+– 29 obras nunca executadas e cronicamente estagnadas ao longo da série histórica 2016–2027;
+– 13 projetos “rebatizados”, que mudaram de código ou de designação entre orçamentos sucessivos sem terem sido concretizados.
+Pensado para aproximar os dados orçamentais dos cidadãos, jornalistas e autarcas, o Atlas oferece três níveis de leitura:
+– Mapa Interativo por Concelho e Âmbito Regional: permite selecionar qualquer um dos 11 concelhos da Madeira e Porto Santo (ou consultar as verbas de Âmbito Regional) e visualizar os projetos com marcadores proporcionais ao montante por executar ou programado.
+– Filtros Avançados e Observatório: possibilita filtrar por Secretaria Regional, por fonte de financiamento (Fundos Europeus, PRR, Nacional ou Regional), por anos de atraso ou por categorias específicas (Críticos, Execução Zero, Nunca Executadas, Cronicamente Estagnados, Com Portaria de Reprogramação e Rebatizados), bem como explorar a linha temporal de derrapagem.
+– Ficha “Raio-X” de cada Projeto: ao clicar em qualquer obra, o utilizador acede ao detalhe financeiro (previsto vs. executado em 2026 e programado para 2027), ao perfil plurianual, à série histórica desde 2016 e à cronologia das portarias de reprogramação.
+Com esta iniciativa, o Grupo Parlamentar do PS reforça o compromisso com a transparência orçamental e o escrutínio público, colocando à disposição de toda a população um instrumento simples e verificável para acompanhar o destino do investimento público na Região Autónoma da Madeira.

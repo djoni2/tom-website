@@ -35,6 +35,7 @@ A short, accurate summary beats a complete-sounding one.
 | Emoji      | **None** that you write. The info box supplies the site's own lightbulb.                                                                                                                |
 | Em dash    | Never. Plain hyphen `-`.                                                                                                                                                                |
 | Times      | 24-hour clock: `08:00`, `20:00`.                                                                                                                                                        |
+| Today      | Something on the day the post goes out is "today", "tonight" or "this morning", never its weekday ("from 21:00 tonight", not "on Monday"). Other days keep their weekday. The linter warns.|
 | Sources    | A `Source:` line per source, each its own paragraph, at the very end. Link text is the **domain**.                                                                                      |
 | Tags       | **Exactly two**, both from the existing taxonomy. Never invented.                                                                                                                       |
 | Cover      | An existing image from the blog's media library that **fits the story** - looked at, not just name-matched.                                                                             |

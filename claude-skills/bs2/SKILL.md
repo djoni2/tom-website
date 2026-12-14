@@ -36,10 +36,11 @@ to an exact place in a source.
 | Paragraphs   | **2-4 short sentences**, most of them 3-4; a one-liner only now and then. Every paragraph adds something new. |
 | Bold         | In every paragraph, the **1-4 most important consecutive words**. Never a whole clause, never inside a quote. |
 | Links        | **Every hyperlink is bold**: `**[text](url)**`, the `Source:` lines included. Public figures with an English Wikipedia article get linked on first mention (three at most, checked with `check-wikipedia.mjs`, never guessed). Evergreen links from `blog-summary/URLs.md` only where they really help. |
-| Quotes       | Translated **accurately**, never invented, merged or smoothed. A paraphrase in the source gets **no quotation marks**. A garbled transcript is paraphrased, not quoted. Quote block `> Text.`, then a bare `>` line, then `> **Speaker**, role` as the last line of the **same block**, so the speaker sits inside the quote and the theme sets it in small type under it (see "Quote block"). **No quotation marks around the block**, the theme draws its own. Several quote blocks are fine when the source carries them. |
+| Quotes       | Translated **accurately**, never invented, merged or smoothed. A paraphrase in the source gets **no quotation marks**. A garbled transcript is paraphrased, not quoted. Quote block `> Text.`, then a bare `>` line, then `> **Speaker**, role` as the last line of the **same block**, so the speaker sits inside the quote and the theme sets it in small type under it (see "Quote block"). **No quotation marks around the block**, the theme draws its own. Several quote blocks are fine when the source carries them. A powerful or controversial quote moves up front and shapes the article (see "Strong quotes"). |
 | Allegations  | Crime and court stories: "according to the charges", "prosecutors say", "allegedly". Never state an accusation as fact. End with the presumption of innocence where it fits. |
 | People       | **They/them** or no pronoun when the source does not show someone's gender. A Portuguese title like "o presidente" is grammatically masculine and does **not** show it. Do not name someone the source does not name. |
 | Times        | 24-hour clock: `08:00`, `16:27`. |
+| Today        | Something on the **day the article goes out** is "today", "tonight" or "this morning", **never its weekday**: on a Monday, write "from 21:00 tonight", not "from 21:00 on Monday", which reads like some other Monday. The same in the headline, description, H2s, charts and social posts. Other days keep their weekday ("on Tuesday", "until 12:00 on Tuesday"). The linter warns when today's weekday appears. |
 | Euros        | **Symbol in front, no space**, English style: `€14`, `€4.50`, `€2.5 million`, `€72 million hospital`. Never "14 euros", "14€" or "EUR 14". The same in headlines, H2s, charts, tables and social posts. **Quotes are the exception**: inside a quote, write the amount as the speaker said it in the original. The linter flags the rest. |
 | Dashes       | Plain hyphen `-`. **Never an em dash** (—) or en dash. |
 | Author       | `author: Mat` in the front matter only. **Never write "By Mat"** or any byline in the body. |
@@ -66,6 +67,30 @@ line outside the block renders as a loose paragraph and the linter flags it.
 >
 > **Enia Gouveia**, author of the post
 ```
+
+### Strong quotes
+
+When planning, sort the quotes: is any of them **powerful or controversial**
+(a sharp accusation, a blunt admission, a striking number in someone's own
+words, a clash between two sides)? If not, use the quotes as usual and move on.
+
+If yes, let the quote help carry the article:
+
+- **Bring it up early.** Put the strongest quote block right after the lead
+  paragraph(s) (after the poll, if there is one) or in the first H2 section,
+  not deep in the piece. The lead itself still gives the news.
+- **Build on it.** Let the next sections answer what the quote raises: the
+  facts behind the claim, the reply from the other side when the source has
+  one, the figures that confirm or contradict it. An H2 may pick up its topic,
+  still with its own concrete data point.
+- **Give both sides room.** When the source quotes an opponent or a reply, set
+  it as its own quote block so the clash is visible. Never invent a reply;
+  if the other side did not respond, say so only if the source says so, and
+  list it as a gap.
+- The headline may use the quote's idea but does not have to; a quoted word
+  in the headline must be in the source exactly.
+- Still neutral: the quote is the speaker's view, attributed every time, never
+  repeated as fact in the article's own voice. Allegations stay allegations.
 
 ### Banned words
 
@@ -325,7 +350,8 @@ iframe (`/p/<ID>/` instead of `/reel/<ID>/` for a photo post):
 
 1. **Read every source** and save the text to `articles/<date>-<slug>.source.txt`.
 2. **Plan.** Note the lead, every fact with its source line, the quotes
-   (original beside your translation), the figures for charts or tables (and which chart type fits), the embeds,
+   (original beside your translation, and whether one is strong enough to
+   lead with; see "Strong quotes"), the figures for charts or tables (and which chart type fits), the embeds,
    the poll question (only if the user asked for a poll), the related
    article, and what the source does **not** say.
 3. **Draft** `articles/<date>-<slug>.summary.md` with the `/bs` front matter
@@ -385,11 +411,19 @@ read it before touching a live post. Never use `--force` on your own.
    line: "Poll: none (not requested)".
 7. The **social posts**, as plain text (no code block, so they paste clean),
    short, neutral and factual, banned words excluded:
-   - **Twitter/X:** under 280 characters, 2-3 emojis, key terms in
-     **sans-serif bold Unicode** (𝗹𝗶𝗸𝗲 𝘁𝗵𝗶𝘀), the real live link, `#Madeira`
-     plus 1-2 more hashtags.
-   - **Facebook:** a bold Unicode headline, 1-2 short paragraphs, 2-3 emojis,
-     "Read more 👇", the real live link, hashtags.
+   - **Open with a quote when there is a good one.** If the article has an
+     interesting quote, start both posts with it, trimmed to its strongest
+     words (exactly as in the article, cut only with "..."), in quotation
+     marks, followed by "- Name, short role". Then one line of the news. A
+     quote catches more than a passive summary. Without a good quote, open
+     with the news as usual.
+   - **Twitter/X:** under 280 characters **including the quote** (the link
+     counts as 23), so shorten the news line rather than going over. 2-3
+     emojis, key terms in **sans-serif bold Unicode** (𝗹𝗶𝗸𝗲 𝘁𝗵𝗶𝘀), the real
+     live link, `#Madeira` plus 1-2 more hashtags.
+   - **Facebook:** the quote (if any) first, then a bold Unicode headline,
+     1-2 short paragraphs, 2-3 emojis, "Read more 👇", the real live link,
+     hashtags.
 
 ## Hard rules
 

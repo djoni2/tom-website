@@ -324,7 +324,10 @@ const postPatch = {};
 if (featured && live && live.featured === featured) log(`cover unchanged (${featured})`);
 else if (featured) postPatch.featured_image_url = featured;
 if (meta.canonical_url) postPatch.canonical_url = meta.canonical_url;
-if (String(meta.is_featured).toLowerCase() === 'true') postPatch.is_featured = true;
+// In Focus (pin to the top of the home page) switched off on 2026-12-14 at the
+// user's request: `is_featured: true` in a draft's front matter is ignored.
+// To switch it back on, remove the `// ` in front of the next line.
+// if (String(meta.is_featured).toLowerCase() === 'true') postPatch.is_featured = true;
 if (Object.keys(postPatch).length) await api('PATCH', `/post/${postId}`, postPatch);
 
 // --- 6. tags and author ------------------------------------------------------
