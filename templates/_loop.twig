@@ -38,25 +38,6 @@
           <p class="article__description"; style="font-weight:300 !important;">{{ post.description }}</p>
         {% endif %}
 
-        {% if (_config.settings.loop.authors) %}
-        <div class="article__authors">
-          <div class="article__author__avatar">
-            {% for author in post.authors %}
-              <a href="{{ author.url }}">
-                {% if author.picture_url %}
-                  <img src="{{ author.picture_url }}" alt="{{ author.name }}">
-                {% endif %}
-              </a>
-            {% endfor %}
-          </div>
-          <div class="article__author">
-            {% for author in post.authors %}
-              <a href="{{ author.url }}" class="article__author__link">{{ author.name }}</a>{% if not loop.last %}, {% endif %}
-            {% endfor %}
-          </div>
-        </div>
-        {% endif %}
-
       </div>
 
     </div>
