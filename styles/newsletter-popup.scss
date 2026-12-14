@@ -1,8 +1,14 @@
-/* Newsletter layer after 20 s of inactivity (templates/_newsletter-popup.twig) */
+/* Newsletter layer after 20 s of inactivity (templates/_newsletter-popup.twig).
+   "Island photo" design: photo left, pitch and form right; on phones a
+   bottom sheet with the photo as a banner. Ken Burns animation: the card
+   fades in, the photo slowly zooms out, the text follows in a cascade. */
 .nl-pop-lock,
 .nl-pop-lock body {
   overflow: hidden;
 }
+
+$nl-ease: cubic-bezier(.2, .8, .2, 1);
+$nl-accel: cubic-bezier(.4, 0, 1, 1);
 
 .nl-pop {
   position: fixed;
@@ -25,42 +31,34 @@
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   opacity: 0;
-  transition: opacity .25s ease;
 }
 
 .nl-pop__card {
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   width: 100%;
-  max-width: 480px;
+  max-width: 780px;
   max-height: calc(100vh - 32px);
-  overflow-y: auto;
-  padding: 36px 32px 24px;
+  overflow: hidden;
   border-radius: $global-radius;
-  border-top: 6px solid var(--color-accent);
   background: var(--background-color);
   color: var(--text-color);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
-  text-align: center;
   opacity: 0;
-  transform: translateY(24px) scale(.97);
-  transition: opacity .25s ease, transform .25s ease;
-}
-
-.nl-pop.is-open {
-  .nl-pop__backdrop { opacity: 1; }
-  .nl-pop__card { opacity: 1; transform: none; }
 }
 
 .nl-pop__close {
   position: absolute;
   top: 12px;
   right: 12px;
+  z-index: 3;
   width: 36px;
   height: 36px;
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--background-alt-color);
+  background: rgba(255, 255, 255, 0.9);
   cursor: pointer;
 
   &:before,
@@ -73,71 +71,92 @@
     height: 2px;
     margin-top: -1px;
     border-radius: 1px;
-    background: var(--text-color);
+    background: #05051c;
     transform: rotate(45deg);
   }
 
   &:after { transform: rotate(-45deg); }
 }
 
-.nl-pop__head {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 14px;
-}
+.nl-pop__photo {
+  position: relative;
+  min-height: 440px;
+  overflow: hidden;
+  background: #05051c;
 
-.nl-pop__icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: var(--color-accent);
-
-  svg {
-    width: 28px;
-    height: 28px;
-    fill: none;
-    stroke: #fff;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  &:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(5, 5, 28, 0) 35%, rgba(5, 5, 28, 0.85));
   }
 }
 
+.nl-pop__img {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.nl-pop__cap {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 20px;
+  z-index: 1;
+  color: #fff;
+
+  strong {
+    display: block;
+    font-size: 22px;
+    line-height: 1.15;
+    font-weight: 800;
+  }
+
+  span {
+    font-size: 13px;
+    opacity: .85;
+  }
+}
+
+.nl-pop__body {
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 36px 30px 22px;
+  background: var(--background-color);
+  overflow-y: auto;
+}
+
 .nl-pop__kicker {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: .08em;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--color-accent);
 }
 
 .nl-pop__title {
-  margin: 0 0 10px;
+  margin: 8px 0 12px;
   font-family: var(--heading-font-family);
   font-size: 26px;
-  line-height: 1.2;
+  line-height: 1.15;
+  font-weight: 800;
   color: var(--heading-font-color);
-}
-
-.nl-pop__text {
-  margin: 0 0 16px;
-  font-size: 16px;
-  line-height: 1.5;
+  text-wrap: balance;
 }
 
 .nl-pop__perks {
-  display: inline-block;
-  margin: 0 0 20px;
-  text-align: left;
+  display: grid;
+  gap: 7px;
+  margin: 0 0 18px;
 
   li {
     position: relative;
-    margin: 0 0 6px;
     padding-left: 26px;
     font-size: 15px;
     line-height: 1.4;
@@ -157,11 +176,13 @@
 }
 
 .nl-pop__form {
+  max-width: 100%;
   min-height: 56px;
 }
 
 .nl-pop__later {
-  margin-top: 12px;
+  align-self: center;
+  margin-top: 8px;
   padding: 6px 10px;
   border: 0;
   background: none;
@@ -175,7 +196,37 @@
   &:focus { opacity: 1; }
 }
 
-/* Phones: a bottom sheet instead of a centred card */
+/* ---------- Ken Burns: in ---------- */
+@keyframes nl-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes nl-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes nl-card-in { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes nl-sheet-in { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+@keyframes nl-zoom-in { from { transform: scale(1.35); } to { transform: scale(1); } }
+@keyframes nl-zoom-out { from { transform: scale(1); } to { transform: scale(1.12); } }
+@keyframes nl-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+.nl-pop.is-open {
+  .nl-pop__backdrop { animation: nl-fade-in .5s ease both; }
+  .nl-pop__card { animation: nl-card-in .5s $nl-ease both; }
+  .nl-pop__img { animation: nl-zoom-in 2.6s cubic-bezier(.15, .6, .3, 1) both; }
+  .nl-pop__cap { animation: nl-up .6s $nl-ease .45s both; }
+
+  .nl-pop__body > * { animation: nl-up .5s $nl-ease both; }
+  .nl-pop__body > :nth-child(1) { animation-delay: .3s; }
+  .nl-pop__body > :nth-child(2) { animation-delay: .39s; }
+  .nl-pop__body > :nth-child(3) { animation-delay: .48s; }
+  .nl-pop__body > :nth-child(4) { animation-delay: .57s; }
+  .nl-pop__body > :nth-child(5) { animation-delay: .66s; }
+}
+
+/* ---------- Ken Burns: out ---------- */
+.nl-pop.is-open.is-closing {
+  .nl-pop__backdrop { animation: nl-fade-out .42s ease both; }
+  .nl-pop__card { animation: nl-fade-out .38s ease both; }
+  .nl-pop__img { animation: nl-zoom-out .4s $nl-accel both; }
+}
+
+/* Phones: a bottom sheet, the photo as a banner on top */
 @media (max-width: $mobile) {
   .nl-pop {
     align-items: flex-end;
@@ -183,17 +234,46 @@
   }
 
   .nl-pop__card {
+    grid-template-columns: minmax(0, 1fr);
     max-width: none;
     max-height: 92vh;
-    padding: 32px 16px calc(16px + env(safe-area-inset-bottom));
+    overflow-x: hidden;
+    overflow-y: auto;
     border-radius: $global-radius $global-radius 0 0;
-    transform: translateY(100%);
+  }
+
+  .nl-pop__photo { min-height: 170px; }
+
+  .nl-pop__cap {
+    left: 16px;
+    right: 56px;
+    bottom: 14px;
+
+    strong { font-size: 19px; }
+  }
+
+  .nl-pop__body {
+    overflow: visible;
+    padding: 20px 16px calc(16px + env(safe-area-inset-bottom));
   }
 
   .nl-pop__title { font-size: 22px; }
+
+  .nl-pop.is-open .nl-pop__card { animation-name: nl-sheet-in; }
+  .nl-pop.is-open.is-closing .nl-pop__card { animation-name: nl-fade-out; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nl-pop__backdrop,
-  .nl-pop__card { transition: none; }
+  .nl-pop.is-open {
+    .nl-pop__backdrop,
+    .nl-pop__card { animation: nl-fade-in .15s ease both; }
+    .nl-pop__img,
+    .nl-pop__cap,
+    .nl-pop__body > * { animation: none; }
+  }
+
+  .nl-pop.is-open.is-closing {
+    .nl-pop__backdrop,
+    .nl-pop__card { animation: nl-fade-out .15s ease both; }
+  }
 }
