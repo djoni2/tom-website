@@ -460,6 +460,9 @@ $wo-red: #c91400;
 }
 
 .wo-card {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 16px;
   margin-bottom: 12px;
   padding: 16px 20px;
   border: 1px solid var(--border-color);
@@ -468,6 +471,51 @@ $wo-red: #c91400;
 
   &.is-linked {
     border: 2px solid $wo-red;
+  }
+
+  // Date tile: coloured band (weekday, From or Until), big day, month
+  &__tile {
+    align-self: start;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    text-align: center;
+    line-height: 1.1;
+
+    b {
+      display: block;
+      padding: 3px 0;
+      background: currentColor;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    // The band takes the category colour; its text stays white
+    b span { color: #fff; }
+
+    strong {
+      display: block;
+      padding-top: 4px;
+      color: var(--text-color);
+      font-size: 30px;
+      font-weight: 900;
+    }
+
+    small {
+      display: block;
+      padding-bottom: 6px;
+      color: var(--text-color);
+      opacity: .65;
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+  }
+
+  &__body {
+    min-width: 0;
   }
 
   &__meta {
@@ -480,7 +528,7 @@ $wo-red: #c91400;
   }
 
   h3 {
-    margin: 8px 0 4px;
+    margin: 8px 0 6px;
     font-size: 20px;
   }
 
@@ -491,8 +539,18 @@ $wo-red: #c91400;
     line-height: 1.5;
   }
 
-  &__place {
+  // Time and place, each with a small icon
+  &__line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px !important;
     font-weight: 500 !important;
+    line-height: 1.35 !important;
+  }
+
+  &__place {
+    color: var(--text-color);
   }
 
   &__src {
@@ -502,6 +560,33 @@ $wo-red: #c91400;
       color: var(--text-color);
     }
   }
+
+  @media (max-width: 400px) {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px 16px;
+  }
+}
+
+.wo-ico {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+// Read by screen readers only (the date tile is hidden from them)
+.wo-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 .wo-empty {

@@ -32,6 +32,9 @@
   // The homepage box shows this many events and ongoing chips, then links to /whats-on
   var BOX_MAX = 4;
 
+  var ICON_CLOCK = '<svg class="wo-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  var ICON_PIN = '<svg class="wo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -197,15 +200,29 @@
       return y + '-' + (mo < 9 ? '0' : '') + (mo + 1);
     }
 
+    // Date tile: the weekday for a one-day event; "From" the start for a
+    // multi-day one that has not begun, "Until" the end once it is running
+    function tile(ev) {
+      var multi = endOf(ev) !== ev.start;
+      var iso = !multi ? ev.start : ev.start > today ? ev.start : endOf(ev);
+      var top = !multi ? weekday(iso) : ev.start > today ? 'From' : 'Until';
+      return '<div class="wo-card__tile wo-cat--' + esc(ev.cat) + '" aria-hidden="true"><b><span>' + top + '</span></b>' +
+        '<strong>' + dayNum(iso) + '</strong><small>' + monthShort(iso) + '</small></div>';
+    }
+
     function card(ev) {
       var host = sourceHost(ev.source);
-      return '<article class="wo-card" id="' + esc(ev.id) + '">' +
-        '<div class="wo-card__meta">' + cat(ev) + '<span>' + esc(range(ev)) + (ev.time ? ' · ' + esc(ev.time) : '') + '</span></div>' +
+      var multi = endOf(ev) !== ev.start;
+      var when = [multi ? range(ev) : '', ev.time || ''].filter(Boolean).join(' · ');
+      return '<article class="wo-card" id="' + esc(ev.id) + '">' + tile(ev) +
+        '<div class="wo-card__body">' +
+        '<div class="wo-card__meta">' + cat(ev) + '<span class="wo-sr">' + esc(range(ev)) + '</span></div>' +
         '<h3>' + esc(ev.title) + '</h3>' +
-        (place(ev) ? '<p class="wo-card__place">' + esc(place(ev)) + '</p>' : '') +
+        (when ? '<p class="wo-card__line wo-card__time wo-cat--' + esc(ev.cat) + '">' + ICON_CLOCK + esc(when) + '</p>' : '') +
+        (place(ev) ? '<p class="wo-card__line wo-card__place">' + ICON_PIN + esc(place(ev)) + '</p>' : '') +
         (ev.text ? '<p>' + esc(ev.text) + '</p>' : '') +
         (host ? '<p class="wo-card__src">Source: <a href="' + esc(ev.source) + '" target="_blank" rel="noopener"><strong>' + esc(host) + '</strong></a></p>' : '') +
-        '</article>';
+        '</div></article>';
     }
 
     function render() {
