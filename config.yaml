@@ -40,7 +40,7 @@ colors:
     code_background_color: '#454545'
 settings:
   loop:
-    authors: true
+    authors: false
     tags: true
     featured_image: true
   post:
