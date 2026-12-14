@@ -542,7 +542,7 @@ $wo-red: #c91400;
   // Time and place, each with a small icon
   &__line {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 6px;
     font-size: 15px !important;
     font-weight: 500 !important;
@@ -577,6 +577,10 @@ $wo-red: #c91400;
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
+
+  .wo-card__line & {
+    margin-top: 2px;
+  }
 }
 
 // Read by screen readers only (the date tile is hidden from them)
