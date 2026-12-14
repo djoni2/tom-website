@@ -614,5 +614,31 @@
     ],
     "title": "Madeira Leads Portuguese New Year Trips as Prices Hold",
     "image": "https://www.timesofmadeira.com/media/funchal-new-years-firework.webp"
+  },
+  "porto-santo-winter-flights": {
+    "question": "Should Porto Santo get more winter flights so hotels can stay open all year?",
+    "options": [
+      {
+        "key": "yes",
+        "label": "Yes, the island needs flights all year"
+      },
+      {
+        "key": "weekends",
+        "label": "Only at weekends and holidays"
+      },
+      {
+        "key": "no",
+        "label": "No, Porto Santo does not need more tourists"
+      }
+    ],
+    "post": "https://www.timesofmadeira.com/porto-santo-hotels-close-for-winter-as-flights-dry-up",
+    "tag": "Tourism",
+    "tags": [
+      "Tourism",
+      "Porto Santo"
+    ],
+    "title": "Porto Santo Hotels Close for Winter as Flights Dry Up",
+    "image": "https://www.timesofmadeira.com/media/porto-santo-1.webp",
+    "date": "2026-12-14"
   }
 }
