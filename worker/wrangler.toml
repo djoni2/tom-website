@@ -2,10 +2,9 @@ name = "tom-polls"
 main = "src/index.js"
 compatibility_date = "2025-01-01"
 
-# Only needed if the API token's account can see more than one Cloudflare
-# account -- wrangler deploy will say so if it is ambiguous. Find it with
-# `npx wrangler whoami` and uncomment:
-# account_id = "YOUR_CLOUDFLARE_ACCOUNT_ID"
+# Set so wrangler deploy does not have to look the account up via /memberships,
+# which the CI API token is not allowed to read (Authentication error 10000).
+account_id = "4722a619eef6d99d85616e1e8540076d"
 
 # Created with: npx wrangler d1 create tom-polls
 # Then paste the database_id it prints below, and run:
