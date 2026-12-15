@@ -667,20 +667,20 @@
     "image": "https://www.timesofmadeira.com/media/banknotes-euros.jpg",
     "date": "2026-12-14"
   },
-  "trail-fee-public-report": {
-    "question": "Should the region publish a yearly report on every euro collected from trail fees?",
+  "trail-fee-transparency-condition": {
+    "question": "Would you accept higher trail fees if every euro spent was made public?",
     "options": [
       {
         "key": "yes",
-        "label": "Yes, with a full list of spending"
-      },
-      {
-        "key": "summary",
-        "label": "A summary is enough"
+        "label": "Yes, with full transparency I'd accept it"
       },
       {
         "key": "no",
-        "label": "No, the budget already covers it"
+        "label": "No, the fees are already high enough"
+      },
+      {
+        "key": "improve",
+        "label": "Only if the trails visibly improve"
       }
     ],
     "post": "https://www.timesofmadeira.com/opposition-asks-where-11-million-madeira-trail-fees-go",
