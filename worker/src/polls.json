@@ -666,5 +666,31 @@
     "title": "A Kingfisher on Your €10: ECB Reveals New Banknotes",
     "image": "https://www.timesofmadeira.com/media/banknotes-euros.jpg",
     "date": "2026-12-14"
+  },
+  "trail-fee-public-report": {
+    "question": "Should the region publish a yearly report on every euro collected from trail fees?",
+    "options": [
+      {
+        "key": "yes",
+        "label": "Yes, with a full list of spending"
+      },
+      {
+        "key": "summary",
+        "label": "A summary is enough"
+      },
+      {
+        "key": "no",
+        "label": "No, the budget already covers it"
+      }
+    ],
+    "post": "https://www.timesofmadeira.com/opposition-asks-where-11-million-madeira-trail-fees-go",
+    "tag": "Tourism",
+    "tags": [
+      "Tourism",
+      "Nature"
+    ],
+    "title": "Opposition Asks Where €11 Million in Madeira Trail Fees Go",
+    "image": "https://www.timesofmadeira.com/media/crowd-levada-hiking-trespassing.webp",
+    "date": "2026-12-15"
   }
 }
