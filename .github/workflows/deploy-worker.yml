@@ -8,6 +8,7 @@ on:
     paths:
       - 'worker/**'
       - '.github/workflows/deploy-worker.yml'
+  workflow_dispatch:
 
 jobs:
   deploy:
@@ -22,7 +23,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Install dependencies
         run: npm install
@@ -41,7 +42,41 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
 
+      - name: Check API token permissions
+        # Authentication error 10000 on /workers/services/tom-polls means the
+        # token is valid but lacks Workers rights on this account. Probe that
+        # exact endpoint first so the failure says what to fix.
+        run: |
+          set -euo pipefail
+          acct=$(sed -n 's/^account_id *= *"\(.*\)"/\1/p' wrangler.toml)
+          verify=$(curl -sS https://api.cloudflare.com/client/v4/user/tokens/verify -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN")
+          if ! printf '%s' "$verify" | jq -e '.success and .result.status == "active"' >/dev/null; then
+            echo "::error::CLOUDFLARE_API_TOKEN is invalid or expired: $(printf '%s' "$verify" | jq -c '.errors')"
+            exit 1
+          fi
+          probe=$(curl -sS "https://api.cloudflare.com/client/v4/accounts/$acct/workers/services/tom-polls" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN")
+          if ! printf '%s' "$probe" | jq -e '.success' >/dev/null; then
+            echo "::error::CLOUDFLARE_API_TOKEN cannot read Workers on account $acct ($(printf '%s' "$probe" | jq -c '.errors')). Create a token from the 'Edit Cloudflare Workers' template, add 'Account > D1 > Edit', scope it to this account, and save it as the CLOUDFLARE_API_TOKEN repo secret."
+            exit 1
+          fi
+          echo "Token OK for account $acct"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+
       - name: Deploy with Wrangler
         run: npx wrangler deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+
+      - name: Verify /events is live
+        # The deployed Worker must serve exactly as many events as events.json.
+        run: |
+          set -euo pipefail
+          want=$(jq 'length' src/events.json)
+          for i in 1 2 3 4 5 6; do
+            got=$(curl -sS "https://tom-polls.timesofmadeira.workers.dev/events?cb=$(date +%s)" | jq '.events | length' || echo 0)
+            [ "$got" = "$want" ] && { echo "Live: $got events"; exit 0; }
+            sleep 5
+          done
+          echo "::error::Worker serves $got events, events.json has $want"
+          exit 1
