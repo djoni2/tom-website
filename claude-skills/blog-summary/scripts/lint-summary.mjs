@@ -240,7 +240,7 @@ lines.forEach((l, i) => {
   if (/^!\[/.test(t)) { kinds[i] = 'image'; return; }
   if (/^[-*+]\s/.test(t) || /^\d+[.)]\s/.test(t)) { kinds[i] = 'list'; return; }
   if (/^(-{3,}|\*{3,}|_{3,})$/.test(t)) { kinds[i] = 'rule'; return; }
-  if (/^Source:/i.test(t)) { kinds[i] = 'source'; return; }
+  if (/^Sources?:/i.test(t)) { kinds[i] = 'source'; return; }
   if (/^Image:/i.test(t)) { kinds[i] = 'image-credit'; return; }
   kinds[i] = 'prose';
 });
@@ -579,42 +579,54 @@ if (imageLines) {
 }
 
 // --- the source block -------------------------------------------------------
-// Every source gets its own paragraph, with the bare domain as the link text.
-// The link may be bold (**[...](...)**); in an article it must be.
-const SOURCE_RE = /^Source:\s*(\*\*)?\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)(\*\*)?\s*$/;
+// All sources sit on ONE line at the end, separated by commas:
+//   Source: **[dnoticias.pt](url)**                       (one source)
+//   Sources: **[dnoticias.pt](url)**, **[jm-madeira.pt](url)**  (several)
+// The link text is the bare domain. The links may be bold; in an article they must be.
+const LINK_RE = /^(\*\*)?\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)(\*\*)?$/;
+const LINE_RE = /^(Sources?):\s*(.+?)\s*$/i;
 const domainOf = (host) => host.replace(/^www\./i, '').toLowerCase();
+const sourceLinks = (text) => {
+  const m = text.match(LINE_RE);
+  return m ? m[2].split(/\s*,\s*/).map((part) => part.match(LINK_RE)) : [];
+};
 if (!sourceLines.length) {
   errors.push({ line: 1, rule: 'source', msg: `no "Source: [domain](url)" line at the end of ${form}` });
 }
-sourceLines.forEach((s, i) => {
-  const m = s.text.match(SOURCE_RE);
-  if (!m) {
-    errors.push({ line: s.line, rule: 'source', msg: 'source line must read: Source: [domain](https://...)' });
+if (sourceLines.length > 1) {
+  errors.push({ line: sourceLines[1].line, rule: 'source', msg: 'all sources go on ONE line: Sources: **[domain](url)**, **[domain](url)**' });
+}
+sourceLines.forEach((s) => {
+  const word = (s.text.match(LINE_RE) || [])[1];
+  const links = sourceLinks(s.text);
+  if (!word || !links.length || links.some((l) => !l)) {
+    errors.push({ line: s.line, rule: 'source', msg: 'source line must read: Source: **[domain](url)** or Sources: **[domain](url)**, **[domain](url)**' });
     return;
   }
-  const [, openBold, label, href, closeBold] = m;
-  if (!!openBold !== !!closeBold) {
-    errors.push({ line: s.line, rule: 'source', msg: 'unbalanced ** around the source link' });
-  } else if (long && !openBold) {
-    warnings.push({ line: s.line, rule: 'link-bold', msg: 'source link is not bold - write Source: **[domain](url)**' });
+  if (links.length > 1 && word !== 'Sources') {
+    errors.push({ line: s.line, rule: 'source', msg: 'several sources start with "Sources:"' });
+  } else if (links.length === 1 && word !== 'Source') {
+    errors.push({ line: s.line, rule: 'source', msg: 'one source starts with "Source:"' });
   }
-  let host = '';
-  try { host = new URL(href).hostname; } catch { /* reported below */ }
-  if (!host) {
-    errors.push({ line: s.line, rule: 'source', msg: `source URL is not a valid URL: ${href}` });
-  } else if (label !== domainOf(host)) {
-    errors.push({ line: s.line, rule: 'source', msg: `the link text is the bare domain "${domainOf(host)}", not "${label}"` });
-  }
-  // Each source is its own paragraph, so the lines cannot be adjacent.
-  const prev = sourceLines[i - 1];
-  if (prev && s.line - prev.line < 2) {
-    errors.push({ line: s.line, rule: 'source', msg: 'each source is its own paragraph - leave a blank line between them' });
+  for (const [, openBold, label, href, closeBold] of links) {
+    if (!!openBold !== !!closeBold) {
+      errors.push({ line: s.line, rule: 'source', msg: 'unbalanced ** around a source link' });
+    } else if (long && !openBold) {
+      warnings.push({ line: s.line, rule: 'link-bold', msg: 'source link is not bold - write **[domain](url)**' });
+    }
+    let host = '';
+    try { host = new URL(href).hostname; } catch { /* reported below */ }
+    if (!host) {
+      errors.push({ line: s.line, rule: 'source', msg: `source URL is not a valid URL: ${href}` });
+    } else if (label !== domainOf(host)) {
+      errors.push({ line: s.line, rule: 'source', msg: `the link text is the bare domain "${domainOf(host)}", not "${label}"` });
+    }
   }
 });
 const declared = []
   .concat(meta.source_urls || [], meta.source_url ? [meta.source_url] : [])
   .filter(Boolean);
-const linked = sourceLines.map((s) => (s.text.match(SOURCE_RE) || [])[3]).filter(Boolean);
+const linked = sourceLines.flatMap((s) => sourceLinks(s.text).filter(Boolean).map((l) => l[3]));
 for (const u of declared) {
   if (!linked.includes(u)) {
     warnings.push({ line: 1, rule: 'source', msg: `front matter names ${u}, which has no Source line` });
@@ -665,7 +677,7 @@ for (const p of paragraphs) {
     warnings.push({ line: p.line, rule: 'paragraph-length', msg: `${n} sentences in one paragraph - ${long ? 'an article paragraph runs 2-4 short sentences' : 'a summary paragraph runs 1-3'}` });
   }
 }
-notes.push({ line: 1, rule: 'stats', msg: `${bodyWords} words, ${sentences.length} sentences, avg ${avg.toFixed(1)}, longest ${longest}, ${paragraphs.length} paragraphs, ${sourceLines.length} source(s)` });
+notes.push({ line: 1, rule: 'stats', msg: `${bodyWords} words, ${sentences.length} sentences, avg ${avg.toFixed(1)}, longest ${longest}, ${paragraphs.length} paragraphs, ${linked.length} source(s)` });
 
 // --- AI tells ---------------------------------------------------------------
 for (const re of AI_TELLS) {

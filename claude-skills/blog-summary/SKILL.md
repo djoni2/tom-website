@@ -24,7 +24,7 @@ A short, accurate summary beats a complete-sounding one.
 | Language   | **English only**, whatever language the sources are in. Translate everything, quotes included.                                                                                          |
 | Level      | **B2**. Everyday words, short phrases, one idea per sentence. Nothing over about 25 words.                                                                                              |
 | Length     | **150-500 words** of body text. Over 500 is no longer a summary.                                                                                                                        |
-| Headline   | One H1. States what happened, active voice, under about 70 characters. Use Title Case for all headlines.                                                                                |
+| Headline   | One H1, Title Case, active voice. Clear and engaging: it **names the reader's stake** (their money, home, trip, safety, time) and one concrete detail. **2-3 lines in a homepage card, never 4.** See "The headline". |
 | Sections   | 1-3 H2s of 3-8 words.                                                                                                                                                                   |
 | Paragraphs | 1-3 short sentences each. Every paragraph adds something new.                                                                                                                           |
 | Bold       | Every paragraph marks the **1-4 most important consecutive words**, like this. Never a whole clause, never inside a quote.                                                              |
@@ -36,13 +36,38 @@ A short, accurate summary beats a complete-sounding one.
 | Em dash    | Never. Plain hyphen `-`.                                                                                                                                                                |
 | Times      | 24-hour clock: `08:00`, `20:00`.                                                                                                                                                        |
 | Today      | Something on the day the post goes out is "today", "tonight" or "this morning", never its weekday ("from 21:00 tonight", not "on Monday"). Other days keep their weekday. The linter warns.|
-| Sources    | A `Source:` line per source, each its own paragraph, at the very end. Link text is the **domain**.                                                                                      |
+| Sources    | **One line** at the very end: `Source:` for one source, `Sources:` with the links **separated by commas** for several. Link text is the **domain**.                                                                                      |
 | Tags       | **Exactly two**, both from the existing taxonomy. Never invented.                                                                                                                       |
 | Cover      | An existing image from the blog's media library that **fits the story** - looked at, not just name-matched.                                                                             |
 
 Engaging means concrete, not loud: the real figure, the real date, the real
 consequence for the reader. No teasers, no rhetorical questions, no
 exclamation marks.
+
+## The headline
+
+Same rules as `/bs2` (`C:/Users/samad/.claude/skills/bs2/SKILL.md`, "The
+headline", with the worked examples). In short:
+
+- **The reader's stake first**: what residents, expats, property owners or
+  visitors pay, lose, gain or must do. Not the institution's process
+  ("Seguro Signs Rules..." became "Citizenship in Portugal Now Means 10
+  Years and a Language Test").
+- **One concrete detail** (a figure, place or date), a named actor and an
+  active, precise verb. Madeira or the place in it. Key words first.
+- **Tension when the story has it**, reported, never asked in our voice
+  ("Opposition Asks Where €11 Million in Madeira Trail Fees Go").
+- **Professional**: every word backed by the source, no hype words,
+  exclamation marks, teasers or emoji, allegations attributed, neutral
+  speech verbs (Says, Warns, not Slams).
+- **2 or 3 lines in a card, never 4**: 2 when the headline is strong enough
+  to be short. Write three candidates, then measure them:
+
+  ```bash
+  node C:/Users/samad/.claude/skills/bs2/scripts/headline-lines.cjs "Headline one" "Headline two"
+  ```
+
+  It exits 1 for anything over 3 lines. Give the runner-up in the report.
 
 ## The quote block
 
@@ -166,13 +191,18 @@ When adding such links:
 
 ## The source lines
 
-The summary ends with one line per source, each as its own paragraph. The link
-text is the **domain**, without `www.`; the link itself is the full article URL:
+The summary ends with **one line** that credits every source. One source reads
+`Source:`, several read `Sources:` with the links **separated by commas** on the
+same line, never one paragraph per source (the user sent stacked
+`Source:` lines back). The link text is the **domain**, without `www.`; the
+link itself is the full article URL:
 
 ```markdown
 Source: [dnoticias.pt](https://www.dnoticias.pt/2026/10/14/509033-portugueses-que-vivem-nas-ilhas/)
+```
 
-Source: [rtp.pt](https://www.rtp.pt/madeira/...)
+```markdown
+Sources: [dnoticias.pt](https://www.dnoticias.pt/2026/10/14/509033-portugueses-que-vivem-nas-ilhas/), [rtp.pt](https://www.rtp.pt/madeira/...)
 ```
 
 Nothing comes after the last source line. (This differs from `blog-writer`,
@@ -310,8 +340,8 @@ applications that are already filed.
 Source: [dnoticias.pt](https://www.dnoticias.pt/2026/10/14/...)
 ```
 
-With more than one source, add one `Source:` paragraph per source, in the order
-you used them.
+With more than one source, write one `Sources:` line with the links separated
+by commas, in the order you used them.
 
 **Exactly two tags, and never invented.** Both from the taxonomy in
 `C:/Users/samad/.claude/skills/blog-writer/references/tags.md`, and read the
@@ -331,6 +361,7 @@ choosing; do not pick one on its filename.
 
 ```bash
 node C:/Users/samad/.claude/skills/blog-summary/scripts/lint-summary.mjs articles/<slug>.summary.md
+node C:/Users/samad/.claude/skills/bs2/scripts/headline-lines.cjs --file articles/<slug>.summary.md
 ```
 
 Fix every error, judge every warning. Then do the pass the linter cannot: read
@@ -444,6 +475,8 @@ https://www.timesofmadeira.com/article-slug
   inside the one callout**, which may carry context from outside the source as
   long as it is true, checked, and not a live figure that will go stale.
 - Nothing invented anywhere, callout included. Unsure means leave it out.
+- Headline names the reader's stake and takes 2-3 lines in a card, never 4
+  (`headline-lines.cjs`).
 - No invented, paraphrased or merged quotes inside quotation marks.
 - Quotes in English only, with the speaker on the line directly underneath.
 - No emoji that you write; the info box brings the site's own lightbulb.
@@ -455,8 +488,8 @@ https://www.timesofmadeira.com/article-slug
 - One bold run of 1-4 consecutive words in every paragraph, never inside a quote.
 - The cover is an existing library image that you have **looked at**, set with
   `--featured-url`. The house panorama only when nothing fits, and say so.
-- A `Source:` line per source, each its own paragraph, last in the post, with
-  the domain as the link text.
+- One source line, last in the post: `Source:` or, for several, `Sources:` with
+  comma-separated links, the domain as the link text.
 - **Exactly two existing tags. Never create a tag.**
 - Never publish a draft that still has lint errors - on either blog.
 - **Publish to dev first, then production.** Both, every time. A third blog
