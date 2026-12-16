@@ -21,6 +21,25 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
+      - name: Stamp asset versions
+        # assets/*.js and *.css are served with a 7-day Cache-Control and no
+        # content hash (unlike styles.css, which Hyvor versions itself). Rewrite
+        # every `{{ 'name.js' | asset_url }}` (with or without a hand-written
+        # ?v=) to ?v=<content hash>, so the URL changes exactly when the file
+        # does. Only the CI checkout is touched; nothing is committed.
+        run: |
+          set -euo pipefail
+          for f in assets/*.js assets/*.css; do
+            [ -f "$f" ] || continue
+            name=$(basename "$f")
+            hash=$(sha256sum "$f" | cut -c1-10)
+            re=$(printf '%s' "$name" | sed 's/[.]/\\./g')
+            grep -rlE "'$re' \| asset_url" templates | while read -r t; do
+              sed -i -E "s#(\{\{ '$re' \| asset_url \}\})(\?v=[A-Za-z0-9]+)?#\1?v=$hash#g" "$t"
+              echo "stamped $name?v=$hash in $t"
+            done
+          done
+
       - name: Sync Theme Files via Hyvor Console API
         # A push to main deploys to both dev and prod. A push to any other
         # branch (e.g. main-1) deploys to dev only, so changes can be
