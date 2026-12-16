@@ -8,3 +8,18 @@ playwright-report/
 blob-report/
 .playwright/
 screenshots/
+
+# Session scratch files (screenshots, dumps, one-off scripts). Temporary by
+# definition; keep them local.
+scratchpad/
+articles/scratchpad/
+
+# Article cover and card images. publish.mjs uploads them to Hyvor's media
+# library, which is the real home; local copies only matter until publish.
+articles/**/*.webp
+articles/**/*.jpg
+articles/**/*.jpeg
+articles/**/*.png
+
+# Editor and pull-post backups
+*.bak
