@@ -38,6 +38,15 @@ writes nothing itself.
    national/English pickup, video/audio, paywall, accident flags. It also
    returns `ourRecentTitles` (the live blog's latest posts).
 
+   **Our own readers** also count: `scripts/performance.mjs` scores each
+   topic (tourism, flights, housing, money, ...) by how our articles on it
+   did, as poll votes per article and, once the fb-post token is set up,
+   Facebook reactions, comments and shares. A story on a topic above our norm
+   gets up to +5, below it up to -3, shown as `readers: tourism x1.22`. It is
+   cached in `performance.json` for a day; run
+   `node scripts/performance.mjs` to see the full table and the best
+   performers, and mention a strong `readers:` signal when suggesting.
+
    If a source fails (listed in `errors`), say so in one line and go on.
 
 2. **Judge every story yourself; the score is only the popularity half.**

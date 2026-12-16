@@ -11,7 +11,7 @@ would live under `.claude/skills/`), so there is no duplicate-skill conflict.
 | `bs2/` | `/bs2` | Full New York Times style article from a URL, PDF, screenshot or text, with poll, tables, embeds and a related card; publishes to dev and live |
 | `blog-summary/` | `/bs` | Short summary post; also holds the cover-picking and tag rules and `URLs.md` (evergreen links) |
 | `blog-writer/` | `blog-writer` | Shared scripts: `publish.mjs` (create or update a Hyvor post), `pull-post.mjs` (pull a live post back into its draft before editing), `fetch-source.mjs`, `make-cover.mjs`, and the Hyvor API notes in `references/` |
-| `news-scout/` | `/news-scout` | Fetches dnoticias, JM, RTP/Antena 1 Madeira and Google News, ranks stories by popularity (most-read, comments, outlets) and reader fit, suggests a yes/no list; `seen.json` (decisions) is not backed up |
+| `news-scout/` | `/news-scout` | Fetches dnoticias, JM, RTP/Antena 1 Madeira and Google News, ranks stories by popularity (most-read, comments, outlets) and reader fit, suggests a yes/no list; `performance.mjs` scores topics by our own readers' engagement; `seen.json` and `performance.json` are not backed up |
 
 No API keys are stored here. The scripts read them from `~/.hyvor/console-key`
 (dev) and `~/.hyvor/console-key-prod` (live).

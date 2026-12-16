@@ -5,7 +5,10 @@
 // --long lints a full /bs2 article instead of a summary: no length cap, H2s of
 // 6-15 words that each carry a figure not repeated in another heading, several
 // quotes allowed, no callout required, every link bold, and exactly one
-// tom-poll div before the first H2 plus one related-article card.
+// tom-poll div before the first H2 plus one related-article card. It also
+// enforces the house rules from user feedback: related cards inside the body
+// (never after Source, never back to back), Chega never prominent, table text
+// at 1em, no quote marks around quote blocks, and mostly 3-4 sentence paragraphs.
 //
 // Errors must be fixed before publishing. Warnings need a judgement call.
 // It cannot check facts or a translation - only reading the sources beside the
@@ -342,6 +345,72 @@ if (long) {
 } else if (polls.length || cards.length) {
   notes.push({ line: (polls[0] || cards[0]).line, rule: 'poll', msg: 'poll or related card found - lint with --long if this is a full article' });
 }
+// Cards sit inside the body, each directly under the paragraph that raises
+// its topic: never after the source line, never back to back.
+if (long) {
+  const firstSourceLine = lines.findIndex((l) => /^Sources?:/i.test(l.trim()));
+  const cardStarts = new Set(cards.map((c) => c.line - 1 - offset));
+  cards.forEach((c) => {
+    const start = c.line - 1 - offset;
+    if (firstSourceLine >= 0 && start > firstSourceLine) {
+      errors.push({ line: c.line, rule: 'related', msg: 'related card after the source line - move it under the paragraph that raises its topic' });
+    }
+    // What precedes the card, skipping blank lines; for an html fence, where it starts.
+    let i = start - 1;
+    while (i >= 0 && kinds[i] === 'blank') i--;
+    const kind = kinds[i];
+    let j = i;
+    while (j > 0 && kinds[j - 1] === 'html' && !/^:::\s*(html|node)\b/i.test(lines[j].trim())) j--;
+    if (kind === 'html' && cardStarts.has(j)) {
+      errors.push({ line: c.line, rule: 'related', msg: 'two related cards back to back - one per half of the article' });
+    } else if (kind !== 'prose') {
+      warnings.push({ line: c.line, rule: 'related', msg: 'related card does not follow a paragraph - place it directly under the paragraph that raises its topic' });
+    }
+  });
+}
+
+// --- tables -----------------------------------------------------------------
+// Table text runs at body size (1em / 18px); only secondary notes in a <span>
+// may be smaller. Statistics read better as a make-chart.mjs chart.
+const tables = htmlBlocks.filter((b) => b.text.some((t) => /<table\b/i.test(t)));
+for (const tb of tables) {
+  const html = tb.text.join(' ');
+  for (const m of html.matchAll(/<(table|thead|tbody|tr|td|th)\b[^>]*font-size:\s*([\d.]+)\s*(em|rem|px)/gi)) {
+    const v = parseFloat(m[2]);
+    if ((m[3].toLowerCase() === 'px' && v < 18) || (m[3].toLowerCase() !== 'px' && v < 1)) {
+      errors.push({ line: tb.line, rule: 'table-size', msg: `<${m[1]}> sets font-size ${m[2]}${m[3]} - table text is 1em like the body` });
+    }
+  }
+  if (long) notes.push({ line: tb.line, rule: 'table', msg: 'table found - statistics go in a make-chart.mjs chart; keep a table only for mixed figures' });
+}
+
+// --- Chega (articles) -------------------------------------------------------
+// Low prominence: never in the title, description, headline, lead, an H2, a
+// quote block or a chart/table title. A brief paraphrase in the body is fine.
+if (long) {
+  const CHEGA = /\bChega\b/;
+  for (const key of ['title', 'description']) {
+    if (CHEGA.test(meta[key] || '')) errors.push({ line: 1, rule: 'chega', msg: `Chega in the ${key} - never prominent; mention it only in the body` });
+  }
+  lines.forEach((l, i) => {
+    if (!CHEGA.test(l)) return;
+    const where = { h1: 'the headline', h2: 'an H2', h: 'a subheading', quote: 'a quote block' }[kinds[i]];
+    if (where) errors.push({ line: lineNoAt(i), rule: 'chega', msg: `Chega in ${where} - never prominent; a brief paraphrase in the body only` });
+  });
+  for (const q of quoteBlocks) {
+    if (q.attribution && !q.attribution.inside && CHEGA.test(q.attribution.text)) {
+      errors.push({ line: q.attribution.line, rule: 'chega', msg: 'Chega speaker on a quote block - no direct Chega quotes; paraphrase in the body' });
+    }
+  }
+  const lead = paragraphs[0];
+  if (lead && CHEGA.test(lead.text)) errors.push({ line: lead.line, rule: 'chega', msg: 'Chega in the lead paragraph - never prominent' });
+  for (const b of htmlBlocks) {
+    const html = b.text.join(' ');
+    for (const m of html.matchAll(/<(caption|h[1-6])\b[^>]*>([\s\S]*?)<\/\1>|"title"\s*:\s*"([^"]*)"/gi)) {
+      if (CHEGA.test(m[2] || m[3] || '')) errors.push({ line: b.line, rule: 'chega', msg: 'Chega in a chart or table title - never prominent' });
+    }
+  }
+}
 
 // --- Google preferred-source box (articles) ---------------------------------
 // Two H2 sections in a row with nothing but text (no chart, table, embed,
@@ -401,7 +470,7 @@ for (const q of quoteBlocks) {
   }
   // The theme draws its own quote sign, so marks around the block show twice.
   if (/^["'“‘]/.test(text) || /["'”’]\.?$/.test(text)) {
-    warnings.push({ line: q.start, rule: 'quote-marks', msg: 'quotation marks around a quote block - write > Text. without them, the theme adds its own' });
+    errors.push({ line: q.start, rule: 'quote-marks', msg: 'quotation marks around a quote block - write > Text. without them, the theme adds its own' });
   }
   notes.push({ line: q.start, rule: 'verify-quote', msg: `check this matches the source exactly, in meaning and in English: "${text.slice(0, 90)}${text.length > 90 ? '...' : ''}"` });
 }
@@ -514,16 +583,20 @@ for (const p of paragraphs) {
   if (bolds.length > 2) {
     warnings.push({ line: p.line, rule: 'bold', msg: `${bolds.length} bold runs in one paragraph - one is the norm, two at most` });
   }
-  // In an article every hyperlink is bold: **[text](url)**.
-  if (long) {
-    for (const m of p.text.matchAll(/\[[^\]]+\]\((https?:\/\/[^)\s]+)\)/g)) {
-      const before = p.text.slice(Math.max(0, m.index - 2), m.index);
-      const after = p.text.slice(m.index + m[0].length, m.index + m[0].length + 2);
+}
+// In an article every hyperlink is bold, **[text](url)**: paragraphs, list
+// items and callouts alike (the source line is checked with the source block).
+if (long) {
+  lines.forEach((l, i) => {
+    if (!['prose', 'list', 'callout', 'attribution'].includes(kinds[i])) return;
+    for (const m of l.matchAll(/\[[^\]]+\]\((https?:\/\/[^)\s]+)\)/g)) {
+      const before = l.slice(Math.max(0, m.index - 2), m.index);
+      const after = l.slice(m.index + m[0].length, m.index + m[0].length + 2);
       if (before !== '**' || after !== '**') {
-        warnings.push({ line: p.line, rule: 'link-bold', msg: `link is not bold - write **[text](url)**: ${m[0].slice(0, 60)}` });
+        errors.push({ line: lineNoAt(i), rule: 'link-bold', msg: `link is not bold - write **[text](url)**: ${m[0].slice(0, 60)}` });
       }
     }
-  }
+  });
 }
 
 // --- headings ---------------------------------------------------------------
@@ -612,7 +685,7 @@ sourceLines.forEach((s) => {
     if (!!openBold !== !!closeBold) {
       errors.push({ line: s.line, rule: 'source', msg: 'unbalanced ** around a source link' });
     } else if (long && !openBold) {
-      warnings.push({ line: s.line, rule: 'link-bold', msg: 'source link is not bold - write **[domain](url)**' });
+      errors.push({ line: s.line, rule: 'link-bold', msg: 'source link is not bold - write **[domain](url)**' });
     }
     let host = '';
     try { host = new URL(href).hostname; } catch { /* reported below */ }
@@ -675,6 +748,13 @@ for (const p of paragraphs) {
   const n = p.text.split(/(?<=[.!?])\s+/).filter((s) => s.trim().length > 1).length;
   if (n > maxSentences) {
     warnings.push({ line: p.line, rule: 'paragraph-length', msg: `${n} sentences in one paragraph - ${long ? 'an article paragraph runs 2-4 short sentences' : 'a summary paragraph runs 1-3'}` });
+  }
+}
+// Article paragraphs mostly run 3-4 short sentences; a one-liner now and then.
+if (long && paragraphs.length >= 6) {
+  const ones = paragraphs.filter((p) => !isCommentPrompt(p) && p.text.split(/(?<=[.!?])\s+/).filter((s) => s.trim().length > 1).length === 1);
+  if (ones.length / paragraphs.length > 0.3) {
+    warnings.push({ line: ones[0].line, rule: 'paragraph-shape', msg: `${ones.length} of ${paragraphs.length} paragraphs are one sentence - most should run 3-4 short sentences; merge related one-liners` });
   }
 }
 notes.push({ line: 1, rule: 'stats', msg: `${bodyWords} words, ${sentences.length} sentences, avg ${avg.toFixed(1)}, longest ${longest}, ${paragraphs.length} paragraphs, ${linked.length} source(s)` });

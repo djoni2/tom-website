@@ -47,7 +47,7 @@ curl -s -H "X-API-KEY: $(cat ~/.hyvor/console-key)"   "https://blogs.hyvor.com/a
 | Economy | `economy` | Get the latest updates on Madeira's economic landscape, covering key sectors like tourism, retail, real estate… |
 | Mortgage | `mortgage` | - |
 | Education | `education` | - |
-| Social Housing | `social-housing` | - |
+| Housing | `housing` | - | (renamed from "Social Housing" on the live blog; the dev blog still has "Social Housing") |
 | Employment | `employment` | - |
 | Gastronomy | `gastronomy` | - |
 | Christmas | `christmas` | - |

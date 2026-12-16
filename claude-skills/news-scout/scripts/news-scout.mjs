@@ -17,6 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadPerformance, topicsOf } from './performance.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SEEN_FILE = path.join(HERE, '..', 'seen.json');
@@ -302,6 +303,17 @@ await Promise.all([
 const done = covered();
 const seen = loadSeen();
 const ours = await liveTitles();
+// Our own readers' engagement per topic (performance.mjs). A story on a topic
+// that beats our norm gets up to +5, one that trails it up to -3.
+const perf = await loadPerformance();
+// A missing Facebook token is the normal setup, not a fetch problem.
+if (perf?.errors?.length) errors.push(...perf.errors.filter((e) => !/no token/.test(e)).map((e) => `reader performance, ${e}`));
+const readerFit = (titles) => {
+  const hits = topicsOf(titles, 1).map((t) => [t, perf?.topics?.[t]]).filter(([, v]) => v && v.n >= 2);
+  if (!hits.length) return { bonus: 0, label: null };
+  const [t, v] = hits.sort((a, b) => Math.abs(b[1].index - 1) - Math.abs(a[1].index - 1))[0];
+  return { bonus: Math.max(-3, Math.min(5, 10 * (v.index - 1))), label: `readers: ${t} x${v.index.toFixed(2)}` };
+};
 
 const SKIP_SECTION = /desporto|sport|opini|crónica|cronica|análise|artigos|necrolog|patrocinad|mundo|pessoas|religi/i;
 const SKIP_TITLE = /concerto de natal do di[aá]rio|obituary|euromilh|totoloto|totobola|eurodreams|chave (vencedora|do sorteio)|horóscopo|farmácias de serviço|^dr\.? |^d\.? /i;
@@ -338,17 +350,20 @@ const stories = [...groups.values()].map((g) => {
   const stats = g.some((x) => x.outlet === 'DREM' || (x.outlet === 'Pordata' && x.extra.madeira));
   const english = local && g.some((x) => x.section === 'English press');
   const titles = g.map((x) => x.title).join(' | ');
+  const fit = readerFit(titles);
   const score = 3 * (outlets.length - 1)
     + (dnRank < 99 ? 11 - dnRank : 0) + (jmRank < 99 ? 11 - jmRank : 0)
     + 2.5 * Math.log2(1 + comments)
     + (local ? 2 * Math.min(national.length, 3) : 0) + (english ? 3 : 0)
-    + (stats ? 4 : 0);
+    + (stats ? 4 : 0)
+    + fit.bonus;
   const primary = g.find((x) => x.outlet === 'dnoticias') || g.find((x) => x.outlet === 'JM')
     || g.find((x) => /RTP|Antena/.test(x.outlet)) || g.find((x) => x.outlet === 'DREM') || g[0];
   const alreadyCovered = g.some((x) => done.has(x.url));
   const declined = g.find((x) => seen[x.url]?.decision === 'no');
   return {
     score: Math.round(score * 10) / 10,
+    readers: fit.label,
     title: primary.title,
     outlets, comments,
     mostRead: [dnRank < 99 && `dnoticias #${dnRank}`, jmRank < 99 && `JM #${jmRank}`].filter(Boolean),
@@ -374,7 +389,7 @@ for (const [i, s] of stories.entries()) {
   if (s.status !== 'new' && !argv.includes('--all')) continue;
   const sig = [`${s.outlets.length} outlet${s.outlets.length > 1 ? 's' : ''}`, s.comments && `${s.comments} comments`,
     ...s.mostRead, s.national.length && `national: ${s.national.join(', ')}`, s.english && 'English press',
-    ...s.media, s.premium && 'paywall', ...s.flags, s.status !== 'new' && s.status].filter(Boolean).join(' · ');
+    ...s.media, s.premium && 'paywall', ...s.flags, s.readers, s.status !== 'new' && s.status].filter(Boolean).join(' · ');
   console.log(`[${s.score}] ${s.title}\n   ${sig}\n   ${s.sections.join(', ')} · newest ${s.newest}`);
   for (const l of s.links.slice(0, 4)) console.log(`   - ${l.outlet}: ${l.url}`);
   console.log('');
