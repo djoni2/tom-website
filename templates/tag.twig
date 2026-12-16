@@ -14,7 +14,28 @@
     'rent-a-car-madeira-no-credit-card',
     'how-to-buy-your-madeira-hiking-trail-ticket-with-simplifica',
     'colossus-the-rise-and-fall-of-madeiras-hotel-atlantis'
+  ],
+  'funchal': [
+    'siga-bus-network-explained-tickets-tips-and-fares-for-2026',
+    'things-to-do-on-a-rainy-day-in-funchal',
+    'we-need-to-talk-about-mercado-dos-lavradores',
+    'the-battle-of-funchal-germanys-assault-during-world-war-i'
   ]
+} %}
+
+{# Topic hubs: a short intro and "What you need to know" facts above the
+   Start here row. Every fact comes from the linked article; refresh the
+   figures when a newer article replaces them. #}
+{% set hubs = {
+  'funchal': {
+    'title': 'Funchal',
+    'intro': 'Funchal is Madeira’s capital and its biggest city. Here we follow the city council, housing, buses, events and the stories that shape daily life in town.',
+    'facts': [
+      ['Buses', 'All lines run under SIGA with one ticket system. A cash trip inside Funchal costs €2.00 in 2026, or about €1.45 with a prepaid GIRO card.', 'siga-bus-network-explained-tickets-tips-and-fares-for-2026'],
+      ['Buying a home', 'A mortgage takes 96% of family income in Funchal, the highest of 20 Portuguese cities in an idealista study of the third quarter of 2026.', 'funchal-96-percent-income-buy-home'],
+      ['Renting a room', 'Room rents in shared housing rose 22% in a year, the steepest rise of any Portuguese city.', 'funchal-room-rents-surge-22-percent']
+    ]
+  }
 } %}
 
 {% block head %}
@@ -35,7 +56,9 @@
         ]
       }
     } %}
-    {% if _tag.description %}
+    {% if hubs[_tag.slug] is defined %}
+      {% set ld = ld|merge({ 'description': hubs[_tag.slug].intro }) %}
+    {% elseif _tag.description %}
       {% set ld = ld|merge({ 'description': _tag.description }) %}
     {% endif %}
     <script type="application/ld+json">{{ ld|json_encode|raw }}</script>
@@ -70,7 +93,25 @@
           
           
           <section class="tag-head">
-  {% if _tag.name == "Politics" %}
+  {% if hubs[_tag.slug] is defined %}
+    {% set hub = hubs[_tag.slug] %}
+    <h1 class="tag-title">{{ hub.title }}</h1>
+    <p class="tag-description">{{ hub.intro }}</p>
+    {% if _pagination.page == 1 %}
+      <div class="hub-facts">
+        <h2 class="hub-facts__title">What you need to know</h2>
+        <ul class="hub-facts__list">
+          {% for fact in hub.facts %}
+            <li class="hub-facts__item">
+              <strong>{{ fact[0] }}</strong>
+              <span>{{ fact[1] }}</span>
+              <a href="{{ _blog.url }}/{{ fact[2] }}">Read more</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+  {% elseif _tag.name == "Politics" %}
     <h1 class="tag-title tag-title--politics">Times of Madeira | Politics</h1>
     <div class="tag-description tag-description--politics">
       <p>Madeira's political landscape has undergone significant changes over time. As an autonomous region of Portugal, Madeira has its own regional government and parliament, allowing for self-rule in many areas. The <b>Social Democratic Party (PSD)</b> has traditionally dominated local politics, but in recent years, the Socialist Party (PS) and other smaller parties have gained influence, shaping policy in areas like tourism, economic development, and social welfare.</p> 
@@ -80,12 +121,7 @@
   {% elseif _tag.name == "Culture" %}
     <h1 class="tag-title tag-title--culture">Times of Madeira | Culture</h1>
     <div class="tag-description tag-description--culture">Culture in Madeira.</div>
-              
-    {% elseif _tag.name == "Funchal" %}
-    <h1 class="tag-title tag-title--culture">Times of Madeira | Funchal News</h1>
-    <div class="tag-description tag-description--culture">News from Funchal. Madeira's capital. It's where things are happening!</div>
-              
-              
+
           {% else %}
     <h1 class="tag-title">{{ _tag.name }}</h1>
     {% if _tag.description %}

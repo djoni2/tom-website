@@ -21,6 +21,53 @@
     }
   }
 
+  /* Topic hubs: "What you need to know" facts under the intro */
+  .hub-facts {
+    margin-top: 28px;
+    padding: 20px 24px;
+    border-left: 4px solid var(--color-accent);
+    background: var(--background-alt-color);
+    text-align: left;
+  }
+
+  .hub-facts__title {
+    margin-bottom: 12px;
+    font-size: $font-size-h4;
+  }
+
+  .hub-facts__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hub-facts__item {
+    margin: 0;
+    padding: 10px 0;
+    line-height: 1.5;
+
+    & + & {
+      border-top: 1px solid var(--border-color);
+    }
+
+    strong {
+      margin-right: 4px;
+    }
+
+    a {
+      margin-left: 4px;
+      font-weight: 700;
+      color: var(--color-accent);
+      white-space: nowrap;
+    }
+  }
+
+  @media (max-width: $mobile) {
+    .hub-facts {
+      padding: 16px;
+    }
+  }
+
   @media (max-width: $mobile) {
     margin-bottom: 32px;
 
