@@ -692,5 +692,31 @@
     "title": "Opposition Asks Where €11 Million in Madeira Trail Fees Go",
     "image": "https://www.timesofmadeira.com/media/crowd-levada-hiking-trespassing.webp",
     "date": "2026-12-15"
+  },
+  "tvde-licence-freeze": {
+    "question": "Should Madeira let new Uber and Bolt drivers onto the road again?",
+    "options": [
+      {
+        "key": "lift",
+        "label": "Yes, lift the freeze now"
+      },
+      {
+        "key": "cap",
+        "label": "Yes, but with a cap on the number of cars"
+      },
+      {
+        "key": "keep",
+        "label": "No, keep the freeze to protect the sector"
+      }
+    ],
+    "post": "https://www.timesofmadeira.com/madeira-keeps-new-uber-and-bolt-drivers-off-the-road-into-2027",
+    "tag": "Public Transport",
+    "tags": [
+      "Public Transport",
+      "Politics"
+    ],
+    "title": "Madeira Keeps New Uber and Bolt Drivers Off the Road Into 2027",
+    "image": "https://www.timesofmadeira.com/media/uber-tvde-bolt.webp",
+    "date": "2026-12-16"
   }
 }
