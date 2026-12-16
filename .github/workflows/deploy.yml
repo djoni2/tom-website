@@ -34,7 +34,8 @@ jobs:
             name=$(basename "$f")
             hash=$(sha256sum "$f" | cut -c1-10)
             re=$(printf '%s' "$name" | sed 's/[.]/\\./g')
-            grep -rlE "'$re' \| asset_url" templates | while read -r t; do
+            # `|| true`: an asset no template loads (chart.js) is not an error.
+            { grep -rlE "'$re' \| asset_url" templates || true; } | while read -r t; do
               sed -i -E "s#(\{\{ '$re' \| asset_url \}\})(\?v=[A-Za-z0-9]+)?#\1?v=$hash#g" "$t"
               echo "stamped $name?v=$hash in $t"
             done

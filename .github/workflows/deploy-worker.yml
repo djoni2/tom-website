@@ -49,11 +49,6 @@ jobs:
         run: |
           set -euo pipefail
           acct=$(sed -n 's/^account_id *= *"\(.*\)"/\1/p' wrangler.toml)
-          verify=$(curl -sS https://api.cloudflare.com/client/v4/user/tokens/verify -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN")
-          if ! printf '%s' "$verify" | jq -e '.success and .result.status == "active"' >/dev/null; then
-            echo "::error::CLOUDFLARE_API_TOKEN is invalid or expired: $(printf '%s' "$verify" | jq -c '.errors')"
-            exit 1
-          fi
           probe=$(curl -sS "https://api.cloudflare.com/client/v4/accounts/$acct/workers/services/tom-polls" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN")
           if ! printf '%s' "$probe" | jq -e '.success' >/dev/null; then
             echo "::error::CLOUDFLARE_API_TOKEN cannot read Workers on account $acct ($(printf '%s' "$probe" | jq -c '.errors')). Create a token from the 'Edit Cloudflare Workers' template, add 'Account > D1 > Edit', scope it to this account, and save it as the CLOUDFLARE_API_TOKEN repo secret."

@@ -10,9 +10,9 @@ cover_url: https://www.timesofmadeira.com/media/wild-ocean.webp
 
 # Madeira Sea Warnings Will Count Wave Power, Not Just Height
 
-Portugal's weather service, IPMA, will change how it issues **rough-sea warnings** from tomorrow, Thursday 17 December. The warnings will be based on the **power of the waves**, not only on their significant height. The new method combines the wave height with the peak period, the time between wave crests.
+Portugal's weather service, IPMA, will change how it issues **rough-sea warnings** from tomorrow, Thursday 17 December. The warnings will be based on the **power of the waves**, not only on their significant height. The new method combines the significant wave height with the peak period of the swell.
 
-The change covers mainland Portugal and the **Madeira and Azores archipelagos**. It sets limits for specific sections of coast, including areas more sheltered from the main swells. IPMA announced it today in a press release.
+The change covers mainland Portugal and the **Madeira and Azores archipelagos**. It sets power limits for specific sections of coast. IPMA announced it today in a press release.
 
 ## 4-Metre Waves Can Mean Yellow or Orange Under the New Formula
 
@@ -52,7 +52,7 @@ IPMA issues a red warning for **extreme risk** from the weather. Orange means mo
 
 The warnings will also carry **more detailed information**. Besides the direction and significant height of the waves, the texts will include the peak period. The power limits are used to decide the level but stay in IPMA's tables, not in the warning text.
 
-Orange and red warnings will also give the **maximum expected wave height**. IPMA says the aim is warnings that match the real state of the sea. They should also fit how exposed each stretch of coast is.
+Orange and red warnings will also give the **maximum expected wave height**. The change aims for warnings that match the real state of the sea. They should also fit how exposed each stretch of coast is.
 
 :::html
 <div style="margin:1.2em 0"><a href="https://www.timesofmadeira.com/madeira-launches-island-wide-sms-emergency-alert-system" style="display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:12px;box-sizing:border-box"><img src="https://www.timesofmadeira.com/media/sms-message-smartphone.jpg" alt="Madeira Launches Island-Wide SMS Emergency Alert System" style="width:110px;height:82px;object-fit:cover;border-radius:6px;flex:0 0 auto"><span style="min-width:0;display:block"><span style="font-size:.78em;text-transform:uppercase;letter-spacing:.04em;opacity:.65;margin-bottom:4px;display:block">Related</span><span style="font-weight:700;font-size:1.03em;line-height:1.3;display:block;margin-bottom:3px">Madeira Launches Island-Wide SMS Emergency Alert System</span><span style="font-size:.88em;line-height:1.35;opacity:.75;display:block">Madeira residents and visitors will receive emergency alerts via SMS in Portuguese or English through new civil protection system</span></span></a></div>

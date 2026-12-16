@@ -59,7 +59,7 @@ Sisi rented the **old Quinta Vigia**, a villa owned by the family of British mer
 A few days after she moved in, the Funchal photographer **Vicente Gomes da Silva** took pictures of her and her ladies in the garden. One of them is held today by the Photographia-Museu Vicentes in Funchal. Another photo from that winter, showing her with a mandolin and her ladies in sailor blouses and hats, **caused outrage in Vienna**.
 
 :::html
-<figure style="max-width:520px;margin:1.4em auto"><img src="https://dev-d287e71c-2526-4197-ae4c-a7f2efbf7c83.hyvorblogs.io/media/a8bc59ccd9665fcc27e34befca3b28d7.webp" alt="Empress Elisabeth seated with a mandolin among three ladies in sailor blouses in a garden on Madeira" width="1200" height="1603" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85em;line-height:1.4;opacity:.75;margin-top:6px">Sisi (centre, with the mandolin) and her ladies on Madeira, around 1860. Princess Helene of Thurn and Taxis sits in front, Countess Lily Hunyady stands behind, and Princess Mathilde of Windisch-Grätz holds a telescope. Photo: Atelier Ost &amp; Neumann, via <a href="https://commons.wikimedia.org/wiki/File:Kaiserin_Elisabeth_von_%C3%96sterreich-Ungarn_mit_Hofdamen.jpg" style="font-weight:700">Wikimedia Commons</a>, public domain.</figcaption></figure>
+<figure style="max-width:520px;margin:1.4em auto"><img src="https://dev-d287e71c-2526-4197-ae4c-a7f2efbf7c83.hyvorblogs.io/media/8cebf07e2982a923d7d5c8d4df0a1a02.webp" alt="Empress Elisabeth seated with a mandolin among three ladies in sailor blouses in a garden on Madeira" width="860" height="1149" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px"><figcaption style="font-size:.85em;line-height:1.4;opacity:.75;margin-top:6px">Sisi (centre, with the mandolin) and her ladies on Madeira, around 1860. Princess Helene of Thurn and Taxis sits in front, Countess Lily Hunyady stands behind, and Princess Mathilde of Windisch-Grätz holds a telescope. Photo: Atelier Ost &amp; Neumann, via <a href="https://commons.wikimedia.org/wiki/File:Kaiserin_Elisabeth_von_%C3%96sterreich-Ungarn_mit_Hofdamen.jpg" style="font-weight:700">Wikimedia Commons</a>, public domain.</figcaption></figure>
 :::
 
 Her days were quiet. She spent most of them with **her animals**, including ponies, parrots and dogs, and she liked to play cards. A courier sent by Franz Joseph reported back on her calm and sensible life on the island.
@@ -109,8 +109,9 @@ She was now a **grieving mother**. Her only son, Crown Prince Rudolf, had died a
 
 Her visit was meant to be private, but **the local press** followed her. The Diário de Notícias reported her long walks to Monte, Camacha, the Torre area, Quinta das Cruzes and Achada. She left in February 1894 for Mallorca.
 
-For a century, Reid's could **not prove the visit**. Augustin later found Portuguese newspaper reports from 1893: she had booked a suite at "Mr. Reid's New Hotel" for a 10-day visit, but stayed several weeks. Archives in Madeira and Vienna confirmed the stay. 
-In letters from that time, Franz Joseph was pleased that she had gained weight, and he mentioned the tempting food at Reid's.
+For a century, Reid's could **not prove the visit**. Augustin later found Portuguese newspaper reports from 1893: she had booked a suite at "Mr. Reid's New Hotel" for a 10-day visit, but stayed several weeks. Archives in Madeira and Vienna confirmed the stay.
+
+In letters from that time, Franz Joseph was pleased that she had gained weight, and he mentioned the **tempting food** at Reid's.
 
 Sisi did not see Madeira again. On 10 September 1898, at the age of 60, she was **stabbed to death** in Geneva by an Italian anarchist.
 
@@ -138,6 +139,6 @@ A short walk away, the gardens of **today's Quinta Vigia** are open Monday to Fr
 
 For the full Habsburg story, take the road up to **Monte**. Charles I lies in the church there, close to the paths Sisi walked during her second winter on the island.
 
-Have you visited the Sisi statue or the Quinta Vigia gardens? Tell us in the comments what you found.
+Have you visited the Sisi statue or the Quinta Vigia gardens, and what did you find there?
 
 Sources: **[aprenderamadeira.net](https://aprenderamadeira.net/article/quinta-vigia)**, **[arquipelagos.pt](https://www.arquipelagos.pt/imagem/sissi-a-as-suas-damas-1860-quinta-vigia-funchal-ilha-da-madeira/)**, **[arquipelagos.pt](https://www.arquipelagos.pt/imagem/elisabeth-amalia-eugenia-de-austria-imperatriz-sissi-bronze-de-lagoa-henriques-2000-funchal-ilha-da-madeira/)**, **[observador.pt](https://observador.pt/2022/08/28/da-austria-para-o-mundo-com-duas-passagens-pela-madeira-a-irreverente-imperatriz-sissi-em-40-curiosidades/)**, **[historyofroyalwomen.com](https://www.historyofroyalwomen.com/empress-elisabeth-sisi/the-year-of-empress-elisabeth-sisis-flight-to-madeira/)**, **[famoushotels.org](https://famoushotels.org/news/marketing-success-sisi-the-travelling-empress)**, **[en.wikipedia.org](https://en.wikipedia.org/wiki/Quinta_Vigia)**, **[visitmadeira.com](https://visitmadeira.com/en/what-to-do/culture-passionates/gardens/quinta-vigia/)**, **[dnoticias.pt](https://www.dnoticias.pt/madeira/carlos-i-da-austria-tornou-se-ha-97-anos-no-primeiro-soberano-exilado-na-madeira-BA3983461)**, **[vatican.va](https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_20041003_charles-austria_po.html)**, **[tcm.com](https://www.tcm.com/articles/1361678/sissi-the-fateful-years-of-an-empress)**
