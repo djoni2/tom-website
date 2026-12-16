@@ -1,0 +1,38 @@
+URL:        https://www.dnoticias.pt/2026/12/16/516503-universidade-da-madeira-alvo-de-ataque-informatico/
+TITLE:      Universidade da Madeira alvo de ataque informático
+SITE:       DNOTICIAS.PT
+AUTHOR:     Agência  Lusa
+PUBLISHED:  2026-12-16T11:00:08.756764+00:00
+LANGUAGE:   pt
+WORDS:      243
+OG IMAGE:   https://static-storage.dnoticias.pt/www-assets/images/configuration/fb-9/conceptual-cyber-attack-code-Depositphotos_103533872_S.JPEG
+
+QUOTED PASSAGES IN SOURCE (5):
+  [1] os dados divulgados podem ser usados para tornar estas mensagens mais credíveis
+  [2] Desconfiem de pedidos de dados pessoais ou credenciais e evitem ligações e anexos suspeitos
+  [3] por precaução, alterem a palavra-passe institucional, escolhendo uma palavra-passe forte, única e não utilizada noutros serviços
+  [4] está temporariamente limitado e condicionado
+  [5] serão temporariamente desligados, até a situação ser corrigida
+
+--- TEXT ---
+A Universidade da Madeira (UMa) foi alvo de um ataque informático nos últimos dias que resultou na extração e divulgação externa de dados pessoais da comunidade académica, revelou a instituição.
+Numa informação enviada a alunos, docentes, investigadores, pessoal técnico especialista e gestão, cuja cópia foi facultada hoje pela academia à agência Lusa, a universidade regional adianta que "foi ativado o plano de resposta a incidentes, [foram] adotadas medidas de contenção e [foi] efetuada a comunicação às autoridades competentes, com as quais está a colaborar".
+A UMa pede aos utilizadores que reforcem a atenção para eventuais tentativas de fraude por email, SMS ou telefone, indicando que "os dados divulgados podem ser usados para tornar estas mensagens mais credíveis".
+"Desconfiem de pedidos de dados pessoais ou credenciais e evitem ligações e anexos suspeitos", insta.
+Também indica que, "por precaução, alterem a palavra-passe institucional, escolhendo uma palavra-passe forte, única e não utilizada noutros serviços".
+O acesso às plataformas académicas e administrativas "está temporariamente limitado e condicionado", e os 'subsites' alojados na infraestrutura da universidade que não tenham as últimas atualizações de 'software' instaladas "serão temporariamente desligados, até a situação ser corrigida".
+A UMa compromete-se a divulgar novas informações sobre o andamento da investigação.
+Universidade da Madeira
+Ataque informático
+Madeira
+extração de dados
+0
+Comentários
+Últimas
+País
+SATA Air Açores programa 16 voos interilhas para o dia de Natal
+Agência Lusa
+11:33
+0
+SATA Air Açores programa 16 voos interilhas para o dia de Natal
+Fechar Partilha

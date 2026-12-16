@@ -1,0 +1,19 @@
+URL:        https://madeira.rtp.pt/economia/madeira-vai-ter-mais-ligacoes-a-partir-de-faro/
+TITLE:      Client Challenge
+SITE:       madeira.rtp.pt
+AUTHOR:     (none found)
+PUBLISHED:  (none found)
+LANGUAGE:   en
+WORDS:      37
+OG IMAGE:   -
+
+QUOTED PASSAGES IN SOURCE: none detected
+
+--- TEXT ---
+Client Challenge
+A required part of this site couldn’t load. This may be due to a browser
+extension, network issues, or browser settings. Please check your
+connection, disable any ad blockers, or try using a different browser.
+
+warning: fewer than 180 words extracted. The page is probably rendered by JavaScript or behind a paywall.
+Ask the user to paste the article text, or try the AMP version / the source of the report.
