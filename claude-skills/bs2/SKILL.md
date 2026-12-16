@@ -80,6 +80,21 @@ accusation, a blunt admission, a striking number, a clash)? If yes:
 - Still neutral: always attributed, never repeated as fact in our voice.
   A quoted word in the headline must be in the source exactly.
 
+### Chega (far-right party)
+
+Report what Chega **does** (votes, proposals, formal questions) only when
+the reader needs it, in plain attributed paraphrase ("Chega questioned the
+spending"). Do not amplify it:
+
+- **No direct quotes**, unless the statement itself is the news (a remark
+  other outlets report as controversial); then once, with context or the
+  reply.
+- **Never prominent**: not in the headline, description, lead, an H2, a
+  quote block, a chart title or the social posts.
+- **No section of its own**: one or two sentences inside a section on the
+  topic, only when it adds something other parties have not said.
+- No labels in our voice beyond "far-right" where context is needed.
+
 ### The headline
 
 It decides whether anyone reads or shares the article: **informative,
@@ -325,7 +340,8 @@ first. Never `--force` on your own.
 7. The **social posts**, plain text (no code block), neutral, banned words
    excluded:
    - **Open with a good quote** when there is one, trimmed only with "...",
-     in quotation marks, then "- Name, short role", then the news.
+     `💬` in front, in quotation marks, then "- Name, short role", then the
+     news: `💬 "Quote..." - Name, role`. Every quoted line in a post gets 💬.
    - **Twitter/X**: under 280 characters with the quote (link counts 23),
      2-3 emojis, key terms in **sans-serif bold Unicode** (𝗹𝗶𝗸𝗲 𝘁𝗵𝗶𝘀), live
      link, `#Madeira` plus 1-2 hashtags.

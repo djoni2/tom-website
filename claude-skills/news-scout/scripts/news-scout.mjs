@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Collect the last day or two of Madeira news from dnoticias.pt, JM Madeira,
-// RTP Madeira (incl. Antena 1 Madeira audio pieces) and Google News, group the
+// RTP Madeira (incl. Antena 1 Madeira audio pieces), Google News, and the
+// statistics releases of DREM and Pordata (last 7/14 days), group the
 // same story across outlets, attach popularity signals and print a ranked
 // candidate list for the /news-scout skill.
 //
@@ -76,7 +77,9 @@ const decode = (s = '') => s
   .replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const tag = (xml, name) => decode((xml.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`)) || [])[1] || '');
 const rssItems = (xml) => xml.match(/<item>[\s\S]*?<\/item>/g) || [];
-const normUrl = (u) => u.replace(/^http:/, 'https:').replace(/[?#].*$/, '').replace(/\/$/, '');
+// Pordata press releases share one page; the #date fragment keeps them apart.
+const normUrl = (u) => (/pordata\.pt\/imprensa#/.test(u) ? u
+  : u.replace(/^http:/, 'https:').replace(/[?#].*$/, '').replace(/\/$/, ''));
 
 const STOP = new Set(('para pela pelo pelos pelas como mais menos sobre entre desde ainda depois antes quando onde '
   + 'esta este estes estas isso isto essa esse aquela aquele muito muitos muita foram será serão está estão '
@@ -211,6 +214,41 @@ async function rtp() {
   }
 }
 
+// ---------- DREM (regional statistics office) ----------
+// Statistics stay newsworthy for days, so releases count for STATS_DAYS.
+const STATS_DAYS = 7;
+async function drem() {
+  const html = await get('https://estatistica.madeira.gov.pt/');
+  const seenUrls = new Set();
+  for (const m of html.matchAll(/class="jsn-themeslider-caption-link" href="([^"]+\/\d+-(\d\d)-(\d\d)-(\d{4})-[^"]+\.html)"\s*>([^<]+)/g)) {
+    const url = normUrl(m[1]);
+    if (seenUrls.has(url)) continue;
+    seenUrls.add(url);
+    const date = Date.parse(`${m[4]}-${m[3]}-${m[2]}T12:00:00Z`);
+    if (date < Date.now() - STATS_DAYS * 864e5) continue;
+    items.push({ outlet: 'DREM', title: decode(m[5]).replace(/\s*\(Ler mais\.*\)\s*$/i, ''), url,
+      section: 'Estatística', date, extra: { stats: true } });
+  }
+}
+
+// ---------- Pordata (national statistics, press releases) ----------
+const PT_MONTHS = { janeiro: 1, fevereiro: 2, 'março': 3, marco: 3, abril: 4, maio: 5, junho: 6, julho: 7,
+  agosto: 8, setembro: 9, outubro: 10, novembro: 11, dezembro: 12 };
+async function pordata() {
+  const html = await get('https://www.pordata.pt/imprensa');
+  // <a ...>25 de novembro de 2026: Title</a><br/><span class="Text_Note">Summary</span>
+  for (const m of html.matchAll(/>(\d{1,2}) de ([a-zç]+) de (\d{4}): ([^<]+)<\/a>(?:<br\/?>)?\s*<span class="Text_Note">([^<]*)/gi)) {
+    const month = PT_MONTHS[m[2].toLowerCase()];
+    if (!month) continue;
+    const iso = `${m[3]}-${String(month).padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+    const date = Date.parse(`${iso}T12:00:00Z`);
+    if (date < Date.now() - 2 * STATS_DAYS * 864e5) continue;
+    const title = decode(m[4]);
+    items.push({ outlet: 'Pordata', title, url: `https://www.pordata.pt/imprensa#${iso}`, section: 'Estatística',
+      date, extra: { stats: true, madeira: /madeira|regi(õ|o)es aut(ó|o)nomas/i.test(title + decode(m[5])) } });
+  }
+}
+
 // ---------- Google News ----------
 const OWN = /^(dnoticias\.pt|JM Madeira|RTP Madeira)$/i;
 async function googleNews() {
@@ -258,6 +296,8 @@ await Promise.all([
   jm().catch((e) => errors.push(`JM: ${e.message}`)),
   rtp().catch((e) => errors.push(`RTP: ${e.message}`)),
   googleNews().catch((e) => errors.push(`Google News: ${e.message}`)),
+  drem().catch((e) => errors.push(`DREM: ${e.message}`)),
+  pordata().catch((e) => errors.push(`Pordata: ${e.message}`)),
 ]);
 const done = covered();
 const seen = loadSeen();
@@ -265,7 +305,7 @@ const ours = await liveTitles();
 
 const SKIP_SECTION = /desporto|sport|opini|crónica|cronica|análise|artigos|necrolog|patrocinad|mundo|pessoas|religi/i;
 const SKIP_TITLE = /concerto de natal do di[aá]rio|obituary|euromilh|totoloto|totobola|eurodreams|chave (vencedora|do sorteio)|horóscopo|farmácias de serviço|^dr\.? |^d\.? /i;
-const fresh = items.filter((x) => x.date >= since - 12 * 3600e3 || x.extra.mostRead)
+const fresh = items.filter((x) => x.date >= since - 12 * 3600e3 || x.extra.mostRead || x.extra.stats)
   .filter((x) => !SKIP_SECTION.test(x.section) && !SKIP_TITLE.test(x.title) && !/\/desporto\//.test(x.url));
 
 // Group the same story across outlets: union-find on title-token overlap.
@@ -293,15 +333,18 @@ const stories = [...groups.values()].map((g) => {
   const jmRank = Math.min(99, ...g.filter((x) => x.outlet === 'JM').map((x) => x.extra.mostRead || 99));
   const national = outlets.filter((o) => g.some((x) => x.outlet === o && x.extra.national));
   // National / English pickup only counts when the story is also local news.
-  const local = g.some((x) => /dnoticias|JM|RTP|Antena|Funchal Not/i.test(x.outlet));
+  const local = g.some((x) => /dnoticias|JM|RTP|Antena|Funchal Not|DREM/i.test(x.outlet));
+  // Official statistics: DREM is always Madeira; Pordata only when it covers Madeira.
+  const stats = g.some((x) => x.outlet === 'DREM' || (x.outlet === 'Pordata' && x.extra.madeira));
   const english = local && g.some((x) => x.section === 'English press');
   const titles = g.map((x) => x.title).join(' | ');
   const score = 3 * (outlets.length - 1)
     + (dnRank < 99 ? 11 - dnRank : 0) + (jmRank < 99 ? 11 - jmRank : 0)
     + 2.5 * Math.log2(1 + comments)
-    + (local ? 2 * Math.min(national.length, 3) : 0) + (english ? 3 : 0);
+    + (local ? 2 * Math.min(national.length, 3) : 0) + (english ? 3 : 0)
+    + (stats ? 4 : 0);
   const primary = g.find((x) => x.outlet === 'dnoticias') || g.find((x) => x.outlet === 'JM')
-    || g.find((x) => /RTP|Antena/.test(x.outlet)) || g[0];
+    || g.find((x) => /RTP|Antena/.test(x.outlet)) || g.find((x) => x.outlet === 'DREM') || g[0];
   const alreadyCovered = g.some((x) => done.has(x.url));
   const declined = g.find((x) => seen[x.url]?.decision === 'no');
   return {
@@ -313,7 +356,8 @@ const stories = [...groups.values()].map((g) => {
     sections: [...new Set(g.map((x) => x.section).filter(Boolean))],
     media: [...new Set(g.map((x) => x.extra.media).filter(Boolean))],
     premium: !!primary.extra.premium,
-    flags: [ACCIDENT.test(titles) && (DEATH.test(titles) ? 'accident-with-death' : 'accident-no-death')].filter(Boolean),
+    flags: [stats && 'official-statistics', g.some((x) => x.outlet === 'Pordata' && !x.extra.madeira) && 'national-statistics',
+      ACCIDENT.test(titles) && (DEATH.test(titles) ? 'accident-with-death' : 'accident-no-death')].filter(Boolean),
     status: alreadyCovered ? 'covered' : declined ? 'declined' : 'new',
     newest: new Date(Math.max(...g.map((x) => x.date || 0))).toISOString().slice(0, 16).replace('T', ' '),
     links: g.map((x) => ({ outlet: x.outlet, title: x.title, url: x.url })),

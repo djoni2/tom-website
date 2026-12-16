@@ -24,6 +24,13 @@ writes nothing itself.
      Madeira** and are labelled so.
    - **Google News** "Madeira" (Portuguese, 2 days) and "Madeira island"
      (English, 3 days): other outlets, national pickup, English press.
+   - **DREM** (estatistica.madeira.gov.pt): the regional statistics office's
+     latest releases (prices, tourism, housing, health, energy...), kept for
+     7 days, flagged `official-statistics`. The release itself is the best
+     primary source for /bs2; the press articles on it are secondary.
+   - **Pordata** (pordata.pt/imprensa): national press releases, kept for 14
+     days. Only ones with Madeira data count as `official-statistics`; the
+     rest are flagged `national-statistics` and only fit with a Madeira angle.
 
    It groups the same story across outlets, drops anything already in
    `articles/` (source URLs) or marked in `seen.json`, and gives each story
@@ -36,6 +43,9 @@ writes nothing itself.
 2. **Judge every story yourself; the score is only the popularity half.**
    Rank by popularity *and* fit with our readers: English-speaking
    residents, expats, property owners and visitors.
+
+   A DREM release is a strong fit by itself (figures, lasting, chartable);
+   suggest it even without press pickup, and pass the DREM URL first.
 
    Strong fit: tourism and visitor numbers, flights, airlines, ferries,
    cruise ships, airport; housing, rents, property, cost of living, prices,
@@ -57,6 +67,8 @@ writes nothing itself.
      Serbia...).
    - Party sniping and statements with no decision behind them. A decision,
      vote, budget or new law is fine.
+   - Stories where **Chega** is the only or main actor, unless a real
+     decision depends on its vote (see /bs2 "Chega").
    - Past one-off events and announcements that will be old news by
      publication.
    - Anything that duplicates `ourRecentTitles` (they are English, so match
