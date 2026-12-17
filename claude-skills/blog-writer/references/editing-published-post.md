@@ -34,7 +34,9 @@ arrives through.
    redo the edit, publish again. `--force` exists for the case the user
    explicitly wants the live version replaced; never use it on your own.
 4. **Verify both pages** and check the user's own edits are still there (the
-   cover, the changed wording).
+   cover, the changed wording). The Source(s) line must be its own
+   paragraph: deleting a line in the Hyvor editor can join it to the
+   paragraph above. `pull-post.mjs` splits it back and prints a `note`.
 
 Changing only the cover is the same procedure: pull, set `cover_url`, publish
 with `--featured-url <new url>`.

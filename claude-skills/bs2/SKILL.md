@@ -31,7 +31,7 @@ word, so every quote must trace to an exact place in a source.
 | Language    | **English, B2.** Everyday words, one idea per sentence, nothing over ~25 words. Translate everything, quotes included. |
 | Length      | Use **everything relevant** in the sources. No summary, no padding. |
 | Headline    | One H1 = `title`, Title Case, active voice, **2-3 lines in a homepage card, never 4**. Names the reader's stake. See "The headline". |
-| Sources     | **Combine several sources** when they add facts (see "Combining sources"). **One line** at the very end, bare domains as bold link text, commas between: `Source: **[dnoticias.pt](url)**` or `Sources: **[dnoticias.pt](url)**, **[jm-madeira.pt](url)**`. Never one paragraph per source. |
+| Sources     | **Combine several sources** when they add facts (see "Combining sources"). **One line** at the very end, bare domains as bold link text, commas between: `Source: **[dnoticias.pt](url)**` or `Sources: **[dnoticias.pt](url)**, **[jm-madeira.pt](url)**`. Never one paragraph per source. The line is **its own paragraph**, never glued to the end of the last text paragraph. |
 | H2s         | **6-15 words**, Title Case, each with a **concrete data point** (figure, date, amount, count, place) and answering a different question. No figure repeated across H2s or from the H1. Usually 3-7. |
 | Paragraphs  | **2-4 short sentences**, mostly 3-4; a one-liner only now and then. Each adds something new. |
 | Bold        | In every paragraph the **1-4 most important consecutive words**. Never a whole clause, never inside a quote. |

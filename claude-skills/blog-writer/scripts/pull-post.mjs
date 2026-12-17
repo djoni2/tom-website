@@ -111,7 +111,13 @@ if (published && checkpoint && asMarkdown(published) !== asMarkdown(checkpoint))
 }
 
 const warnings = [];
-const markdown = proseMirrorToMarkdown(JSON.parse(content), { warn: (m) => warnings.push(m) });
+let markdown = proseMirrorToMarkdown(JSON.parse(content), { warn: (m) => warnings.push(m) });
+// Deleting a line in the Hyvor editor can join the paragraphs around it and
+// glue the Source(s) line onto the paragraph above. It always stands alone.
+markdown = markdown.replace(/^(.*\S)[ \t]*(Sources?:[ \t]*(?:\*\*)?\[[^\n]*)$/gm, (_, text, sources) => {
+  warnings.push('Source(s) line was glued to the paragraph above it on the blog - split it back into its own paragraph');
+  return `${text}\n\n${sources}`;
+});
 const title = variant.title || post.title || meta.title || '';
 const tags = (post.tags || [])
   .map((t) => (t.variants || []).find((v) => v.language_id === languageId)?.name || t.variants?.[0]?.name || t.name)
