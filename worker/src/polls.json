@@ -718,5 +718,35 @@
     "title": "Madeira Keeps New Uber and Bolt Drivers Off the Road Into 2027",
     "image": "https://www.timesofmadeira.com/media/uber-tvde-bolt.webp",
     "date": "2026-12-16"
+  },
+  "pico-areeiro-bus-or-car": {
+    "question": "How would you get to Pico do Areeiro now that the bus costs €12 one way?",
+    "options": [
+      {
+        "key": "bus",
+        "label": "Still the bus, it saves the mountain drive"
+      },
+      {
+        "key": "car",
+        "label": "A rental car or taxi"
+      },
+      {
+        "key": "tour",
+        "label": "A tour with hotel pickup"
+      },
+      {
+        "key": "hike",
+        "label": "On my own two feet, I would hike up"
+      }
+    ],
+    "post": "https://www.timesofmadeira.com/pico-do-areeiro-bus-fare-quadruples-to-12-euros",
+    "tag": "Tourism",
+    "tags": [
+      "Tourism",
+      "Public Transport"
+    ],
+    "title": "Pico do Areeiro Shuttle Fare Jumped From €3 to €12 One Way",
+    "image": "https://www.timesofmadeira.com/media/shuttle-bus-pico-do-arieiro.jpg",
+    "date": "2026-12-17"
   }
 }
