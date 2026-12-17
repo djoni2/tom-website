@@ -130,6 +130,7 @@
   function show() {
     if (busy()) { arm(); return; }
     store.sset('tom-nl-shown', '1');
+    countShow();
     if (!window.customElements || !customElements.get('hyvor-post-form')) {
       var s = document.createElement('script');
       s.type = 'module';
@@ -143,6 +144,18 @@
     requestAnimationFrame(function () { pop.classList.add('is-open'); });
     pop.querySelector('.nl-pop__close').focus({ preventScroll: true });
     document.addEventListener('keydown', onKey);
+  }
+
+  // One beacon per show to the tom-rotate worker (admin Stats tab). The first
+  // show in a browser also counts as a unique person (localStorage
+  // tom-nl-seen; no cookie, no IP kept). Live site only.
+  function countShow() {
+    if (!navigator.sendBeacon || !/^(www\.)?timesofmadeira\.com$/.test(location.hostname)) return;
+    var isNew = store.get('tom-nl-seen') ? 0 : 1;
+    if (isNew) store.set('tom-nl-seen', '1');
+    try {
+      navigator.sendBeacon('https://tom-rotate.timesofmadeira.workers.dev/n', new Blob([JSON.stringify({ n: isNew })], { type: 'text/plain' }));
+    } catch (e) {}
   }
 
   // The form's own title repeats ours; its button takes the site red. Its
