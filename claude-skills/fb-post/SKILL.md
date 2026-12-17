@@ -57,7 +57,14 @@ steps 2-4. Code 200 or 10 means a permission is missing.
 2. **Read each article** from its local `articles/*.summary.md` (prefer the
    `.prod.summary.md` or pulled version; `grep -rl "^slug: <slug>"`) or the
    live page. The post may only say what the live article says.
-3. **Write one post per article** (rules below). Show all of them to the
+3. **Read the playbook** once per session:
+   `node C:/Users/samad/.claude/skills/news-scout/scripts/performance.mjs --playbook`
+   (goal: high click rate with enough reach). Its **strong** findings
+   override the post rules below and set the time: schedule in the best
+   slot it names unless the news cannot wait, and avoid the slots it marks
+   below our norm. If an article is untagged (`--untagged`), tag it as in
+   the /bs2 step "Tag the article".
+   **Write one post per article** (rules below). Show all of them to the
    user as plain text, no code fences, numbered, each with its link.
 4. **Wait for the go-ahead.** Posting is public. Post only what the user
    approved ("post 1 and 3", "all", "schedule 2 for 19:00"). Approval of
@@ -76,6 +83,10 @@ one-time setup above, and stop. Do not try to log in to Facebook in a
 browser instead unless the user asks for that.
 
 ## Post rules
+
+- **Leave a reason to click.** Show the scene, the stake or the question;
+  keep the answer (the full list, the outcome, the exact cost for you) for
+  the article. Our weakest posts with normal reach told the whole story.
 
 - **Facts only from the article.** Quotes exactly as in the article (cut
   only with "..."), figures as the article gives them, no new claims.

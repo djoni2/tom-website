@@ -40,12 +40,21 @@ writes nothing itself.
 
    **Our own readers** also count: `scripts/performance.mjs` scores each
    topic (tourism, flights, housing, money, ...) by how our articles on it
-   did, as poll votes per article and, once the fb-post token is set up,
-   Facebook reactions, comments and shares. A story on a topic above our norm
-   gets up to +5, below it up to -3, shown as `readers: tourism x1.22`. It is
-   cached in `performance.json` for a day; run
-   `node scripts/performance.mjs` to see the full table and the best
-   performers, and mention a strong `readers:` signal when suggesting.
+   did. The goal the editor set: **Facebook posts with a high click rate,
+   provided their reach is high enough** (link clicks / reach, synced hourly
+   from the Page into D1 by the tom-rotate worker). Reading depth on the site
+   (read to end, active time) and poll votes count less. A story on a topic
+   above our norm gets up to +5, below it up to -3, shown as
+   `readers: tourism x1.22`. Cached in `performance.json` for 6 hours.
+
+   **Read the playbook first**, every run:
+   `node scripts/performance.mjs --playbook`. Its "Write more of" lists
+   the topics and **angles** (drama, practical, data, clash, ...) that beat
+   our norm. The score only knows topics, so judge the angle yourself: a
+   story that fits a **strong** angle moves up, and say so in its line
+   (`readers: drama angle +30%`). Clash and quote-led stories bring reach
+   and comments but few clicks; suggest them for their news value, not as
+   traffic. News value still comes first.
 
    If a source fails (listed in `errors`), say so in one line and go on.
 

@@ -338,7 +338,11 @@ people; daily news rarely has one beyond the source's own.
 
 1. **Read every source** into `articles/<date>-<slug>.source.txt`
    (`.source-2.txt`... for more), then **look for more sources** on the story.
-2. **Plan**: five headline candidates; the lead; every fact with its source;
+2. **Plan**: first read what works with our readers:
+   `node C:/Users/samad/.claude/skills/news-scout/scripts/performance.mjs --playbook`
+   (one run per session is enough). Its **strong** findings shape the
+   headline angle and the social posts; "tentative" ones only break ties.
+   Then: five headline candidates; the lead; every fact with its source;
    the quotes (original beside translation, strong ones marked); figures and
    chart types; embeds (a YouTube search when the sources have no video);
    the related article; what the sources do **not** say.
@@ -364,7 +368,15 @@ people; daily news rarely has one beyond the source's own.
    poll div and `<video` if any (its `src` still `video/mp4`). Then
    `node C:/Users/samad/.claude/skills/bs2/scripts/check-page.cjs <url> <scratchpad>`:
    mobile `scrollWidth` must be 390. **Look at the screenshots.**
-7. **Report** (below).
+7. **Tag the article** for the performance stats: its topics (from
+   `tourism flights ferry housing money health transport nature politics
+   weather statistics safety jobs culture events business sport world`) and
+   one angle (`practical` a rule/price/closure/guide readers act on,
+   `warning` an alert, `drama` an incident as it happened, `data` led by a
+   figure, `clash` a dispute, `policy` a decision or plan, `story` feature
+   or history, `business` a company or opening):
+   `node C:/Users/samad/.claude/skills/news-scout/scripts/performance.mjs --tag <live url> --topics housing,money --angle data`
+8. **Report** (below).
 
 **A post that is already published** is a different procedure: the user
 edits in Hyvor, so pull it first with `pull-post.mjs`, change only what was
@@ -387,7 +399,13 @@ first. Never `--force` on your own.
 6. The **poll** as plain text (id, new or reused, question, answers), or
    "Poll: none (not requested)".
 7. The **social posts**, plain text (no code block), neutral, banned words
-   excluded:
+   excluded. The rules below are defaults; a **strong** finding in the
+   playbook overrides them (say which in one line). The goal is link clicks
+   with enough reach, so the post must leave a reason to click: show the
+   scene or the stake, keep the full answer (the list, the outcome, what it
+   costs you) for the article. Posts that tell the whole story get reach
+   and comments but few clicks. Add the **best time to post** from the
+   playbook ("Post at 18-22h; avoid 10-14h and Fridays").
    - **Open with a good quote** when there is one, trimmed only with "...",
      `💬` in front, in quotation marks, then "- Name, short role", then the
      news: `💬 "Quote..." - Name, role`. Every quoted line in a post gets 💬.
