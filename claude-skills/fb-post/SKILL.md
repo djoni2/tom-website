@@ -28,6 +28,10 @@ repo, keep the two identical.
    long-lived user token, run `GET me/accounts`. The `access_token` next
    to the Page is a Page token that does not expire (until the password
    changes or the app is removed). Note the Page `id` too.
+   If `me/accounts` comes back empty (it does for this account), run
+   `GET timesofmadeira?fields=id,name,access_token` with the long-lived
+   user token instead: same Page token. Done on 2026-12-17; the token is in
+   place and does not expire.
 4. Save both, without printing them in the chat:
    `~/.facebook/page-token` (the Page token) and `~/.facebook/page-id`.
    Never commit them, never echo them.
