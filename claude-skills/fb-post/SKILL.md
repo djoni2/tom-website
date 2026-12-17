@@ -20,7 +20,8 @@ repo, keep the two identical.
    My Apps → Create App → type "Business" (or "Other" → "Business").
 2. In the app, open **Tools → Graph API Explorer**. Pick the app, then
    "Get Page Access Token", select the Times of Madeira Page, and grant
-   `pages_manage_posts`, `pages_read_engagement` and `pages_show_list`.
+   `pages_manage_posts`, `pages_read_engagement`, `pages_show_list` and
+   `read_insights` (the last one is for the post stats on the admin page).
    No app review is needed for a Page you admin yourself.
 3. Make it **long-lived**: open the **Access Token Debugger**, paste the
    user token, "Extend Access Token". Then in the Explorer, with the
@@ -31,6 +32,15 @@ repo, keep the two identical.
    `~/.facebook/page-token` (the Page token) and `~/.facebook/page-id`.
    Never commit them, never echo them.
 5. `node .../fb-post.mjs --check` must print `ok: token works for Page "..."`.
+6. Claude then hands the same two values to the tom-rotate worker as the
+   secrets `FB_PAGE_TOKEN` and `FB_PAGE_ID` (Cloudflare API, `PUT
+   .../workers/scripts/tom-rotate/secrets`, token in ~/.cloudflare/api-token),
+   reading them from the files without printing them. The worker then syncs
+   reach, link clicks, reactions, comments and shares of every Page post from
+   the last 45 days each hour (minute 13) into D1 `fb_posts`; they show in
+   the "Facebook posts" card on https://tom-rotate.timesofmadeira.workers.dev/admin#stats
+   next to how Facebook readers read the article. Redo this step whenever the
+   Page token is replaced.
 
 If `--check` fails with code 190 the token expired or was revoked: redo
 steps 2-4. Code 200 or 10 means a permission is missing.
