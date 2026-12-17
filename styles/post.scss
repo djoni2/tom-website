@@ -850,7 +850,7 @@ ul, ol {
     display: grid;
     gap: 10px;
     margin: 0;
-    padding: 16px 18px 6px;
+    padding: 16px 18px 18px;
     list-style: none;
 
     li {
@@ -873,24 +873,10 @@ ul, ol {
     }
   }
 
-  .tom-sum__more {
-    margin: 4px 18px 14px;
-    padding: 6px 0;
-    border: 0;
-    background: none;
-    color: var(--sum-red);
-    font-family: sans-serif;
-    font-size: 15px;
-    font-weight: 700;
-    cursor: pointer;
-
-    &:hover { text-decoration: underline; }
-  }
 
   @media (max-width: $mobile) {
     .tom-sum__nums span { font-size: 12px; }
-    .tom-sum__pts { padding: 14px 14px 4px; }
+    .tom-sum__pts { padding: 14px 14px 16px; }
     .tom-sum__pts li { font-size: 16px; }
-    .tom-sum__more { margin-inline: 14px; }
   }
 }

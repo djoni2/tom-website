@@ -228,13 +228,6 @@ function initSummary() {
     '<svg class="share__chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   share.querySelector('.share__buttons').insertBefore(btn, share.querySelector('.share__btn'));
 
-  var more = document.createElement('button');
-  more.type = 'button';
-  more.className = 'tom-sum__more';
-  more.setAttribute('data-sum-more', '');
-  more.textContent = 'Read the full article →';
-  box.appendChild(more);
-
   var panel = document.createElement('div');
   panel.id = 'tom-sum-panel';
   panel.className = 'tom-sum-panel';
@@ -250,19 +243,14 @@ document.addEventListener('flashload:navigationEnded', initSummary);
 document.addEventListener('click', function (e) {
   if (!e.target.closest) return;
   var btn = e.target.closest('.share__btn--summary');
-  var more = e.target.closest('[data-sum-more]');
-  if (!btn && !more) return;
+  if (!btn) return;
 
   var panel = document.getElementById('tom-sum-panel');
-  var toggle = document.querySelector('.share__btn--summary');
-  if (!panel || !toggle) return;
+  if (!panel) return;
 
-  var open = btn ? !panel.classList.contains('is-open') : false;
+  var open = !panel.classList.contains('is-open');
   panel.classList.toggle('is-open', open);
-  toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-
-  // "Read the full article" closes the panel; the article sits right below it
-  if (more) toggle.focus({ preventScroll: true });
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
 });
 
 /* ================
