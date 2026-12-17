@@ -8,8 +8,8 @@ source_url: https://www.chuarchivestories.uk/stories/churchill-and-madeira-75-ye
 cover_url: https://www.timesofmadeira.com/media/no-winston-churchill-v-sign.webp
 pulled_from: times-of-madeira
 pulled_post_id: 62363
-pulled_hash: ba11b3b8737fbc0a243438f8f4fb7b916f5cfe93
-pulled_at: 2026-12-17T16:59:55.311Z
+pulled_hash: a88f587ef31c3cef9f8dae553719d8f7fb098e42
+pulled_at: 2026-12-17T17:21:35.263Z
 ---
 
 # Churchill's Madeira Legacy: Twelve Days, and a Name That Stayed
@@ -84,7 +84,17 @@ The Madeiran photographer **Raul Perestrello** took most of the pictures of Chur
 
 Egídio Teles was 9 years old when Churchill **spent the morning painting** next to his house. He told his story in a 2022 documentary. The Churchill papers also include a request from Churchill for more paints.
 
+---
+
+## [Churchill's Câmara de Lobos Painting](https://artuk.org/discover/artworks/camara-de-lobos-the-fishing-port-of-madeira-218649)
+
 The finished oil painting is called **Fishing Port of Madeira**. It shows the bay and the fishing village. Churchill later gave it to his son Randolph. It then passed to his grandson Winston and to his great-grandson Randolph, Finest Hour reported in 2012.
+
+Today the canvas hangs **at Chartwell**, Churchill's former home in Kent, now run by the National Trust. It is on long-term loan there from the Churchill Chattels Trust, according to the national art catalogue Art UK. The oil painting measures 57 by 70 centimetres and is listed as Câmara de Lobos, The Fishing Port of Madeira.
+
+The painting is still under copyright, so we cannot show it here. **[See Churchill's painting of Câmara de Lobos on Art UK](https://artuk.org/discover/artworks/camara-de-lobos-the-fishing-port-of-madeira-218649)**.
+
+---
 
 ## An Election on 23 February Cut His Holiday Short
 
@@ -162,4 +172,4 @@ Have you had a drink next to the Churchill statue or stood at his viewpoint? Tel
 
 Cover photo: Churchill gives his V for victory sign in Bradford, England, on 4 December 1942, eight years before his Madeira holiday. Photo: Captain Horton, War Office official photographer, Imperial War Museums, via **[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Winston_Churchill,_cigar_in_mouth,_gives_his_famous_%27V%27_for_victory_sign_during_a_visit_to_Bradford,_4_December_1942._H25966.jpg)**, public domain.
 
-Sources: **[chuarchivestories.uk](https://www.chuarchivestories.uk/stories/churchill-and-madeira-75-years-ago)**, **[dnoticias.pt](https://www.dnoticias.pt/2024/12/29/432461-churchill-thatcher-e-agora-starmer-na-madeira/)**, **[winstonchurchill.org](https://winstonchurchill.org/publications/finest-hour/finest-hour-121/churchillian-traveler-churchills-madeira/)**, **[winstonchurchill.org](https://winstonchurchill.org/publications/finest-hour/finest-hour-156/paintaceous-madeira/)**, **[dnoticias.pt](https://www.dnoticias.pt/2022/6/2/313856-canal-historia-produz-mini-serie-sobre-visita-de-churchill-a-madeira/)**, **[british-caledonian.com](https://british-caledonian.com/Aquila_and_Churchill.html)**, **[stories.pestana.com](https://stories.pestana.com/en/pousada-churchill-bay/)**, **[besidestheobvious.net](https://besidestheobvious.net/2022/03/02/churchill-on-madeira-camara-de-lobos/)**, **[dnoticias.pt](https://www.dnoticias.pt/2020/5/11/52738-como-conheci-winston-churchill-na-ilha-da-madeira/)**
+Sources: **[chuarchivestories.uk](https://www.chuarchivestories.uk/stories/churchill-and-madeira-75-years-ago)**, **[dnoticias.pt](https://www.dnoticias.pt/2024/12/29/432461-churchill-thatcher-e-agora-starmer-na-madeira/)**, **[winstonchurchill.org](https://winstonchurchill.org/publications/finest-hour/finest-hour-121/churchillian-traveler-churchills-madeira/)**, **[winstonchurchill.org](https://winstonchurchill.org/publications/finest-hour/finest-hour-156/paintaceous-madeira/)**, **[dnoticias.pt](https://www.dnoticias.pt/2022/6/2/313856-canal-historia-produz-mini-serie-sobre-visita-de-churchill-a-madeira/)**, **[british-caledonian.com](https://british-caledonian.com/Aquila_and_Churchill.html)**, **[stories.pestana.com](https://stories.pestana.com/en/pousada-churchill-bay/)**, **[besidestheobvious.net](https://besidestheobvious.net/2022/03/02/churchill-on-madeira-camara-de-lobos/)**, **[dnoticias.pt](https://www.dnoticias.pt/2020/5/11/52738-como-conheci-winston-churchill-na-ilha-da-madeira/)**, **[artuk.org](https://artuk.org/discover/artworks/camara-de-lobos-the-fishing-port-of-madeira-218649)**
