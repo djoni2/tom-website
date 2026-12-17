@@ -48,8 +48,10 @@ word, so every quote must trace to an exact place in a source.
 | Callout     | At most one `:::callout` from `did-you-know.md`, only if it truly fits. None is the norm. |
 | Tags        | **Exactly two existing tags** from the live list (`blog-writer/references/tags.md`). Never create one. Keep accents (`Câmara de Lobos`): the tag search is accent-sensitive. |
 | Cover       | A library image you have **looked at**, picked with `find-media.mjs` (`/bs` "The cover image"), published with `--featured-url`. |
+| Image names | Every image we upload (body pictures, a new cover) goes in with `node C:/Users/samad/.claude/skills/blog-writer/scripts/upload-media.mjs <file|url> "<what it shows>" [--blog ...] [--post-id ...]`, which names it `no-<meaningful-words>.webp` (e.g. `no-winston-churchill.webp`): **not public domain, and the name must say so**. Never a hash name, no digits (Hyvor drops the hyphen before them). |
 | Description | 110-160 characters, factual, the second-most important fact (not the headline again). |
 | Poll        | **Only when the user asks** ("survey", "poll"). Then read `references/poll.md`. Otherwise "Poll: none (not requested)" in the report. |
+| Summary     | **Always.** A summary box directly under the H1, before the lead: 3-5 points plus 2-3 key numbers when the story has them. See "Summary box". |
 | Related     | One evergreen Times of Madeira article as a card, two without a poll, **inside the body**. See "Related article card". |
 | Google box  | Once, above the second of **two text-only H2 sections in a row**. See "Preferred source box". |
 | Comments    | Sometimes one closing question. See "Comment prompt". |
@@ -219,6 +221,31 @@ fences (no JavaScript, dark mode, built for a 390px phone). After
 publishing, look at every chart on the mobile screenshot: no clipped or
 overlapping labels.
 
+## Summary box
+
+Every article gets one. Readers open it with the red **Summary** button the
+theme adds to the share row under the headline (C3 "Key numbers first"); in
+the body it stays hidden. Write it **after** the article, from the article
+only: nothing that is not in the text.
+
+- **Points**: 3-5, one sentence each (max ~25 words), the whole story in
+  order of importance: the news, the key details, what happens next. Writing
+  rules apply (B2, euro sign, no em dashes); bold the 1-3 key words per point.
+- **Numbers**: 2 or 3 figures that carry the story (amount, height, date,
+  count, share), each with a short label (max ~5 words) saying what it is.
+  The value fits a tile: 8 characters at most (`30 m`, `€1.8m`, `2027`,
+  `+3.4%`). Only figures from the article, none summed or derived. **No
+  real numbers, no tiles**: leave `numbers` out and the box shows the
+  points only. Never pad with a weak number to reach three.
+
+```bash
+node C:/Users/samad/.claude/skills/bs2/scripts/make-summary.mjs <scratchpad>/summary.json
+```
+
+The script documents the spec at the top and prints the `:::html` fence.
+Paste it right after the H1. On a published article without one, the same
+fence goes in through the pull/edit/publish steps for published posts.
+
 ## Related article card
 
 One article that genuinely relates (the follow-up, the policy, the place or
@@ -277,6 +304,25 @@ Find the source's videos, Instagram posts and charts with
 - Datawrapper and YouTube iframes go in a `:::html` fence as they are.
 - Instagram, the video fence and the checks: `references/embeds.md`.
 
+### Look for a YouTube video
+
+When the sources bring no video, **search YouTube** for one that shows the
+story (WebSearch `site:youtube.com` with the names, places and dates, in
+Portuguese and English). Most worth it for history, nature, places and
+people; daily news rarely has one beyond the source's own.
+
+- **Only a real fit**: the same event, place or person, from a credible
+  channel (RTP Madeira and other broadcasters, official bodies, museums,
+  known documentary makers). Nothing loosely related, no clickbait, no
+  footage of another event passed off as this one.
+- **Check each candidate** with
+  `node C:/Users/samad/.claude/skills/bs2/scripts/check-youtube.cjs <url> [...]`:
+  it drops videos that are gone or not embeddable and prints title, channel
+  and the ready `:::html` fence.
+- **At most one**, under the section it shows (after the lead if it covers
+  the whole story). Name what it shows in the sentence before it.
+- **Report** the video and channel under embeds, or "YouTube: none fitting".
+
 ## Reading the source
 
 | Source | How |
@@ -294,11 +340,13 @@ Find the source's videos, Instagram posts and charts with
    (`.source-2.txt`... for more), then **look for more sources** on the story.
 2. **Plan**: five headline candidates; the lead; every fact with its source;
    the quotes (original beside translation, strong ones marked); figures and
-   chart types; embeds; the related article; what the sources do **not** say.
+   chart types; embeds (a YouTube search when the sources have no video);
+   the related article; what the sources do **not** say.
 3. **Draft** `articles/<date>-<slug>.summary.md` with the `/bs` front matter
    (title, slug, description, tags, `author: Mat`, source_url, cover_url).
    Tags from the live list, cover with `find-media.mjs`, related card with
-   `make-related.mjs`, poll only if asked.
+   `make-related.mjs`, poll only if asked. Last, the summary box with
+   `make-summary.mjs`, pasted under the H1.
 4. **Lint and measure**, fix every error, judge every warning, then reread
    source and draft side by side:
 
@@ -332,7 +380,8 @@ first. Never `--force` on your own.
 3. The **sections**: the H2s, numbered.
 4. The **setup**: sources and dates, tags, cover, decisions (allegation
    wording, pronouns, translated terms), charts (type) and tables, embeds,
-   related card, Google box, comment prompt (added or skipped, why).
+   related card, Google box, comment prompt (added or skipped, why),
+   summary (the key numbers, or "no tiles: no fitting figures").
 5. The **gaps**: what the sources do not give, derived figures,
    contradictions, quotes or callouts left out and why.
 6. The **poll** as plain text (id, new or reused, question, answers), or
@@ -360,6 +409,7 @@ first. Never `--force` on your own.
 - Headline from five candidates, the reader's stake, 2-3 card lines.
 - No banned words, no em dashes, no "By Mat", every link bold, one source line.
 - Two existing tags, a cover you have looked at.
+- A summary box under the H1 in every article.
 - No poll unless asked. One related card with a poll, up to two without.
 - Lint with `--long`; publish nothing with errors. Dev first, then live, verify both.
 - Pull a published post before changing it; the user's Hyvor edits win.

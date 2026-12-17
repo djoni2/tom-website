@@ -207,6 +207,65 @@ document.addEventListener('click', function (e) {
 });
 
 /* ================
+// Article summary
+================ */
+// /bs2 puts a .tom-sum box in the article body. Move it under the top share
+// row into a collapsed panel and add a Summary button to the row. Articles
+// without a box get no button. Runs again after each flashload navigation.
+function initSummary() {
+  var box = document.querySelector('.post-content .tom-sum');
+  var share = document.querySelector('.post-head .share:not(.share--end)');
+  if (!box || !share || document.getElementById('tom-sum-panel')) return;
+
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'share__btn share__btn--summary';
+  btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('aria-controls', 'tom-sum-panel');
+  btn.innerHTML =
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>' +
+    '<span class="share__label">Summary</span>' +
+    '<svg class="share__chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  share.querySelector('.share__buttons').insertBefore(btn, share.querySelector('.share__btn'));
+
+  var more = document.createElement('button');
+  more.type = 'button';
+  more.className = 'tom-sum__more';
+  more.setAttribute('data-sum-more', '');
+  more.textContent = 'Read the full article →';
+  box.appendChild(more);
+
+  var panel = document.createElement('div');
+  panel.id = 'tom-sum-panel';
+  panel.className = 'tom-sum-panel';
+  var inner = document.createElement('div');
+  inner.appendChild(box);
+  panel.appendChild(inner);
+  share.parentNode.insertBefore(panel, share.nextSibling);
+}
+
+document.addEventListener('DOMContentLoaded', initSummary);
+document.addEventListener('flashload:navigationEnded', initSummary);
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest) return;
+  var btn = e.target.closest('.share__btn--summary');
+  var more = e.target.closest('[data-sum-more]');
+  if (!btn && !more) return;
+
+  var panel = document.getElementById('tom-sum-panel');
+  var toggle = document.querySelector('.share__btn--summary');
+  if (!panel || !toggle) return;
+
+  var open = btn ? !panel.classList.contains('is-open') : false;
+  panel.classList.toggle('is-open', open);
+  toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+
+  // "Read the full article" closes the panel; the article sits right below it
+  if (more) toggle.focus({ preventScroll: true });
+});
+
+/* ================
 // Stale ad-consent overlay guard
 ================ */
 // Google's Funding Choices CMP (loaded by adsbygoogle.js) occasionally leaves an

@@ -724,10 +724,26 @@ ul, ol {
     margin-top: 20px;
   }
 
+  // Summary toggle, added by script.js when the article has a .tom-sum box
+  .share__btn--summary {
+    background: #c91400;
+
+    .share__chevron { transition: transform .25s ease; }
+    &[aria-expanded="true"] .share__chevron { transform: rotate(180deg); }
+  }
+
   // On phones only WhatsApp keeps its label; the rest become round icons
   // so all four fit on one row. The copy label comes back to say "Copied".
+  // The Summary button keeps its label and takes a full row under the icons,
+  // so the box opens right below it.
   @media (max-width: $mobile) {
-    .share__btn:not(.share__btn--whatsapp):not(.is-copied) {
+    .share__btn--summary {
+      order: 99;
+      flex: 1 1 100%;
+      justify-content: center;
+    }
+
+    .share__btn:not(.share__btn--whatsapp):not(.share__btn--summary):not(.is-copied) {
       justify-content: center;
       width: 44px;
       padding: 0;
@@ -740,5 +756,141 @@ ul, ol {
         clip: rect(0, 0, 0, 0);
       }
     }
+  }
+}
+
+/* Article summary ("Key numbers first").
+   /bs2 writes the box into the article body as a :::html block:
+     <div class="tom-sum"><div class="tom-sum__bar">Summary</div>
+       <div class="tom-sum__nums"><div><b>30 m</b><span>label</span></div>...</div>   (optional, 2-3)
+       <ul class="tom-sum__pts"><li>...</li></ul></div>
+   script.js moves it under the top share row into a collapsed panel and adds
+   the Summary button. Inside the body it stays hidden, so it never shows
+   twice or flashes before the script runs. */
+.post-content .tom-sum { display: none; }
+
+.tom-sum-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  text-align: left;
+  transition: grid-template-rows .35s ease, visibility 0s .35s;
+
+  &.is-open {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows .35s ease, visibility 0s;
+  }
+
+  > div {
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &.is-open { transition: none; }
+  }
+}
+
+.tom-sum {
+  --sum-red: #c91400;
+  margin: 18px 0 2px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--background-color);
+
+  .mode-dark & { --sum-red: #ec4a3c; }
+
+  .tom-sum__bar {
+    padding: 10px 16px;
+    background: #05051c;
+    color: #fff;
+    box-shadow: inset 0 -4px 0 #c91400;
+    font-family: sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  .tom-sum__nums {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    border-bottom: 1px solid var(--border-color);
+
+    > div {
+      padding: 14px 10px;
+      text-align: center;
+
+      + div { border-left: 1px solid var(--border-color); }
+    }
+
+    b {
+      display: block;
+      font-size: clamp(22px, 4vw, 30px);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--sum-red);
+      font-variant-numeric: tabular-nums;
+    }
+
+    span {
+      display: block;
+      margin-top: 4px;
+      font-size: 13px;
+      line-height: 1.3;
+      opacity: .75;
+    }
+  }
+
+  .tom-sum__pts {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 16px 18px 6px;
+    list-style: none;
+
+    li {
+      position: relative;
+      margin: 0;
+      padding-left: 22px;
+      font-size: 17px;
+      line-height: 1.45;
+
+      &::before {
+        content: "";
+        position: absolute;
+        left: 3px;
+        top: .55em;
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+        background: var(--sum-red);
+      }
+    }
+  }
+
+  .tom-sum__more {
+    margin: 4px 18px 14px;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    color: var(--sum-red);
+    font-family: sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+
+    &:hover { text-decoration: underline; }
+  }
+
+  @media (max-width: $mobile) {
+    .tom-sum__nums span { font-size: 12px; }
+    .tom-sum__pts { padding: 14px 14px 4px; }
+    .tom-sum__pts li { font-size: 16px; }
+    .tom-sum__more { margin-inline: 14px; }
   }
 }
