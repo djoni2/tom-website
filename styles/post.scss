@@ -739,7 +739,9 @@ ul, ol {
   @media (max-width: $mobile) {
     .share__buttons--has-sum { gap: 6px; }
 
+    // Summary on the left edge, the share icons pushed to the right edge
     .share__btn--summary {
+      margin-right: auto;
       padding: 0 12px 0 14px;
       gap: 6px;
 
