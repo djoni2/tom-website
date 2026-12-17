@@ -223,10 +223,12 @@ function initSummary() {
   btn.setAttribute('aria-expanded', 'false');
   btn.setAttribute('aria-controls', 'tom-sum-panel');
   btn.innerHTML =
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>' +
+    '<svg class="share__icon-list" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>' +
     '<span class="share__label">Summary</span>' +
     '<svg class="share__chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-  share.querySelector('.share__buttons').insertBefore(btn, share.querySelector('.share__btn'));
+  var row = share.querySelector('.share__buttons');
+  row.classList.add('share__buttons--has-sum');
+  row.insertBefore(btn, share.querySelector('.share__btn'));
 
   var panel = document.createElement('div');
   panel.id = 'tom-sum-panel';

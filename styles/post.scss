@@ -734,15 +734,19 @@ ul, ol {
 
   // On phones only WhatsApp keeps its label; the rest become round icons
   // so all four fit on one row. The copy label comes back to say "Copied".
-  // The Summary button keeps its label and takes a full row under the icons,
-  // so the box opens right below it.
+  // With a Summary button, WhatsApp turns round too, so Summary (label and
+  // chevron, no list icon) and the four icons fit on one row down to 360px.
   @media (max-width: $mobile) {
+    .share__buttons--has-sum { gap: 6px; }
+
     .share__btn--summary {
-      order: 99;
-      flex: 1 1 100%;
-      justify-content: center;
+      padding: 0 12px 0 14px;
+      gap: 6px;
+
+      .share__icon-list { display: none; }
     }
 
+    .share__buttons--has-sum .share__btn--whatsapp,
     .share__btn:not(.share__btn--whatsapp):not(.share__btn--summary):not(.is-copied) {
       justify-content: center;
       width: 44px;
