@@ -293,14 +293,58 @@ document.addEventListener('click', function (e) {
 // Every article page load sends one beacon to the same worker (POST /v). The
 // first load of an article in a browser also counts as a unique reader; that
 // is remembered in localStorage only, so there is no cookie and no IP is kept.
+// Each view also says where the reader came from (see trafficSource); how far
+// they read and for how long goes to POST /e (engagement tracker below).
 // Live site only, like the click stats above.
+var STATS_URL = 'https://tom-rotate.timesofmadeira.workers.dev';
+
+function statsBeacon(endpoint, obj) {
+  try {
+    navigator.sendBeacon(STATS_URL + endpoint, new Blob([JSON.stringify(obj)], { type: 'text/plain' }));
+  } catch (err) {}
+}
+
+// Where this reader came from: UTM tags first (newsletter, our own social
+// posts), then Facebook's fbclid, then the referrer. WhatsApp and most apps
+// send no referrer, so they land in "direct" unless the link carries a tag.
+function trafficSource() {
+  var q = location.search;
+  if (/[?&]utm_medium=email\b/i.test(q)) return 'newsletter';
+  var utm = /[?&]utm_source=([^&#]+)/i.exec(q);
+  var src = utm ? decodeURIComponent(utm[1]).toLowerCase() : '';
+  if (!src && /[?&]fbclid=/.test(q)) return 'facebook';
+  if (!src) {
+    try { src = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : ''; } catch (err) {}
+    if (!src) return 'direct';
+    if (/(^|\.)timesofmadeira\.com$/.test(src)) return 'internal';
+  }
+  var map = [
+    ['newsletter', /newsletter|hyvor|email|mail\./],
+    ['facebook', /^(fb|facebook)$|facebook\.com$|fb\.me$|messenger\.com$/],
+    ['instagram', /^(ig|instagram)$|instagram\.com$/],
+    ['x', /^(x|twitter)$|^t\.co$|(^|\.)x\.com$|twitter\.com$/],
+    ['whatsapp', /whatsapp/],
+    ['google', /google/],
+    ['search', /bing\.|duckduckgo\.|yahoo\.|ecosia\.|brave\.|qwant\.|yandex\./],
+    ['reddit', /reddit/]
+  ];
+  for (var i = 0; i < map.length; i++) if (map[i][1].test(src)) return map[i][0];
+  return 'other';
+}
+
 function trackView() {
   if (!navigator.sendBeacon) return;
   if (!/^(www\.)?timesofmadeira\.com$/.test(location.hostname)) return;
+  engageFlush();
   var h1 = document.querySelector('.post-head h1');
   var path = location.pathname.replace(/\/+$/, '');
+  // The first page of a visit takes its source from the referrer; flashload
+  // navigations after it are clicks inside the site.
+  var source = trackView.landed ? 'internal' : trafficSource();
+  trackView.landed = true;
   // Both events can fire for the same load; count it once.
   if (!h1 || trackView.last === path) {
+    if (!h1) engage = null;
     trackView.last = h1 ? path : null;
     return;
   }
@@ -313,14 +357,108 @@ function trackView() {
     if (isNew) localStorage.setItem(key, '1');
   } catch (err) {}
 
-  var data = JSON.stringify({ u: path, t: h1.textContent.trim(), n: isNew });
-  try {
-    navigator.sendBeacon('https://tom-rotate.timesofmadeira.workers.dev/v', new Blob([data], { type: 'text/plain' }));
-  } catch (err) {}
+  statsBeacon('/v', { u: path, t: h1.textContent.trim(), n: isNew, s: source });
+  engageStart(path, source);
 }
+
+/* ================
+// Reading depth and active time
+================ */
+// For each article view: which of 25 / 50 / 75 / 100 % of the article text
+// the reader saw (100 = the end of the text was on screen), and the seconds
+// they actually spent on it (tab visible and some scroll, mouse, key or touch
+// in the last 30 s; capped at 30 min). Sent to POST /e as deltas when the tab
+// is hidden or closed and before the next flashload page, so a view that is
+// sent several times still adds up correctly.
+var engage = null;
+var ENGAGE_IDLE_MS = 30000, ENGAGE_MAX_S = 1800;
+
+function engageStart(path, source) {
+  engage = {
+    u: path, s: source, body: document.querySelector('.post-content'),
+    seen: 0, sentSeen: 0, active: 0, sentActive: 0, lastAct: Date.now()
+  };
+  engageDepth();
+}
+
+function engageDepth() {
+  if (!engage || !engage.body) return;
+  var r = engage.body.getBoundingClientRect();
+  if (!r.height) return;
+  var d = (innerHeight - r.top) / r.height;
+  var m = d >= 0.98 ? 100 : d >= 0.75 ? 75 : d >= 0.5 ? 50 : d >= 0.25 ? 25 : 0;
+  if (m > engage.seen) engage.seen = m;
+}
+
+function engageFlush() {
+  var e = engage;
+  if (!e || (e.seen === e.sentSeen && e.active === e.sentActive)) return;
+  // Milestones newly passed since the last send, e.g. [50, 75].
+  var m = [25, 50, 75, 100].filter(function (x) { return x > e.sentSeen && x <= e.seen; });
+  statsBeacon('/e', { u: e.u, s: e.s, m: m, a: e.active - e.sentActive });
+  e.sentSeen = e.seen;
+  e.sentActive = e.active;
+}
+
+['scroll', 'mousemove', 'mousedown', 'keydown', 'touchstart', 'wheel'].forEach(function (ev) {
+  window.addEventListener(ev, function () {
+    if (!engage) return;
+    engage.lastAct = Date.now();
+    if (ev === 'scroll') engageDepth();
+  }, { passive: true });
+});
+
+setInterval(function () {
+  if (!engage || document.hidden || engage.active >= ENGAGE_MAX_S) return;
+  if (Date.now() - engage.lastAct < ENGAGE_IDLE_MS) engage.active++;
+}, 1000);
+
+document.addEventListener('visibilitychange', function () {
+  if (document.hidden) engageFlush();
+  else if (engage) engage.lastAct = Date.now();
+});
+window.addEventListener('pagehide', engageFlush);
 
 document.addEventListener('DOMContentLoaded', trackView);
 document.addEventListener('flashload:navigationEnded', trackView);
+
+/* ================
+// Newsletter sign-ups
+================ */
+// Hyvor's form fires no event, but it shows a ".message.success" box in its
+// open shadow root once the address is accepted. Each form on the page is
+// watched for that box, and a sign-up goes to POST /s with where it happened:
+// "layer" (the newsletter pop-up) or "page" (a form in the page). The pop-up
+// calls window.tomWatchNlForms again when it opens, since its form only
+// renders then.
+function watchNlForms() {
+  if (!navigator.sendBeacon || !/^(www\.)?timesofmadeira\.com$/.test(location.hostname)) return;
+  document.querySelectorAll('hyvor-post-form').forEach(function (form) {
+    if (form.dataset.tomWatch) return;
+    form.dataset.tomWatch = '1';
+    var tries = 0;
+    (function attach() {
+      var root = form.shadowRoot;
+      if (!root) {
+        if (++tries < 120) setTimeout(attach, 500);
+        else delete form.dataset.tomWatch;
+        return;
+      }
+      var sent = false;
+      new MutationObserver(function () {
+        if (sent || !root.querySelector('.message.success')) return;
+        sent = true;
+        statsBeacon('/s', {
+          p: form.closest('#nl-pop') ? 'layer' : 'page',
+          u: location.pathname.replace(/\/+$/, '') || '/'
+        });
+      }).observe(root, { childList: true, subtree: true });
+    })();
+  });
+}
+window.tomWatchNlForms = watchNlForms;
+document.addEventListener('DOMContentLoaded', watchNlForms);
+document.addEventListener('flashload:navigationEnded', watchNlForms);
 
 /* ================
 // Stale ad-consent overlay guard

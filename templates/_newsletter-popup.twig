@@ -138,6 +138,7 @@
       document.head.appendChild(s);
     }
     styleForm();
+    if (window.tomWatchNlForms) window.tomWatchNlForms();
     lastFocus = document.activeElement;
     pop.hidden = false;
     document.documentElement.classList.add('nl-pop-lock');
