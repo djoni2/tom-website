@@ -256,6 +256,73 @@ document.addEventListener('click', function (e) {
 });
 
 /* ================
+// Click stats for the Summary and share buttons
+================ */
+// Each Summary open and each WhatsApp / Facebook / X / copy-link click sends a
+// beacon to the tom-rotate Cloudflare worker, which counts it per day, article
+// and button. The numbers are on its admin page (Click stats tab). Only the
+// live site counts, so dev-blog testing does not skew them.
+document.addEventListener('click', function (e) {
+  if (!e.target.closest || !navigator.sendBeacon) return;
+  if (!/^(www\.)?timesofmadeira\.com$/.test(location.hostname)) return;
+  var btn = e.target.closest('.share__btn');
+  if (!btn) return;
+
+  var button = ['summary', 'whatsapp', 'facebook', 'x', 'copy'].filter(function (b) {
+    return btn.classList.contains('share__btn--' + b);
+  })[0];
+  if (!button) return;
+  // The Summary handler above has already toggled the panel: count opens only.
+  if (button === 'summary' && btn.getAttribute('aria-expanded') !== 'true') return;
+
+  var h1 = document.querySelector('.post-head h1');
+  var data = JSON.stringify({
+    b: button,
+    p: btn.closest('.share--end') ? 'end' : 'top',
+    u: location.pathname,
+    t: h1 ? h1.textContent.trim() : document.title
+  });
+  try {
+    navigator.sendBeacon('https://tom-rotate.timesofmadeira.workers.dev/t', new Blob([data], { type: 'text/plain' }));
+  } catch (err) {}
+});
+
+/* ================
+// Article readers and views
+================ */
+// Every article page load sends one beacon to the same worker (POST /v). The
+// first load of an article in a browser also counts as a unique reader; that
+// is remembered in localStorage only, so there is no cookie and no IP is kept.
+// Live site only, like the click stats above.
+function trackView() {
+  if (!navigator.sendBeacon) return;
+  if (!/^(www\.)?timesofmadeira\.com$/.test(location.hostname)) return;
+  var h1 = document.querySelector('.post-head h1');
+  var path = location.pathname.replace(/\/+$/, '');
+  // Both events can fire for the same load; count it once.
+  if (!h1 || trackView.last === path) {
+    trackView.last = h1 ? path : null;
+    return;
+  }
+  trackView.last = path;
+
+  var isNew = 1;
+  try {
+    var key = 'tomRead:' + path;
+    isNew = localStorage.getItem(key) ? 0 : 1;
+    if (isNew) localStorage.setItem(key, '1');
+  } catch (err) {}
+
+  var data = JSON.stringify({ u: path, t: h1.textContent.trim(), n: isNew });
+  try {
+    navigator.sendBeacon('https://tom-rotate.timesofmadeira.workers.dev/v', new Blob([data], { type: 'text/plain' }));
+  } catch (err) {}
+}
+
+document.addEventListener('DOMContentLoaded', trackView);
+document.addEventListener('flashload:navigationEnded', trackView);
+
+/* ================
 // Stale ad-consent overlay guard
 ================ */
 // Google's Funding Choices CMP (loaded by adsbygoogle.js) occasionally leaves an
