@@ -256,6 +256,32 @@ document.addEventListener('click', function (e) {
 });
 
 /* ================
+// Opt out of the stats (site owner)
+================ */
+// Opening any page with ?tom-notrack=on stops every stats beacon from this
+// browser (localStorage tomNoTrack); ?tom-notrack=off turns counting back on.
+// The admin Stats tab links to both. A short note confirms the switch.
+function statsOff() {
+  try { return localStorage.getItem('tomNoTrack') === '1'; } catch (err) { return false; }
+}
+(function () {
+  var m = /[?&]tom-notrack=(on|off)\b/.exec(location.search);
+  if (!m) return;
+  try {
+    if (m[1] === 'on') localStorage.setItem('tomNoTrack', '1');
+    else localStorage.removeItem('tomNoTrack');
+  } catch (err) { return; }
+  var note = document.createElement('div');
+  note.textContent = m[1] === 'on'
+    ? 'Stats: visits from this browser are no longer counted.'
+    : 'Stats: visits from this browser are counted again.';
+  note.style.cssText = 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:99999;background:#05051c;color:#fff;padding:10px 16px;border-radius:8px;font:14px/1.4 sans-serif;max-width:90vw;text-align:center';
+  function show() { document.body.appendChild(note); }
+  if (document.body) show(); else document.addEventListener('DOMContentLoaded', show);
+  setTimeout(function () { if (note.parentNode) note.parentNode.removeChild(note); }, 5000);
+})();
+
+/* ================
 // Click stats for the Summary and share buttons
 ================ */
 // Each Summary open and each WhatsApp / Facebook / X / copy-link click sends a
@@ -265,6 +291,7 @@ document.addEventListener('click', function (e) {
 document.addEventListener('click', function (e) {
   if (!e.target.closest || !navigator.sendBeacon) return;
   if (!/^(www\.)?timesofmadeira\.com$/.test(location.hostname)) return;
+  if (statsOff()) return;
   var btn = e.target.closest('.share__btn');
   if (!btn) return;
 
@@ -299,6 +326,7 @@ document.addEventListener('click', function (e) {
 var STATS_URL = 'https://tom-rotate.timesofmadeira.workers.dev';
 
 function statsBeacon(endpoint, obj) {
+  if (statsOff()) return;
   try {
     navigator.sendBeacon(STATS_URL + endpoint, new Blob([JSON.stringify(obj)], { type: 'text/plain' }));
   } catch (err) {}
@@ -332,9 +360,26 @@ function trafficSource() {
   return 'other';
 }
 
+// How many different articles this browser has opened today (Madeira time),
+// counting this one: 1 for the first, 2 for the second... 0 for a repeat. The
+// worker turns it into "articles per reader per day"; only today's list of
+// paths is kept in localStorage (tomDay).
+function articlesToday(path) {
+  try {
+    var day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Atlantic/Madeira' }).format(new Date());
+    var rec = JSON.parse(localStorage.getItem('tomDay') || 'null');
+    if (!rec || rec.d !== day || !Array.isArray(rec.p)) rec = { d: day, p: [] };
+    if (rec.p.indexOf(path) !== -1) return 0;
+    rec.p.push(path);
+    localStorage.setItem('tomDay', JSON.stringify(rec));
+    return rec.p.length;
+  } catch (err) { return 0; }
+}
+
 function trackView() {
   if (!navigator.sendBeacon) return;
   if (!/^(www\.)?timesofmadeira\.com$/.test(location.hostname)) return;
+  if (statsOff()) return;
   engageFlush();
   var h1 = document.querySelector('.post-head h1');
   var path = location.pathname.replace(/\/+$/, '');
@@ -357,7 +402,7 @@ function trackView() {
     if (isNew) localStorage.setItem(key, '1');
   } catch (err) {}
 
-  statsBeacon('/v', { u: path, t: h1.textContent.trim(), n: isNew, s: source });
+  statsBeacon('/v', { u: path, t: h1.textContent.trim(), n: isNew, s: source, k: articlesToday(path) });
   engageStart(path, source);
 }
 

@@ -152,6 +152,7 @@
   // tom-nl-seen; no cookie, no IP kept). Live site only.
   function countShow() {
     if (!navigator.sendBeacon || !/^(www\.)?timesofmadeira\.com$/.test(location.hostname)) return;
+    if (store.get('tomNoTrack') === '1') return;
     var isNew = store.get('tom-nl-seen') ? 0 : 1;
     if (isNew) store.set('tom-nl-seen', '1');
     try {
