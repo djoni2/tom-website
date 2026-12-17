@@ -8,8 +8,8 @@ source_url: https://www.jm-madeira.pt/not%C3%ADcias/regi-o/30011551/machico-abre
 cover_url: https://www.timesofmadeira.com/media/machico-panorama.webp
 pulled_from: times-of-madeira
 pulled_post_id: 62356
-pulled_hash: 288c9cc00d27da01d952423a341842b404f84479
-pulled_at: 2026-12-17T13:21:42.377Z
+pulled_hash: 37b6e37d3f38b87c77a0acf8150f22b27a641fc6
+pulled_at: 2026-12-17T13:23:55.276Z
 ---
 
 # Machico Plan Allows 30-Metre Buildings, Limits Homes on Farmland
