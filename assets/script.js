@@ -353,3 +353,46 @@ document.addEventListener('flashload:navigationEnded', trackView);
   runConsentGuard();
   document.addEventListener('flashload:navigationEnded', runConsentGuard);
 })();
+
+/* ================
+// Reading progress
+================ */
+// A thin line along the top of the window that fills while the article text
+// is read: empty above the article, full at the end of .post-content (not at
+// the footer). Article pages only; added again after each flashload navigation.
+(function () {
+  var bar, content;
+
+  function update() {
+    if (!bar || !content) return;
+    var top = content.getBoundingClientRect().top + window.scrollY;
+    var lead = window.innerHeight * 0.3;
+    var end = top + content.offsetHeight - window.innerHeight;
+    var p = end <= top ? 1 : (window.scrollY - top + lead) / (end - top + lead);
+    bar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, p)) + ')';
+  }
+
+  function initProgress() {
+    content = document.querySelector('.post .post-content');
+    bar = document.getElementById('read-progress');
+    if (!content) {
+      if (bar) bar.remove();
+      bar = null;
+      return;
+    }
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'read-progress';
+      bar.className = 'read-progress';
+      bar.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(bar);
+    }
+    update();
+  }
+
+  document.addEventListener('DOMContentLoaded', initProgress);
+  document.addEventListener('flashload:navigationEnded', initProgress);
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('load', update);
+})();
