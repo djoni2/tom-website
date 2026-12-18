@@ -543,7 +543,8 @@ document.addEventListener('flashload:navigationEnded', watchNlForms);
 ================ */
 // A thin line along the top of the window that fills while the article text
 // is read: empty above the article, full at the end of .post-content (not at
-// the footer). Article pages only; added again after each flashload navigation.
+// the footer). Articles only, not pages like About or Contact (.post--page);
+// added again after each flashload navigation.
 (function () {
   var bar, content;
 
@@ -557,7 +558,7 @@ document.addEventListener('flashload:navigationEnded', watchNlForms);
   }
 
   function initProgress() {
-    content = document.querySelector('.post .post-content');
+    content = document.querySelector('.post:not(.post--page) .post-content');
     bar = document.getElementById('read-progress');
     if (!content) {
       if (bar) bar.remove();

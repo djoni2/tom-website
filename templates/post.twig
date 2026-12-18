@@ -115,7 +115,7 @@
 
     <div class="container">
       <!-- begin post -->
-      <article class="post">
+      <article class="post{% if _post.is_page %} post--page{% endif %}">
 
         <section class="post-content"{% if _post.featured_image_url %} style="--poll-bg-image: url('{{ _post.featured_image_url }}');"{% endif %}>
           {{ _post.content | raw }}
