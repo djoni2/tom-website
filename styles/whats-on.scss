@@ -469,7 +469,6 @@ $wo-ease: cubic-bezier(.2, .8, .2, 1);
   &__ev {
     display: block;
     padding: 2px 5px;
-    border-left: 3px solid currentColor;
     border-radius: 4px;
     background: var(--background-alt-color);
     font-size: 11px;
@@ -514,14 +513,15 @@ $wo-ease: cubic-bezier(.2, .8, .2, 1);
   }
 }
 
-/* grid entries: page-coloured text, category-coloured bar */
-.wo-grid__ev { color: var(--text-color); }
-.wo-grid__ev.wo-cat--christmas { border-left-color: $wo-red; }
-.wo-grid__ev.wo-cat--music { border-left-color: #7a3cd6; }
-.wo-grid__ev.wo-cat--culture { border-left-color: #0b5fb0; }
-.wo-grid__ev.wo-cat--family { border-left-color: #a0006b; }
-.wo-grid__ev.wo-cat--food { border-left-color: #b35c00; }
-.wo-grid__ev.wo-cat--sport { border-left-color: #0a7a3d; }
+/* grid entries: page-coloured text, a category-coloured dot before the title */
+.wo-grid__ev { --wo-c: currentColor; color: var(--text-color); }
+.wo-grid__ev::before { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 5px 1px 0; border-radius: 50%; background: var(--wo-c); vertical-align: middle; }
+.wo-grid__ev.wo-cat--christmas { --wo-c: #c91400; }
+.wo-grid__ev.wo-cat--music { --wo-c: #7a3cd6; }
+.wo-grid__ev.wo-cat--culture { --wo-c: #0b5fb0; }
+.wo-grid__ev.wo-cat--family { --wo-c: #a0006b; }
+.wo-grid__ev.wo-cat--food { --wo-c: #b35c00; }
+.wo-grid__ev.wo-cat--sport { --wo-c: #0a7a3d; }
 
 .wo-day {
   margin-bottom: 30px;
