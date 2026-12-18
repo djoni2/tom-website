@@ -10,7 +10,7 @@ The site is for everyone who lives on the islands, plans to move here or comes t
 
 ## Who is behind it
 
-Times of Madeira is run by **Mat**, who has lived in Câmara de Lobos since 2023 and has a background in **history and politics**. It began as a personal project: to keep up with island life and share it with others who do not read Portuguese.
+Times of Madeira is run by **Mat**, who has lived in Câmara de Lobos since 2023 and has a background in **history and politics**. It began as a personal project: to keep up with island life and share it with readers who don't speak Portuguese yet but want to follow what is happening on the island.
 
 Mat chooses the stories, checks the facts and is responsible for everything published on the site. You can see all articles on **[Mat's author page](https://www.timesofmadeira.com/author/Mat)**.
 

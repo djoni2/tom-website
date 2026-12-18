@@ -8,7 +8,7 @@ These are the rules behind every article on **Times of Madeira**. Mat, who runs 
 
 ## 1. Human-led editing
 
-Every article on this site is researched and edited by hand. We do not use automated scrapers or bulk-translation tools. Our content is made by people who understand the nuances of Madeiran life, politics and geography.
+Every story is chosen, checked and approved by hand. Modern tools help us work faster, but nothing is published before facts, figures and quotes have been verified against the original sources.
 
 ## 2. Original analysis and context
 
