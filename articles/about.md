@@ -1,7 +1,7 @@
 ---
 title: About Times of Madeira
 slug: about
-description: Who runs Times of Madeira, who it is for and how every story is sourced, checked and corrected. Independent English news from Câmara de Lobos since 2023.
+description: Who runs Times of Madeira, who it is for and what it wants to be. Independent English news for Madeira and Porto Santo from Câmara de Lobos since 2023.
 ---
 
 **Times of Madeira** is an independent English-language news site for **Madeira and Porto Santo**. It started in **November 2023** and is written from **Câmara de Lobos**.
@@ -14,26 +14,14 @@ Times of Madeira is run by **Mat**, who has lived in Câmara de Lobos since 2023
 
 Mat chooses the stories, checks the facts and is responsible for everything published on the site. You can see all articles on **[Mat's author page](https://www.timesofmadeira.com/author/Mat)**.
 
-## How a story is made
+## Beyond the headline
 
-Every article starts from a named source. That is usually regional media such as **DN Madeira**, **JM Madeira** and **RTP Madeira**, official data from the regional government, or a public statement. Each article links to its sources at the end, so you can check them yourself.
+A fact without context is only half the story. Whether the story is an economic shift like inflation, a new road or the 400-year legacy of a coastal fajã, each article explains what it means for the people who live in and visit the archipelago.
 
-Figures are checked against the original before they are published. Where a story affects money, jobs, travel or daily life, the article explains what it means for residents and visitors. Background on history and politics helps explain why something matters.
-
-The full rules are in our **[Editorial Standards](https://www.timesofmadeira.com/editorial-standards)**.
-
-## Corrections
-
-Mistakes happen. When a significant factual error is found, the article is corrected and a **correction note** explains what changed.
-
-Found an error? Write to **[info@timesofmadeira.com](mailto:info@timesofmadeira.com)**. Every report is read personally.
-
-## Independence
-
-Times of Madeira is **not funded by any political party or government body**. What is covered and how is decided only by editorial judgment.
+How stories are sourced, checked and corrected is set out in our **[Editorial Standards](https://www.timesofmadeira.com/editorial-standards)**.
 
 ## Get in touch
 
-Tips, questions and criticism are welcome. Write to **[info@timesofmadeira.com](mailto:info@timesofmadeira.com)**, use the **[contact page](https://www.timesofmadeira.com/contact)**, or find us on **[Facebook](https://www.facebook.com/timesofmadeira)**, **[Instagram](https://www.instagram.com/timesofmadeira)** and **[X](https://x.com/timesofmadeira)**.
+Tips, questions, criticism and error reports are welcome. Write to **[info@timesofmadeira.com](mailto:info@timesofmadeira.com)**, use the **[contact page](https://www.timesofmadeira.com/contact)**, or find us on **[Facebook](https://www.facebook.com/timesofmadeira)**, **[Instagram](https://www.instagram.com/timesofmadeira)** and **[X](https://x.com/timesofmadeira)**.
 
 You can also get the most important Madeira news by email with the free **[newsletter](https://www.timesofmadeira.com/subscribe-to-the-times-of-madeira-newsletter)**.
