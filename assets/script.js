@@ -287,15 +287,16 @@ function statsOff() {
 // Each Summary open and each WhatsApp / Facebook / X / copy-link click sends a
 // beacon to the tom-rotate Cloudflare worker, which counts it per day, article
 // and button. The numbers are on its admin page (Click stats tab). Only the
-// live site counts, so dev-blog testing does not skew them.
+// live site counts, so dev-blog testing does not skew them. The "runs on
+// Hyvor" badge under each article is counted the same way, as button "hyvor".
 document.addEventListener('click', function (e) {
   if (!e.target.closest || !navigator.sendBeacon) return;
   if (!/^(www\.)?timesofmadeira\.com$/.test(location.hostname)) return;
   if (statsOff()) return;
-  var btn = e.target.closest('.share__btn');
+  var btn = e.target.closest('.share__btn, .hyvor-badge');
   if (!btn) return;
 
-  var button = ['summary', 'whatsapp', 'facebook', 'x', 'copy'].filter(function (b) {
+  var button = btn.classList.contains('hyvor-badge') ? 'hyvor' : ['summary', 'whatsapp', 'facebook', 'x', 'copy'].filter(function (b) {
     return btn.classList.contains('share__btn--' + b);
   })[0];
   if (!button) return;
@@ -305,7 +306,7 @@ document.addEventListener('click', function (e) {
   var h1 = document.querySelector('.post-head h1');
   var data = JSON.stringify({
     b: button,
-    p: btn.closest('.share--end') ? 'end' : 'top',
+    p: button === 'hyvor' || btn.closest('.share--end') ? 'end' : 'top',
     u: location.pathname,
     t: h1 ? h1.textContent.trim() : document.title
   });
