@@ -1,0 +1,15 @@
+URL:        https://madeira.rtp.pt/economia/gaming-hub-madeira-abre-em-fevereiro-video/
+TITLE:      Gaming Hub Madeira abre em fevereiro (vídeo) - RTP Madeira, Telejornal Madeira, 16 Dec 2026 21:21
+VIDEO:      https://cdn-ondemand.rtp.pt/nas2.share/informacao/madeira/2026/wgaminghubmad_481774.mp4 (1:52)
+NOTE:       Machine transcription (whisper medium, ffmpeg), segments re-run and checked. On-screen captions:
+            "GAMING HUB MADEIRA - ABRE EM FEVEREIRO E TEM 9 EMPRESAS INTERESSADAS" (0:00-0:50)
+            "PLANO ATIVIDADES E ORÇAMENTO 2027 - ACIF APROVOU ORÇAMENTO DE QUASE 6M€" (0:50-1:52)
+            Interviewee not captioned by name (ACIF room; dnoticias names ACIF president António Jardim Fernandes speaking after the same meeting).
+--- TRANSCRIPT ---
+[0:00 narrator] O projeto quer colocar a Madeira no topo da indústria de videojogos. Um investimento de 4 milhões de euros financiado pelo Plano de Recuperação e Resiliência. O espaço nos Barreiros apenas será inaugurado em maio, mas abre já em fevereiro.
+[0:17 interviewee] Nós já temos cerca de 8 a 9 empresas que já manifestaram, que querem ir para lá e começar em fevereiro. Aqui é um espaço que quando estiver todo a funcionar, portanto, estamos a falar de cerca de 240 pessoas, de vários no conjunto, que vão estar naquele espaço. E nós neste momento, nós pensamos que já vamos arrancar já próximos dos 50% ocupados.
+[0:44 narrator] O Gaming Hub Madeira é apenas um dos projetos que a Associação Comercial e Industrial do Funchal tem para 2027. Conta com um orçamento de 5 milhões 934 mil euros. O Madeira Digital é o outro desafio para a ACIF.
+[1:02 interviewee] Nós já temos cerca de 200 lojas do comércio associado e a ideia é dar oportunidade, no fundo, esta plataforma vai permitir ao comércio tradicional, quero vender online, quero as pessoas poderem escolher, fazer encomenda das suas coisas ou agendar serviços e poder depois ir buscar à loja ou poder ir para casa. Queremos aqui um ambiente quase híbrido, físico e digital.
+[1:30 narrator] A formação das empresas será outra grande aposta. Muito na área do digital e da inovação tecnológica.
+[1:38 interviewee] ...é um projeto [ambicioso?] para formar mais de 490 pessoas, portanto, nesta área de empresas de PME, no fundo, regionais.
+[1:47 narrator] O projeto é financiado pelo Fundo Social Europeu.

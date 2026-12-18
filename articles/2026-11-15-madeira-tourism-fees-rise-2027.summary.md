@@ -1,20 +1,26 @@
 ---
-title: Every Tourism Fee Rising in Madeira in 2027
+title: Madeira Tourism Fees in 2027: Every Increase Listed
 slug: every-tourism-fee-rising-in-madeira-in-2027
-description: Madeira is raising hiking, diving and tourist taxes in 2027, with Funchal, Santa Cruz and Porto Santo doubling nightly fees and ACIF warning of a 40% demand drop.
+description: The tourism fees in 2027 rise across Madeira: hiking trails, diving and the tourist tax in Funchal, Santa Cruz and Porto Santo all go up. ACIF warns of a 40% demand drop.
 tags: [Tourism, Economy]
 author: Mat
 source_url: https://www.dnoticias.pt/2026/11/14/512942-que-taxas-relacionadas-com-o-turismo-aumentam-em-2027/
-cover_url: https://www.timesofmadeira.com/media/money-euro.webp
+cover_url: https://www.timesofmadeira.com/media/tourist-madeira-1.jpg
+pulled_from: times-of-madeira
+pulled_post_id: 61623
+pulled_hash: 45d766ab05495d8aff1e0e890f04204a928e087e
+pulled_at: 2026-12-17T18:22:11.346Z
+seo_keyword: tourism fees in 2027
+seo_keywords: [tourist tax, pico ruivo, hiking trail]
 ---
 
-# Every Tourism Fee Rising in Madeira in 2027
+# Madeira Tourism Fees in 2027: Every Increase Listed
 
-Visitors to Madeira will pay more for **almost everything** in 2027. Hiking trail access, scuba diving and municipal tourist taxes are all going up. Diário de Notícias da Madeira pulled the full list of increases together on 14 November.
+**Tourism fees in 2027** are going up across Madeira, and visitors will pay more for **almost everything**. Hiking trail access, scuba diving and municipal tourist taxes are all going up. Diário de Notícias da Madeira pulled the full list of increases together on 14 November.
 
 The region's main business association says the changes could **hurt tourism demand**. The regional government rejects that warning.
 
-## ACIF Warns Of Up To 40% Drop In Demand
+## ACIF Warns Tourism Fees in 2027 Could Cut Demand By Up To 40%
 
 The Associação Comercial e Industrial do Funchal, known as ACIF-CCIM, has forecast a demand drop of **up to 40%** for 2027. The business group based its outlook on consultations with the market. It points to a **global slowdown** and expects consumers to watch travel costs more closely.
 
@@ -53,7 +59,7 @@ Operators with a formal protocol agreement with IFCN pay a **separate, lower tab
 **Manuel Filipe**, president of IFCN
 
 :::html
-<div style="margin:1.2em 0"><a href="https://www.timesofmadeira.com/madeira-trail-fees-rise-to-750-from-april-2027" style="display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:12px;box-sizing:border-box"><img src="https://www.timesofmadeira.com/media/hiking-hiker-tourist.webp" alt="Hiker on a Madeira trail" style="width:110px;height:82px;object-fit:cover;border-radius:6px;flex:0 0 auto"><span style="min-width:0;display:block"><span style="font-size:.78em;text-transform:uppercase;letter-spacing:.04em;opacity:.65;margin-bottom:4px;display:block">Related</span><span style="font-weight:700;font-size:1.03em;line-height:1.3;display:block">Madeira Trail Fees Rise to €7.50 From April 2027</span></span></a></div>
+<div style="margin:1.2em 0"><a href="https://www.timesofmadeira.com/madeira-trail-fees-rise-to-750-from-april-2027" style="display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:12px;box-sizing:border-box"><img src="https://www.timesofmadeira.com/media/hiking-hiker-tourist.webp" alt="Hiker on a Madeira hiking trail, one of the sites where tourism fees in 2027 go up" style="width:110px;height:82px;object-fit:cover;border-radius:6px;flex:0 0 auto"><span style="min-width:0;display:block"><span style="font-size:.78em;text-transform:uppercase;letter-spacing:.04em;opacity:.65;margin-bottom:4px;display:block">Related</span><span style="font-weight:700;font-size:1.03em;line-height:1.3;display:block">Madeira Trail Fees Rise to €7.50 From April 2027</span></span></a></div>
 :::
 
 ACIF has called the increases **unacceptable**. The association says tourism in Madeira "cannot be treated as a sector to be plundered." It is also criticizing a separate tourist tax increase proposed by Funchal's city council.

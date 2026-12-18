@@ -1,0 +1,16 @@
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.goto: net::ERR_CONNECTION_RESET at https://www.jm-madeira.pt/not%C3%ADcias/regi-o/30011604/orcamento-de-2027-e-resposta-a-nove-prioridades-dos-madeirenses.html
+Call log:
+[2m  - navigating to "https://www.jm-madeira.pt/not%C3%ADcias/regi-o/30011604/orcamento-de-2027-e-resposta-a-nove-prioridades-dos-madeirenses.html", waiting until "domcontentloaded"[22m
+
+    at C:\Users\samad\.claude\skills\bs2\scripts\fetch-rendered.cjs:5:11 {
+  log: [
+    '  - navigating to "https://www.jm-madeira.pt/not%C3%ADcias/regi-o/30011604/orcamento-de-2027-e-resposta-a-nove-prioridades-dos-madeirenses.html", waiting until "domcontentloaded"'
+  ],
+  name: 'Error'
+}
+
+Node.js v24.19.0

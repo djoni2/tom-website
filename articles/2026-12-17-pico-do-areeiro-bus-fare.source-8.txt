@@ -1,0 +1,65 @@
+# Machine transcription (ffmpeg whisper, medium) of RTP Madeira audio, 17 Feb 2025: https://madeira.rtp.pt/economia/ligacao-funchal-pico-do-areeiro-mais-cara-e-com-novos-horarios-audio/ - speaker Alejandro Goncalves, Horarios do Funchal administrator
+0
+00:00:00,000 --> 00:00:07,680
+O que estamos a estudar é fazer no mínimo duas, no máximo três subidas na parte da manhã
+
+1
+00:00:07,680 --> 00:00:15,640
+e uma ou duas subidas entre o meio-dia e as duas, que é para ir lá buscar alguns turistas que vão passear,
+
+2
+00:00:15,640 --> 00:00:21,480
+andar a pé, além de ver um nascer do sol, fazer uma travessia entre o Pico-Aguera e o Pico-Culvo e depois volta.
+
+3
+00:00:21,480 --> 00:00:30,320
+E aquilo que nós verificamos é que a partir de, sensivelmente, às três da tarde e às seis da tarde não temos quase clientes.
+
+4
+00:00:30,320 --> 00:00:34,960
+Em relação ao reagir-se ao preço, o que é que isso vai significar em termos práticos?
+
+5
+00:00:34,960 --> 00:00:42,880
+É um aumento. Isso é um aumento do preço porque os serviços estão a ser necessários.
+
+6
+00:00:42,880 --> 00:00:46,360
+Já o Shuttle no Pico do Arriere não vai sofrer alterações.
+
+7
+00:00:46,360 --> 00:00:54,360
+O serviço da horagem do Funchal começou em agosto do ano passado e já transportou mais de 18 mil passageiros, revela Alejandro Gonçalves.
+
+8
+00:00:59,988 --> 00:01:09,908
+de passageiros, dos quais 7.900 foi na parte do shuttle que faz a ligação entre o estacionamento
+
+9
+00:01:09,908 --> 00:01:18,588
+e o pico ariero e 4.700 entre o funchal e o pico ariero.
+
+10
+00:01:18,588 --> 00:01:28,108
+Já no que diz respeito a janeiro de 2025 transportamos no nosso cômodo total 4.000
+
+11
+00:01:28,108 --> 00:01:36,388
+passageiros. Em fevereiro ainda estamos a operar, tenho aqui os dados, até o dia 13 de fevereiro
+
+12
+00:01:36,388 --> 00:01:39,788
+transportamos 1.656 pessoas.
+
+13
+00:01:39,788 --> 00:01:43,828
+Alejandro Gonçalves, administrador da horários do funchal, ouvido pelo jornalista Marco António
+
+14
+00:01:43,828 --> 00:01:49,388
+Sousa, cada viagem entre o funchal e o pico do ariero custa 3 euros, já o shuttle no local
+
+15
+00:01:49,388 --> 00:01:51,428
+custa 1,20 euro por trajeto.
+

@@ -138,7 +138,8 @@ const masked = (() => {
     const t = l.trim();
     if (/^:::\s*(html|node)\b/i.test(t)) { inFence = true; return ''; }
     if (inFence) { if (t === ':::') inFence = false; return ''; }
-    return l;
+    // Link targets are URLs, not prose ("...-1050-euros-para-2027"): blank them.
+    return l.replace(/\]\(([^)\s]+)\)/g, (m, url) => `](${' '.repeat(url.length)})`);
   }).join('\n');
 })();
 

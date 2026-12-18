@@ -8,8 +8,8 @@ source_url: https://estatistica.madeira.gov.pt/download-now/economica/contasecon
 cover_url: https://www.timesofmadeira.com/media/no-free-zone-growth-decline.webp
 pulled_from: times-of-madeira
 pulled_post_id: 62360
-pulled_hash: b8430dd7ce1a55c4694ec4fe7b5e606d92b5f28d
-pulled_at: 2026-12-17T15:53:47.931Z
+pulled_hash: 7f06362ac07b2e25261494ac3cec0aa9bf431e11
+pulled_at: 2026-12-17T16:23:29.857Z
 ---
 
 # Free Zone Firms Pull Madeira's 2025 Growth Below Portugal's
@@ -21,6 +21,10 @@ pulled_at: 2026-12-17T15:53:47.931Z
 Madeira's economy grew **1.8% in real terms** in 2025, just below Portugal's 1.9%. The figures are provisional regional accounts, released today by the national statistics institute INE and the regional statistics office DREM.
 
 DREM links the gap to **weaker results from companies** registered in the Madeira International Business Centre, the island's low-tax free zone. Without their negative contribution, the office says, real growth would have been above the national average.
+
+:::callout 💡
+**What is the free zone?** The Madeira International Business Centre, often called the Madeira free zone, is a tax scheme set up by law in 1980 and run by the company SDM. Licensed companies pay a **reduced corporate tax rate of 5%** on qualifying profits, mostly from business with clients outside Portugal. Many are international service firms, such as IT and consulting companies, which is why their results weigh on these sectors in Madeira's figures.
+:::
 
 ## Madeira's GDP Reached €8.1 Billion After a 7.4% Nominal Rise
 
