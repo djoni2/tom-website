@@ -57,3 +57,20 @@ export const MIME_BY_EXT = {
   '.gif': 'image/gif',
   '.svg': 'image/svg+xml',
 };
+
+/**
+ * Library file name for an uploaded image: meaningful words, "no-" in front
+ * (the images are not public domain and the name must say so), the source
+ * extension kept. Hyvor drops a hyphen before digits ("no-x-1949" is stored
+ * as "no-x1949"), so digits are left out of the name.
+ *   mediaName('Winston Churchill.jpg') -> 'no-winston-churchill.jpg'
+ */
+export function mediaName(words, ext) {
+  const e = (ext || path.extname(words) || '.webp').toLowerCase();
+  const base = path.basename(words, path.extname(words))
+    .normalize('NFKD').replace(/[̀-ͯ]/g, '')
+    .toLowerCase().replace(/[0-9]+/g, ' ').replace(/[^a-z]+/g, '-')
+    .replace(/^-+|-+$/g, '').replace(/^no-/, '').slice(0, 70).replace(/-+$/, '');
+  if (!base) throw new Error(`no meaningful words for an image name in "${words}"`);
+  return `no-${base}${e}`;
+}

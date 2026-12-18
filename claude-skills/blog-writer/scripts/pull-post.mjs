@@ -128,6 +128,8 @@ const changes = {
   slug: variant.slug || slug,
   description: variant.description || meta.description || '',
   tags: tags.length ? tags : undefined,
+  seo_keyword: variant.seo_primary_keyword || undefined,
+  seo_keywords: variant.seo_secondary_keywords?.length ? variant.seo_secondary_keywords : undefined,
   cover_url: post.featured_image_url || meta.cover_url || undefined,
   pulled_from: subdomain,
   pulled_post_id: postId,

@@ -11,7 +11,7 @@
 //   2. POST /post                       -> empty draft post, and its variant id
 //   3. GET  /misc/prosemirror/json      -> article HTML as ProseMirror JSON
 //   4. POST /documents/checkpoint       -> the content (see the note at step 4)
-//      PATCH /post/{id}/variant         -> title, slug, description
+//      PATCH /post/{id}/variant         -> title, slug, description, SEO keywords
 //   5. POST /media (+ PATCH /post/{id}) -> cover image and featured_image_url
 //   6. POST /tag + PATCH /post/{id}/tags
 //   7. POST /post/{id}/variant/publish  -> live (unless --draft)
@@ -26,7 +26,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { parseDraft, markdownToHtml, splitHeadline, slugify, setFrontMatter, CUSTOM_HTML_RE, CUSTOM_NODE_RE } from './lib-article.mjs';
-import { MIME_BY_EXT } from './lib-image.mjs';
+import { MIME_BY_EXT, mediaName } from './lib-image.mjs';
 
 const sha1 = (s) => crypto.createHash('sha1').update(String(s)).digest('hex');
 
@@ -115,6 +115,11 @@ if (!title) {
 const slug = meta.slug || slugify(title);
 const description = (meta.description || '').slice(0, 350);
 const tags = Array.isArray(meta.tags) ? meta.tags : meta.tags ? [meta.tags] : [];
+// Hyvor's SEO panel: sent only when the draft sets them, so a draft without
+// them leaves the keywords someone typed in the editor alone.
+const seo = {};
+if (meta.seo_keyword) seo.seo_primary_keyword = String(meta.seo_keyword).trim();
+if (meta.seo_keywords) seo.seo_secondary_keywords = [].concat(meta.seo_keywords).map((k) => String(k).trim()).filter(Boolean);
 const html = markdownToHtml(rest);
 
 log(`draft    ${file}`);
@@ -122,6 +127,7 @@ log(`blog     ${subdomain}${subdomain === DEV_BLOG ? '  (dev)' : '  (LIVE BLOG)'
 log(`title    ${title}`);
 log(`slug     ${slug}`);
 log(`tags     ${tags.join(', ') || '-'}`);
+if (seo.seo_primary_keyword) log(`keywords ${seo.seo_primary_keyword}${seo.seo_secondary_keywords ? ` + ${seo.seo_secondary_keywords.join(', ')}` : ''}`);
 log(`html     ${html.length} chars`);
 log('');
 
@@ -287,6 +293,7 @@ await api('PATCH', `/post/${postId}/variant`, {
   title,
   slug,
   description: description || undefined,
+  ...seo,
 });
 
 // --- 5. cover image ----------------------------------------------------------
@@ -307,7 +314,10 @@ if (coverFile) {
     const form = new FormData();
     const ext = path.extname(coverFile).toLowerCase();
     const mime = MIME_BY_EXT[ext] || 'application/octet-stream';
-    form.append('file', new Blob([fs.readFileSync(coverFile)], { type: mime }), path.basename(coverFile));
+    // Not public domain: the library name says so (no-<meaningful words>).
+    const name = mediaName(meta.cover_name || slug || path.basename(coverFile), ext);
+    form.append('file', new Blob([fs.readFileSync(coverFile)], { type: mime }), name);
+    form.append('name', name);
     form.append('post_id', String(postId));
     const media = await api('POST', '/media', form, { multipart: true });
     featured = media.url;
