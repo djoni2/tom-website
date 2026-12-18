@@ -17,7 +17,9 @@
 
     {% set ld_authors = [] %}
     {% for author in _post.authors %}
-      {% set ld_authors = ld_authors|merge([{ '@type': 'Person', 'name': author.name, 'url': author.url }]) %}
+      {% set ld_author = { '@type': 'Person', 'name': author.name, 'url': author.url, 'worksFor': { '@id': 'https://www.timesofmadeira.com/#organization' } } %}
+      {% if author.bio %}{% set ld_author = ld_author|merge({ 'description': author.bio }) %}{% endif %}
+      {% set ld_authors = ld_authors|merge([ld_author]) %}
     {% endfor %}
 
     {% set ld = {

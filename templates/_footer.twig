@@ -101,10 +101,15 @@
         <div class="footer__info">
           <nav class="footer__nav">
                
+            {# Trust pages first, on every page, so readers and Google can always find who runs
+               the site and how it works. The Console footer nav (Privacy Policy) follows. #}
+            {% for page in [['About', '/about'], ['Editorial Standards', '/editorial-standards'], ['Contact', '/contact']] %}
+              <a class="footer__nav__link {% if is_current_url(_blog.url ~ page[1]) %} active-link{% endif %}" href="{{ _blog.url ~ page[1] }}">{{ page[0] }}</a>
+            {% endfor %}
             {% for nav in _blog.nav_footer %}
               <a class="footer__nav__link {% if is_current_url(nav.url) %} active-link{% endif %}" href="{{ nav.url }}">{{ nav.name }}</a>
-              <a class="footer__nav__link"  href="https://linktr.ee/timesofmadeira">Linktree</a>
             {% endfor %}
+            <a class="footer__nav__link"  href="https://linktr.ee/timesofmadeira">Linktree</a>
           </nav>
           <div class="footer__social">
             {% include '_social.twig' with { social: _blog.social } %}

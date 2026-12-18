@@ -4,7 +4,22 @@
 
 {% block head %}
   {{ parent() }}
-  <meta name="robots" content="noindex, follow">
+  {# Indexed: the author page is where Google connects the articles to the person who
+     writes them (E-E-A-T), so it must not be noindex. #}
+  {% set ld_person = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    'url': _author.url,
+    'mainEntity': {
+      '@type': 'Person',
+      'name': _author.name,
+      'url': _author.url,
+      'description': _author.bio,
+      'homeLocation': _author.location ? { '@type': 'Place', 'name': _author.location } : null,
+      'worksFor': { '@id': 'https://www.timesofmadeira.com/#organization' }
+    }|filter(v => v is not null and v != '')
+  } %}
+  <script type="application/ld+json">{{ ld_person|json_encode|raw }}</script>
 {% endblock %}
 
 {% block body %}
