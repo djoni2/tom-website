@@ -199,7 +199,7 @@ Statistics become a **chart**, picked by the shape of the data:
 | Shares of one whole (~100%)                       | `split` |
 | A ranking, or rises and falls by category/place   | `hbars` |
 | Places on two measures at once                    | `scatter` |
-| Before and after for a few places or groups       | `dumbbell` |
+| Before and after for a few places or groups       | `columns`, a "before"/"now" pair per item (`sub` lines), "now" red. **Never `dumbbell`**: readers found it too complicated |
 
 - The **title states the finding** as a sentence; the `dek` says what is
   measured and the unit (and "DREM names only these municipalities" when the
@@ -208,6 +208,7 @@ Statistics become a **chart**, picked by the shape of the data:
   the rest is grey. Only figures from the source.
 - One chart per H2 section, under the paragraph it illustrates. The key
   figures stay in the text.
+- **No accent stripes**: no box, chip or card gets a coloured bar on one edge (red left border, inset shadow, green/red top border). Neutral 1px border, soft tint or coloured text instead; the user finds stripes look AI-made.
 - **Tables** only for mixed figures with no shared unit or text cells, one
   or two per article at most.
 
