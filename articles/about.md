@@ -22,6 +22,6 @@ How stories are sourced, checked and corrected is set out in our **[Editorial St
 
 ## Get in touch
 
-Tips, questions, criticism and error reports are welcome. Write to **[timesofmadeira@gmail.com](mailto:timesofmadeira@gmail.com)**, use the **[contact page](https://www.timesofmadeira.com/contact)**, or find us on **[Facebook](https://www.facebook.com/timesofmadeira)**, **[Instagram](https://www.instagram.com/timesofmadeira)** and **[X](https://x.com/timesofmadeira)**.
+Tips, questions, criticism and error reports are welcome. Write to **[info@timesofmadeira.com](mailto:info@timesofmadeira.com)**, use the **[contact page](https://www.timesofmadeira.com/contact)**, or find us on **[Facebook](https://www.facebook.com/timesofmadeira)**, **[Instagram](https://www.instagram.com/timesofmadeira)** and **[X](https://x.com/timesofmadeira)**.
 
 You can also get the most important Madeira news by email with the free **[newsletter](https://www.timesofmadeira.com/subscribe-to-the-times-of-madeira-newsletter)**.
