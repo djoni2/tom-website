@@ -43,6 +43,10 @@
     }
   </style>
 
+{# Lets Google show the full-width cover in Discover and image results. Pages with their own
+   noindex meta (404, author) keep it: Google combines both robots tags. #}
+  <meta name="robots" content="max-image-preview:large">
+
 {% block head %}
   {% include '_seo.twig' %}
 {% endblock %}
