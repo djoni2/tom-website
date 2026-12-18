@@ -1,18 +1,18 @@
 ---
 title: Editorial Standards
 slug: editorial-standards
-description: The rules behind every Times of Madeira article: how stories are researched, sourced and fact-checked, how errors are corrected, and our independence.
+description: The rules behind every Times of Madeira article: how stories are researched, sourced and fact-checked, how errors are corrected, and why the site is independent.
 ---
 
-These are the rules behind every article on **Times of Madeira**. Who we are and why the site exists is on the **[About page](https://www.timesofmadeira.com/about)**.
+These are the rules behind every article on **Times of Madeira**. Who is behind the site and why it exists is on the **[About page](https://www.timesofmadeira.com/about)**.
 
 ## 1. Human-led editing
 
-Every story is chosen, checked and approved by hand. Modern tools help us work faster, but nothing is published before facts, figures and quotes have been verified against the original sources.
+Every story is chosen, checked and approved by hand. Modern tools speed up the work, but nothing is published before facts, figures and quotes have been verified against the original sources.
 
 ## 2. Original analysis and context
 
-If a news event is reported elsewhere, our aim is to add what is missing: the background, the historical perspective, or an analysis of what it means. Articles explain how regional events affect the lives of people living in and visiting the archipelago.
+If a news event is reported elsewhere, the aim is to add what is missing: the background, the historical perspective, or an analysis of what it means. Articles explain how regional events affect the lives of people living in and visiting the archipelago.
 
 ## 3. Sources and fact-checking
 
@@ -22,9 +22,9 @@ The facts of every story are verified before any analysis is added. Figures are 
 
 ## 4. Corrections
 
-Accuracy is our foundation. If we make a mistake, we correct it openly.
+Accuracy comes first. Mistakes are corrected openly.
 
-**Factual errors:** when a significant factual error is found, we update the article and add a **"Correction"** note at the top or bottom of the post that explains what was changed.
+**Factual errors:** when a significant factual error is found, the article is updated with a **"Correction"** note at the top or bottom of the post that explains what was changed.
 
 **Updates:** when a story develops, the article is updated and the new information is marked as an update.
 
@@ -32,4 +32,4 @@ Accuracy is our foundation. If we make a mistake, we correct it openly.
 
 ## 5. Ethics and independence
 
-Times of Madeira is independent and **not funded by any political party or government body**. Coverage is driven only by editorial judgment and the commitment to inform our readers.
+Times of Madeira is independent and **not funded by any political party or government body**. Coverage is driven only by editorial judgment and the commitment to inform readers.

@@ -18,10 +18,10 @@ Mat chooses the stories, checks the facts and is responsible for everything publ
 
 A fact without context is only half the story. Whether the story is an economic shift like inflation, a new road or the 400-year legacy of a coastal fajã, each article explains what it means for the people who live in and visit the archipelago.
 
-How stories are sourced, checked and corrected is set out in our **[Editorial Standards](https://www.timesofmadeira.com/editorial-standards)**.
+How stories are sourced, checked and corrected is set out in the **[Editorial Standards](https://www.timesofmadeira.com/editorial-standards)**.
 
 ## Get in touch
 
-Tips, questions, criticism and error reports are welcome. Write to **[info@timesofmadeira.com](mailto:info@timesofmadeira.com)**, use the **[contact page](https://www.timesofmadeira.com/contact)**, or find us on **[Facebook](https://www.facebook.com/timesofmadeira)**, **[Instagram](https://www.instagram.com/timesofmadeira)** and **[X](https://x.com/timesofmadeira)**.
+Tips, questions, criticism and error reports are welcome. Write to **[info@timesofmadeira.com](mailto:info@timesofmadeira.com)**, use the **[contact page](https://www.timesofmadeira.com/contact)**, or follow Times of Madeira on **[Facebook](https://www.facebook.com/timesofmadeira)**, **[Instagram](https://www.instagram.com/timesofmadeira)** and **[X](https://x.com/timesofmadeira)**.
 
 You can also get the most important Madeira news by email with the free **[newsletter](https://www.timesofmadeira.com/subscribe-to-the-times-of-madeira-newsletter)**.
