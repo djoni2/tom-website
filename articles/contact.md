@@ -2,6 +2,10 @@
 title: Contact
 slug: contact
 description: 
+pulled_from: times-of-madeira
+pulled_post_id: 16509
+pulled_hash: ce75d8fd224cbccff84842535a7ff2a00bf4cf09
+pulled_at: 2026-12-18T01:34:22.163Z
 ---
 
 # Contact
@@ -14,7 +18,7 @@ Hi! I’m Mat from Madeira. Times of Madeira began as a personal project with a 
 
 The goal is to consistently provide news with context, ensuring that each story is not only comprehensive but also presented in a way that resonates and conveys. This approach is driven by a core belief: A **well-informed public** is the heart of a **strong and just society**.
 
-Times of Madeira is therefore more than just a news platform - it seeks to be a **commitment to democracy** and the values of a **free society**, all while. In politically challenging times, I ask you to **engage**, **argue** and have **dignity**. Stand up for the values of liberty most of us share and the spirit of freedom that drives Madeira!
+Times of Madeira is therefore more than just a news platform - it seeks to be a **commitment to democracy** and the values of a **free society**, all while, in politically challenging times, I ask you to **engage**, **argue** and have **dignity**. Stand up for the values of liberty most of us share and the spirit of freedom that drives Madeira!
 
 ## More Than Reporting News
 
