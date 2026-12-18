@@ -78,7 +78,8 @@
            
         </div>
       </div>
-        {% if _post.featured_image_url and _config.settings.post.featured_image %}
+        {# Hyvor gives some posts and pages a random stock "filler" cover; never show one. #}
+        {% if _post.featured_image_url and 'filler-images' not in _post.featured_image_url and _config.settings.post.featured_image %}
           <div class="image-box">
             <img src="{{ _post.featured_image_url }}" alt="{{ _post.title }}" class="post-image" width="1600" height="900" fetchpriority="high">
           </div>
