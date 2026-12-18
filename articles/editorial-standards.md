@@ -4,7 +4,7 @@ slug: editorial-standards
 description: The rules behind every Times of Madeira article: how stories are researched, sourced and fact-checked, how errors are corrected, and our independence.
 ---
 
-These are the rules behind every article on **Times of Madeira**. Mat, who runs the site, is responsible for applying them. Who we are and why the site exists is on the **[About page](https://www.timesofmadeira.com/about)**.
+These are the rules behind every article on **Times of Madeira**. Who we are and why the site exists is on the **[About page](https://www.timesofmadeira.com/about)**.
 
 ## 1. Human-led editing
 
