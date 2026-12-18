@@ -207,15 +207,19 @@ body {
     }
   }
 
+  /* Callouts: the emoji sits at the start of the first line, not centred
+     beside a multi-line text. Its line box matches one line of body text. */
   aside {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     padding: 16px;
     border-radius: 8px;
 
     span {
+      flex: 0 0 auto;
       margin-inline-end: 8px;
       font-size: 24px;
+      line-height: 1.2; /* 24px x 1.2 = the 28.8px body line */
     }
   }
 

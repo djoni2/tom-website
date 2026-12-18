@@ -34,29 +34,27 @@
 
 /* Date */
 .header__date {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
+  margin-inline-end: auto;
   font-size: 16px;
   font-weight: 500;
   color: black;
   white-space: nowrap;
 
   /* Centering it absolutely only works once the nav bar is short enough to
-     leave real clearance either side. From just above the mobile
-     breakpoint up through most laptop widths (1280/1366/1440 included),
-     the centered date lands right on top of the "Times of Madeira" nav
-     link -- so in that range it flows left instead, same as on mobile. */
-  @media (min-width: $desktop + 1px) and (max-width: 1600px) {
-    position: static;
-    left: auto;
-    transform: none;
-    margin-inline-end: auto;
+     leave real clearance either side; below 1600px (most laptops) the
+     centered date lands on the "Times of Madeira" nav link, so it flows
+     left instead. Left-aligned is the default rather than a min/max pair:
+     a phone turned sideways can report a fractional width like 1024.5px,
+     which fell between "max-width: 1024px" and "min-width: 1025px" and
+     put the centered date back on top of the nav. */
+  @media (min-width: 1601px) {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-inline-end: 0;
   }
 
   @media (max-width: $desktop) {
-    position: static;
-    transform: none;
     font-size: 20px;
     margin: 0 12px 0 0;
   }
