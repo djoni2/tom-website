@@ -28,7 +28,7 @@ Accuracy is our foundation. If we make a mistake, we correct it openly.
 
 **Updates:** when a story develops, the article is updated and the new information is marked as an update.
 
-**Reporting an error:** if you believe you have found an error, write to **[info@timesofmadeira.com](mailto:info@timesofmadeira.com)**. Every reader report is reviewed personally.
+**Reporting an error:** if you believe you have found an error, write to **[timesofmadeira@gmail.com](mailto:timesofmadeira@gmail.com)**. Every reader report is reviewed personally.
 
 ## 5. Ethics and independence
 
