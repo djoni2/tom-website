@@ -1,7 +1,14 @@
 ---
 title: Privacy Policy
 slug: privacy
+description: 
+pulled_from: times-of-madeira
+pulled_post_id: 16508
+pulled_hash: 8e6444afc8a3e4bb9f7e84065454d592a16d357f
+pulled_at: 2026-12-18T01:35:45.818Z
 ---
+
+# Privacy Policy
 
 ## 1. Introduction
 
@@ -58,6 +65,8 @@ If we decide to change our privacy policy, we will post those changes on this pa
 
 ## 7. Contact Us
 
-If there are any questions regarding this privacy policy, you may contact us using the information below. Please scan the QR-Code.
+Questions about this privacy policy can be sent by email.
 
-![QR code to contact Times of Madeira](https://www.timesofmadeira.com/media/JoOUxBD00AWEbRA5pjELBgv8lWUNsT2fKzb8BZzx.png)
+:::callout ✉️
+**Email:** **[info@timesofmadeira.com](mailto:info@timesofmadeira.com)**
+:::
