@@ -901,3 +901,12 @@ ul, ol {
   transform-origin: 0 50%;
   pointer-events: none;
 }
+
+/* No coloured stripe on one edge of a rounded box: older posts still carry
+   it inline in the Google box and on the table row hover */
+.tomgs {
+  border: 1px solid rgba(128, 128, 128, .25) !important;
+  border-radius: 14px !important;
+}
+
+.tomt tbody tr:hover td:first-child { box-shadow: none !important; }

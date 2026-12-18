@@ -186,8 +186,7 @@
 .quiz__fact {
   margin-top: 16px;
   padding: 14px 18px;
-  border-left: 3px solid var(--color-accent);
-  border-radius: 0 8px 8px 0;
+  border-radius: 8px;
   background: rgba(128, 128, 128, .08);
   line-height: 1.5;
   animation: quiz-fade .3s ease both;
