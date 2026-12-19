@@ -20,7 +20,8 @@
     culture: 'Culture',
     family: 'Family',
     food: 'Food',
-    sport: 'Sport'
+    sport: 'Sport',
+    history: 'Madeira dates'
   };
   // Filter chip icons, drawn in the category colour
   var CAT_ICONS = {
@@ -30,7 +31,8 @@
     culture: '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-1.2-1-1.6-1-2.6 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/>',
     family: '<circle cx="9" cy="7" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17.5" cy="9.5" r="2.5"/><path d="M16 14.2A4.5 4.5 0 0 1 21.5 19"/>',
     food: '<path d="M7 3v18"/><path d="M4 3v5a3 3 0 0 0 6 0V3"/><path d="M18 21V3c-2.5 1.5-4 4.5-4 8h4"/>',
-    sport: '<path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 6h3a3 3 0 0 1-3 4M7 6H4a3 3 0 0 0 3 4"/>'
+    sport: '<path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 6h3a3 3 0 0 1-3 4M7 6H4a3 3 0 0 0 3 4"/>',
+    history: '<path d="M4 20V10l8-6 8 6v10z"/><path d="M9 20v-6h6v6"/><path d="M12 4V2"/>'
   };
   var WD = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
@@ -474,8 +476,11 @@
     if (!banner.length && !week.length && !cal.length) return;
     [].forEach.call(banner, function (box) { bannerDate(box, madeiraToday()); });
     loadEvents().then(function (events) {
-      [].forEach.call(banner, function (box) { renderBanner(box, events, madeiraToday()); });
-      [].forEach.call(week, function (box) { renderWeek(box, events, box.getAttribute('data-today') || madeiraToday()); });
+      // Madeira dates (anniversaries) are for the calendar page; the homepage
+      // banner and week box list things to go to
+      var goTo = events.filter(function (e) { return e.cat !== 'history'; });
+      [].forEach.call(banner, function (box) { renderBanner(box, goTo, madeiraToday()); });
+      [].forEach.call(week, function (box) { renderWeek(box, goTo, box.getAttribute('data-today') || madeiraToday()); });
       [].forEach.call(cal, function (root) { renderCalendar(root, events, root.getAttribute('data-today') || madeiraToday()); });
     }).catch(function () {
       // Without the Worker the homepage box stays hidden, the banner keeps its

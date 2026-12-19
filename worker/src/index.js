@@ -1,5 +1,6 @@
 import POLLS from './polls.json';
 import EVENTS from './events.json';
+import MADEIRA_DATES from './madeira-dates.json';
 
 // Only these origins get a successful CORS response, so the vote endpoint
 // can't be casually hit from an unrelated site. Includes the dev blog
@@ -71,6 +72,35 @@ async function getLatestId(db, min) {
   return Object.keys(POLLS).reverse().find((id) => (totals[id] || 0) >= min) || null;
 }
 
+// Madeira dates (worker/src/madeira-dates.json): anniversaries, holidays and
+// births that come back every year, as "MM-DD" plus the year it happened.
+// Turned into one-day "history" events for this year and next, with the
+// anniversary count worked out for each year ("1977 · 49 years ago.").
+function madeiraDates() {
+  const thisYear = +new Intl.DateTimeFormat('en-CA', { timeZone: 'Atlantic/Madeira', year: 'numeric' }).format(new Date());
+  const out = [];
+  for (const y of [thisYear, thisYear + 1]) {
+    const leap = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+    for (const d of MADEIRA_DATES) {
+      if (d.date === '02-29' && !leap) continue;
+      const n = d.year ? y - d.year : 0;
+      out.push({
+        id: d.id + '-' + y,
+        title: d.title,
+        start: y + '-' + d.date,
+        end: y + '-' + d.date,
+        time: '',
+        venue: '',
+        town: d.town || 'Madeira',
+        cat: 'history',
+        text: (n > 0 ? d.year + ' · ' + n + (n === 1 ? ' year' : ' years') + ' ago. ' : '') + d.text,
+        source: d.source
+      });
+    }
+  }
+  return out;
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get('Origin') || '';
@@ -86,7 +116,7 @@ export default {
     // new event shows up as soon as the Worker deploys, without the 7-day
     // asset cache. Feeds the homepage week box and /whats-on (assets/whats-on.js).
     if (request.method === 'GET' && parts[0] === 'events' && parts.length === 1) {
-      const events = EVENTS.slice().sort((a, b) => a.start.localeCompare(b.start));
+      const events = EVENTS.concat(madeiraDates()).sort((a, b) => a.start.localeCompare(b.start));
       const res = json({ events }, 200, origin);
       res.headers.set('Cache-Control', 'public, max-age=300');
       return res;

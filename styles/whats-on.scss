@@ -3,7 +3,7 @@
 
 $wo-red: #c91400;
 // Category colours: tags, grid bars, filter chips and the drawer's time badges
-$wo-cats: (christmas: $wo-red, music: #7a3cd6, culture: #0b5fb0, family: #a0006b, food: #b35c00, sport: #0a7a3d);
+$wo-cats: (christmas: $wo-red, music: #7a3cd6, culture: #0b5fb0, family: #a0006b, food: #b35c00, sport: #0a7a3d, history: #8a5a00);
 $wo-ease: cubic-bezier(.2, .8, .2, 1);
 
 .wo-cat {
@@ -24,6 +24,7 @@ $wo-ease: cubic-bezier(.2, .8, .2, 1);
 .wo-cat--family { color: #a0006b; }
 .wo-cat--food { color: #b35c00; }
 .wo-cat--sport { color: #0a7a3d; }
+.wo-cat--history { color: #8a5a00; }
 
 .wo-btn {
   display: inline-block;
@@ -522,6 +523,7 @@ $wo-ease: cubic-bezier(.2, .8, .2, 1);
 .wo-grid__ev.wo-cat--family { --wo-c: #a0006b; }
 .wo-grid__ev.wo-cat--food { --wo-c: #b35c00; }
 .wo-grid__ev.wo-cat--sport { --wo-c: #0a7a3d; }
+.wo-grid__ev.wo-cat--history { --wo-c: #8a5a00; }
 
 .wo-day {
   margin-bottom: 30px;
