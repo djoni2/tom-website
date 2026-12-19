@@ -353,6 +353,8 @@ function trafficSource() {
     ['instagram', /^(ig|instagram)$|instagram\.com$/],
     ['x', /^(x|twitter)$|^t\.co$|(^|\.)x\.com$|twitter\.com$/],
     ['whatsapp', /whatsapp/],
+    // AI assistants before Google, so gemini.google.com isn't counted as Google
+    ['ai', /chatgpt|openai|perplexity|gemini|copilot|claude\.ai|^claude$|(^|\.)you\.com$|phind|mistral|deepseek|grok/],
     ['google', /google/],
     ['search', /bing\.|duckduckgo\.|yahoo\.|ecosia\.|brave\.|qwant\.|yandex\./],
     ['reddit', /reddit/]
