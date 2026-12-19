@@ -42,6 +42,8 @@
   var LONG_DAYS = 4;
   // The homepage box shows this many events and ongoing chips, then links to /whats-on
   var BOX_MAX = 4;
+  // Month grid cells show this many events, time first; the drawer has the rest
+  var GRID_MAX = 2;
 
   var ICON_CLOCK = '<svg class="wo-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
   var ICON_PIN = '<svg class="wo-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
@@ -368,19 +370,26 @@
 
       // Month grid, Monday first; a day opens the drawer
       var lead = (toDate(first).getUTCDay() + 6) % 7;
-      var cells = WD.map(function (d) { return '<div class="wo-grid__wd">' + d + '</div>'; }).join('');
+      var cells = WD.map(function (d, i) { return '<div class="wo-grid__wd' + (i > 4 ? ' is-weekend' : '') + '">' + d + '</div>'; }).join('');
       for (var i = 0; i < lead; i++) cells += '<div class="wo-grid__cell is-blank"></div>';
       for (var iso = first; iso <= lastDay; iso = addDays(iso, 1)) {
         var dayEvs = dayEvents(iso);
-        var cls = 'wo-grid__cell' + (iso < today ? ' is-past' : '') + (iso === today ? ' is-today' : '') +
+        var cls = 'wo-grid__cell' + (/^S/.test(weekday(iso)) ? ' is-weekend' : '') + (iso < today ? ' is-past' : '') + (iso === today ? ' is-today' : '') +
           (dayEvs.length ? ' has-events' : '') + (iso === selDay ? ' is-selected' : '');
         cells += '<button type="button" class="' + cls + '" data-d="' + iso + '" aria-label="' +
           weekday(iso) + ' ' + dayNum(iso) + ' ' + MONTHS[+iso.slice(5, 7) - 1] + ', ' + dayEvs.length + ' event' + (dayEvs.length === 1 ? '' : 's') + '"' +
           (iso === selDay ? ' aria-current="date"' : '') + '>' +
-          '<span class="wo-grid__num">' + dayNum(iso) + '</span>' +
-          dayEvs.slice(0, 3).map(function (e) { return '<span class="wo-grid__ev wo-cat--' + esc(e.cat) + '">' + esc(e.title) + '</span>'; }).join('') +
-          (dayEvs.length > 3 ? '<span class="wo-grid__more">+' + (dayEvs.length - 3) + ' more</span>' : '') +
-          (dayEvs.length ? '<span class="wo-grid__dot" aria-hidden="true"></span>' : '') +
+          '<span class="wo-grid__num">' + dayNum(iso) + (iso === today ? '<small>Today</small>' : '') + '</span>' +
+          dayEvs.slice(0, GRID_MAX).map(function (e) {
+            var t = timeKey(e);
+            return '<span class="wo-grid__ev wo-cat--' + esc(e.cat) + '">' +
+              '<b>' + (t === '99:99' ? 'All day' : t === '24:00' ? '00:00' : t) + '</b>' +
+              '<span>' + esc(e.title.replace(/ \(.*\)$/, '')) + '</span></span>';
+          }).join('') +
+          (dayEvs.length > GRID_MAX ? '<span class="wo-grid__more">+' + (dayEvs.length - GRID_MAX) + ' more</span>' : '') +
+          (dayEvs.length ? '<span class="wo-grid__dots" aria-hidden="true">' + dayEvs.reduce(function (cs, e) {
+            return cs.indexOf(e.cat) < 0 ? cs.concat(e.cat) : cs;
+          }, []).slice(0, 3).map(function (c) { return '<i class="wo-bg--' + esc(c) + '"></i>'; }).join('') + '</span>' : '') +
           '</button>';
       }
       grid.innerHTML = cells;

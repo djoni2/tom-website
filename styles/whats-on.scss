@@ -397,31 +397,36 @@ $wo-ease: cubic-bezier(.2, .8, .2, 1);
   .wo-bg--#{$name} { background: $c; }
 }
 
+// Month grid: grey day tiles like the site's cards, up to two events per day
+// as white pills with the start time first; today is a solid red tile
 .wo-grid {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 6px;
-  margin-bottom: 36px;
+  gap: 8px;
+  margin-bottom: 40px;
 
   &__wd {
-    padding: 4px 0;
-    font-size: 12px;
-    font-weight: 300;
+    padding: 0 8px 2px;
+    font-size: 13px;
+    font-weight: 500;
     letter-spacing: 1px;
-    text-align: center;
     text-transform: uppercase;
+
+    &.is-weekend {
+      color: $wo-red;
+    }
   }
 
   &__cell {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 5px;
     min-width: 0;
-    min-height: 104px;
-    padding: 6px;
-    border: 1px solid var(--border-color);
+    min-height: 120px;
+    padding: 10px 8px;
+    border: 1px solid transparent;
     border-radius: 12px;
-    background: var(--background-color);
+    background: var(--background-alt-color);
     color: var(--text-color);
     font: inherit;
     text-align: left;
@@ -431,76 +436,151 @@ $wo-ease: cubic-bezier(.2, .8, .2, 1);
     transition: border-color .15s, box-shadow .2s, transform .15s;
 
     &.is-blank {
-      border: 0;
-    }
-
-    &.is-past {
-      opacity: .4;
-    }
-
-    &.is-today {
-      border: 2px solid $wo-red;
-
-      .wo-grid__num {
-        color: $wo-red;
-      }
+      background: none;
     }
 
     &:not(.is-blank):hover {
       border-color: var(--text-color);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .08);
+      transform: translateY(-2px);
+    }
+
+    // Past days keep their tile; only the text fades
+    &.is-past {
+      .wo-grid__num {
+        opacity: .35;
+      }
+
+      .wo-grid__ev,
+      .wo-grid__more,
+      .wo-grid__dots {
+        opacity: .45;
+      }
+    }
+
+    &.is-today {
+      background: $wo-red;
+      color: #fff;
+      box-shadow: 0 10px 26px rgba(201, 20, 0, .28);
+
+      .wo-grid__ev {
+        background: rgba(255, 255, 255, .16);
+        color: #fff;
+
+        b::before {
+          background: #fff;
+        }
+      }
+
+      .wo-grid__dots i {
+        background: #fff;
+      }
     }
 
     // The day open in the drawer
     &.is-selected {
-      border: 2px solid var(--text-color);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, .12);
-      transform: translateY(-1px);
-    }
-
-    &.is-selected.is-today {
-      border-color: $wo-red;
+      border-color: var(--text-color);
+      box-shadow: 0 0 0 1px var(--text-color), 0 8px 20px rgba(0, 0, 0, .12);
     }
   }
 
   &__num {
-    font-size: 16px;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 3px;
+    font-size: 22px;
     font-weight: 600;
+    line-height: 1;
+
+    small {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
   }
 
   &__ev {
+    --wo-c: currentColor;
     display: block;
-    padding: 2px 5px;
-    border-radius: 4px;
-    background: var(--background-alt-color);
-    font-size: 11px;
+    padding: 5px 7px;
+    border-radius: 6px;
+    background: var(--background-color);
+    color: var(--text-color);
+    font-size: 14px;
     line-height: 1.3;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+
+    // the start time on its own line, after a category-coloured dot
+    b {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+
+      &::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--wo-c);
+      }
+    }
+
+    span {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+    }
   }
 
   &__more {
-    font-size: 11px;
-    font-weight: 300;
+    margin-top: auto;
+    padding-left: 2px;
+    font-size: 14px;
+    font-weight: 500;
   }
 
-  &__dot {
+  &__dots {
     display: none;
-    width: 6px;
-    height: 6px;
-    margin: auto auto 0;
-    border-radius: 50%;
-    background: $wo-red;
+    gap: 3px;
+    margin-top: auto;
+
+    i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
   }
 
-  /* phones: numbers and a dot only; the list below has the detail */
+  /* phones: numbers and category dots only; the drawer and list have the detail */
   @media (max-width: $tablet) {
     gap: 4px;
 
+    &__wd {
+      padding: 0;
+      font-size: 11px;
+      letter-spacing: 0;
+      text-align: center;
+    }
+
     &__cell {
-      min-height: 52px;
+      min-height: 58px;
       align-items: center;
-      padding: 6px 2px;
+      padding: 8px 2px;
+      border-radius: 10px;
+    }
+
+    &__num {
+      margin: 0;
+      font-size: 18px;
+
+      small {
+        display: none;
+      }
     }
 
     &__ev,
@@ -508,22 +588,15 @@ $wo-ease: cubic-bezier(.2, .8, .2, 1);
       display: none;
     }
 
-    &__dot {
-      display: block;
+    &__dots {
+      display: flex;
     }
   }
 }
 
-/* grid entries: page-coloured text, a category-coloured dot before the title */
-.wo-grid__ev { --wo-c: currentColor; color: var(--text-color); }
-.wo-grid__ev::before { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 5px 1px 0; border-radius: 50%; background: var(--wo-c); vertical-align: middle; }
-.wo-grid__ev.wo-cat--christmas { --wo-c: #c91400; }
-.wo-grid__ev.wo-cat--music { --wo-c: #7a3cd6; }
-.wo-grid__ev.wo-cat--culture { --wo-c: #0b5fb0; }
-.wo-grid__ev.wo-cat--family { --wo-c: #a0006b; }
-.wo-grid__ev.wo-cat--food { --wo-c: #b35c00; }
-.wo-grid__ev.wo-cat--sport { --wo-c: #0a7a3d; }
-.wo-grid__ev.wo-cat--history { --wo-c: #8a5a00; }
+@each $name, $c in $wo-cats {
+  .wo-grid__ev.wo-cat--#{$name} { --wo-c: #{$c}; }
+}
 
 .wo-day {
   margin-bottom: 30px;
