@@ -10,6 +10,36 @@
     "type": "people"
   },
   {
+    "id": "funchal-flood-1856",
+    "date": "01-05",
+    "year": 1856,
+    "title": "Floods hit Funchal and the west of Madeira",
+    "town": "Funchal",
+    "text": "After very heavy rain on 5 and 6 January, the João Gomes stream overflows with debris and floods Rua de Santa Maria and the old town. Ribeira Brava, Tabua, Serra de Água, Ponta do Sol and Paul do Mar also suffer great damage.",
+    "source": "https://elucidariomadeirense.pt/en/a/aluvioes/",
+    "type": "disaster"
+  },
+  {
+    "id": "joao-dos-reis-gomes-born-1869",
+    "date": "01-05",
+    "year": 1869,
+    "title": "Writer João dos Reis Gomes is born in Funchal",
+    "town": "Funchal",
+    "text": "João dos Reis Gomes is born in the parish of São Pedro. He becomes an army major, teacher, newspaper director, novelist and playwright, and later organises the 1922 celebrations of 500 years since the discovery of Madeira.",
+    "source": "https://elucidariomadeirense.pt/en/a/reis-gomes-joao-dos/",
+    "type": "people"
+  },
+  {
+    "id": "funchal-lazaretto-riot-1906",
+    "date": "01-07",
+    "year": 1906,
+    "title": "Crowd sacks Funchal's plague hospital",
+    "town": "Funchal",
+    "text": "Rumours say patients with bubonic plague are being killed inside the Gonçalo Aires isolation hospital. A large crowd breaks in, destroys everything and frees the patients. Tests in Lisbon later confirm the plague was real, and the warship Dom Carlos arrives on 10 January to keep order.",
+    "source": "https://elucidariomadeirense.pt/en/a/motins-populares/",
+    "type": "history"
+  },
+  {
     "id": "lourdes-castro-dies",
     "date": "01-08",
     "year": 2022,
@@ -51,6 +81,16 @@
     "type": "transport"
   },
   {
+    "id": "steamer-lagos-aground-deserta-grande-1902",
+    "date": "01-17",
+    "year": 1902,
+    "title": "Steamer Lagos runs aground on Deserta Grande",
+    "town": "Desertas",
+    "text": "The British steamer Lagos, sailing from Liverpool to Madeira with a few passengers, runs aground on Deserta Grande. Thick fog is the main cause.",
+    "source": "https://elucidariomadeirense.pt/en/a/naufragios/",
+    "type": "disaster"
+  },
+  {
     "id": "max-singer-born",
     "date": "01-20",
     "year": 1918,
@@ -71,6 +111,26 @@
     "type": "transport"
   },
   {
+    "id": "jose-vicente-de-freitas-born-1869",
+    "date": "01-22",
+    "year": 1869,
+    "title": "Future prime minister José Vicente de Freitas is born in Calheta",
+    "town": "Calheta",
+    "text": "José Vicente de Freitas is born in Calheta. He serves as an army officer in France in the First World War, governs Funchal in 1915 and later becomes mayor of Lisbon and head of Portugal's government.",
+    "source": "https://elucidariomadeirense.pt/en/a/freitas-jose-vicente-de/",
+    "type": "people"
+  },
+  {
+    "id": "santa-cruz-fire-brigade-founded-1932",
+    "date": "01-22",
+    "year": 1932,
+    "title": "Santa Cruz gets Madeira's first fire brigade outside Funchal",
+    "town": "Santa Cruz",
+    "text": "The Santa Cruz fire brigade is founded on the initiative of Joaquim Vasconcelos de Gouveia. Santa Cruz becomes the first municipality outside Funchal with its own fire service.",
+    "source": "https://www.dnoticias.pt/2023/1/22/345211-comemorar-91-anos-e-perpetuar-o-futuro-nos-sapadores-de-santa-cruz/",
+    "type": "history"
+  },
+  {
     "id": "faja-do-penedo-landslide-1979",
     "date": "01-23",
     "year": 1979,
@@ -80,6 +140,46 @@
     "source": "https://dialnet.unirioja.es/descarga/articulo/5773268.pdf",
     "type": "disaster",
     "note": "Storm ran 20-24 January 1979; the Fajã do Penedo slide was on the afternoon of the 23rd (Raimundo Quintal, Territorium 6, 1999)."
+  },
+  {
+    "id": "funchal-vow-to-st-james-1523",
+    "date": "01-24",
+    "year": 1523,
+    "title": "Funchal makes its vow to St James during the plague",
+    "town": "Funchal",
+    "text": "In the cathedral, the captain, the council and the clergy of Funchal confirm a solemn, permanent vow to St James the Less amid plague and famine. The saint becomes the city's patron, and the vow is the origin of Funchal's 1 May holiday and procession.",
+    "source": "https://elucidariomadeirense.pt/en/a/voto-a-s-tiago/",
+    "type": "culture"
+  },
+  {
+    "id": "british-troops-leave-madeira-1802",
+    "date": "01-25",
+    "year": 1802,
+    "title": "British troops leave Madeira after the first occupation",
+    "town": "Funchal",
+    "text": "About 3,500 British soldiers landed in Funchal in July 1801, officially to protect the island from France. After the Peace of Amiens talks they embark on this day and end the first British occupation. They come back in 1807 for a second, longer stay.",
+    "source": "https://elucidariomadeirense.pt/en/a/ocupacao-da-madeira-por-tropas-inglesas/",
+    "type": "history"
+  },
+  {
+    "id": "jpp-becomes-political-party-2015",
+    "date": "01-27",
+    "year": 2015,
+    "title": "Juntos Pelo Povo becomes a national political party",
+    "town": "Madeira",
+    "text": "The citizens' movement Juntos Pelo Povo (JPP) is registered as Portugal's 21st political party, the only one born in Madeira. Two months later it wins five seats in the regional parliament.",
+    "source": "https://www.dnoticias.pt/2025/1/27/435798-partido-juntos-pelo-povo-foi-constituido-ha-10-anos/",
+    "type": "politics"
+  },
+  {
+    "id": "steamer-neptuno-torpedoed-1918",
+    "date": "01-30",
+    "year": 1918,
+    "title": "Funchal steamer Neptuno is torpedoed in the First World War",
+    "town": "Funchal",
+    "text": "The small steamer Neptuno, owned in Funchal, is torpedoed one day after leaving Lisbon for Madeira. Enemy submarines often attack ships sailing to and from the islands during the war.",
+    "source": "https://elucidariomadeirense.pt/en/a/guerra-grande/",
+    "type": "history"
   },
   {
     "id": "funchal-archdiocese",
@@ -93,6 +193,16 @@
     "note": "Funchal went back to being a normal diocese in 1551."
   },
   {
+    "id": "empress-zita-returns-with-children-1922",
+    "date": "02-02",
+    "year": 1922,
+    "title": "Empress Zita returns to Funchal with her children",
+    "town": "Funchal",
+    "text": "The exiled Empress Zita of Austria comes back to Funchal with four of her children: Otto, Adelheid, Robert and Carl Ludwig. On 18 February the whole imperial family moves into the Quinta do Monte, where Emperor Charles dies weeks later.",
+    "source": "https://elucidariomadeirense.pt/en/a/zita-ex-imperatriz/",
+    "type": "people"
+  },
+  {
     "id": "penha-de-aguia-landslide",
     "date": "02-02",
     "year": 1992,
@@ -102,6 +212,26 @@
     "source": "https://www.dnoticias.pt/2021/2/3/249322-ha-29-anos-uma-derrocada-na-penha-de-aguia-assustou-a-populacao/",
     "type": "nature",
     "note": "Happened 'on the night from Saturday to Sunday' (1-2 Feb 1992); reported in DIÁRIO on 3 Feb. Penha de Águia sits on the Santana/Machico border."
+  },
+  {
+    "id": "princess-maria-amelia-dies-funchal-1853",
+    "date": "02-04",
+    "year": 1853,
+    "title": "Princess Maria Amélia dies in Funchal",
+    "town": "Funchal",
+    "text": "Princess Maria Amélia, daughter of Pedro IV and Empress Amélia, dies of tuberculosis at the Quinta das Angústias. She had arrived in Madeira in August 1852. Her death leads to the founding of the Princess Maria Amélia Hospice in Funchal.",
+    "source": "https://elucidariomadeirense.pt/en/a/amelia-imperatriz-d/",
+    "type": "people"
+  },
+  {
+    "id": "porto-santo-hailstorm-1860",
+    "date": "02-04",
+    "year": 1860,
+    "title": "Rare hailstorm turns Porto Santo white",
+    "town": "Porto Santo",
+    "text": "An exceptional hailfall covers the hills and valleys of Porto Santo. Townspeople reportedly use the ice to make sorbet.",
+    "source": "https://elucidariomadeirense.pt/en/a/granizo/",
+    "type": "nature"
   },
   {
     "id": "flour-revolt-1931",
@@ -125,6 +255,16 @@
     "type": "people"
   },
   {
+    "id": "porto-santo-salutes-scare-off-fleet-1641",
+    "date": "02-05",
+    "year": 1641,
+    "title": "Porto Santo's celebration scares off an enemy fleet",
+    "town": "Porto Santo",
+    "text": "News arrives that Portugal has regained its independence from Spain, and Porto Santo celebrates with cannon salutes. An Ottoman squadron of twelve ships that had almost blockaded the island hears the guns and sails away.",
+    "source": "https://elucidariomadeirense.pt/en/a/porto-santo-saques-na-ilha-do/",
+    "type": "history"
+  },
+  {
     "id": "cristiano-ronaldo-born",
     "date": "02-05",
     "year": 1985,
@@ -133,6 +273,36 @@
     "text": "Cristiano Ronaldo dos Santos Aveiro was born at Funchal's Dr. Nélio Mendonça hospital in the São Pedro parish. He went on to become one of the best footballers of all time.",
     "source": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo",
     "type": "people"
+  },
+  {
+    "id": "funchal-adopts-coat-of-arms-1936",
+    "date": "02-06",
+    "year": 1936,
+    "title": "Funchal adopts its coat of arms and flag",
+    "town": "Funchal",
+    "text": "Funchal council adopts new arms, flag and seal designed by Afonso de Ornelas. The green shield shows five golden sugar loaves and four bunches of grapes, symbols of the sugar and wine trade. The city flag is quartered in yellow and purple.",
+    "source": "https://elucidariomadeirense.pt/en/a/armas/",
+    "type": "culture"
+  },
+  {
+    "id": "julio-dinis-arrives-funchal-1869",
+    "date": "02-08",
+    "year": 1869,
+    "title": "Novelist Júlio Dinis arrives in Funchal",
+    "town": "Funchal",
+    "text": "The Portuguese novelist Júlio Dinis arrives in Funchal for the first time. In March he starts writing his novel Os Fidalgos da Casa Mourisca here. He returns to Madeira in 1870 and 1871.",
+    "source": "https://elucidariomadeirense.pt/en/a/diniz-julio/",
+    "type": "culture"
+  },
+  {
+    "id": "first-madeiran-driver-1908",
+    "date": "02-11",
+    "year": 1908,
+    "title": "First Madeiran passes the driving test",
+    "town": "Funchal",
+    "text": "João Rodrigues, known as Morgado, sits the 'chauffeur' exam and becomes the first Madeiran qualified to drive motor vehicles.",
+    "source": "https://elucidariomadeirense.pt/en/a/sport/",
+    "type": "transport"
   },
   {
     "id": "francisco-franco-sculptor-dies",
@@ -145,6 +315,16 @@
     "type": "people"
   },
   {
+    "id": "storm-fells-giant-dragon-tree-machico-1843",
+    "date": "02-16",
+    "year": 1843,
+    "title": "Storm fells Madeira's biggest dragon tree",
+    "town": "Machico",
+    "text": "A storm brings down the largest dragon tree ever recorded in Madeira, at Pontinha de Cima in Machico. Its trunk was 5.4 metres around, and the whole tree stood an estimated 15 to 16 metres tall.",
+    "source": "https://elucidariomadeirense.pt/en/a/dragoeiro-dracaena-draco/",
+    "type": "nature"
+  },
+  {
     "id": "autonomy-decree-1928",
     "date": "02-16",
     "year": 1928,
@@ -153,6 +333,46 @@
     "text": "Decree no. 15.035 gave the island districts more self-rule through their Juntas Gerais. The islands still depended on Lisbon for money, so the new powers changed little in practice.",
     "source": "https://ahm-abm.madeira.gov.pt/index.php/ahm/article/download/10/20",
     "type": "politics"
+  },
+  {
+    "id": "funchal-approves-monte-railway-1887",
+    "date": "02-17",
+    "year": 1887,
+    "title": "Funchal approves the Monte railway plan",
+    "town": "Funchal",
+    "text": "Funchal council accepts António Joaquim Marques's proposal for a rack railway from the city up to Monte. The Monte railway opens six years later, in 1893.",
+    "source": "https://elucidariomadeirense.pt/en/a/caminho-de-ferro-do-monte/",
+    "type": "transport"
+  },
+  {
+    "id": "jaime-moniz-born-1837",
+    "date": "02-18",
+    "year": 1837,
+    "title": "Statesman Jaime Moniz is born in Funchal",
+    "town": "Funchal",
+    "text": "Jaime Moniz is born in the Sé parish of Funchal. He becomes a lawyer, member of parliament, Navy and Overseas minister in 1871 and a leading voice on education. Funchal's Liceu Jaime Moniz secondary school is named after him.",
+    "source": "https://elucidariomadeirense.pt/en/a/moniz-jaime-constantino-de-freitas/",
+    "type": "people"
+  },
+  {
+    "id": "artistas-funchalenses-band-founded-1850",
+    "date": "02-18",
+    "year": 1850,
+    "title": "Funchal's municipal band is founded",
+    "town": "Funchal",
+    "text": "A group of workers led by Manuel de Nóbrega founds the Filarmónica dos Artistas Funchalenses to spread music and fill their free time. The band lives on today as the Banda Municipal do Funchal – Artistas Funchalenses.",
+    "source": "https://www.dnoticias.pt/2024/2/18/394502-musica-maestro/",
+    "type": "culture"
+  },
+  {
+    "id": "prince-alexander-netherlands-dies-1848",
+    "date": "02-20",
+    "year": 1848,
+    "title": "Dutch Prince Alexander dies in Funchal",
+    "town": "Funchal",
+    "text": "Prince Alexander of the Netherlands dies at Tomaz Burnett's quinta in Santa Luzia. He had arrived in Madeira in November 1847. In April a Dutch steamer takes his body home.",
+    "source": "https://elucidariomadeirense.pt/en/a/alexandre-principe/",
+    "type": "people"
   },
   {
     "id": "floods-20-february-2010",
@@ -185,6 +405,76 @@
     "source": "https://dialnet.unirioja.es/descarga/articulo/5773268.pdf",
     "type": "disaster",
     "note": "Storm on 25-26 February 1920. Quintal says one woman and one child died in Camacha and fishing boats from Câmara de Lobos were lost with crews; another list says two deaths in Funchal (Lazareto and Pontinha)."
+  },
+  {
+    "id": "steamer-falcao-south-coast-service-1881",
+    "date": "02-27",
+    "year": 1881,
+    "title": "Steamer Falcão starts the south-coast service",
+    "town": "Funchal",
+    "text": "The steamer Falcão, ordered by Blandy Brothers, arrives in Funchal to run regular trips along Madeira's south coast.",
+    "source": "https://elucidariomadeirense.pt/en/a/falcao/",
+    "type": "transport"
+  },
+  {
+    "id": "storm-wrecks-pontinha-breakwater-1892",
+    "date": "02-28",
+    "year": 1892,
+    "title": "Storm wrecks Funchal's Pontinha breakwater",
+    "town": "Funchal",
+    "text": "Storms destroy a large part of the Pontinha breakwater that protects Funchal harbour. The government has to spend 90 million réis to rebuild it, and the work is only finished in 1895.",
+    "source": "https://elucidariomadeirense.pt/en/a/molhe-da-pontinha/",
+    "type": "disaster"
+  },
+  {
+    "id": "novelist-frank-bullen-dies-1915",
+    "date": "03-01",
+    "year": 1915,
+    "title": "Sea novelist Frank Bullen dies in Madeira",
+    "town": "Madeira",
+    "text": "British writer Frank Thomas Bullen dies in Madeira at the age of 57. He wrote more than 30 books about life at sea, based on his own years as a sailor.",
+    "source": "https://en.wikipedia.org/wiki/Frank_Thomas_Bullen",
+    "type": "people"
+  },
+  {
+    "id": "poet-cabral-do-nascimento-dies-1978",
+    "date": "03-02",
+    "year": 1978,
+    "title": "Funchal-born poet Cabral do Nascimento dies",
+    "town": "Funchal",
+    "text": "Writer and teacher João Cabral do Nascimento dies in Lisbon. He was born in Rua do Carmo in Funchal in 1897 and became a well-known lyric poet.",
+    "source": "https://pt.wikipedia.org/wiki/Jo%C3%A3o_Cabral_do_Nascimento",
+    "type": "people"
+  },
+  {
+    "id": "mathematician-clifford-dies-madeira-1879",
+    "date": "03-03",
+    "year": 1879,
+    "title": "Mathematician William Clifford dies in Madeira",
+    "town": "Madeira",
+    "text": "British mathematician William Kingdon Clifford dies of tuberculosis in Madeira, aged only 33. He came to the island hoping the mild climate would help him recover. Clifford algebra, still used in physics today, is named after him.",
+    "source": "https://en.wikipedia.org/wiki/William_Kingdon_Clifford",
+    "type": "people"
+  },
+  {
+    "id": "painter-henrique-franco-born-1883",
+    "date": "03-03",
+    "year": 1883,
+    "title": "Painter Henrique Franco is born in Funchal",
+    "town": "Funchal",
+    "text": "Painter Henrique Franco is born in Funchal. He was the brother of sculptor Francisco Franco, who made the Zarco statue. The Henrique and Francisco Franco Museum in Funchal shows the work of both brothers.",
+    "source": "https://pt.wikipedia.org/wiki/Henrique_Franco",
+    "type": "culture"
+  },
+  {
+    "id": "prince-imperial-napoleon-lands-funchal-1879",
+    "date": "03-04",
+    "year": 1879,
+    "title": "Napoleon's heir, the Prince Imperial, lands in Funchal",
+    "town": "Funchal",
+    "text": "Eugène Louis Napoléon, the Prince Imperial and heir of the French Bonaparte family, lands in Funchal from the British steamer Danube. He is on his way to the Cape of Good Hope to join the British army in southern Africa.",
+    "source": "https://elucidariomadeirense.pt/en/year/1879/",
+    "type": "people"
   },
   {
     "id": "vaga-da-morte-cabo-girao-1930",
@@ -220,6 +510,36 @@
     "note": "One blog list gives the year as 1829; Quintal's peer-reviewed paper and contemporary press reports of 9 March 1929 point to 1929."
   },
   {
+    "id": "lloyd-mathews-born-funchal-1850",
+    "date": "03-07",
+    "year": 1850,
+    "title": "Lloyd Mathews, later Zanzibar's first minister, is born in Funchal",
+    "town": "Funchal",
+    "text": "Royal Navy officer Lloyd Mathews is born in Funchal to a Welsh father. He later commanded the Sultan of Zanzibar's army, became the Sultan's first minister and fought against the slave trade in East Africa.",
+    "source": "https://en.wikipedia.org/wiki/Lloyd_Mathews",
+    "type": "people"
+  },
+  {
+    "id": "pedrada-riot-funchal-1868",
+    "date": "03-08",
+    "year": 1868,
+    "title": "Pedrada riot on Funchal beach costs several lives",
+    "town": "Funchal",
+    "text": "Supporters of the Popular party riot on the Funchal beach to stop election candidate Jacinto de Sant'Ana e Vasconcelos from landing. The stone-throwing riot, known as the Pedrada, leaves several people dead.",
+    "source": "https://elucidariomadeirense.pt/en/year/1868/",
+    "type": "politics"
+  },
+  {
+    "id": "designer-fatima-lopes-born-1965",
+    "date": "03-08",
+    "year": 1965,
+    "title": "Fashion designer Fátima Lopes is born in Funchal",
+    "town": "Funchal",
+    "text": "Fashion designer Fátima Lopes was born in Funchal. In 1999 she became the first Portuguese designer to show at Paris Fashion Week.",
+    "source": "https://pt.wikipedia.org/wiki/F%C3%A1tima_Lopes_(estilista)",
+    "type": "people"
+  },
+  {
     "id": "baltazar-dias-theatre-opens",
     "date": "03-11",
     "year": 1888,
@@ -228,6 +548,16 @@
     "text": "Funchal's Italian-style municipal theatre was officially opened, after decades of calls for a new theatre. It got its current name, Teatro Municipal Baltazar Dias, in 1935.",
     "source": "https://www.visitmadeira.com/en/what-to-do/culture-passionates/heritage/monuments-and-architecture/baltazar-dias-theatre",
     "type": "culture"
+  },
+  {
+    "id": "maximilian-charlotte-leave-madeira-1860",
+    "date": "03-12",
+    "year": 1860,
+    "title": "Archduke Maximilian and Charlotte leave Madeira",
+    "town": "Funchal",
+    "text": "Archduke Maximilian of Austria and Princess Charlotte leave Madeira for Austria, a week after he returned to the island from South America. Four years later the couple became Emperor and Empress of Mexico.",
+    "source": "https://elucidariomadeirense.pt/en/year/1860/",
+    "type": "people"
   },
   {
     "id": "jardim-takes-office",
@@ -260,6 +590,26 @@
     "source": "https://en.wikipedia.org/wiki/Maria_Ascens%C3%A3o",
     "type": "people",
     "note": "DIÁRIO reported her death on 19 March 2001; Wikipedia gives 18 March as the date of death."
+  },
+  {
+    "id": "porto-santo-old-pier-construction-1929",
+    "date": "03-19",
+    "year": 1929,
+    "title": "Work starts on Porto Santo's pier",
+    "town": "Porto Santo",
+    "text": "Construction of the pier in the centre of Vila Baleira begins. The 102-metre pier meant passengers could finally walk on and off boats, instead of being carried through the water on the backs of strong men. Today the old pier is a favourite spot for walks and diving.",
+    "source": "https://cm-portosanto.pt/porto-santo/historia/",
+    "type": "transport"
+  },
+  {
+    "id": "archbishop-maurilio-de-gouveia-dies-2019",
+    "date": "03-19",
+    "year": 2019,
+    "title": "Madeiran archbishop Maurílio de Gouveia dies in Gaula",
+    "town": "Santa Cruz",
+    "text": "Maurílio de Gouveia, born in Funchal in 1932 and Archbishop of Évora from 1981, dies at a hermitage in Gaula after a long illness.",
+    "source": "https://pt.wikipedia.org/wiki/Maur%C3%ADlio_Jorge_Quintal_de_Gouveia",
+    "type": "people"
   },
   {
     "id": "first-flight-lisbon-funchal",
@@ -1460,6 +1810,46 @@
     "source": "https://elucidariomadeirense.pt/en/chronology/",
     "type": "history",
     "note": "The capitulation (7 articles) was signed on 26 December 1807 according to Elucidário search snippets."
+  },
+  {
+    "id": "dutch-ship-alfa-wrecked-santana-1860",
+    "date": "12-24",
+    "year": 1860,
+    "title": "Dutch ship Alfa wrecked off Santana on Christmas Eve",
+    "town": "Santana",
+    "text": "In a great storm, the Dutch galliot Alfa, sailing from England to Haiti, hits the cliff of the Rocha do Navio islet off Santana. All seven crew members are saved.",
+    "source": "https://elucidariomadeirense.pt/en/a/naufragios/",
+    "type": "disaster"
+  },
+  {
+    "id": "christmas-day-storm-sao-vicente-2020",
+    "date": "12-25",
+    "year": 2020,
+    "title": "Christmas Day storm floods Madeira's north coast",
+    "town": "São Vicente",
+    "text": "Heavy rain on Christmas Day causes more than 60 landslides in Ponta Delgada and Boaventura, in São Vicente. Homes and roads are damaged, families must leave their houses, and the total damage reaches €40.6 million.",
+    "source": "https://www.dnoticias.pt/2021/1/18/247108-temporal-na-madeira-causou-prejuizos-de-406-milhoes-de-euros/",
+    "type": "disaster"
+  },
+  {
+    "id": "discovery-500-years-celebrations-begin-1922",
+    "date": "12-29",
+    "year": 1922,
+    "title": "Madeira starts celebrating 500 years since its discovery",
+    "town": "Funchal",
+    "text": "Funchal opens a week of celebrations for the fifth centenary of Madeira's discovery, which run until 4 January 1923. The bishop blesses the first stone of the Zarco monument, designed by sculptor Francisco Franco. The festivities are paid for locally, after Lisbon declines to take part.",
+    "source": "https://elucidariomadeirense.pt/en/a/quincentenario-do-descobrimento-da-madeira/",
+    "type": "culture"
+  },
+  {
+    "id": "albuquerque-elected-psd-leader-2014",
+    "date": "12-29",
+    "year": 2014,
+    "title": "Miguel Albuquerque wins the race to succeed Jardim as PSD leader",
+    "town": "Madeira",
+    "text": "Miguel Albuquerque is elected leader of PSD-Madeira with about 64% in a run-off against Manuel António Correia. He ends Alberto João Jardim's almost 40 years at the head of the party and becomes regional president in April 2015.",
+    "source": "https://en.wikipedia.org/wiki/Miguel_Albuquerque",
+    "type": "politics"
   },
   {
     "id": "madalena-flood-1939",
