@@ -26,8 +26,7 @@
 //
 // The key is read from HYVOR_CONSOLE_KEY, or from ~/.hyvor/console-key.
 import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
+import { DEV_BLOG, hyvorClient } from './lib-hyvor.mjs';
 
 const argv = process.argv.slice(2);
 const arg = (name, fallback = null) => {
@@ -41,38 +40,10 @@ if (!['dump', 'apply'].includes(mode) || !target) {
   process.exit(2);
 }
 
-const DEV_BLOG = 'dev-d287e71c-2526-4197-ae4c-a7f2efbf7c83';
 const subdomain = arg('blog') || process.env.HYVOR_BLOG_SUBDOMAIN || DEV_BLOG;
-const BASE = `https://blogs.hyvor.com/api/console/v0/blog/${subdomain}`;
-function readKey() {
-  if (process.env.HYVOR_CONSOLE_KEY) return process.env.HYVOR_CONSOLE_KEY.trim();
-  const keyFile = path.join(os.homedir(), '.hyvor', 'console-key');
-  if (fs.existsSync(keyFile)) return fs.readFileSync(keyFile, 'utf8').trim();
-  return null;
-}
-const KEY = readKey();
-if (!KEY) {
-  console.error('No Console API key: set HYVOR_CONSOLE_KEY or save it to ~/.hyvor/console-key');
-  process.exit(3);
-}
+const { api, getPost, openPost } = hyvorClient(subdomain);
 const log = (...a) => console.log(...a);
 
-async function api(method, pathname, body) {
-  for (let attempt = 0; ; attempt++) {
-    const res = await fetch(`${BASE}${pathname}`, {
-      method,
-      headers: { 'X-API-KEY': KEY, ...(body ? { 'Content-Type': 'application/json' } : {}) },
-      body: body ? JSON.stringify(body) : undefined,
-    });
-    const text = await res.text();
-    // A Hyvor 5xx is usually temporary.
-    if (res.status >= 500 && attempt < 2) { await new Promise((r) => setTimeout(r, 1500)); continue; }
-    if (!res.ok) throw new Error(`${method} ${pathname} failed (${res.status}): ${text.slice(0, 300)}`);
-    return text ? JSON.parse(text) : {};
-  }
-}
-
-const getPost = (id) => api('GET', `/documents/post?post_id=${id}`);
 const plain = (n) => (n.type === 'text' ? n.text || '' : (n.content || []).map(plain).join((n.content || []).some((c) => c.type === 'text') ? '' : ' '));
 
 // Every text node in document order, plus every image node.
@@ -126,13 +97,7 @@ let failed = 0;
 for (const s of specs) {
   const tag = `post ${s.id}`;
   try {
-    const j = await getPost(s.id);
-    const v = j.variant;
-    if (j.document && j.document.checkpoint_content && j.document.checkpoint_content !== v.content) {
-      throw new Error('the editor holds unsaved changes - open the post in Hyvor first');
-    }
-    const version = j.document?.checkpoint_version || 0;
-    const doc = JSON.parse(v.content);
+    const { variant: v, doc, save, publish } = await openPost(s.id);
     const { texts, images } = walk(doc);
 
     for (const e of s.edits || []) {
@@ -166,17 +131,9 @@ for (const s of specs) {
     for (const a of s.alts || []) log(`  alt ${a.img}  "${a.alt}"`);
     if (dryRun) { log('  (dry run - nothing written)'); continue; }
 
-    if (contentChanged) {
-      const again = await getPost(s.id);
-      if ((again.document?.checkpoint_version || 0) !== version || again.variant.content !== v.content) {
-        throw new Error('the post changed while editing - run again');
-      }
-      await api('POST', '/documents/checkpoint', { post_variant_id: v.id, version, content });
-    }
+    if (contentChanged) await save(doc);
     await api('PATCH', `/post/${s.id}/variant`, variantPatch);
-    if (contentChanged && (v.status === 'published' || v.status === 'scheduled')) {
-      await api('POST', `/post/${s.id}/variant/update-content`, { post_variant_id: v.id });
-    }
+    if (contentChanged) await publish();
     log('  written');
   } catch (err) {
     failed++;

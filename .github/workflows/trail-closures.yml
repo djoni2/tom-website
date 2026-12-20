@@ -1,0 +1,25 @@
+name: Update Trail Closures
+
+# Refreshes the closed-trails table in timesofmadeira.com/currently-closed-hiking-paths-and-levadas
+# from the IFCN trail list once a day (claude-skills/blog-writer/scripts/update-trail-closures.mjs).
+on:
+  schedule:
+    - cron: '15 6 * * *'
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Update the live article
+        run: node claude-skills/blog-writer/scripts/update-trail-closures.mjs
+        env:
+          HYVOR_CONSOLE_KEY: ${{ secrets.HYVOR_CONSOLE_KEY_PROD }}
