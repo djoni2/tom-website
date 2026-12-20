@@ -158,9 +158,31 @@ document.addEventListener('flashload:navigationEnded', function() {
 // source, so a click on "Add on Google" (the in-article box or Google's own
 // button under the article) stands in for it. The inline script in @base.twig
 // reads the flag and hides both from then on, in this browser only.
-document.addEventListener('click', function (e) {
-  if (!e.target.closest || !e.target.closest('.tomgs a, [google-add-preferred-source-btn]')) return;
+// Each click is also counted as button "google" (p "top" = in-article box,
+// p "end" = Google's button) on the admin page. Google's button may render in
+// an iframe, whose clicks never reach this document, so focus moving into it
+// (window blur) counts too.
+function googleSourceClick(where) {
   try { localStorage.setItem('tom-gsource', '1'); } catch (err) {}
+  if (!navigator.sendBeacon || statsOff() || !/^(www\.)?timesofmadeira\.com$/.test(location.hostname)) return;
+  var h1 = document.querySelector('.post-head h1');
+  var data = JSON.stringify({ b: 'google', p: where, u: location.pathname, t: h1 ? h1.textContent.trim() : document.title });
+  try {
+    navigator.sendBeacon('https://tom-rotate.timesofmadeira.workers.dev/t', new Blob([data], { type: 'text/plain' }));
+  } catch (err) {}
+}
+
+document.addEventListener('click', function (e) {
+  if (!e.target.closest) return;
+  if (e.target.closest('.tomgs a')) googleSourceClick('top');
+  else if (e.target.closest('[google-add-preferred-source-btn]')) googleSourceClick('end');
+});
+
+window.addEventListener('blur', function () {
+  setTimeout(function () {
+    var el = document.activeElement;
+    if (el && el.tagName === 'IFRAME' && el.closest('.share__google')) googleSourceClick('end');
+  }, 0);
 });
 
 /* ================
