@@ -207,29 +207,24 @@
     if (di < 0) { var hh = +t.slice(11, 13); return hh < 8 || hh >= 18; }
     return h < p.d.rise[di].slice(11, 16) || h >= p.d.set[di].slice(11, 16);
   }
+  // wind arrow points where the wind blows to (Open-Meteo gives where it comes from)
+  function arrow(deg) { return '<svg class="wx-arr" viewBox="-6 -6 12 12" aria-hidden="true"><path transform="rotate(' + ((deg + 180) % 360) + ')" d="M0 -5.5L4 4L0 2L-4 4Z"/></svg>'; }
   function hourly(p) {
-    var H = p.h, n = H.time.length, cw = 50, W = n * cw, Ht = 208;
-    var tMin = Math.min.apply(null, H.t), tMax = Math.max.apply(null, H.t), rng = Math.max(4, tMax - tMin);
-    var ty = function (v) { return 110 - ((v - tMin) / rng) * 44; };
-    var s = '<svg width="' + W + '" height="' + Ht + '" viewBox="0 0 ' + W + ' ' + Ht + '" role="img" aria-label="Hourly forecast for ' + esc(p.name) + ', next 48 hours">';
-    var pts = [], i;
-    for (i = 0; i < n; i++) if (isNight(p, H.time[i])) s += '<rect class="h-night" x="' + i * cw + '" y="0" width="' + cw + '" height="' + Ht + '"/>';
-    for (i = 0; i < n; i++) {
-      var t = H.time[i], x = i * cw, cx = x + cw / 2, h = +t.slice(11, 13);
-      if (h === 0 && i > 0) { var d = dt(t.slice(0, 10)); s += '<line class="h-sep" x1="' + x + '" y1="0" x2="' + x + '" y2="' + Ht + '"/><text class="h-day" x="' + (x + 6) + '" y="16">' + WD[d.getDay()].toUpperCase() + ' ' + d.getDate() + '</text>'; }
-      if (i === 0) s += '<text class="h-day" x="6" y="16">NOW</text>';
-      s += '<text class="h-hour" x="' + cx + '" y="36" text-anchor="middle">' + String(h).padStart(2, '0') + '</text>';
-      s += '<svg class="wx-ic" x="' + (cx - 14) + '" y="42" width="28" height="28" viewBox="0 0 48 48">' + iconInner(H.code[i], isNight(p, t)) + '</svg>';
-      pts.push(cx.toFixed(1) + ',' + ty(H.t[i]).toFixed(1));
-      if (i % 2 === 0 || i === n - 1) s += '<text class="h-tlab" x="' + cx + '" y="' + (ty(H.t[i]) - 9).toFixed(1) + '" text-anchor="middle">' + H.t[i] + '°</text>';
-      var pp = H.pp[i] || 0, bh = pp / 100 * 38;
-      s += '<rect class="h-bar-bg" x="' + (cx - 9) + '" y="134" width="18" height="38" rx="3"/><rect class="h-bar" x="' + (cx - 9) + '" y="' + (172 - bh).toFixed(1) + '" width="18" height="' + bh.toFixed(1) + '" rx="3"/>';
-      if (pp >= 20) s += '<text class="h-plab" x="' + cx + '" y="130" text-anchor="middle">' + pp + '%</text>';
-      s += '<text class="h-wind' + (H.g[i] >= 45 ? ' h-gust-hi' : '') + '" x="' + cx + '" y="194" text-anchor="middle">' + H.g[i] + '</text>';
-    }
-    s += '<polyline class="h-temp" points="' + pts.join(' ') + '"/></svg>';
-    return '<div class="wx-hourly__scroll" tabindex="0">' + s + '</div>' +
-      '<div class="wx-legend"><span><i></i>Temperature °C</span><span><i class="b"></i>Chance of rain</span><span>Bottom row: wind gusts in km/h, red from 45</span><span><i class="n"></i>Night</span></div>';
+    var H = p.h, groups = [], g = null;
+    H.time.forEach(function (t, i) {
+      var day = t.slice(0, 10), night = isNight(p, t), pp = H.pp[i] || 0, hi = H.g[i] >= 45;
+      if (!g || g.day !== day) { g = { day: day, html: '' }; groups.push(g); }
+      g.html += '<li class="wx-hr' + (i === 0 ? ' is-now' : night ? ' is-night' : '') + '" aria-label="' + (i === 0 ? 'Now' : t.slice(11, 16)) + ': ' + H.t[i] + '°, ' + say(H.code[i]).toLowerCase() + ', ' + pp + '% chance of rain, gusts ' + H.g[i] + ' km/h">' +
+        '<span class="wx-hr__h">' + (i === 0 ? 'Now' : t.slice(11, 16)) + '</span>' + icon(H.code[i], night, 34) +
+        '<span class="wx-hr__t">' + H.t[i] + '°</span>' +
+        '<span class="wx-hr__r' + (pp >= 10 ? ' is-wet' : '') + '">' + (pp >= 10 ? '💧' : '') + pp + '%</span>' +
+        '<span class="wx-hr__w' + (hi ? ' is-hi' : '') + '">' + arrow(H.wd[i]) + ' ' + H.g[i] + '</span></li>';
+    });
+    return '<div class="wx-hourly__scroll" tabindex="0" aria-label="Hourly forecast for ' + esc(p.name) + ', next 48 hours"><div class="wx-hourly__row">' + groups.map(function (gr) {
+      var d = dt(gr.day), di = p.d.time.indexOf(gr.day);
+      return '<div class="wx-hourly__day"><b>' + (di >= 0 ? dayLong(di) : WDL[d.getDay()]) + ' ' + d.getDate() + '</b><ul>' + gr.html + '</ul></div>';
+    }).join('') + '</div></div>' +
+      '<div class="wx-legend"><span>💧 Chance of rain</span><span>Arrow and number: wind gusts in km/h, red from 45</span></div>';
   }
 
   // ---- render
@@ -285,7 +280,7 @@
   var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + PLACES.map(function (p) { return p.lat; }).join(',') +
     '&longitude=' + PLACES.map(function (p) { return p.lon; }).join(',') +
     '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m' +
-    '&hourly=temperature_2m,precipitation_probability,weather_code,wind_gusts_10m' +
+    '&hourly=temperature_2m,precipitation_probability,weather_code,wind_gusts_10m,wind_direction_10m' +
     '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_gusts_10m_max,uv_index_max,sunrise,sunset' +
     '&timezone=Atlantic%2FMadeira&forecast_days=7';
 
@@ -310,7 +305,7 @@
       D[pl.name] = {
         name: pl.name, region: pl.region, elev: x.elevation,
         cur: { t: Math.round(x.current.temperature_2m), feels: Math.round(x.current.apparent_temperature), code: x.current.weather_code, wind: Math.round(x.current.wind_speed_10m) },
-        h: { time: H.time.slice(start, end), t: r(H.temperature_2m.slice(start, end)), pp: r(H.precipitation_probability.slice(start, end)), code: H.weather_code.slice(start, end), g: r(H.wind_gusts_10m.slice(start, end)) },
+        h: { time: H.time.slice(start, end), t: r(H.temperature_2m.slice(start, end)), pp: r(H.precipitation_probability.slice(start, end)), code: H.weather_code.slice(start, end), g: r(H.wind_gusts_10m.slice(start, end)), wd: r(H.wind_direction_10m.slice(start, end)) },
         d: { time: x.daily.time, code: x.daily.weather_code, max: r(x.daily.temperature_2m_max), min: r(x.daily.temperature_2m_min), pp: r(x.daily.precipitation_probability_max), pr: x.daily.precipitation_sum.map(function (v) { return Math.round((v || 0) * 10) / 10; }), g: r(x.daily.wind_gusts_10m_max), uv: r(x.daily.uv_index_max), rise: x.daily.sunrise, set: x.daily.sunset }
       };
     });
