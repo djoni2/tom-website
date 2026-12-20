@@ -8,8 +8,9 @@
 //
 // Only closed and partly closed trails are listed: a trail is closed when its
 // IFCN status says ENCERRADO, partly closed when it is open but a section of
-// it is marked closed. The table is built by bs2/scripts/make-table.mjs and
-// lives in the post as one custom_html block marked data-tom="ifcn-trails";
+// it is marked closed. Each trail name gets a pin linking to it on Google
+// Maps. The table is built by bs2/scripts/make-table.mjs and lives in the
+// post as one custom_html block marked data-tom="ifcn-trails";
 // only that block is replaced, the rest of the article is left alone.
 // --init replaces the post's first native table with the block instead (the
 // one-time switch from the old hand-made table).
@@ -20,7 +21,7 @@
 //
 // The key is read from HYVOR_CONSOLE_KEY, or from ~/.hyvor/console-key.
 import { DEV_BLOG, hyvorClient } from './lib-hyvor.mjs';
-import { renderTable } from '../../bs2/scripts/make-table.mjs';
+import { pinLink, renderTable } from '../../bs2/scripts/make-table.mjs';
 
 const IFCN_URL = 'https://ifcn.madeira.gov.pt/en/atividades-de-natureza/percursos-pedestres-recomendados/percursos-pedestres-recomendados.html';
 const LIVE_BLOG = 'times-of-madeira';
@@ -102,6 +103,9 @@ function translate(line) {
 }
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const dashes = (s) => s.replace(/ - /g, ' – ');
+// A Google Maps search for the trail by PR number and name (that finds the
+// trail itself, the name alone sometimes a list); IFCN gives no coordinates.
+const mapUrl = (t) => `https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(`PR${t.pr} ${t.name}, Madeira`)}`;
 const km = (s) => s.replace(/(\d),(\d)/g, '$1.$2').replace(/\bKm\b/g, 'km').replace(/\s*de regresso\)/i, ' back)');
 
 function classify(t) {
@@ -136,7 +140,7 @@ function buildTable(trails, today) {
   const counts = [`${closed} trail${closed === 1 ? '' : 's'} closed`, partly && `${partly} partly closed`].filter(Boolean).join(', ');
   const rows = listed.map((t) => {
     const route = [t.places[0] && dashes(t.places[0]), km(t.distance)].filter(Boolean).join(' · ');
-    const label = `PR${esc(t.pr)} ${esc(t.name)}<span class="d n">${esc(route)}</span>`;
+    const label = `PR${esc(t.pr)} ${esc(t.name)}${pinLink(mapUrl(t), `${esc(t.name)} on Google Maps`)}<span class="d n">${esc(route)}</span>`;
     if (t.state === 'closed') return [label, { v: 'Closed 🚧' }];
     if (t.state === 'partly') return [label, { v: 'Partly closed ⚠️', note: esc(partlyNote(t)) }];
     return [label, { v: esc(t.status[0] || 'Unknown') }];
