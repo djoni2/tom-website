@@ -1,7 +1,9 @@
-/* Newsletter layer after 20 s of inactivity (templates/_newsletter-popup.twig).
-   "Island photo" design: photo left, pitch and form right; on phones a
-   bottom sheet with the photo as a banner. Ken Burns animation: the card
-   fades in, the photo slowly zooms out, the text follows in a cascade. */
+/* Reader layers after 20 s of inactivity (templates/_newsletter-popup.twig).
+   Newsletter, "Island photo" design: photo left, pitch and form right; on
+   phones a bottom sheet with the photo as a banner. Ken Burns animation: the
+   card fades in, the photo slowly zooms out, the text follows in a cascade.
+   The quiz layer (.nl-pop--quiz) uses the same shell with one question card
+   from styles/quiz.scss in place of the photo and form. */
 .nl-pop-lock,
 .nl-pop-lock body {
   overflow: hidden;
@@ -196,6 +198,56 @@ $nl-accel: cubic-bezier(.4, 0, 1, 1);
   &:focus { opacity: 1; }
 }
 
+/* Quiz layer: one column, the quiz page's question card */
+.nl-pop--quiz {
+  .nl-pop__card {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 560px;
+  }
+
+  .nl-pop__body {
+    justify-content: flex-start;
+    padding: 30px 30px 18px;
+  }
+
+  .nl-pop__close {
+    background: var(--background-alt-color);
+
+    &:before,
+    &:after { background: var(--text-color); }
+  }
+
+  /* The theme's display rules would otherwise show hidden options and buttons */
+  [hidden] {
+    display: none !important;
+  }
+
+  .quiz__count {
+    margin: 10px 0 14px;
+  }
+
+  .quiz__question {
+    margin-bottom: 16px;
+    font-size: $font-size-h4;
+  }
+
+  .quiz__option {
+    padding: 12px 0;
+  }
+
+  .quiz__feedback {
+    margin-top: 12px;
+  }
+
+  .quiz__fact {
+    margin-top: 8px;
+  }
+
+  .quiz__actions {
+    margin-top: 16px;
+  }
+}
+
 /* ---------- Ken Burns: in ---------- */
 @keyframes nl-fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes nl-fade-out { from { opacity: 1; } to { opacity: 0; } }
@@ -258,6 +310,10 @@ $nl-accel: cubic-bezier(.4, 0, 1, 1);
   }
 
   .nl-pop__title { font-size: 22px; }
+
+  .nl-pop--quiz .nl-pop__body {
+    padding: 20px 16px calc(12px + env(safe-area-inset-bottom));
+  }
 
   .nl-pop.is-open .nl-pop__card { animation-name: nl-sheet-in; }
   .nl-pop.is-open.is-closing .nl-pop__card { animation-name: nl-fade-out; }

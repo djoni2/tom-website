@@ -1,12 +1,18 @@
 /* The Madeira Quiz (/madeira-quiz): the site's own fonts, colours and buttons */
 
-.quiz-page {
+/* Question cards also appear in the quiz layer (_newsletter-popup.twig) */
+.quiz-page,
+.nl-pop--quiz {
   --quiz-correct: #1d6b3a;
-  padding: 48px 0 80px;
 }
 
-.mode-dark .quiz-page {
+.mode-dark .quiz-page,
+.mode-dark .nl-pop--quiz {
   --quiz-correct: #5fbf83;
+}
+
+.quiz-page {
+  padding: 48px 0 80px;
 }
 
 .quiz {
@@ -544,7 +550,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .quiz-page * {
+  .quiz-page *,
+  .nl-pop--quiz .quiz__card * {
     animation: none !important;
     transition: none !important;
   }

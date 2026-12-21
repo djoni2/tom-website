@@ -1,14 +1,25 @@
-{# Newsletter layer ("Island photo" design, Ken Burns animation): opens after
+{# Reader layers: the newsletter layer and the Madeira Quiz layer share one
+   shell (styles/newsletter-popup.scss) and one trigger. A layer opens after
    20 seconds without any reader activity (no scroll, mouse, key or touch),
    but only for interested readers: on an article once they have scrolled
    through half of it, anywhere from the second page of a visit on
-   (sessionStorage tom-nl-pages).
-   Shown at most once per visit. Once a reader closes it (any way), it never
-   comes back for them (localStorage tom-nl-done); the same for readers who
-   arrive from the newsletter itself (utm_medium=email). Not on the
-   subscribe page. The photo and the Hyvor Post form script load only when
-   the layer opens. Everything is inline or in styles, so there is no cached
-   asset to version. #}
+   (sessionStorage tom-nl-pages). At most one layer per visit
+   (sessionStorage tom-nl-shown).
+
+   The newsletter layer ("Island photo" design, Ken Burns animation) always
+   comes first. Once a reader closes it (any way), it never comes back for
+   them (localStorage tom-nl-done); the same for readers who arrive from the
+   newsletter itself (utm_medium=email). Not on the subscribe page.
+
+   From then on the reader gets the quiz layer instead, on a later visit: one
+   unseen question as the quiz page's own question card (assets/quiz.js and
+   quiz-data.js, loaded only when it opens). Once answered, "Play the other 9"
+   opens /madeira-quiz with that question counted as question 1. Closed or
+   clicked through, it never comes back (localStorage tom-quiz-done). Not on
+   /madeira-quiz itself.
+
+   The photo, the Hyvor Post form script and the quiz scripts load only when
+   their layer opens. #}
 {% set nl_slug = 'subscribe-to-the-times-of-madeira-newsletter' %}
 {% if not (_post is defined and _post.slug == nl_slug) %}
 <div class="nl-pop" id="nl-pop" role="dialog" aria-modal="true" aria-labelledby="nl-pop-title" hidden>
@@ -39,13 +50,25 @@
     </div>
   </div>
 </div>
+{% endif %}
+
+<div class="nl-pop nl-pop--quiz" id="quiz-pop" role="dialog" aria-modal="true" aria-labelledby="quiz-pop-q" hidden>
+  <div class="nl-pop__backdrop" data-nl-close></div>
+  <div class="nl-pop__card">
+    <button type="button" class="nl-pop__close" data-nl-close aria-label="Close"></button>
+    <div class="nl-pop__body">
+      <span class="nl-pop__kicker">The Madeira Quiz</span>
+      <div data-quiz-slot></div>
+      <button type="button" class="nl-pop__later" data-nl-close>Maybe later</button>
+    </div>
+  </div>
+</div>
 
 <script>
 (function () {
   var IDLE_MS = 20000;
   var ARTICLE = {{ (_post is defined and not _post.is_page) ? 'true' : 'false' }};
-  var pop = document.getElementById('nl-pop');
-  if (!pop) return;
+  var QUIZ_ROUND = 10; // per_round in route-madeira-quiz.twig
 
   var store = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -60,7 +83,75 @@
   var pages = Number(store.sget('tom-nl-pages') || 0) + 1;
   store.sset('tom-nl-pages', String(pages));
 
-  if (store.get('tom-nl-done') || store.sget('tom-nl-shown')) return;
+  if (store.sget('tom-nl-shown')) return;
+
+  var layers = {
+    // The newsletter: load the photo first, so the Ken Burns zoom starts on
+    // a visible image (gives up after 2 s and opens anyway).
+    nl: {
+      pop: document.getElementById('nl-pop'),
+      done: 'tom-nl-done',
+      seen: 'tom-nl-seen',
+      prepare: function (go) {
+        var ph = this.pop.querySelector('.nl-pop__img'), src = ph.getAttribute('data-src');
+        var img = new Image(), ready = false;
+        var once = function () {
+          if (ready) return;
+          ready = true;
+          ph.style.backgroundImage = 'url(' + src + ')';
+          go();
+        };
+        img.onload = img.onerror = once;
+        img.src = src;
+        setTimeout(once, 2000);
+      },
+      shown: function () {
+        if (!window.customElements || !customElements.get('hyvor-post-form')) {
+          var s = document.createElement('script');
+          s.type = 'module';
+          s.src = 'https://post.hyvor.com/form/form.js';
+          document.head.appendChild(s);
+        }
+        styleForm(this.pop);
+        if (window.tomWatchNlForms) window.tomWatchNlForms();
+      }
+    },
+
+    // The quiz: load the quiz scripts, then build one question card.
+    quiz: {
+      pop: document.getElementById('quiz-pop'),
+      done: 'tom-quiz-done',
+      seen: 'tom-quiz-seen',
+      prepare: function (go) {
+        var pop = this.pop;
+        loadScripts(["{{ 'quiz-data.js' | asset_url }}", "{{ 'quiz.js' | asset_url }}"], function () {
+          var Q = window.TomQuiz, item = Q.draw(window.TomQuizData.questions, 1)[0];
+          var card = Q.card(item, {
+            index: 0, total: QUIZ_ROUND, id: 'quiz-pop-q', story: false,
+            next: { label: 'Play the other ' + (QUIZ_ROUND - 1) + ' questions', href: '/madeira-quiz' },
+            onSolve: function (it, tries) { Q.carry.put(it, tries); }
+          });
+          card.hidden = false;
+          card.querySelector('.quiz__next').addEventListener('click', function () {
+            store.set('tom-quiz-done', '1');
+            beacon({ l: 'quiz', c: 1 });
+          });
+          pop.querySelector('[data-quiz-slot]').appendChild(card);
+          go();
+        });
+      },
+      shown: function () {}
+    }
+  };
+
+  // The newsletter layer first; the quiz once the newsletter is done for
+  // this reader. Nothing on the subscribe page (no newsletter layer, not done)
+  // or on the quiz page.
+  var layer = !store.get('tom-nl-done') ? layers.nl
+    : !store.get('tom-quiz-done') && !/^\/madeira-quiz\/?$/.test(location.pathname) ? layers.quiz
+    : null;
+  if (!layer || !layer.pop) return;
+  var pop = layer.pop;
 
   // Only for interested readers: half an article read, or a second page.
   var halfRead = false, body = ARTICLE && document.querySelector('.post-content');
@@ -110,35 +201,27 @@
   }
   function onVis() { document.hidden ? clearTimeout(timer) : arm(); }
 
-  // Load the photo first, so the Ken Burns zoom starts on a visible image
-  // (gives up after 2 s and opens anyway).
   function open() {
     stop();
-    var ph = pop.querySelector('.nl-pop__img'), src = ph.getAttribute('data-src');
-    var img = new Image(), opened = false;
-    var go = function () {
-      if (opened) return;
-      opened = true;
-      ph.style.backgroundImage = 'url(' + src + ')';
-      show();
+    layer.prepare(show);
+  }
+
+  function loadScripts(urls, done) {
+    var next = function (i) {
+      if (i === urls.length) return done();
+      var s = document.createElement('script');
+      s.src = urls[i];
+      s.onload = function () { next(i + 1); };
+      document.head.appendChild(s);
     };
-    img.onload = img.onerror = go;
-    img.src = src;
-    setTimeout(go, 2000);
+    next(window.TomQuiz && window.TomQuizData ? urls.length : 0);
   }
 
   function show() {
     if (busy()) { arm(); return; }
     store.sset('tom-nl-shown', '1');
     countShow();
-    if (!window.customElements || !customElements.get('hyvor-post-form')) {
-      var s = document.createElement('script');
-      s.type = 'module';
-      s.src = 'https://post.hyvor.com/form/form.js';
-      document.head.appendChild(s);
-    }
-    styleForm();
-    if (window.tomWatchNlForms) window.tomWatchNlForms();
+    layer.shown();
     lastFocus = document.activeElement;
     pop.hidden = false;
     document.documentElement.classList.add('nl-pop-lock');
@@ -147,25 +230,30 @@
     document.addEventListener('keydown', onKey);
   }
 
-  // One beacon per show to the tom-rotate worker (admin Stats tab). The first
-  // show in a browser also counts as a unique person (localStorage
-  // tom-nl-seen; no cookie, no IP kept). Live site only.
-  function countShow() {
+  // Beacons to the tom-rotate worker (admin Stats tab): one per show, the
+  // first show of each layer in a browser also counts as a unique person
+  // (localStorage tom-nl-seen / tom-quiz-seen; no cookie, no IP kept), and
+  // clicks from the quiz layer to the quiz. Live site only.
+  function beacon(data) {
     if (!navigator.sendBeacon || !/^(www\.)?timesofmadeira\.com$/.test(location.hostname)) return;
     if (store.get('tomNoTrack') === '1') return;
-    var isNew = store.get('tom-nl-seen') ? 0 : 1;
-    if (isNew) store.set('tom-nl-seen', '1');
     try {
-      navigator.sendBeacon('https://tom-rotate.timesofmadeira.workers.dev/n', new Blob([JSON.stringify({ n: isNew })], { type: 'text/plain' }));
+      navigator.sendBeacon('https://tom-rotate.timesofmadeira.workers.dev/n', new Blob([JSON.stringify(data)], { type: 'text/plain' }));
     } catch (e) {}
+  }
+
+  function countShow() {
+    var isNew = store.get(layer.seen) ? 0 : 1;
+    if (isNew) store.set(layer.seen, '1');
+    beacon(layer === layers.quiz ? { n: isNew, l: 'quiz' } : { n: isNew });
   }
 
   // The form's own title repeats ours; its button takes the site red. Its
   // shadow root is open, so a style can go in once the form has rendered.
-  function styleForm(n) {
-    var root = pop.querySelector('hyvor-post-form').shadowRoot;
+  function styleForm(box, n) {
+    var root = box.querySelector('hyvor-post-form').shadowRoot;
     if (!root || !root.querySelector('.form')) {
-      if ((n || 0) < 50) setTimeout(function () { styleForm((n || 0) + 1); }, 200);
+      if ((n || 0) < 50) setTimeout(function () { styleForm(box, (n || 0) + 1); }, 200);
       return;
     }
     var st = document.createElement('style');
@@ -175,7 +263,7 @@
   }
 
   function close() {
-    store.set('tom-nl-done', '1');
+    store.set(layer.done, '1');
     pop.classList.add('is-closing');
     document.documentElement.classList.remove('nl-pop-lock');
     document.removeEventListener('keydown', onKey);
@@ -186,7 +274,8 @@
   function onKey(e) {
     if (e.key === 'Escape') return close();
     if (e.key !== 'Tab') return;
-    // Keep Tab inside the card (the form's own fields live in its shadow root).
+    // Keep Tab inside the card, from the close button to "Maybe later"
+    // (the newsletter form's own fields live in its shadow root).
     var first = pop.querySelector('.nl-pop__close'), last = pop.querySelector('.nl-pop__later');
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
@@ -199,4 +288,3 @@
   arm();
 })();
 </script>
-{% endif %}
