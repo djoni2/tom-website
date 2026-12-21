@@ -21,7 +21,7 @@
     family: 'Family',
     food: 'Food',
     sport: 'Sport',
-    history: 'Madeira dates'
+    history: 'History'
   };
   // Filter chip icons, drawn in the category colour
   var CAT_ICONS = {
