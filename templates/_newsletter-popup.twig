@@ -132,9 +132,11 @@
             onSolve: function (it, tries) { Q.carry.put(it, tries); }
           });
           card.hidden = false;
+          // flashload swaps the page without a reload, so close the layer
+          // (scroll lock, keys) on the way out.
           card.querySelector('.quiz__next').addEventListener('click', function () {
-            store.set('tom-quiz-done', '1');
             beacon({ l: 'quiz', c: 1 });
+            close();
           });
           pop.querySelector('[data-quiz-slot]').appendChild(card);
           go();
@@ -201,9 +203,11 @@
   }
   function onVis() { document.hidden ? clearTimeout(timer) : arm(); }
 
+  // After a flashload navigation this page's layer is gone and the new
+  // page runs its own copy of this script, so this one stops.
   function open() {
     stop();
-    layer.prepare(show);
+    if (document.contains(pop)) layer.prepare(show);
   }
 
   function loadScripts(urls, done) {
@@ -218,6 +222,7 @@
   }
 
   function show() {
+    if (!document.contains(pop)) return;
     if (busy()) { arm(); return; }
     store.sset('tom-nl-shown', '1');
     countShow();
