@@ -253,7 +253,12 @@ questions:
   {"q":"What make was Madeira's first car, which arrived in Funchal in 1904?","o":["Wolseley","Daimler","Peugeot"],"r":"madeira-first-car-1904-land-ship","f":"Crowds called it a 'land ship' and a '10-horsepower invader'."},
   {"q":"Madeira harvested about 50,000 tonnes of bananas in the early 1990s. How much in 2025?","o":["About 21,000 tonnes","About 35,000 tonnes","About 60,000 tonnes"],"r":"madeira-banana-museum-draws-65000-visitors-as-harvests-shrink","f":"Most of the harvest leaves the island: about 72% of the bananas sold in early 2026 went off Madeira, mostly to mainland Portugal."},
   {"q":"Since which year has Madeira set its own minimum wage?","o":["2001","1976","2015"],"r":"madeira-minimum-wage-1050-euros-2027","f":"In 1976 the minimum wage across Portugal, Madeira included, was 4,000 escudos a month, about €20."},
-  {"q":"How many residents could Madeira have by 2100, according to the head of the regional statistics office DREM?","o":["About 123,000","About 200,000","About 300,000"],"r":"madeira-population-123000-by-2100-foreign-workers","f":"Foreign workers paying into social security more than tripled in four years, from about 3,300 in 2021 to 11,300 in 2025."}
+  {"q":"How many residents could Madeira have by 2100, according to the head of the regional statistics office DREM?","o":["About 123,000","About 200,000","About 300,000"],"r":"madeira-population-123000-by-2100-foreign-workers","f":"Foreign workers paying into social security more than tripled in four years, from about 3,300 in 2021 to 11,300 in 2025."},
+  {"q":"How old was Empress Sisi when she first arrived in Madeira in 1860?","o":["22","18","30"],"r":"empress-sisi-winter-in-madeira","f":"Officially she came to cure her lungs, but her letters suggest she also wanted to get away from the Vienna court."},
+  {"q":"Before 1982, what was today's Quinta Vigia, the regional president's residence, called?","o":["Quinta das Angústias","Quinta das Cruzes","Quinta Magnólia"],"r":"empress-sisi-winter-in-madeira","f":"It was renamed in memory of the old Quinta Vigia next door, where Sisi actually stayed."},
+  {"q":"What moved into the old Quinta Vigia, Sisi's villa, in July 1936?","o":["The Casino da Madeira","A tuberculosis sanatorium","The British consulate"],"r":"empress-sisi-winter-in-madeira","f":"The Pestana Casino Park hotel stands on that land today, with a bronze statue of Sisi in its gardens."},
+  {"q":"When did Winston Churchill first stop in Funchal?","o":["1899","1925","1940"],"r":"churchill-painting-holiday-madeira-1950","f":"He was sailing to South Africa to report on the Boer War, and wrote to his mother that he had been 'grievously sick'."},
+  {"q":"Which nationality is the largest foreign group living in Madeira?","o":["Venezuelan","British","Brazilian"],"r":"madeira-foreign-residents-near-23000-residence-permits","f":"DREM counts 3,004 Venezuelans and 1,963 Brazilians, with Nepal third at 1,534."}
 ],
 
 /* Articles linked from the questions' "r" field: slug: { t: title, i: cover image } */
@@ -354,6 +359,7 @@ articles:
   "madeira-banana-museum-draws-65000-visitors-as-harvests-shrink":{"t":"Madeira Banana Museum Draws 65,000 Visitors as Harvests Shrink","i":"https://www.timesofmadeira.com/media/bananas.jpg"},
   "madeira-first-car-1904-land-ship":{"t":"In 1904, Madeira's First Car Drove Before the Law Stopped It","i":"https://www.timesofmadeira.com/media/no-first-car-madeira-wolseley-foster-estrada-monumental.webp"},
   "madeira-minimum-wage-1050-euros-2027":{"t":"Madeira Workers Get €70 More as Minimum Wage Hits €1,050","i":"https://www.timesofmadeira.com/media/man70-euro-holding-hand.webp"},
-  "madeira-population-123000-by-2100-foreign-workers":{"t":"Madeira Could Shrink to 123,000 People by 2100 Even With Immigration","i":"https://www.timesofmadeira.com/media/funchal-people-bus.webp"}
+  "madeira-population-123000-by-2100-foreign-workers":{"t":"Madeira Could Shrink to 123,000 People by 2100 Even With Immigration","i":"https://www.timesofmadeira.com/media/funchal-people-bus.webp"},
+  "madeira-foreign-residents-near-23000-residence-permits":{"t":"Madeira Issues 2,200 Residence Permits as Bangladesh Arrivals Rise","i":"https://www.timesofmadeira.com/media/social-security-workers.webp"}
 }
 };
