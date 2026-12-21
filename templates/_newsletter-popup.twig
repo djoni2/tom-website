@@ -19,7 +19,11 @@
    /madeira-quiz itself.
 
    The photo, the Hyvor Post form script and the quiz scripts load only when
-   their layer opens. #}
+   their layer opens.
+
+   Preview: ?tom-layer=newsletter or ?tom-layer=quiz on any page opens that
+   layer after a second, whatever the reader has seen, and records nothing
+   (no flags, no stats). #}
 {% set nl_slug = 'subscribe-to-the-times-of-madeira-newsletter' %}
 {% if not (_post is defined and _post.slug == nl_slug) %}
 <div class="nl-pop" id="nl-pop" role="dialog" aria-modal="true" aria-labelledby="nl-pop-title" hidden>
@@ -69,6 +73,7 @@
   var IDLE_MS = 20000;
   var ARTICLE = {{ (_post is defined and not _post.is_page) ? 'true' : 'false' }};
   var QUIZ_ROUND = 10; // per_round in route-madeira-quiz.twig
+  var PREVIEW = (location.search.match(/[?&]tom-layer=(newsletter|quiz)/) || [])[1];
 
   var store = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -83,7 +88,7 @@
   var pages = Number(store.sget('tom-nl-pages') || 0) + 1;
   store.sset('tom-nl-pages', String(pages));
 
-  if (store.sget('tom-nl-shown')) return;
+  if (store.sget('tom-nl-shown') && !PREVIEW) return;
 
   var layers = {
     // The newsletter: load the photo first, so the Ken Burns zoom starts on
@@ -135,7 +140,7 @@
           // flashload swaps the page without a reload, so close the layer
           // (scroll lock, keys) on the way out.
           card.querySelector('.quiz__next').addEventListener('click', function () {
-            beacon({ l: 'quiz', c: 1 });
+            if (!PREVIEW) beacon({ l: 'quiz', c: 1 });
             close();
           });
           pop.querySelector('[data-quiz-slot]').appendChild(card);
@@ -149,7 +154,8 @@
   // The newsletter layer first; the quiz once the newsletter is done for
   // this reader. Nothing on the subscribe page (no newsletter layer, not done)
   // or on the quiz page.
-  var layer = !store.get('tom-nl-done') ? layers.nl
+  var layer = PREVIEW ? (PREVIEW === 'quiz' ? layers.quiz : layers.nl)
+    : !store.get('tom-nl-done') ? layers.nl
     : !store.get('tom-quiz-done') && !/^\/madeira-quiz\/?$/.test(location.pathname) ? layers.quiz
     : null;
   if (!layer || !layer.pop) return;
@@ -223,9 +229,11 @@
 
   function show() {
     if (!document.contains(pop)) return;
-    if (busy()) { arm(); return; }
-    store.sset('tom-nl-shown', '1');
-    countShow();
+    if (!PREVIEW) {
+      if (busy()) { arm(); return; }
+      store.sset('tom-nl-shown', '1');
+      countShow();
+    }
     layer.shown();
     lastFocus = document.activeElement;
     pop.hidden = false;
@@ -270,7 +278,7 @@
   }
 
   function close() {
-    store.set(layer.done, '1');
+    if (!PREVIEW) store.set(layer.done, '1');
     pop.classList.add('is-closing');
     document.documentElement.classList.remove('nl-pop-lock');
     document.removeEventListener('keydown', onKey);
@@ -292,6 +300,6 @@
 
   activity.forEach(function (ev) { window.addEventListener(ev, arm, { passive: true }); });
   document.addEventListener('visibilitychange', onVis);
-  arm();
+  if (PREVIEW) { stop(); setTimeout(open, 1000); } else arm();
 })();
 </script>
