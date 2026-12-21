@@ -1,4 +1,4 @@
-/* The Press & Media Kit (/press-media): a bento grid of grey tiles in the
+/* The Press & Media Kit (/press-media): a bento grid of outlined tiles in the
    site's own fonts, colours and pill buttons */
 
 .press-page {
@@ -71,9 +71,9 @@
   gap: 12px;
   min-width: 0;
   padding: 20px;
-  border: 0;
+  border: 1px solid var(--border-color);
   border-radius: $global-radius;
-  background: var(--background-alt-color);
+  background: var(--background-color);
   color: var(--text-color);
   font: inherit;
   text-align: left;
@@ -93,6 +93,12 @@
   &--dark,
   &--icon {
     grid-row: span 2;
+  }
+
+  // The colour tiles need no outline
+  &--dark,
+  &--swatch {
+    border-color: transparent;
   }
 
   // Always the brand navy, in both colour modes: it shows the logo on dark
