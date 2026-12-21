@@ -253,8 +253,9 @@
     beacon(layer === layers.quiz ? { n: isNew, l: 'quiz' } : { n: isNew });
   }
 
-  // The form's own title repeats ours; its button takes the site red. Its
-  // shadow root is open, so a style can go in once the form has rendered.
+  // The form's own title repeats ours; its button takes the site red and the
+  // field keeps its focus outline at all times. Its shadow root is open, so a
+  // style can go in once the form has rendered.
   function styleForm(box, n) {
     var root = box.querySelector('hyvor-post-form').shadowRoot;
     if (!root || !root.querySelector('.form')) {
@@ -263,7 +264,8 @@
     }
     var st = document.createElement('style');
     st.textContent = '.form .title,.form .description{display:none}'
-      + '.form button{background-color:#c91400!important;color:#fff!important;font-weight:600}';
+      + '.form button{background-color:#c91400!important;color:#fff!important;font-weight:600}'
+      + '.form .input{outline:2px solid var(--hp-accent)}';
     root.appendChild(st);
   }
 
