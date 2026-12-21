@@ -77,9 +77,10 @@
 
           <div class="press__tile press__tile--dark">
             <span class="press__label">On dark</span>
-            <div class="press__preview"><img src="{{ media }}times-madeira-logo.svg" width="1920" height="853" alt="Times of Madeira logo on a dark background" loading="lazy"></div>
+            <div class="press__preview"><img src="{{ media }}times-madeira-logo-white.svg" width="1920" height="853" alt="Times of Madeira logo in white, for dark backgrounds" loading="lazy"></div>
             <div class="press__pills share">
-              {% include '_copy-btn.twig' with { copy_url: media ~ 'times-madeira-logo.svg' } %}
+              <a class="press__pill" href="{{ media }}times-madeira-logo-white.svg" download>SVG</a>
+              {% include '_copy-btn.twig' with { copy_url: media ~ 'times-madeira-logo-white.svg' } %}
             </div>
           </div>
 

@@ -101,7 +101,7 @@
     border-color: transparent;
   }
 
-  // Always the brand navy, in both colour modes: it shows the logo on dark
+  // Always the brand navy, in both colour modes: it shows the white logo
   &--dark {
     background: #05051c;
     color: #fff;
@@ -113,7 +113,6 @@
 
     .press__preview img {
       max-width: 90%;
-      filter: brightness(0) invert(1);
     }
 
     .press__pill {
