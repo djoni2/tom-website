@@ -259,3 +259,98 @@
   text-decoration: none;
   text-transform: capitalize;
 }
+
+
+/* "Useful now" utility tiles under "More in" on articles (templates/_useful.twig) */
+.useful {
+  margin: 8px 0 48px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border-color);
+}
+
+.useful__title {
+  margin: 0 0 16px;
+  font-size: $font-size-h3;
+}
+
+.useful__grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+
+  @media (max-width: $tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.useful__tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--background-alt-color);
+  color: var(--text-color);
+  text-decoration: none;
+  transition: transform .2s ease, box-shadow .2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: inset 0 0 0 2px var(--color-accent);
+  }
+
+  @media (max-width: $mobile) {
+    padding: 14px;
+  }
+}
+
+.useful__icon {
+  width: 30px;
+  height: 30px;
+  margin-bottom: 6px;
+  color: var(--color-accent);
+}
+
+.useful__name {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+
+  @media (max-width: $mobile) {
+    font-size: 16px;
+  }
+}
+
+.useful__sub {
+  font-size: 14px;
+  line-height: 1.35;
+  opacity: .75;
+}
+
+.useful__go {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.useful__tile--quiz {
+  background: var(--color-accent);
+  color: #fff;
+
+  .useful__icon {
+    color: #fff;
+  }
+
+  .useful__sub {
+    opacity: .9;
+  }
+
+  &:hover {
+    box-shadow: none;
+  }
+
+  @media (max-width: $tablet) {
+    grid-column: 1 / -1;
+  }
+}
