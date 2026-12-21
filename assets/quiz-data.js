@@ -245,7 +245,15 @@ questions:
   {"q":"Funchal's port was named the world's best cruise terminal in 2026 for what?","o":["Sustainability","Passenger numbers","Architecture"],"r":"funchal-port-elected-best-cruise-terminal-world","f":"It won the same title in 2024."},
   {"q":"Which Madeira course has been named the world's Best Panoramic Golf Club three years running?","o":["Palheiro Golf","Santo da Serra Golf","Porto Santo Golfe"],"r":"palheiro-golf-best-panoramic-club-2026","f":"It sits about 500 metres above the Atlantic. Santo da Serra's Par 3 hole has also won a world title three years in a row."},
   {"q":"In which months are monk seal pups usually born on the Desertas?","o":["October to December","April to June","July to September"],"r":"five-monk-seal-pups-born-desertas-islands-2026","f":"In 1998 the Desertas colony numbered only eight seals. Five pups were recorded in the 2026 season alone."},
-  {"q":"Roughly how many monk seals live in the Madeira archipelago today?","o":["About 30","About 120","About 300"],"r":"five-monk-seal-pups-born-desertas-islands-2026","f":"Worldwide only 815 to 997 remain, making it the rarest of all seals and sea lions."}
+  {"q":"Roughly how many monk seals live in the Madeira archipelago today?","o":["About 30","About 120","About 300"],"r":"five-monk-seal-pups-born-desertas-islands-2026","f":"Worldwide only 815 to 997 remain, making it the rarest of all seals and sea lions."},
+  {"q":"Whose royal yacht carried Empress Sisi to Madeira in 1860?","o":["Queen Victoria's","King Pedro V's","Napoleon III's"],"r":"empress-sisi-winter-in-madeira","f":"Sisi stayed five months in the old Quinta Vigia, on the land where the Pestana Casino Park hotel stands today."},
+  {"q":"Which hotel did Empress Sisi stay at when she came back to Madeira in 1893?","o":["Reid's","Savoy","Bella Vista"],"r":"empress-sisi-winter-in-madeira","f":"She spent her 56th birthday on the island."},
+  {"q":"What is Churchill's painting of Câmara de Lobos called?","o":["Fishing Port of Madeira","Boats at Câmara de Lobos","Madeira Harbour at Dawn"],"r":"churchill-painting-holiday-madeira-1950","f":"He painted it from the Espírito Santo viewpoint. It was his only painting of Madeira, and it stayed in his family."},
+  {"q":"Why did Churchill cut his 1950 Madeira holiday short?","o":["A general election was called","A storm hit the island","He fell ill"],"r":"churchill-painting-holiday-madeira-1950","f":"He flew home by flying boat on 12 January, eleven days after he arrived."},
+  {"q":"What make was Madeira's first car, which arrived in Funchal in 1904?","o":["Wolseley","Daimler","Peugeot"],"r":"madeira-first-car-1904-land-ship","f":"Crowds called it a 'land ship' and a '10-horsepower invader'."},
+  {"q":"Madeira harvested about 50,000 tonnes of bananas in the early 1990s. How much in 2025?","o":["About 21,000 tonnes","About 35,000 tonnes","About 60,000 tonnes"],"r":"madeira-banana-museum-draws-65000-visitors-as-harvests-shrink","f":"Most of the harvest leaves the island: about 72% of the bananas sold in early 2026 went off Madeira, mostly to mainland Portugal."},
+  {"q":"Since which year has Madeira set its own minimum wage?","o":["2001","1976","2015"],"r":"madeira-minimum-wage-1050-euros-2027","f":"In 1976 the minimum wage across Portugal, Madeira included, was 4,000 escudos a month, about €20."},
+  {"q":"How many residents could Madeira have by 2100, according to the head of the regional statistics office DREM?","o":["About 123,000","About 200,000","About 300,000"],"r":"madeira-population-123000-by-2100-foreign-workers","f":"Foreign workers paying into social security more than tripled in four years, from about 3,300 in 2021 to 11,300 in 2025."}
 ],
 
 /* Articles linked from the questions' "r" field: slug: { t: title, i: cover image } */
@@ -340,6 +348,12 @@ articles:
   "whale-sightings-rise-around-madeira":{"t":"Whale Numbers Rise Sharply Around Madeira","i":"https://www.timesofmadeira.com/media/pilot-whale-1.jpg"},
   "who-was-nelio-mendonca":{"t":"Who Was Dr. Nélio Mendonça?","i":"https://www.timesofmadeira.com/media/dr-nelio-mendonca.jpg"},
   "why-does-madeira-have-so-many-pebble-beaches":{"t":"Why Does Madeira Have So Many Pebble Beaches?","i":"https://www.timesofmadeira.com/media/yAveOmUjqSdgJlhdGDq4MVjJXpYpSnAKOBYxq07K.jpg"},
-  "work-starts-on-curral-das-freiras-cable-car-due-to-open-in-2028":{"t":"Work Starts on Curral das Freiras Cable Car, Due to Open in 2028","i":"https://www.timesofmadeira.com/media/curral-das-freiras.jpg"}
+  "work-starts-on-curral-das-freiras-cable-car-due-to-open-in-2028":{"t":"Work Starts on Curral das Freiras Cable Car, Due to Open in 2028","i":"https://www.timesofmadeira.com/media/curral-das-freiras.jpg"},
+  "churchill-painting-holiday-madeira-1950":{"t":"Churchill's Madeira Legacy: Twelve Days, and a Name That Stayed","i":"https://www.timesofmadeira.com/media/no-winston-churchill-v-sign.webp"},
+  "empress-sisi-winter-in-madeira":{"t":"Sisi in Madeira: A Cure, an Escape, or Both?","i":"https://www.timesofmadeira.com/media/31ef00d4bcc5ce2b4a7d00a53780012e.webp"},
+  "madeira-banana-museum-draws-65000-visitors-as-harvests-shrink":{"t":"Madeira Banana Museum Draws 65,000 Visitors as Harvests Shrink","i":"https://www.timesofmadeira.com/media/bananas.jpg"},
+  "madeira-first-car-1904-land-ship":{"t":"In 1904, Madeira's First Car Drove Before the Law Stopped It","i":"https://www.timesofmadeira.com/media/no-first-car-madeira-wolseley-foster-estrada-monumental.webp"},
+  "madeira-minimum-wage-1050-euros-2027":{"t":"Madeira Workers Get €70 More as Minimum Wage Hits €1,050","i":"https://www.timesofmadeira.com/media/man70-euro-holding-hand.webp"},
+  "madeira-population-123000-by-2100-foreign-workers":{"t":"Madeira Could Shrink to 123,000 People by 2100 Even With Immigration","i":"https://www.timesofmadeira.com/media/funchal-people-bus.webp"}
 }
 };
