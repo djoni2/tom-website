@@ -6,8 +6,10 @@
 {# The Press & Media Kit at /press-media, linked from the header's main nav.
    Replaces the old Hyvor page (post id 36045) with a self-contained kit laid
    out as a bento grid: logo and icon downloads, boilerplate text, brand colors
-   and quick facts as tiles. Anything with data-copy copies on tap and shows a
-   toast. All copy happens client-side; nothing here needs a server round trip. #}
+   and quick facts as tiles. Copying reuses the article share code: the "Copy
+   link" pill is _copy-btn.twig, and every data-share-copy element (the tap
+   tiles too) is copied and animated by script.js. Nothing here needs a server
+   round trip. #}
 
 {% block head %}
   <title>Press & Media Kit: Logos and Brand Assets | Times of Madeira</title>
@@ -66,18 +68,18 @@
           <div class="press__tile press__tile--logo">
             <span class="press__label">Logo</span>
             <div class="press__preview"><img src="{{ media }}times-madeira-logo.svg" width="1920" height="853" alt="Times of Madeira logo"></div>
-            <div class="press__pills">
+            <div class="press__pills share">
               <a class="press__pill" href="{{ media }}times-madeira-logo.svg" download>SVG</a>
               <a class="press__pill" href="{{ media }}times-madeira-logo.png" download>PNG 4000px</a>
-              <button type="button" class="press__pill" data-copy="{{ media }}times-madeira-logo.svg">Copy link</button>
+              {% include '_copy-btn.twig' with { copy_url: media ~ 'times-madeira-logo.svg' } %}
             </div>
           </div>
 
           <div class="press__tile press__tile--dark">
             <span class="press__label">On dark</span>
             <div class="press__preview"><img src="{{ media }}times-madeira-logo.svg" width="1920" height="853" alt="Times of Madeira logo on a dark background" loading="lazy"></div>
-            <div class="press__pills">
-              <button type="button" class="press__pill" data-copy="{{ media }}times-madeira-logo.svg">Copy link</button>
+            <div class="press__pills share">
+              {% include '_copy-btn.twig' with { copy_url: media ~ 'times-madeira-logo.svg' } %}
             </div>
           </div>
 
@@ -92,15 +94,15 @@
           <div class="press__tile press__tile--fact"><span class="press__label">Founded</span><b>November 2023</b></div>
           <div class="press__tile press__tile--fact"><span class="press__label">Language</span><b>English</b></div>
 
-          <button type="button" class="press__tile press__tile--swatch" style="--swatch:#c91400" data-copy="#c91400">
-            <span class="press__label">Accent</span><span><b>Red</b><code>#c91400</code></span>
+          <button type="button" class="press__tile press__tile--tap press__tile--swatch" style="--swatch:#c91400" data-share-copy="#c91400">
+            <span class="press__label share__label" aria-live="polite">Accent &middot; tap to copy</span><span><b>Red</b><code>#c91400</code></span>
           </button>
-          <button type="button" class="press__tile press__tile--swatch" style="--swatch:#05051c" data-copy="#05051c">
-            <span class="press__label">Text</span><span><b>Navy</b><code>#05051c</code></span>
+          <button type="button" class="press__tile press__tile--tap press__tile--swatch" style="--swatch:#05051c" data-share-copy="#05051c">
+            <span class="press__label share__label" aria-live="polite">Text &middot; tap to copy</span><span><b>Navy</b><code>#05051c</code></span>
           </button>
 
-          <button type="button" class="press__tile press__tile--about" data-copy="{{ about }}">
-            <span class="press__label">About &middot; tap to copy</span>
+          <button type="button" class="press__tile press__tile--tap press__tile--about" data-share-copy="{{ about }}">
+            <span class="press__label share__label" aria-live="polite">About &middot; tap to copy</span>
             <span class="press__about">{{ about }}</span>
           </button>
 
@@ -116,51 +118,15 @@
             </ul>
           </div>
 
-          <div class="press__tile press__tile--wide press__tile--fact">
-            <span class="press__label">Interviews & custom files</span>
-            <a class="press__mail" href="mailto:info@timesofmadeira.com">info@timesofmadeira.com</a>
-          </div>
+          <button type="button" class="press__tile press__tile--tap press__tile--wide" data-share-copy="info@timesofmadeira.com">
+            <span class="press__label share__label" aria-live="polite">Interviews & custom files &middot; tap to copy</span>
+            <span class="press__mail">info@timesofmadeira.com</span>
+          </button>
 
         </div>
 
       </div>
     </div>
   </div>
-  <div class="press__toast" role="status" aria-live="polite" data-press-toast></div>
 </main>
-
-<script>
-  (function () {
-    var toast = document.querySelector('[data-press-toast]');
-    var timer;
-
-    function fallbackCopy(text) {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      try { document.execCommand('copy'); } catch (e) {}
-      document.body.removeChild(ta);
-    }
-
-    function copy(text) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).catch(function () { fallbackCopy(text); });
-      } else {
-        fallbackCopy(text);
-      }
-      toast.textContent = 'Copied: ' + (text.length > 34 ? text.slice(0, 32) + '…' : text);
-      toast.classList.add('is-visible');
-      clearTimeout(timer);
-      timer = setTimeout(function () { toast.classList.remove('is-visible'); }, 1600);
-    }
-
-    document.querySelectorAll('[data-copy]').forEach(function (el) {
-      el.addEventListener('click', function () { copy(el.getAttribute('data-copy')); });
-    });
-  })();
-</script>
 {% endblock %}

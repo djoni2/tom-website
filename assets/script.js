@@ -188,24 +188,28 @@ window.addEventListener('blur', function () {
 /* ================
 // Share: copy link
 ================ */
-// Delegated, so it keeps working after flashload swaps the page.
+// Delegated, so it keeps working after flashload swaps the page. Any element
+// with data-share-copy copies that value: the article "Copy link" button and
+// the Press & Media Kit tiles. Its .share__label (if any) says "Copied!" while
+// is-copied replays the CSS animation, then gets its own text back.
 document.addEventListener('click', function (e) {
   var btn = e.target.closest && e.target.closest('[data-share-copy]');
   if (!btn) return;
 
   var url = btn.getAttribute('data-share-copy');
   var label = btn.querySelector('.share__label');
+  if (label && btn._shareLabel == null) btn._shareLabel = label.textContent;
 
   function done() {
     // Drop and re-add the class so the animation replays on a second click
     btn.classList.remove('is-copied');
     void btn.offsetWidth;
     btn.classList.add('is-copied');
-    label.textContent = 'Copied!';
+    if (label) label.textContent = 'Copied!';
     clearTimeout(btn._shareTimer);
     btn._shareTimer = setTimeout(function () {
       btn.classList.remove('is-copied');
-      label.textContent = 'Copy link';
+      if (label) label.textContent = btn._shareLabel;
     }, 2000);
   }
 
@@ -217,7 +221,7 @@ document.addEventListener('click', function (e) {
     input.style.opacity = '0';
     document.body.appendChild(input);
     input.select();
-    try { document.execCommand('copy'); done(); } catch (err) { window.prompt('Copy this link:', url); }
+    try { document.execCommand('copy'); done(); } catch (err) { window.prompt('Copy this:', url); }
     document.body.removeChild(input);
   }
 
@@ -316,7 +320,8 @@ document.addEventListener('click', function (e) {
   if (!/^(www\.)?timesofmadeira\.com$/.test(location.hostname)) return;
   if (statsOff()) return;
   var btn = e.target.closest('.share__btn, .hyvor-badge');
-  if (!btn) return;
+  // The Press & Media Kit reuses the copy button; only article clicks count
+  if (!btn || btn.closest('.press-page')) return;
 
   var button = btn.classList.contains('hyvor-badge') ? 'hyvor' : ['summary', 'whatsapp', 'facebook', 'x', 'copy'].filter(function (b) {
     return btn.classList.contains('share__btn--' + b);
