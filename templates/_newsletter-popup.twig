@@ -73,7 +73,7 @@
   var IDLE_MS = 20000;
   var ARTICLE = {{ (_post is defined and not _post.is_page) ? 'true' : 'false' }};
   var QUIZ_ROUND = 10; // per_round in route-madeira-quiz.twig
-  var PREVIEW = (location.search.match(/[?&]tom-layer=(newsletter|quiz)/) || [])[1];
+  var PREVIEW = (location.search.match(/[?&]tom-layer=(newsletter|quiz)b/) || [])[1];
 
   var store = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
