@@ -754,7 +754,7 @@
     "options": [
       {
         "key": "renewables",
-        "label": "More wind, solar and batteries"
+        "label": "Only renewables, backed by batteries"
       },
       {
         "key": "nuclear",
