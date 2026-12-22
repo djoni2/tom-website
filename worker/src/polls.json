@@ -762,7 +762,7 @@
       },
       {
         "key": "gasbackup",
-        "label": "Renewables, with gas plants as backup"
+        "label": "Renewables, with a gas plant as backup"
       }
     ],
     "post": "https://www.timesofmadeira.com/madeira-considers-small-nuclear-reactors",
