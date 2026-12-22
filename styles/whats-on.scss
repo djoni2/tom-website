@@ -911,6 +911,15 @@ $wo-drawer-w: clamp(340px, 30vw, 480px);
   }
 }
 
+// AdSense side rails and anchors can be (re)inserted after the drawer opens
+// and then paint over it at the same top z-index, so hide them while it is open
+.wo-drawer-open ins.adsbygoogle[data-side-rail-status],
+.wo-drawer-open ins.adsbygoogle[data-anchor-status],
+.wo-drawer-open ins.adsbygoogle[data-ad-format='side-rail'] {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
 // Below that the drawer lies over the page; a light scrim closes it on tap
 .wo-scrim {
   position: fixed;
