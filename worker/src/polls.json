@@ -748,5 +748,24 @@
     "title": "Pico do Areeiro Shuttle Fare Jumped From €3 to €12 One Way",
     "image": "https://www.timesofmadeira.com/media/shuttle-bus-pico-do-arieiro.jpg",
     "date": "2026-12-17"
+  },
+  "madeira-next-power-source": {
+    "question": "Thermal plants make 68.9% of Madeira's power. What should come next?",
+    "options": [
+      {
+        "key": "renewables",
+        "label": "More wind, solar and batteries"
+      },
+      {
+        "key": "nuclear",
+        "label": "A small nuclear reactor"
+      },
+      {
+        "key": "gasbackup",
+        "label": "Renewables, with gas plants as backup"
+      }
+    ],
+    "post": "https://www.timesofmadeira.com/madeira-considers-small-nuclear-reactors",
+    "date": "2026-12-22"
   }
 }
