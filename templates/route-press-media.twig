@@ -25,6 +25,14 @@
   <meta name="twitter:title" content="Press & Media Kit | Times of Madeira">
   <meta name="twitter:description" content="Download the Times of Madeira logo and icon, copy the boilerplate text and brand colors, and find out how to get in touch for press and media use.">
   <meta name="twitter:image" content="https://www.timesofmadeira.com/media/press-media-kit.jpg">
+
+  {% include '_page-ld.twig' with {
+    ld_type: 'WebPage',
+    ld_name: 'Press & Media Kit',
+    ld_url: 'https://www.timesofmadeira.com/press-media',
+    ld_desc: 'Download the Times of Madeira logo and icon, copy the boilerplate text and brand colors, and find out how to get in touch for press and media use.',
+    ld_extra: { 'about': { '@id': 'https://www.timesofmadeira.com/#organization' } }
+  } %}
 {% endblock %}
 
 {% block body %}

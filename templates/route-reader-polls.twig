@@ -27,6 +27,13 @@
   <meta name="twitter:title" content="Reader Polls | What Madeira Readers Think">
   <meta name="twitter:description" content="Vote in the Times of Madeira reader polls from the last {{ days }} days and see how other readers answered.">
   <meta name="twitter:image" content="https://www.timesofmadeira.com/media/times-of-madeira-share.png">
+
+  {% include '_page-ld.twig' with {
+    ld_type: 'CollectionPage',
+    ld_name: 'Reader Polls',
+    ld_url: 'https://www.timesofmadeira.com/reader-polls',
+    ld_desc: 'Vote in the Times of Madeira reader polls from the last ' ~ days ~ ' days and see how other readers answered.'
+  } %}
 {% endblock %}
 
 {% block body %}
