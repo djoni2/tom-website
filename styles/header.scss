@@ -7,22 +7,6 @@
   height: 65px; /* adjust this value as needed */
   background-color: white;
 
-  /* Hides while scrolling down, comes back on scroll up (script.js). Slid by
-     `top`, not a transform: a transform would trap the fixed mobile drawer
-     inside the 65px header. */
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  transition: top .25s ease;
-
-  &.is-hidden {
-    top: -80px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-  }
-
   .header__inner {
     position: relative;
     display: flex;
