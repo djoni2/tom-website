@@ -1,0 +1,26 @@
+{# Structured data for the route-*.twig pages (weather, What's On, quiz, polls,
+   press kit): one page block with its breadcrumb, pointing to the site's
+   NewsMediaOrganization in @base.twig by @id. Pass ld_type (WebPage,
+   CollectionPage...), ld_name, ld_url, ld_desc and, optionally, ld_extra with
+   more properties (about, mainEntity...). Events on /whats-on are added by
+   assets/whats-on.js, which has the event list. #}
+{% set ld = {
+  '@context': 'https://schema.org',
+  '@type': ld_type,
+  '@id': ld_url ~ '#webpage',
+  'name': ld_name,
+  'url': ld_url,
+  'description': ld_desc,
+  'inLanguage': 'en',
+  'isPartOf': { '@type': 'WebSite', 'name': 'Times of Madeira', 'url': 'https://www.timesofmadeira.com' },
+  'publisher': { '@id': 'https://www.timesofmadeira.com/#organization' },
+  'breadcrumb': {
+    '@type': 'BreadcrumbList',
+    'itemListElement': [
+      { '@type': 'ListItem', 'position': 1, 'name': 'Times of Madeira', 'item': 'https://www.timesofmadeira.com' },
+      { '@type': 'ListItem', 'position': 2, 'name': ld_name, 'item': ld_url }
+    ]
+  }
+} %}
+{% if ld_extra is defined %}{% set ld = ld|merge(ld_extra) %}{% endif %}
+<script type="application/ld+json">{{ ld|json_encode|raw }}</script>

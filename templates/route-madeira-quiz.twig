@@ -33,6 +33,20 @@
   <meta name="twitter:title" content="Madeira Quiz | How Well Do You Know the Island?">
   <meta name="twitter:description" content="Test your knowledge of Madeira's history, nature, food and traditions with the Times of Madeira quiz.">
   <meta name="twitter:image" content="https://www.timesofmadeira.com/media/times-of-madeira-share.png">
+
+  {% include '_page-ld.twig' with {
+    ld_type: 'WebPage',
+    ld_name: 'Madeira Quiz',
+    ld_url: 'https://www.timesofmadeira.com/madeira-quiz',
+    ld_desc: 'Test your knowledge of Madeira\'s history, nature, food and traditions with the Times of Madeira quiz.',
+    ld_extra: { 'mainEntity': {
+      '@type': 'Quiz',
+      'name': 'Madeira Quiz',
+      'about': { '@type': 'Place', 'name': 'Madeira', 'address': { '@type': 'PostalAddress', 'addressRegion': 'Madeira', 'addressCountry': 'PT' } },
+      'educationalUse': 'self assessment',
+      'isAccessibleForFree': true
+    } }
+  } %}
 {% endblock %}
 
 {% block body %}

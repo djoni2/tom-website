@@ -23,6 +23,14 @@
   <meta name="twitter:title" content="Madeira Weather Forecast: 7-Day Outlook by Municipality">
   <meta name="twitter:description" content="Live 7-day weather forecasts for Funchal, Calheta, Câmara de Lobos, Porto Santo and every municipality in Madeira, updated from Open-Meteo.">
   <meta name="twitter:image" content="https://www.timesofmadeira.com/media/funchal-sunset-view.webp">
+
+  {% include '_page-ld.twig' with {
+    ld_type: 'WebPage',
+    ld_name: 'Madeira Weather Forecast',
+    ld_url: 'https://www.timesofmadeira.com/weather-forecast',
+    ld_desc: 'Live 7-day weather forecasts for Funchal, Calheta, Câmara de Lobos, Porto Santo and every municipality in Madeira, updated from Open-Meteo.',
+    ld_extra: { 'about': { '@type': 'Place', 'name': 'Madeira', 'address': { '@type': 'PostalAddress', 'addressRegion': 'Madeira', 'addressCountry': 'PT' } } }
+  } %}
 {% endblock %}
 
 

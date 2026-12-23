@@ -25,6 +25,15 @@
   <meta name="twitter:title" content="What's On in Madeira | Events Calendar">
   <meta name="twitter:description" content="Events in Madeira this week and this month: Christmas markets, concerts, festivals, races and traditions.">
   <meta name="twitter:image" content="https://www.timesofmadeira.com/media/times-of-madeira-share.png">
+
+  {# The Event blocks for the coming weeks are added by assets/whats-on.js #}
+  {% include '_page-ld.twig' with {
+    ld_type: 'CollectionPage',
+    ld_name: 'What\'s On in Madeira',
+    ld_url: 'https://www.timesofmadeira.com/whats-on',
+    ld_desc: 'Events in Madeira this week and this month: Christmas markets, concerts, festivals, races and traditions, with times, places and sources.',
+    ld_extra: { 'about': { '@type': 'Place', 'name': 'Madeira', 'address': { '@type': 'PostalAddress', 'addressRegion': 'Madeira', 'addressCountry': 'PT' } } }
+  } %}
 {% endblock %}
 
 {% block body %}

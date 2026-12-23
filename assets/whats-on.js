@@ -478,6 +478,59 @@
     }).join('');
   }
 
+  // Madeira's UTC offset on a date: +01:00 from the last Sunday of March to the
+  // last Sunday of October (EU summer time), +00:00 otherwise
+  function lastSunday(year, month) {
+    var d = new Date(Date.UTC(year, month + 1, 0));
+    return d.getUTCDate() - d.getUTCDay();
+  }
+  function utcOffset(iso) {
+    var y = +iso.slice(0, 4), m = +iso.slice(5, 7) - 1, d = dayNum(iso);
+    var summer = (m > 2 && m < 9) || (m === 2 && d >= lastSunday(y, 2)) || (m === 9 && d < lastSunday(y, 9));
+    return summer ? '+01:00' : '+00:00';
+  }
+  function stamp(iso, hhmm) {
+    return hhmm ? iso + 'T' + hhmm + ':00' + utcOffset(iso) : iso;
+  }
+
+  // Event structured data for /whats-on: things to go to in the next EVENTS_LD_DAYS
+  // days (not the anniversaries in "history"), so Google can list them in event
+  // search. The calendar is filled by this script, so the markup is too.
+  var EVENTS_LD_DAYS = 60, EVENTS_LD_MAX = 150;
+  function eventsLd(events, today) {
+    var last = addDays(today, EVENTS_LD_DAYS);
+    var list = events.filter(function (e) {
+      return e.cat !== 'history' && endOf(e) >= today && e.start <= last && (e.venue || e.town);
+    }).sort(function (a, b) { return a.start.localeCompare(b.start) || byTime(a, b); }).slice(0, EVENTS_LD_MAX);
+    if (!list.length) return;
+    var graph = list.map(function (ev) {
+      // "20:00", "from 09:00" give a start time; "18:00-19:00" an end time too
+      var times = (ev.time || '').match(/\d{1,2}:\d{2}/g) || [];
+      var pad = function (t) { return t.length < 5 ? '0' + t : t; };
+      var item = {
+        '@type': 'Event',
+        name: ev.title,
+        startDate: stamp(ev.start, times[0] && pad(times[0])),
+        endDate: stamp(endOf(ev), times[1] && pad(times[1])),
+        eventStatus: 'https://schema.org/EventScheduled',
+        eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+        location: {
+          '@type': 'Place',
+          name: ev.venue || ev.town,
+          address: { '@type': 'PostalAddress', addressLocality: ev.town || ev.venue, addressRegion: 'Madeira', addressCountry: 'PT' }
+        },
+        url: 'https://www.timesofmadeira.com/whats-on#' + ev.id
+      };
+      if (ev.text) item.description = ev.text;
+      if (ev.source) item.sameAs = ev.source;
+      return item;
+    });
+    var s = document.createElement('script');
+    s.type = 'application/ld+json';
+    s.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+    document.head.appendChild(s);
+  }
+
   function init() {
     var banner = document.querySelectorAll('[data-whats-on-banner]');
     var week = document.querySelectorAll('[data-whats-on-week]');
@@ -491,6 +544,8 @@
       [].forEach.call(banner, function (box) { renderBanner(box, goTo, madeiraToday()); });
       [].forEach.call(week, function (box) { renderWeek(box, goTo, box.getAttribute('data-today') || madeiraToday()); });
       [].forEach.call(cal, function (root) { renderCalendar(root, events, root.getAttribute('data-today') || madeiraToday()); });
+      // Markup only: a failure here must not reach the "could not be loaded" catch
+      try { if (cal.length) eventsLd(events, cal[0].getAttribute('data-today') || madeiraToday()); } catch (e) {}
     }).catch(function () {
       // Without the Worker the homepage box stays hidden, the banner keeps its
       // fallback line, and the calendar page says so
