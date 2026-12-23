@@ -16,34 +16,6 @@ document.addEventListener('keydown', function (e) {
   }
 });
 
-// Header hides while scrolling down and slides back on scroll up (sticky,
-// styles/header.scss). Stays put while the drawer or search is open.
-(function () {
-  var lastY = window.scrollY;
-
-  function update() {
-    var header = document.querySelector('.header');
-    if (!header) return;
-    var y = window.scrollY;
-    var locked = document.body.classList.contains('nav-open') ||
-      document.body.classList.contains('search-active');
-    if (y <= header.offsetHeight || locked) {
-      header.classList.remove('is-hidden');
-    } else if (y > lastY + 6) {
-      header.classList.add('is-hidden');
-    } else if (y < lastY - 6) {
-      header.classList.remove('is-hidden');
-    }
-    if (Math.abs(y - lastY) > 6) lastY = y;
-  }
-
-  window.addEventListener('scroll', update, { passive: true });
-  document.addEventListener('flashload:navigationEnded', function () {
-    lastY = window.scrollY;
-    update();
-  });
-})();
-
 
 /* ================
 // Search
