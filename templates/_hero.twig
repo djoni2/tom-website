@@ -142,7 +142,7 @@
 
   cachedJSON('today-fuel', fuel).then(function (d) {
     if (!d || !d.petrol) return;
-    set('fuel', 'Petrol €' + d.petrol.toFixed(3) + ' · Diesel €' + d.diesel.toFixed(3));
+    set('fuel', 'Gas €' + d.petrol.toFixed(2) + ' · Diesel €' + d.diesel.toFixed(2));
     var el = box.querySelector('[data-today="fuel"]');
     if (el && d.since) {
       var since = new Date(d.since + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
