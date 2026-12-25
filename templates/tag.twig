@@ -24,16 +24,16 @@
 } %}
 
 {# Topic hubs: a short intro and "What you need to know" facts above the
-   Start here row. Every fact comes from the linked article; refresh the
-   figures when a newer article replaces them. #}
+   Start here row. Written to stay true without updates: no prices, years or
+   rankings. Every fact matches the linked article or section. #}
 {% set hubs = {
   'funchal': {
     'title': 'Funchal',
-    'intro': 'Funchal is Madeira’s capital and its biggest city. Here we follow the city council, housing, buses, events and the stories that shape daily life in town.',
+    'intro': 'Funchal news in English from Madeira’s capital and biggest city: the city council, housing, buses, roads, events and safety. From the Zona Velha old town and the Lido to the hills above the bay, the stories that shape daily life in town.',
     'facts': [
-      ['Buses', 'All lines run under SIGA with one ticket system. A cash trip inside Funchal costs €2.00 in 2026, or about €1.45 with a prepaid GIRO card.', 'siga-bus-network-explained-tickets-tips-and-fares-for-2026'],
-      ['Buying a home', 'A mortgage takes 96% of family income in Funchal, the highest of 20 Portuguese cities in an idealista study of the third quarter of 2026.', 'funchal-96-percent-income-buy-home'],
-      ['Renting a room', 'Room rents in shared housing rose 22% in a year, the steepest rise of any Portuguese city.', 'funchal-room-rents-surge-22-percent']
+      ['Buses', 'All bus lines in Funchal and across Madeira run under SIGA, with one ticket system. A prepaid GIRO card costs less per trip than paying cash on board.', 'siga-bus-network-explained-tickets-tips-and-fares-for-2026'],
+      ['Housing', 'Homes and rents in Funchal are expensive compared with local wages. The housing section follows prices, rents and public housing plans.', 'tag/housing'],
+      ['Market', 'Mercado dos Lavradores, the farmers’ market in the city centre, sells local fruit, vegetables, fish and flowers.', 'we-need-to-talk-about-mercado-dos-lavradores']
     ]
   }
 } %}
@@ -111,18 +111,7 @@
         </ul>
       </div>
     {% endif %}
-  {% elseif _tag.name == "Politics" %}
-    <h1 class="tag-title tag-title--politics">Times of Madeira | Politics</h1>
-    <div class="tag-description tag-description--politics">
-      <p>Madeira's political landscape has undergone significant changes over time. As an autonomous region of Portugal, Madeira has its own regional government and parliament, allowing for self-rule in many areas. The <b>Social Democratic Party (PSD)</b> has traditionally dominated local politics, but in recent years, the Socialist Party (PS) and other smaller parties have gained influence, shaping policy in areas like tourism, economic development, and social welfare.</p> 
-        
-        <p> Political dynamics continue to evolve, reflecting both local concerns and broader national trends in Portugal, with governance adapting to the region's changing needs and challenges. Stay informed about the latest developments in Madeira's political landscape. Get breaking Madeira news on government decisions, political party activities, and laws impacting the island. Engage in the political circus!</p> 
-    </div>
-  {% elseif _tag.name == "Culture" %}
-    <h1 class="tag-title tag-title--culture">Times of Madeira | Culture</h1>
-    <div class="tag-description tag-description--culture">Culture in Madeira.</div>
-
-          {% else %}
+  {% else %}
     <h1 class="tag-title">{{ _tag.name }}</h1>
     {% if _tag.description %}
       <div class="tag-description">{{ _tag.description }}</div>
