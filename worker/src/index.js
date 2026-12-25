@@ -101,6 +101,63 @@ function madeiraDates() {
   return out;
 }
 
+// Madeira fuel prices: the Regional Government sets weekly maximum prices
+// (Despacho Conjunto, in force from 00:00 on Monday). combustivel.com.pt
+// states them in one sentence with the despacho number, plus the prices
+// already published for next Monday. Parsed here, cached for an hour, and
+// the last good result is kept for 14 days in case the page changes or fails.
+const FUEL_SOURCE = 'https://combustivel.com.pt/precos-combustiveis-madeira/';
+const FUEL_LAST = 'https://tom-polls.internal/fuel-last';
+const PT_MONTHS = { janeiro: 1, fevereiro: 2, 'março': 3, marco: 3, abril: 4, maio: 5, junho: 6, julho: 7, agosto: 8, setembro: 9, outubro: 10, novembro: 11, dezembro: 12 };
+
+function ptDate(d, m, y) {
+  const mm = PT_MONTHS[m.toLowerCase()];
+  return mm ? y + '-' + String(mm).padStart(2, '0') + '-' + String(d).padStart(2, '0') : null;
+}
+const num = (s) => parseFloat(s.replace(',', '.'));
+
+function parseFuel(html) {
+  const text = html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;|\s+/g, ' ');
+  const cur = text.match(/desde segunda-feira, (\d{1,2}) de (\S+) de (\d{4}), os preços máximos são de ([\d,]+) €\/litro na gasolina 95 e de ([\d,]+) €\/litro no gasóleo rodoviário(?: \(Despacho Conjunto n\.º ([\d/]+))?/i);
+  if (!cur) return null;
+  const out = {
+    since: ptDate(cur[1], cur[2], cur[3]),
+    petrol: num(cur[4]),
+    diesel: num(cur[5]),
+    despacho: cur[6] || null,
+    next: null
+  };
+  const nxt = text.match(/a partir de segunda-feira, (\d{1,2}) de (\S+) de (\d{4}): a gasolina 95 ([\d,]+) €\/litro e o gasóleo ([\d,]+) €\/litro/i);
+  if (nxt) out.next = { from: ptDate(nxt[1], nxt[2], nxt[3]), petrol: num(nxt[4]), diesel: num(nxt[5]) };
+  if (!out.since || !(out.petrol > 0.5 && out.petrol < 4) || !(out.diesel > 0.5 && out.diesel < 4)) return null;
+  return out;
+}
+
+// Once next Monday has arrived, next week's published prices are the ones in force.
+function fuelNow(data) {
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Atlantic/Madeira' }).format(new Date());
+  if (data.next && data.next.from && today >= data.next.from) {
+    return { since: data.next.from, petrol: data.next.petrol, diesel: data.next.diesel, despacho: null, next: null, prev: { petrol: data.petrol, diesel: data.diesel } };
+  }
+  return data;
+}
+
+async function getFuel() {
+  const cache = caches.default;
+  let data = null;
+  try {
+    const res = await fetch(FUEL_SOURCE, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TimesOfMadeira/1.0; +https://www.timesofmadeira.com)' }, cf: { cacheTtl: 3600, cacheEverything: true } });
+    if (res.ok) data = parseFuel(await res.text());
+  } catch (e) {}
+  if (data) {
+    await cache.put(FUEL_LAST, new Response(JSON.stringify(data), { headers: { 'Cache-Control': 'public, max-age=1209600' } }));
+    return { data, stale: false };
+  }
+  const last = await cache.match(FUEL_LAST);
+  if (last) return { data: await last.json(), stale: true };
+  return null;
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get('Origin') || '';
@@ -119,6 +176,16 @@ export default {
       const events = EVENTS.concat(madeiraDates()).sort((a, b) => a.start.localeCompare(b.start));
       const res = json({ events }, 200, origin);
       res.headers.set('Cache-Control', 'public, max-age=300');
+      return res;
+    }
+
+    // GET /fuel -> Madeira's weekly maximum fuel prices (petrol 95, road
+    // diesel, €/litre) for the homepage "Today in Madeira" box.
+    if (request.method === 'GET' && parts[0] === 'fuel' && parts.length === 1) {
+      const got = await getFuel();
+      if (!got) return json({ error: 'unavailable' }, 503, origin);
+      const res = json(Object.assign(fuelNow(got.data), { stale: got.stale, source: 'combustivel.com.pt' }), 200, origin);
+      res.headers.set('Cache-Control', 'public, max-age=3600');
       return res;
     }
 
