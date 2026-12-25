@@ -61,9 +61,9 @@
               <span class="today__value" data-today="airport">&mdash;</span>
             </li>
             <li class="today__item">
-              <i aria-hidden="true">{{ icon('ionicons', 'boat-outline', 18) }}</i>
-              <span class="today__name">Sea</span>
-              <span class="today__value" data-today="sea">&mdash;</span>
+              <i aria-hidden="true">{{ icon('ionicons', 'car-outline', 18) }}</i>
+              <span class="today__name">Fuel</span>
+              <span class="today__value" data-today="fuel">&mdash;</span>
             </li>
             <li class="today__item today__alert" data-today="alert-row" style="display:none">
               <i aria-hidden="true">{{ icon('ionicons', 'warning-outline', 18) }}</i>
@@ -87,7 +87,7 @@
 
 
 <script>
-// Today in Madeira: live weather in Funchal, wind at the airport, sea state.
+// Today in Madeira: live weather in Funchal, wind at the airport, fuel prices.
 // Open-Meteo is free, keyless and CORS-open; on failure the dashes stay.
 (function () {
   var box = document.getElementById('today-madeira');
@@ -127,8 +127,8 @@
   // Two locations in one call: Funchal, then Madeira Airport (FNC).
   var weather = 'https://api.open-meteo.com/v1/forecast?latitude=32.65,32.6979&longitude=-16.91,-16.7745'
     + '&current=temperature_2m,weather_code,wind_speed_10m,wind_gusts_10m' + tz;
-  var marine = 'https://marine-api.open-meteo.com/v1/marine?latitude=32.62&longitude=-16.92'
-    + '&current=wave_height,sea_surface_temperature' + tz;
+  // Weekly maximum fuel prices set by the Regional Government (tom-polls worker /fuel).
+  var fuel = 'https://tom-polls.timesofmadeira.workers.dev/fuel';
 
   cachedJSON('today-weather', weather).then(function (d) {
     var town = d[0].current, fnc = d[1].current;
@@ -140,9 +140,14 @@
     set('updated', 'Updated ' + town.time.slice(11, 16));
   }).catch(function () {});
 
-  cachedJSON('today-marine', marine).then(function (d) {
-    var c = d.current;
-    set('sea', 'Waves ' + c.wave_height.toFixed(1) + ' m · Water ' + Math.round(c.sea_surface_temperature) + '°C');
+  cachedJSON('today-fuel', fuel).then(function (d) {
+    if (!d || !d.petrol) return;
+    set('fuel', 'Petrol €' + d.petrol.toFixed(3) + ' · Diesel €' + d.diesel.toFixed(3));
+    var el = box.querySelector('[data-today="fuel"]');
+    if (el && d.since) {
+      var since = new Date(d.since + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+      el.title = 'Maximum price per litre set by the Regional Government, in force since ' + since;
+    }
   }).catch(function () {});
 
   // Weather alerts: IPMA open-data warnings for Madeira's four forecast areas.
