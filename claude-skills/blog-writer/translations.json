@@ -5,5 +5,47 @@
     "de_print": "057209f59008608509cf13129b03167efac4ca29",
     "de_slug": "kontakt",
     "translated_at": "2026-12-26T23:21:26.003Z"
+  },
+  "times-of-madeira:50571": {
+    "title_en": "Editorial Standards",
+    "en_print": "46dd9b8dde93932e700af073045cad28656a8837",
+    "de_print": "3c27d4cfdcd97d08235921fcf038fec9cfdcd4db",
+    "de_slug": "redaktionelle-grundsaetze",
+    "translated_at": "2026-12-26T23:34:39.973Z"
+  },
+  "times-of-madeira:49917": {
+    "title_en": "Handpicked",
+    "en_print": "cb3ae0f740e635bafc47d513ff3a453bb3f17a46",
+    "de_print": "5e7af4709a1312b30db32d54dc1a0da67bb2647b",
+    "de_slug": "empfehlungen",
+    "translated_at": "2026-12-26T23:34:47.077Z"
+  },
+  "times-of-madeira:25459": {
+    "title_en": "Subscribe to The Times of Madeira Newsletter!",
+    "en_print": "35e07338736f479b115ce1fb9044e70e0d81acb4",
+    "de_print": "445f8be13bc749d53d6b9638695170db421a3d01",
+    "de_slug": "newsletter-abonnieren",
+    "translated_at": "2026-12-26T23:34:52.640Z"
+  },
+  "times-of-madeira:16509": {
+    "title_en": "Contact",
+    "en_print": "6534dcc135ac25ce7a9c2baf595716a33a316f32",
+    "de_print": "25aeee1ef68bfad779325fb90d3263db99aa1396",
+    "de_slug": "kontakt",
+    "translated_at": "2026-12-26T23:35:09.432Z"
+  },
+  "times-of-madeira:16508": {
+    "title_en": "Privacy Policy",
+    "en_print": "5a3d040c91c7acf49b5573d959862ba4af29227a",
+    "de_print": "139cd269c9967ec0bb29eeaa50a3fc10aa4aa109",
+    "de_slug": "datenschutz",
+    "translated_at": "2026-12-26T23:35:23.957Z"
+  },
+  "times-of-madeira:16507": {
+    "title_en": "About Times of Madeira",
+    "en_print": "a304636e469b7b86f98416f0eb662a7268f01243",
+    "de_print": "2fd95d969bc2604e4641358b416710852283a4a8",
+    "de_slug": "ueber-uns",
+    "translated_at": "2026-12-26T23:35:34.420Z"
   }
 }
