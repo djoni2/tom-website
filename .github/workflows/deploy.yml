@@ -21,6 +21,11 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
+      # The theme strings (lang/*.yaml) go into the templates as the tx
+      # dictionary; Hyvor's own lang files stay cached for too long.
+      - name: Build theme strings
+        run: node tools/build-strings.cjs
+
       - name: Stamp asset versions
         # assets/*.js and *.css are served with a 7-day Cache-Control and no
         # content hash (unlike styles.css, which Hyvor versions itself). Rewrite

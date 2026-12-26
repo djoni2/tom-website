@@ -57,6 +57,12 @@ headline", with the worked examples). In short:
   active, precise verb. Madeira or the place in it. Key words first.
 - **Tension when the story has it**, reported, never asked in our voice
   ("Opposition Asks Where €11 Million in Madeira Trail Fees Go").
+- **Data releases** (DREM, INE, Pordata): name what the figure means for
+  the reader (their payment, rent, wage, bill, town), not the release's
+  framing; statistics headlines run 7% below our norm. Only a figure the
+  source states, never our own difference or sum ("Madeira Mortgage
+  Payments Climb to €423 a Month", not "Implicit Mortgage Rate Rises to
+  3.396%" or "€30 More a Month"). Details in `/bs2` "The headline".
 - **Professional**: every word backed by the source, no hype words,
   exclamation marks, teasers or emoji, allegations attributed, neutral
   speech verbs (Says, Warns, not Slams).
@@ -417,18 +423,38 @@ those edits. The full procedure is in
 `C:/Users/samad/.claude/skills/blog-writer/references/editing-published-post.md`;
 read it before touching a live post.
 
+**Translate to German** once the live English summary is published. It
+creates and publishes the German version (`/de/<german-slug>`) with Claude
+Sonnet 5.5 through the Claude Code CLI; nothing to write by hand:
+
+```bash
+node C:/Users/samad/.claude/skills/blog-writer/scripts/translate.mjs <live post id> --blog times-of-madeira
+```
+
+It prints the German title and URL: check that URL answers 200. Only the
+live blog gets German (dev is skipped). If it stops with "the German version
+was edited in Hyvor", tell the user; `--force` only when they say so.
+
 Then open **both** live URLs and look at the rendered pages: the panorama band,
 the quote block, the callout, the Wikipedia link, the bold runs, the source
 lines. A green publish is not proof the page reads right.
 
 ### 6. Report back
 
-Give the user **both URLs** - the live timesofmadeira.com one and the dev one -
-with the headline and the two post ids. Then list, plainly, as gaps: anything a
+Give the user **all URLs** - the live timesofmadeira.com one, its German
+version and the dev one - with the headline and the two post ids. Then list, plainly, as gaps: anything a
 reader might expect that the sources did not support, any tag you wanted but
 could not use, and the callout or quote you left out and why.
 
 After reporting back, **always generate powerful Facebook and Twitter posts** for the respective posts in the terminal:
+
+**Name the stake, keep the detail** (both posts): say what is at stake for the
+reader (their rent, their flight, a fine, a closed road), but keep the key
+detail for the article: who exactly is affected, when, how much. "Who
+qualifies and how much you get" beats printing the €3,000 and the income
+limit. Hold a detail back only when the source really has it and the summary
+answers it; if the source gives no figure or date, don't hint at one. When the
+detail is the news itself (a warning level, a death toll), say it plainly.
 
 **For Twitter/X:**
 

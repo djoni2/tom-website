@@ -177,7 +177,7 @@
   font-weight: 500;
 
   .tom-poll__label::after {
-    content: 'Your vote';
+    content: attr(data-you); // set by poll.js, so it follows the page language
     display: inline-block;
     margin-left: 8px;
     padding: 1px 8px;

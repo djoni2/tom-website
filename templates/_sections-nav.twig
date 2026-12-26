@@ -1,59 +1,59 @@
 {# The two dropdowns at the end of the header menu: "Sections" and "More".
    All links stay in the HTML, so crawlers still see them.
-   Sections: [label, tag slug], each linking to its tag page. #}
+   Sections: [label key, tag slug], each linking to its tag page. #}
 {% set sections = [
-  ['Airport', 'airport'],
-  ['Culture', 'culture'],
-  ['Crime', 'crime'],
-  ['Economy', 'economy'],
-  ['Funchal', 'funchal'],
-  ['History', 'history'],
-  ['Politics', 'politics'],
-  ['Public Transport', 'public-transport'],
-  ['Society', 'society'],
-  ['Tourism', 'tourism'],
-  ['Traffic', 'traffic']
+  ['nav_sec_airport', 'airport'],
+  ['nav_sec_culture', 'culture'],
+  ['nav_sec_crime', 'crime'],
+  ['nav_sec_economy', 'economy'],
+  ['nav_sec_funchal', 'funchal'],
+  ['nav_sec_history', 'history'],
+  ['nav_sec_politics', 'politics'],
+  ['nav_sec_public_transport', 'public-transport'],
+  ['nav_sec_society', 'society'],
+  ['nav_sec_tourism', 'tourism'],
+  ['nav_sec_traffic', 'traffic']
 ] %}
 
 {# More: the newsletter and contact items from the Console menu (_header.twig leaves them out), then the Madeira Quiz #}
-{% set more = _blog.nav_header|filter(n => n.url ends with '/contact' or 'newsletter' in n.url) %}
+{% set more = _blog.nav_header|filter(n => n.url ends with '/contact' or n.url ends with (tx['url_contact']) or 'newsletter' in n.url) %}
 
 {% if mode == 'drawer' %}
   {# Flat, always-visible groups for the left-drawer mobile menu: a labelled,
      independently-scrollable Sections list (so 11 tags don't push the rest
      of the drawer off-screen) and a plain More list. #}
   <div class="nav-group">
-    <div class="nav-group__label">Sections</div>
+    <div class="nav-group__label">{{ tx['nav_sections'] }}</div>
     <ul class="nav-group__grid list-reset">
       {% for section in sections %}
-        <li><a href="/tag/{{ section[1] }}" class="nav-group__link{% if _tag is defined and _tag.slug == section[1] %} is-active{% endif %}">{{ section[0] }}</a></li>
+        <li><a href="{{ _blog.url }}/tag/{{ section[1] }}" class="nav-group__link{% if _tag is defined and _tag.slug == section[1] %} is-active{% endif %}">{{ tx[section[0]] }}</a></li>
       {% endfor %}
     </ul>
   </div>
 
   <div class="nav-group">
-    <div class="nav-group__label">More</div>
+    <div class="nav-group__label">{{ tx['nav_more'] }}</div>
     <ul class="nav-group__list list-reset">
       {% for nav in more %}
-        <li><a href="{{ nav.url }}" class="nav-group__link{% if is_current_url(nav.url) %} is-active{% endif %}">{{ 'newsletter' in nav.url ? 'Subscribe to the Newsletter' : nav.name }}</a></li>
+        <li><a href="{{ nav.url }}" class="nav-group__link{% if is_current_url(nav.url) %} is-active{% endif %}">{{ 'newsletter' in nav.url ? (tx['nav_subscribe']) : nav.name }}</a></li>
       {% endfor %}
-      <li><a href="/madeira-quiz" class="nav-group__link{% if is_current_url('/madeira-quiz') %} is-active{% endif %}">Madeira Quiz</a></li>
-      <li><a href="/reader-polls" class="nav-group__link{% if is_current_url('/reader-polls') %} is-active{% endif %}">Reader Polls</a></li>
-      <li><a href="/whats-on" class="nav-group__link{% if is_current_url('/whats-on') %} is-active{% endif %}">What's On</a></li>
-      <li><a href="/weather-forecast" class="nav-group__link{% if is_current_url('/weather-forecast') %} is-active{% endif %}">Weather Forecast</a></li>
+      <li><a href="{{ _blog.url }}/madeira-quiz" class="nav-group__link{% if is_current_url(_blog.url ~ '/madeira-quiz') %} is-active{% endif %}">{{ tx['nav_quiz'] }}</a></li>
+      <li><a href="{{ _blog.url }}/reader-polls" class="nav-group__link{% if is_current_url(_blog.url ~ '/reader-polls') %} is-active{% endif %}">{{ tx['nav_polls'] }}</a></li>
+      <li><a href="{{ _blog.url }}/whats-on" class="nav-group__link{% if is_current_url(_blog.url ~ '/whats-on') %} is-active{% endif %}">{{ tx['nav_whats_on'] }}</a></li>
+      <li><a href="{{ _blog.url }}/weather-forecast" class="nav-group__link{% if is_current_url(_blog.url ~ '/weather-forecast') %} is-active{% endif %}">{{ tx['nav_weather'] }}</a></li>
     </ul>
   </div>
 {% else %}
 <li class="nav__item nav__item--dropdown">
   <details class="nav-dropdown nav-dropdown--sections">
     <summary class="nav__link nav-dropdown__toggle{% if _tag is defined and _tag.slug in sections|map(s => s[1]) %} active-link{% endif %}">
-      Sections
+      {{ tx['nav_sections'] }}
       <svg class="nav-dropdown__chevron" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </summary>
     <ul class="nav-dropdown__list list-reset">
       {% for section in sections %}
         <li>
-          <a href="/tag/{{ section[1] }}" class="nav-dropdown__link{% if _tag is defined and _tag.slug == section[1] %} is-active{% endif %}">{{ section[0] }}</a>
+          <a href="{{ _blog.url }}/tag/{{ section[1] }}" class="nav-dropdown__link{% if _tag is defined and _tag.slug == section[1] %} is-active{% endif %}">{{ tx[section[0]] }}</a>
         </li>
       {% endfor %}
     </ul>
@@ -63,26 +63,26 @@
 <li class="nav__item nav__item--dropdown">
   <details class="nav-dropdown nav-dropdown--more">
     <summary class="nav__link nav-dropdown__toggle">
-      More
+      {{ tx['nav_more'] }}
       <svg class="nav-dropdown__chevron" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </summary>
     <ul class="nav-dropdown__list list-reset">
       {% for nav in more %}
         <li>
-          <a href="{{ nav.url }}" class="nav-dropdown__link{% if is_current_url(nav.url) %} is-active{% endif %}">{{ 'newsletter' in nav.url ? 'Subscribe to the Newsletter' : nav.name }}</a>
+          <a href="{{ nav.url }}" class="nav-dropdown__link{% if is_current_url(nav.url) %} is-active{% endif %}">{{ 'newsletter' in nav.url ? (tx['nav_subscribe']) : nav.name }}</a>
         </li>
       {% endfor %}
       <li>
-        <a href="/madeira-quiz" class="nav-dropdown__link{% if is_current_url('/madeira-quiz') %} is-active{% endif %}">Madeira Quiz</a>
+        <a href="{{ _blog.url }}/madeira-quiz" class="nav-dropdown__link{% if is_current_url(_blog.url ~ '/madeira-quiz') %} is-active{% endif %}">{{ tx['nav_quiz'] }}</a>
       </li>
       <li>
-        <a href="/reader-polls" class="nav-dropdown__link{% if is_current_url('/reader-polls') %} is-active{% endif %}">Reader Polls</a>
+        <a href="{{ _blog.url }}/reader-polls" class="nav-dropdown__link{% if is_current_url(_blog.url ~ '/reader-polls') %} is-active{% endif %}">{{ tx['nav_polls'] }}</a>
       </li>
       <li>
-        <a href="/whats-on" class="nav-dropdown__link{% if is_current_url('/whats-on') %} is-active{% endif %}">What's On</a>
+        <a href="{{ _blog.url }}/whats-on" class="nav-dropdown__link{% if is_current_url(_blog.url ~ '/whats-on') %} is-active{% endif %}">{{ tx['nav_whats_on'] }}</a>
       </li>
       <li>
-        <a href="/weather-forecast" class="nav-dropdown__link{% if is_current_url('/weather-forecast') %} is-active{% endif %}">Weather Forecast</a>
+        <a href="{{ _blog.url }}/weather-forecast" class="nav-dropdown__link{% if is_current_url(_blog.url ~ '/weather-forecast') %} is-active{% endif %}">{{ tx['nav_weather'] }}</a>
       </li>
     </ul>
   </details>

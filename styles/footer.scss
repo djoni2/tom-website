@@ -524,3 +524,34 @@
     font-size: 48px;
   }
 }
+
+/* Language switch (English | Deutsch), see _footer.twig */
+.footer__lang {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding-bottom: 24px;
+  font-size: 15px;
+  font-weight: 500;
+
+  .footer__lang-label {
+    color: var(--text-color);
+    opacity: .7;
+  }
+
+  .footer__lang-link {
+    color: var(--link-color);
+    padding-bottom: 2px;
+    border-bottom: 2px solid transparent;
+
+    &.is-active {
+      font-weight: 700;
+      border-bottom-color: var(--color-accent);
+    }
+
+    &:hover {
+      color: var(--link-color-hover);
+    }
+  }
+}

@@ -30,8 +30,8 @@
     <div class="row">
       <div class="col col-12">
         <div class="hero__inner">
-          <div><a href="https://www.timesofmadeira.com" title="Madeira News | Times of Madeira">
-              <img src="https://www.timesofmadeira.com/media/times-of-madeira.svg" width="1920" height="853" alt="Madeira News | Times of Madeira">
+          <div><a href="{{ _blog.url }}" title="{{ tx['auth_logo'] }}">
+              <img src="https://www.timesofmadeira.com/media/times-of-madeira.svg" width="1920" height="853" alt="{{ tx['auth_logo'] }}">
           </a></div>
         </div>
       </div>
@@ -47,7 +47,7 @@
         <section class="author-head">
           <div class="author-image">
             {% if _author.picture_url %}
-              <img src="{{ _author.picture_url }}" alt="{{ _author.name }}'s Profile Picture" loading="lazy">
+              <img src="{{ _author.picture_url }}" alt="{{ tx['auth_pic'] | replace({'{name}': (_author.name)}) }}" loading="lazy">
             {% else %}
               <span class="avatar-placeholder"></span>
             {% endif %}
@@ -59,7 +59,7 @@
           <div class="author-social">
 
             {% if _author.website_url %}
-              {{ macro.social_icon('website' | lang, _author.website_url, 'link', 22) }}
+              {{ macro.social_icon(tx['website'], _author.website_url, 'link', 22) }}
             {% endif %}
             {% include '_social.twig' with {social: _author.social} %}
             {% if _author.location %}
@@ -73,13 +73,9 @@
 
   <div class="container">
     <div class="section-title">
-      {{ 'check_out_posts' | lang }}
+      {{ tx['check_out_posts'] }}
       <span>
-        {{ _pagination.total | lang_by_number(
-          zero="posts_num_zero",
-          one="posts_num_one",
-          multi="posts_num_multi"
-        )}}
+        {% set n_posts = _pagination.total %}{{ n_posts == 0 ? tx['posts_num_zero'] : (n_posts == 1 ? tx['posts_num_one'] : tx['posts_num_multi'] | replace({'*': n_posts})) }}
       </span>
     </div>
     <div class="row">

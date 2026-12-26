@@ -11,13 +11,13 @@
   'name': ld_name,
   'url': ld_url,
   'description': ld_desc,
-  'inLanguage': 'en',
-  'isPartOf': { '@type': 'WebSite', 'name': 'Times of Madeira', 'url': 'https://www.timesofmadeira.com' },
+  'inLanguage': _lang.code,
+  'isPartOf': { '@type': 'WebSite', 'name': 'Times of Madeira', 'url': _blog.url },
   'publisher': { '@id': 'https://www.timesofmadeira.com/#organization' },
   'breadcrumb': {
     '@type': 'BreadcrumbList',
     'itemListElement': [
-      { '@type': 'ListItem', 'position': 1, 'name': 'Times of Madeira', 'item': 'https://www.timesofmadeira.com' },
+      { '@type': 'ListItem', 'position': 1, 'name': 'Times of Madeira', 'item': _blog.url },
       { '@type': 'ListItem', 'position': 2, 'name': ld_name, 'item': ld_url }
     ]
   }

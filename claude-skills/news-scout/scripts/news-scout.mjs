@@ -13,6 +13,11 @@
 //   - JM "Mais Lidas" rank
 //   - how many outlets carry the story (our four sources + Google News, where
 //     national outlets picking it up counts extra)
+//   - Madeira Island News view counts (tips only, see below)
+//
+// Tips: madeiraislandnews.com and madeira-weekly.com show what English-speaking
+// residents are reading. They are never a source and never linked: their items
+// go into a story's `tips` (research only), never into `links`.
 // Facebook/Instagram reactions are not readable without a login and are not used.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -252,6 +257,7 @@ async function pordata() {
 
 // ---------- Google News ----------
 const OWN = /^(dnoticias\.pt|JM Madeira|RTP Madeira)$/i;
+const TIP = /madeira island news|madeira ?weekly/i;
 async function googleNews() {
   const feeds = [
     ['pt', 'https://news.google.com/rss/search?q=Madeira+when:2d&hl=pt-PT&gl=PT&ceid=PT:pt-150'],
@@ -262,12 +268,40 @@ async function googleNews() {
     try { xml = await get(url); } catch (e) { errors.push(`Google News ${lang}: ${e.message}`); continue; }
     for (const it of rssItems(xml)) {
       const source = tag(it, 'source');
-      if (OWN.test(source)) continue; // already fetched directly
+      if (OWN.test(source) || TIP.test(source)) continue; // already fetched directly
       const title = tag(it, 'title').replace(new RegExp(`\\s+-\\s+${source.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`), '');
       items.push({ outlet: source, title, url: tag(it, 'link'), section: lang === 'en' ? 'English press' : '',
         date: Date.parse(tag(it, 'pubDate')), extra: { gn: true, national: !/funchal not|madeira/i.test(source) } });
     }
   }
+}
+
+// ---------- tips: Madeira Island News + Madeira Weekly (never a source) ----------
+async function tips() {
+  const wp = async (outlet, base) => {
+    const posts = JSON.parse(await get(`${base}/wp-json/wp/v2/posts?per_page=40&_fields=date_gmt,link,title`));
+    return posts.map((p) => ({ outlet, title: decode(p.title.rendered), url: p.link, section: 'tip',
+      date: Date.parse(p.date_gmt + 'Z'), extra: { tip: true } }));
+  };
+  const [min, mw] = await Promise.allSettled([
+    wp('Madeira Island News', 'https://www.madeiraislandnews.com'),
+    wp('Madeira Weekly', 'https://madeira-weekly.com'),
+  ]);
+  for (const [r, name] of [[min, 'Madeira Island News'], [mw, 'Madeira Weekly']]) {
+    if (r.status === 'fulfilled') items.push(...r.value); else errors.push(`${name}: ${r.reason.message}`);
+  }
+  // View counts sit in the listing pages ("454 views").
+  const views = new Map();
+  for (const page of ['', 'page/2/', 'page/3/']) {
+    let html;
+    try { html = await get(`https://www.madeiraislandnews.com/${page}`); } catch { continue; }
+    for (const a of html.match(/<article[\s\S]*?<\/article>/g) || []) {
+      const url = (a.match(/<a href="([^"]+\.html)"/) || [])[1];
+      const v = (a.match(/view-count[^>]*>\s*([\d.,]+)\s*views?/i) || [])[1];
+      if (url && v && !views.has(url)) views.set(url, +v.replace(/[.,]/g, ''));
+    }
+  }
+  for (const x of items) if (x.outlet === 'Madeira Island News' && views.has(x.url)) x.extra.views = views.get(x.url);
 }
 
 // ---------- already covered ----------
@@ -299,6 +333,7 @@ await Promise.all([
   googleNews().catch((e) => errors.push(`Google News: ${e.message}`)),
   drem().catch((e) => errors.push(`DREM: ${e.message}`)),
   pordata().catch((e) => errors.push(`Pordata: ${e.message}`)),
+  tips().catch((e) => errors.push(`tips: ${e.message}`)),
 ]);
 const done = covered();
 const seen = loadSeen();
@@ -338,7 +373,13 @@ fresh.forEach((x, i) => { const r = find(i); if (!groups.has(r)) groups.set(r, [
 const ACCIDENT = /acidente|atropel|despiste|colis|queda|caiu|ferid|resgat|socorrid|desaparecid|afogad|incêndio|incendio/i;
 const DEATH = /morre|morte|mortal|óbito|faleceu|falece|sem vida|cadáver|vítima mortal|morto/i;
 
-const stories = [...groups.values()].map((g) => {
+const stories = [...groups.values()].map((all) => {
+  // Tips count as a reader signal only; they never become a link or the primary.
+  const tipItems = all.filter((x) => x.extra.tip);
+  const g = all.filter((x) => !x.extra.tip);
+  const tipOnly = !g.length;
+  if (tipOnly) g.push(...tipItems);
+  const views = Math.max(0, ...tipItems.map((x) => x.extra.views || 0));
   const outlets = [...new Set(g.map((x) => x.outlet))];
   const comments = Math.max(0, ...g.map((x) => x.extra.comments || 0));
   const dnRank = Math.min(99, ...g.filter((x) => x.outlet === 'dnoticias').map((x) => x.extra.mostRead || 99));
@@ -351,11 +392,12 @@ const stories = [...groups.values()].map((g) => {
   const english = local && g.some((x) => x.section === 'English press');
   const titles = g.map((x) => x.title).join(' | ');
   const fit = readerFit(titles);
-  const score = 3 * (outlets.length - 1)
+  const score = (tipOnly ? 0 : 3 * (outlets.length - 1))
     + (dnRank < 99 ? 11 - dnRank : 0) + (jmRank < 99 ? 11 - jmRank : 0)
     + 2.5 * Math.log2(1 + comments)
     + (local ? 2 * Math.min(national.length, 3) : 0) + (english ? 3 : 0)
     + (stats ? 4 : 0)
+    + (views ? Math.max(-1, Math.min(5, 2.5 * Math.log2(views / 300))) : 0)
     + fit.bonus;
   const primary = g.find((x) => x.outlet === 'dnoticias') || g.find((x) => x.outlet === 'JM')
     || g.find((x) => /RTP|Antena/.test(x.outlet)) || g.find((x) => x.outlet === 'DREM') || g[0];
@@ -365,34 +407,50 @@ const stories = [...groups.values()].map((g) => {
     score: Math.round(score * 10) / 10,
     readers: fit.label,
     title: primary.title,
-    outlets, comments,
+    outlets: tipOnly ? [] : outlets, comments, views,
     mostRead: [dnRank < 99 && `dnoticias #${dnRank}`, jmRank < 99 && `JM #${jmRank}`].filter(Boolean),
     national, english,
     sections: [...new Set(g.map((x) => x.section).filter(Boolean))],
     media: [...new Set(g.map((x) => x.extra.media).filter(Boolean))],
     premium: !!primary.extra.premium,
     flags: [stats && 'official-statistics', g.some((x) => x.outlet === 'Pordata' && !x.extra.madeira) && 'national-statistics',
-      ACCIDENT.test(titles) && (DEATH.test(titles) ? 'accident-with-death' : 'accident-no-death')].filter(Boolean),
+      ACCIDENT.test(titles) && (DEATH.test(titles) ? 'accident-with-death' : 'accident-no-death'),
+      tipOnly && 'tip-only'].filter(Boolean),
     status: alreadyCovered ? 'covered' : declined ? 'declined' : 'new',
     newest: new Date(Math.max(...g.map((x) => x.date || 0))).toISOString().slice(0, 16).replace('T', ' '),
-    links: g.map((x) => ({ outlet: x.outlet, title: x.title, url: x.url })),
+    links: tipOnly ? [] : g.map((x) => ({ outlet: x.outlet, title: x.title, url: x.url })),
+    tips: tipItems.map((x) => ({ outlet: x.outlet, title: x.title, views: x.extra.views || null, url: x.url })),
   };
 }).sort((a, b) => b.score - a.score);
 
+// Every tip of the window plus two days, most-viewed first: English titles rarely
+// group with the Portuguese ones, so the skill matches them by meaning.
+const tipList = items.filter((x) => x.extra.tip && x.date >= since - 48 * 3600e3)
+  .sort((a, b) => (b.extra.views || 0) - (a.extra.views || 0))
+  .map((x) => ({ outlet: x.outlet, title: x.title, views: x.extra.views || null,
+    date: new Date(x.date).toISOString().slice(0, 16).replace('T', ' '), url: x.url }));
+const viewed = tipList.map((t) => t.views).filter(Boolean).sort((a, b) => a - b);
+const tipViewsMedian = viewed.length ? viewed[Math.floor(viewed.length / 2)] : null;
+
 if (argv.includes('--json')) {
-  console.log(JSON.stringify({ hours: HOURS, errors, ourRecentTitles: ours, stories }, null, 2));
+  console.log(JSON.stringify({ hours: HOURS, errors, ourRecentTitles: ours, tipViewsMedian, tips: tipList, stories }, null, 2));
   process.exit(0);
 }
 console.log(`News scout: last ${HOURS}h, ${items.length} items, ${stories.length} stories (${stories.filter((s) => s.status === 'new').length} new)\n`);
 if (errors.length) console.log(`Fetch problems:\n  ${errors.join('\n  ')}\n`);
 for (const [i, s] of stories.entries()) {
   if (s.status !== 'new' && !argv.includes('--all')) continue;
-  const sig = [`${s.outlets.length} outlet${s.outlets.length > 1 ? 's' : ''}`, s.comments && `${s.comments} comments`,
+  const sig = [s.outlets.length && `${s.outlets.length} outlet${s.outlets.length > 1 ? 's' : ''}`, s.comments && `${s.comments} comments`,
+    s.views && `MIN ${s.views} views`,
     ...s.mostRead, s.national.length && `national: ${s.national.join(', ')}`, s.english && 'English press',
     ...s.media, s.premium && 'paywall', ...s.flags, s.readers, s.status !== 'new' && s.status].filter(Boolean).join(' · ');
   console.log(`[${s.score}] ${s.title}\n   ${sig}\n   ${s.sections.join(', ')} · newest ${s.newest}`);
   for (const l of s.links.slice(0, 4)) console.log(`   - ${l.outlet}: ${l.url}`);
+  for (const t of s.tips.slice(0, 2)) console.log(`   ~ tip, never link: ${t.outlet}: ${t.title}${t.views ? ` (${t.views} views)` : ''}`);
   console.log('');
   if (i > 60) break;
 }
+console.log(`Tips (never a source, never linked; median ${tipViewsMedian ?? '?'} views):`);
+for (const t of tipList.slice(0, 30)) console.log(`  ${t.views ?? '-'}\t${t.outlet}: ${t.title}`);
+console.log('');
 console.log(`Our latest posts (for duplicate check):\n  ${ours.slice(0, 25).join('\n  ')}`);

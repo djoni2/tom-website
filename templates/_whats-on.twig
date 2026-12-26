@@ -4,12 +4,12 @@
    puts it after the 7th card, or after the 6th when there are 3 or 2 a row.
    assets/whats-on.js fills it from the Worker (GET /events) and only then
    shows it, so a Worker outage leaves no empty box. #}
-<section class="whats-on col col-12" data-whats-on-week aria-label="What's on in Madeira">
+<section class="whats-on col col-12" data-whats-on-week aria-label="{{ tx['home_wo_aria'] }}">
   <div class="strip-box">
-    <span class="strip-label">What's On</span>
+    <span class="strip-label">{{ tx['home_wo_label'] }}</span>
     <div class="wo-head">
-      <h2>Events This Week <small data-wo-range></small></h2>
-      <a class="wo-btn" href="/whats-on">Full calendar &rarr;</a>
+      <h2>{{ tx['home_wo_title'] }} <small data-wo-range></small></h2>
+      <a class="wo-btn" href="{{ _blog.url ~ '/whats-on' }}">{{ tx['home_wo_full'] }} &rarr;</a>
     </div>
     <div class="wo-tabs" data-wo-tabs></div>
     <ul class="wo-list" data-wo-list></ul>

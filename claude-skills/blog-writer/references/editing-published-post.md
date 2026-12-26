@@ -38,5 +38,25 @@ arrives through.
    paragraph: deleting a line in the Hyvor editor can join it to the
    paragraph above. `pull-post.mjs` splits it back and prints a `note`.
 
+5. **Update the German version.** Every edit to the English text of a
+   published post or page (and every `seo-edit.mjs`, `make-related.mjs`,
+   `add-poll.mjs` or `make-faq.mjs` change to it) is followed by:
+
+   ```bash
+   node C:/Users/samad/.claude/skills/blog-writer/scripts/translate.mjs <live post id> --blog times-of-madeira
+   ```
+
+   It re-translates only when the English changed since the last
+   translation, and it creates the German version if a static page or a
+   post from 2026-12-27 on has none yet. Old articles get no German unless
+   the user asks. It **stops** when someone edited the German version in
+   Hyvor since; report that, and pass `--force` only when the user says so.
+   A cover change needs no translation (the cover is shared).
+
 Changing only the cover is the same procedure: pull, set `cover_url`, publish
 with `--featured-url <new url>`.
+
+Edits the user makes directly in the Hyvor editor are caught by
+`translate.mjs --check --blog times-of-madeira` (it lists English that
+changed since its translation, static pages and new posts without German);
+`--fix` translates them. `/news-scout` runs it at the start.

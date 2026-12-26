@@ -1,0 +1,32 @@
+{# Language suggestion bar (English <-> German), shown above the header.
+
+   The bar offers the other language when this page has a version in it and
+   the reader seems to want it: on an English page when the browser is set to
+   German or the reader picked German before, on a German page when the
+   browser is not German or the reader picked English before. Closing it (x)
+   hides it for good. The choice lives in localStorage "tom-lang"
+   ("en", "de", or "x" for closed); tomLangBar() in @base.twig decides before
+   the page is drawn, so the header never jumps.
+
+   Its texts are in the OTHER language (a German reader on an English page
+   reads German), so they are written here instead of in lang/*.yaml.
+
+   lang_alt / lang_other / lang_alt_kind come from @base.twig. #}
+{% if lang_other %}
+  {% set is_article = _post is defined and not _post.is_page %}
+  <div class="lang-bar" id="langBar" lang="{{ lang_other }}"
+       data-page-lang="{{ _lang.code }}" data-alt="{{ lang_alt }}" data-alt-kind="{{ lang_alt_kind }}">
+    <p class="lang-bar__text">
+      {% if lang_other == 'de' %}
+        {{ is_article ? 'Diesen Artikel gibt es auch auf Deutsch.' : 'Diese Seite gibt es auch auf Deutsch.' }}
+      {% else %}
+        {{ is_article ? 'This article is also available in English.' : 'This page is also available in English.' }}
+      {% endif %}
+    </p>
+    <a class="lang-bar__go" href="{{ lang_alt }}" hreflang="{{ lang_other }}" data-lang-switch="{{ lang_other }}">
+      {{ lang_other == 'de' ? 'Auf Deutsch lesen' : 'Read in English' }}
+    </a>
+    <button type="button" class="lang-bar__x" data-lang-close aria-label="{{ lang_other == 'de' ? 'Schließen' : 'Close' }}">&times;</button>
+  </div>
+  <script>window.tomLangBar && tomLangBar();</script>
+{% endif %}

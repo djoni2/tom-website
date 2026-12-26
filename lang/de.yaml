@@ -1,0 +1,364 @@
+# German theme strings. Same keys as en.yaml; Hyvor falls back to English
+# for any key missing here.
+
+# loop
+pagination: Seitennavigation
+previous_page: Zurück
+next_page: Weiter
+page: Seite
+of: von
+
+# search
+search: Suche
+input_search: Suchbegriff eingeben
+topics: Themen
+close: Schließen
+
+# footer
+authors: Unsere Autoren
+feed: RSS-Feed
+recent_posts: Neueste Artikel
+tags: Schlagwörter
+
+# post
+newsletter: Madeira-Nachrichten in Ihr Postfach
+newsletter_subtitle: Die wichtigsten Nachrichten des Tages aus Madeira, kostenlos per E-Mail.
+comments: Kommentare
+translated: Übersetzungen
+
+# author/tag
+check_out_posts: Die neuesten
+posts_num_zero: Keine Artikel
+posts_num_one: 1 Artikel
+posts_num_multi: "* Artikel"
+website: Webseite
+
+# language switch
+language: Sprache
+
+# static page paths, appended to _blog.url (German pages have German slugs)
+url_about: /ueber-uns
+url_contact: /kontakt
+url_privacy: /datenschutz
+url_editorial: /redaktionelle-grundsaetze
+url_newsletter: /newsletter-abonnieren
+url_handpicked: /empfehlungen
+
+# footer logo alt text
+logo: Times of Madeira
+
+# ===== home =====
+# index.twig
+home_h1: "Madeira Nachrichten"
+# _hero.twig
+home_logo_title: "Madeira Nachrichten | Times of Madeira"
+home_quick_aria: "Veranstaltungen und Angebote für Leser"
+home_months_short: "Jan,Feb,Mär,Apr,Mai,Jun,Jul,Aug,Sep,Okt,Nov,Dez"
+home_weekdays_long: "Montag,Dienstag,Mittwoch,Donnerstag,Freitag,Samstag,Sonntag"
+home_quick_wo_title: "Was ist los auf Madeira"
+home_quick_wo_sub: "Märkte, Konzerte, Feste und Rennen auf der ganzen Insel"
+home_quick_newsletter: "Newsletter"
+home_quick_quiz: "Quiz"
+home_quick_polls: "Umfragen"
+home_quick_weather: "Wetter"
+home_today_label: "Heute auf Madeira"
+home_today_airport: "Flughafen"
+home_today_fuel: "Sprit"
+home_today_alerts: "Warnungen"
+home_today_ipma: "Warnungen: IPMA"
+home_today_arrivals: "Live-Ankünfte"
+home_today_trails: "Gesperrte Wanderwege"
+# _whats-on.twig
+home_wo_aria: "Was ist los auf Madeira"
+home_wo_label: "Veranstaltungen"
+home_wo_title: "Veranstaltungen diese Woche"
+home_wo_full: "Gesamter Kalender"
+# _useful.twig
+home_useful_title: "Jetzt nützlich"
+home_useful_play: "Spielen"
+home_useful_quiz_name: "Madeira-Quiz"
+home_useful_quiz_sub: "Wie gut kennen Sie die Insel? 10 Fragen, 2 Minuten."
+home_useful_weather_name: "Wetter"
+home_useful_weather_sub: "48-Stunden-Vorhersage, Regen und Wind"
+home_useful_wo_name: "Veranstaltungen"
+home_useful_wo_sub: "Was diese Woche auf Madeira los ist"
+home_useful_trails_name: "Gesperrte Wanderwege"
+home_useful_trails_sub: "Gesperrte Levadas, täglich aktualisiert"
+home_useful_polls_name: "Leserumfragen"
+home_useful_polls_sub: "Abstimmen und sehen, was andere denken"
+# route-whats-on.twig
+home_wop_title: "Was ist los auf Madeira | Veranstaltungskalender - Times of Madeira"
+home_wop_desc_long: "Veranstaltungen auf Madeira diese Woche und diesen Monat: Weihnachtsmärkte, Konzerte, Feste, Rennen und Traditionen, mit Uhrzeiten, Orten und Quellen."
+home_wop_desc_short: "Veranstaltungen auf Madeira diese Woche und diesen Monat: Weihnachtsmärkte, Konzerte, Feste, Rennen und Traditionen."
+home_wop_og_title: "Was ist los auf Madeira | Veranstaltungskalender"
+home_wop_h1: "Was ist los auf Madeira"
+home_wop_intro: "Märkte, Konzerte, Feste, Rennen und Traditionen auf Madeira und Porto Santo sowie historische Daten der Inseln. Termine und Uhrzeiten stammen von den Veranstaltern und aus offiziellen Verzeichnissen; prüfen Sie vor dem Besuch die Quelle."
+home_wop_prev: "Vorheriger Monat"
+home_wop_next: "Nächster Monat"
+home_wop_noscript: "Bitte aktivieren Sie JavaScript, um den Kalender zu sehen."
+
+# ===== pages =====
+# templates/route-weather-forecast.twig
+wx_title: "Wettervorhersage Madeira: 7-Tage-Ausblick | Times of Madeira"
+wx_desc: "Aktuelle 7-Tage-Wettervorhersagen für Funchal, Calheta, Câmara de Lobos, Porto Santo und alle Gemeinden Madeiras, aktualisiert über Open-Meteo."
+wx_og_title: "Wettervorhersage Madeira: 7-Tage-Ausblick nach Gemeinde"
+wx_ld_name: "Wettervorhersage Madeira"
+wx_logo: "Madeira-Nachrichten | Times of Madeira"
+wx_dek: "An Madeiras Nord- und Südküste herrscht am selben Tag oft unterschiedliches Wetter. Tag wählen, dann einen beliebigen Ort auf der Insel antippen, um die Vorhersage zu sehen."
+wx_loading: "Vorhersage wird geladen…"
+wx_explain_sum: "Was die gelben, orangen und roten Warnungen des IPMA bedeuten"
+wx_yellow: "Gelb:"
+wx_yellow_d: "Vorsicht. Das Wetter kann für bestimmte Aktivitäten ein Risiko sein, etwa beim Wandern, Bootfahren oder auf exponierten Straßen."
+wx_orange: "Orange:"
+wx_orange_d: "Vorbereitet sein. Das Wetter ist gefährlich. Mit Schäden, Verkehrsbehinderungen und einem gewissen Risiko für Menschen und Sachwerte ist zu rechnen."
+wx_red: "Rot:"
+wx_red_d: "Handeln. Es wird extremes Wetter erwartet, mit ernster Gefahr für Leben und Sachwerte. Die Hinweise des Katastrophenschutzes befolgen."
+wx_explain_p: "Die Warnungen stammen vom <strong><a href=\"https://www.ipma.pt/en/\" rel=\"noopener\" target=\"_blank\">IPMA</a></strong>, dem staatlichen Meeres- und Wetterinstitut Portugals. Das IPMA beobachtet Madeiras vier Vorhersagegebiete (Nordküste, Südküste, Bergregion und Porto Santo) und gibt eine Warnung aus, sobald Regen, Wind, Seegang oder eine andere Gefahr den Schwellenwert des Gebiets voraussichtlich überschreitet."
+wx_attrib: "Wetterdaten von <strong><a href=\"https://open-meteo.com/\" rel=\"noopener\" target=\"_blank\">Open-Meteo.com</a></strong>, Warnungen vom <strong><a href=\"https://www.ipma.pt/en/\" rel=\"noopener\" target=\"_blank\">IPMA</a></strong>. Vorhersagen können sich ändern; kurz vor dem Vorhaben noch einmal prüfen."
+
+# templates/route-press-media.twig
+press_title: "Presse & Medien: Logos und Markenmaterial | Times of Madeira"
+press_desc: "Das Logo und das Icon von Times of Madeira herunterladen, Standardtext und Markenfarben kopieren und erfahren, wie Presse und Medien Kontakt aufnehmen können."
+press_og_title: "Presse & Medien | Times of Madeira"
+press_ld_name: "Presse & Medien"
+press_about: "Times of Madeira ist eine unabhängige englischsprachige Nachrichtenseite, die über Politik, Wirtschaft, Kultur und den Alltag auf dem Madeira-Archipel in Portugal berichtet."
+press_logo_alt: "Madeira-Nachrichten | Times of Madeira"
+press_dek: "Logos, Markenfarben und fertige Texte für Journalisten, Blogger und Partner. Eine Kachel antippen, um sie zu kopieren."
+press_dl_logo: "Logo herunterladen"
+press_logo: "Logo"
+press_logo_img: "Times-of-Madeira-Logo"
+press_ondark: "Auf dunklem Grund"
+press_logo_white_alt: "Times-of-Madeira-Logo in Weiß, für dunkle Hintergründe"
+press_icon: "Icon"
+press_icon_alt: "Times-of-Madeira-Icon"
+press_founded: "Gegründet"
+press_founded_v: "November 2023"
+press_language: "Sprache"
+press_language_v: "Englisch"
+press_accent: "Akzent · zum Kopieren tippen"
+press_red: "Rot"
+press_text: "Text · zum Kopieren tippen"
+press_navy: "Marineblau"
+press_about_l: "Über Times of Madeira · zum Kopieren tippen"
+press_coverage: "Berichtsgebiet"
+press_coverage_v: "Madeira-Archipel"
+press_based: "Sitz"
+press_free: "Frei nutzbar"
+press_rule1: "In Berichten, Beiträgen oder Features über Times of Madeira"
+press_rule2: "Vorherige Anfrage nicht nötig"
+press_rule3: "Ein Link zurück auf timesofmadeira.com ist willkommen, aber nicht erforderlich"
+press_mail: "Interviews & individuelle Dateien · zum Kopieren tippen"
+
+# templates/404.twig
+nf_logo: "Madeira-Nachrichten | Times of Madeira"
+nf_eyebrow: "Fehler 404"
+nf_title: "Diese Markierung wurde an anderer Stelle gesetzt."
+nf_text: "Die gesuchte Seite befindet sich nicht mehr unter dieser Adresse. So geht es weiter."
+nf_home: "Zurück zur Startseite"
+nf_search: "Website durchsuchen"
+nf_recent: "Neueste Artikel"
+
+# templates/author.twig
+auth_logo: "Madeira-Nachrichten | Times of Madeira"
+auth_pic: "Profilbild von {name}"
+
+# templates/tag.twig
+tag_hub_title: "Das Wichtigste in Kürze"
+tag_read_more: "Mehr lesen"
+tag_start_here: "Hier starten"
+tag_funchal_intro: "Funchal-Nachrichten aus Madeiras Hauptstadt und größter Stadt: Stadtrat, Wohnen, Busse, Straßen, Veranstaltungen und Sicherheit. Von der Altstadt Zona Velha und dem Lido bis zu den Hügeln über der Bucht: die Geschichten, die den Alltag in der Stadt prägen."
+tag_funchal_f1: "Busse"
+tag_funchal_f1t: "Alle Buslinien in Funchal und auf ganz Madeira laufen unter SIGA, mit einem einheitlichen Ticketsystem. Mit einer vorausbezahlten GIRO-Karte kostet jede Fahrt weniger als bei Barzahlung im Bus."
+tag_funchal_f2: "Wohnen"
+tag_funchal_f2t: "Wohnungen und Mieten in Funchal sind im Vergleich zu den örtlichen Löhnen teuer. Die Rubrik Wohnen verfolgt Preise, Mieten und Pläne für öffentlichen Wohnraum."
+tag_funchal_f3: "Markt"
+tag_funchal_f3t: "Der Mercado dos Lavradores, der Bauernmarkt im Stadtzentrum, verkauft heimisches Obst, Gemüse, Fisch und Blumen."
+
+# ===== quiz =====
+# route-madeira-quiz.twig
+quiz_title_tag: "Madeira-Quiz: Wie gut kennen Sie die Insel? | Times of Madeira"
+quiz_desc: "Testen Sie Ihr Wissen über Geschichte, Natur, Essen und Traditionen Madeiras mit dem Quiz von Times of Madeira."
+quiz_og_title: "Madeira-Quiz | Wie gut kennen Sie die Insel?"
+quiz_ld_name: "Madeira-Quiz"
+quiz_logo_alt: "Madeira-Nachrichten | Times of Madeira"
+quiz_h1: "Wie gut kennen Sie Madeira?"
+quiz_dek: "{n} Fragen zu Geschichte, Natur, Essen und Traditionen der Insel, in jeder Runde neu gemischt. Wählen Sie eine Antwort; ist sie falsch, versuchen Sie es erneut."
+quiz_noscript: "Bitte aktivieren Sie JavaScript, um das Quiz zu spielen."
+quiz_result_label: "Ihr Ergebnis"
+quiz_note: "beim ersten Versuch richtig"
+quiz_share_label: "Fordern Sie Ihre Freunde heraus"
+quiz_share_btn: "Ergebnis teilen"
+quiz_share_whatsapp: "Auf WhatsApp teilen"
+quiz_share_facebook: "Auf Facebook teilen"
+quiz_share_x: "Auf X teilen"
+quiz_restart: "Neue Runde spielen"
+quiz_brush_title: "Zum Auffrischen"
+quiz_brush_dek: "Die Geschichten hinter den Fragen, bei denen Sie danebenlagen."
+quiz_more_round: "Mehr aus dieser Runde"
+quiz_knew_dek: "Diese Fragen wussten Sie. Hier ist die ganze Geschichte."
+quiz_history_link: "Mehr zur Geschichte Madeiras"
+# route-reader-polls.twig
+poll_title_tag: "Leserumfragen | Was Madeiras Leser denken - Times of Madeira"
+poll_desc: "Stimmen Sie bei den Leserumfragen von Times of Madeira der letzten {days} Tage ab und sehen Sie, wie andere Leser geantwortet haben."
+poll_og_title: "Leserumfragen | Was Madeiras Leser denken"
+poll_ld_name: "Leserumfragen"
+poll_logo_alt: "Madeira-Nachrichten | Times of Madeira"
+poll_h1: "Leserumfragen"
+poll_intro: "Was die Leser von Times of Madeira denken. Stimmen Sie ab, sehen Sie, wie andere geantwortet haben, und lesen Sie die Geschichte hinter jeder Frage."
+poll_section: "Umfragen der letzten {days} Tage"
+poll_noscript: "Bitte aktivieren Sie JavaScript, um bei den Umfragen abzustimmen."
+
+# ===== chrome =====
+# templates/post.twig
+post_logo_alt: "Madeira-Nachrichten"
+post_badge: "Times of Madeira läuft auf Hyvor ✍️"
+post_badge_sub: "eine schnelle ⚡ moderne Publishing-Plattform."
+
+# templates/_share.twig, _copy-btn.twig
+share_title: "Diesen Artikel teilen"
+share_whatsapp: "Auf WhatsApp teilen"
+share_facebook: "Auf Facebook teilen"
+share_x: "Auf X teilen"
+share_follow: "Times of Madeira auf Facebook folgen"
+share_google: "Times of Madeira bei Google als bevorzugte Quelle hinzufügen"
+share_copy: "Link kopieren"
+
+# templates/_related.twig
+rel_more_in: "Mehr zu"
+rel_all: "Alle Artikel zu {name}"
+
+# templates/_newsletter-popup.twig
+nl_cap_title: "Kein großer Madeira-Moment mehr verpasst"
+nl_cap_sub: "Silvesterfeuerwerk über Funchal"
+nl_kicker: "Kostenloser Newsletter"
+nl_title: "Wissen, was auf der Insel passiert."
+nl_perk_1: "Madeira-Nachrichten mit Einordnung"
+nl_perk_2: "Kurz, faktengeprüft und leicht verständlich"
+nl_perk_3: "Kostenlos, jederzeit abbestellbar"
+nl_later: "Vielleicht später"
+nl_quiz_kicker: "Das Madeira-Quiz"
+nl_quiz_next: "Die anderen {n} Fragen spielen"
+
+# templates/_sections-nav.twig, _header.twig
+nav_sections: "Rubriken"
+nav_more: "Mehr"
+nav_subscribe: "Newsletter abonnieren"
+nav_quiz: "Madeira-Quiz"
+nav_polls: "Leserumfragen"
+nav_whats_on: "Veranstaltungen"
+nav_weather: "Wetter"
+nav_sec_airport: "Flughafen"
+nav_sec_culture: "Kultur"
+nav_sec_crime: "Kriminalität"
+nav_sec_economy: "Wirtschaft"
+nav_sec_funchal: "Funchal"
+nav_sec_history: "Geschichte"
+nav_sec_politics: "Politik"
+nav_sec_public_transport: "Nahverkehr"
+nav_sec_society: "Gesellschaft"
+nav_sec_tourism: "Tourismus"
+nav_sec_traffic: "Verkehr"
+nav_main_menu: "Hauptmenü"
+nav_light: "Hell"
+nav_dark: "Dunkel"
+
+# templates/_search.twig
+srch_placeholder: "Artikel suchen"
+
+# templates/_loop.twig
+loop_in_focus: "IM FOKUS"
+
+# templates/_footer.twig
+foot_reader_poll: "Leserumfrage"
+foot_about: "Über uns"
+foot_editorial: "Redaktionelle Grundsätze"
+foot_contact: "Kontakt"
+
+# templates/_seo.twig
+seo_tag_accident_t: "Unfälle auf Madeira | Straße, Meer und Berge"
+seo_tag_accident_d: "Verkehrsunfälle, Stürze und andere Unglücke auf Madeira und Porto Santo, mit Berichten zu Opfern, Ursachen und Einsätzen der Rettungskräfte."
+seo_tag_airport_t: "Flughafen Madeira Aktuell | Flüge, Verspätungen, Infos"
+seo_tag_airport_d: "Aktuelle Meldungen vom Flughafen Cristiano Ronaldo. Flugänderungen, Neuigkeiten zur Infrastruktur und Reisehinweise für Madeira."
+seo_tag_alojamento_local_t: "Alojamento Local Madeira | Ferienvermietung"
+seo_tag_alojamento_local_d: "Nachrichten zu Alojamento Local, den Ferienunterkünften auf Madeira: Lizenzen, Regeln, Touristenabgaben und Folgen für den Wohnungsmarkt."
+seo_tag_camara_de_lobos_t: "Câmara de Lobos Aktuell | Lokales von Madeira"
+seo_tag_camara_de_lobos_d: "Das Neueste aus Câmara de Lobos, Estreito und Curral das Freiras: Kommunalpolitik, Wohnen, Sicherheit, Veranstaltungen und das Leben im Landkreis."
+seo_tag_christmas_t: "Weihnachten auf Madeira | Lichter, Märkte, Feuerwerk"
+seo_tag_christmas_d: "Weihnachten und Silvester auf Madeira: festliche Beleuchtung, Märkte, Veranstaltungen, Feuerwerk und das Programm in Funchal und anderen Gemeinden."
+seo_tag_climate_transition_t: "Klimawandel Madeira | Nachhaltigkeit, grüne Energie"
+seo_tag_climate_transition_d: "Madeiras Weg zur Nachhaltigkeit: Nachrichten zu erneuerbaren Energien, CO2-Bilanz, Elektromobilität und lokaler Umweltpolitik."
+seo_tag_co2_emission_t: "CO2-Emissionen auf Madeira | Weniger Treibhausgase"
+seo_tag_co2_emission_d: "Wie Madeira seine CO2-Emissionen senkt: Elektroautos, sauberere Mobilität, Recycling und die Arbeit an einer besseren CO2-Bilanz des Flughafens."
+seo_tag_crime_t: "Kriminalität Madeira | Sicherheit und Polizeimeldungen"
+seo_tag_crime_d: "Berichte zu öffentlicher Sicherheit, Polizeieinsätzen und Gerichtsverfahren auf Madeira. Informiert bleiben über Sicherheit und Ermittlungen."
+seo_tag_culture_t: "Kultur auf Madeira | Traditionen, Kunst und Erbe"
+seo_tag_culture_d: "Nachrichten zu Madeiras Festen, traditionellem Handwerk wie Stickerei, Musik, Kino und dem Erbe, das das Inselleben prägt."
+seo_tag_economy_t: "Wirtschaft Madeira | Unternehmen, Finanzen und Handel"
+seo_tag_economy_d: "Ausführliche Berichte zu Madeiras Wirtschaft. Unternehmensnachrichten, lokaler Handel, Beschäftigung und regionale Finanzen."
+seo_tag_education_t: "Bildung auf Madeira | Schulen und Universität"
+seo_tag_education_d: "Nachrichten zu Schulen, zur Universität Madeira, zu internationalen Schulen und Studierenden auf dem gesamten Archipel, von Schließungen bis zu neuen Campus."
+seo_tag_employment_t: "Arbeit auf Madeira | Löhne, Beschäftigte, Arbeitsmarkt"
+seo_tag_employment_d: "Löhne, Beschäftigtenzahlen, ausländische Arbeitskräfte, Streiks und Fachkräftemangel auf Madeira, mit aktuellen amtlichen Zahlen und Gewerkschaftsmeinungen."
+seo_tag_funchal_t: "Funchal Aktuell | Neuigkeiten aus Madeiras Hauptstadt"
+seo_tag_funchal_d: "Das Neueste aus Funchal. Von der Stadtpolitik bis zu Veranstaltungen: alles, was im Herzen Madeiras passiert."
+seo_tag_future_t: "Madeiras Zukunft | Pläne, Strategien und Trends"
+seo_tag_future_d: "Langfristige Pläne und Trends für Madeira und Portugal: Tourismusstrategie, Elektroautos, Notfallplanung und wie sich das Inselleben verändern könnte."
+seo_tag_gastronomy_t: "Essen und Trinken auf Madeira | Produkte, Erzeuger"
+seo_tag_gastronomy_d: "Essen und Trinken auf Madeira: lokale Erzeuger, Wein und Weinlese, Kaffee, Tee, Süßes und traditionelle Aromen der Insel."
+seo_tag_hiking_t: "Wandern auf Madeira | Wege, Sperrungen, Gebühren"
+seo_tag_hiking_d: "Nachrichten für Wanderer auf Madeira: Wegsperrungen und Wiedereröffnungen, Wandergebühren, Zugangsregeln für Orte wie Fanal und Pico do Areeiro sowie Sicherheit."
+seo_tag_history_t: "Geschichte Madeiras | Die Vergangenheit des Archipels"
+seo_tag_history_d: "Geschichten, die Madeira geprägt haben: von der Entdeckung 1419 bis in die Gegenwart, und ein Blick auf die Menschen und Orte hinter den Nachrichten von heute."
+seo_tag_housing_t: "Wohnen auf Madeira | Mieten, Preise, Wohnungspolitik"
+seo_tag_housing_d: "Madeiras Wohnungskrise in den Nachrichten: Mieten, Hauspreise, öffentliche Wohnbauprojekte, Zuschüsse für Käufer und Proteste für bezahlbaren Wohnraum."
+seo_tag_mortgage_t: "Immobilienkredite auf Madeira | Zinsen und Darlehen"
+seo_tag_mortgage_d: "Hypothekenzinsen, Immobilienkredite und die Kosten für einen Hauskauf auf Madeira und in Portugal, mit aktuellen Zahlen von Banken und Immobilienmarkt."
+seo_tag_nato_t: "NATO und Madeira | Verteidigung und Sicherheit"
+seo_tag_nato_d: "Madeiras Rolle in der NATO und der europäischen Sicherheit: Militäreinsätze, Verteidigungstreffen und die Debatte über Bedrohungen für die Inseln."
+seo_tag_natural_disaster_t: "Naturkatastrophen auf Madeira | Warnungen und Sicherheit"
+seo_tag_natural_disaster_d: "Wichtige Warnungen und Nachrichten zu Naturereignissen auf Madeira, darunter Stürme, Wetterwarnungen, Waldbrände und Wiederaufbau."
+seo_tag_nature_t: "Natur auf Madeira | Lorbeerwald und Tierwelt"
+seo_tag_nature_d: "Madeiras Natur entdecken. Nachrichten zum Lorbeerwald, zu Levadas, Tierwelt, Naturschutz und lokaler Artenvielfalt."
+seo_tag_politics_t: "Politik auf Madeira | Regierung und Parlament"
+seo_tag_politics_d: "Madeiras Politik im Blick: Regierungsentscheidungen und Nachrichten aus dem Regionalparlament, eingeordnet von Times of Madeira."
+seo_tag_porto_santo_t: "Porto Santo Aktuell | Madeiras Schwesterinsel"
+seo_tag_porto_santo_d: "Nachrichten aus Porto Santo: die Fähre Lobo Marinho, Flüge, lokale Projekte, erneuerbare Energien und der Alltag auf der Insel."
+seo_tag_praia_formosa_t: "Praia Formosa Aktuell | Strand und Promenade in Funchal"
+seo_tag_praia_formosa_d: "Nachrichten aus Praia Formosa in Funchal: Strand, Uferpromenade nach Câmara de Lobos, Reparaturen, Sperrungen und neue Pläne."
+seo_tag_public_transport_t: "Nahverkehr auf Madeira | Busse, Linien, Mobilität"
+seo_tag_public_transport_d: "Informiert bleiben zum Nahverkehr auf Madeira: von Busfahrplänen und Linien bis zur Porto-Santo-Fähre und neuen Mobilitätsangeboten."
+seo_tag_real_estate_t: "Immobilienmarkt Madeira | Preise und Investitionen"
+seo_tag_real_estate_d: "Der Immobilienmarkt auf Madeira im Blick. Neuigkeiten zu Hauspreisen, Mieten, Wohnungskrise, Markttrends und Kurzzeitvermietung."
+seo_tag_record_t: "Rekorde auf Madeira | Erfolge und historische Meilensteine"
+seo_tag_record_d: "Rekorde, die auf und von Madeira aufgestellt wurden: Höchststände bei Tourismus und Passagieren, Auszeichnungen, sportliche Meilensteine und Zahlen, die Geschichte schrieben."
+seo_tag_reform_t: "Reformen auf Madeira | Neue Regeln und Gesetze"
+seo_tag_reform_d: "Neue Gesetze, Regeln und politische Änderungen auf Madeira und in Portugal, von Wohnen und Verkehr bis Gesundheit, und was sie für Einwohner bedeuten."
+seo_tag_rescue_t: "Rettungseinsätze Madeira | Notdienste und Sicherheit"
+seo_tag_rescue_d: "Aktuelles zu Such- und Rettungseinsätzen auf Madeira. Nachrichten von Zivilschutz, Bergrettung, Rettungsschwimmern und Notdiensten."
+seo_tag_ronaldo_t: "Cristiano Ronaldo Aktuell | Madeiras berühmtester Sohn"
+seo_tag_ronaldo_d: "Nachrichten über Cristiano Ronaldo und seine Verbindung zu Madeira: von Karriere und Rekorden bis zu seiner Familie und der Insel, aus der er stammt."
+seo_tag_sao_vicente_t: "São Vicente Aktuell | Madeiras Nordküste"
+seo_tag_sao_vicente_d: "Nachrichten aus São Vicente an Madeiras Nordküste: lokale Veranstaltungen, Neueröffnungen, Unfälle, Rettungen und das Leben im Landkreis."
+seo_tag_society_t: "Gesellschaft auf Madeira | Gemeinschaft und Alltag"
+seo_tag_society_d: "Der Alltag auf Madeira: Nachrichten aus der Gemeinschaft, Gesundheit, soziale Themen, Ungleichheit, Tierschutz und die Menschen hinter den Geschichten."
+seo_tag_tourism_t: "Tourismus auf Madeira | Reisetrends und Besucherinfos"
+seo_tag_tourism_d: "Madeiras wichtigste Branche in den Nachrichten: Besucherzahlen, Hotels, Touristenabgaben, neue Regeln für Reisende und aktuelle Tourismuszahlen."
+seo_tag_traffic_t: "Verkehr auf Madeira | Straßen, Autos, Sicherheit"
+seo_tag_traffic_d: "Verkehrsnachrichten von Madeiras Straßen: die Via Rápida, Sperrungen, Unfälle, Blitzer, Mietwagen und neue Wege, sich fortzubewegen."
+seo_tag_ukraine_t: "Ukraine-Nachrichten aus Madeira | Solidarität und Sicherheit"
+seo_tag_ukraine_d: "Madeiras Bezug zum Krieg in der Ukraine: Solidaritätsveranstaltungen in Funchal, die ukrainische Gemeinschaft auf der Insel und Europas Sicherheitsdebatte."
+seo_tag_weather_forecast_t: "Wetter auf Madeira | Stürme, Warnungen, Klima"
+seo_tag_weather_forecast_d: "Wetterwarnungen, Stürme und Regenrekorde auf Madeira und Porto Santo, mit IPMA-Warnungen und was sie für den Alltag bedeuten."
+seo_page_about_t: "Über Times of Madeira | Unabhängige Madeira-Nachrichten"
+seo_page_about_d: "Wer hinter Times of Madeira steht, für wen die Seite gedacht ist und was sie sein will. Unabhängige Nachrichten für Madeira und Porto Santo aus Câmara de Lobos, seit 2023."
+seo_page_contact_t: "Kontakt zu Times of Madeira | So erreichen Sie Mat"
+seo_page_contact_d: "Times of Madeira begann als persönliches Projekt von Mat, um Leser über den Archipel Madeira auf dem Laufenden zu halten. Hier steht, wie Sie Kontakt aufnehmen."
+seo_page_privacy_t: "Datenschutzerklärung | Times of Madeira"
+seo_page_privacy_d: "Wie Times of Madeira mit Ihren Daten umgeht: Kommentare über Hyvor Talk, eingebettete Inhalte, Google Analytics und Werbung, und wie Sie Kontakt aufnehmen."
+seo_page_handpicked_t: "Ausgewählte Projekte auf Madeira | Times of Madeira"
+seo_page_handpicked_d: "Lokale Projekte, die Leser von Times of Madeira unterstützen können, etwa die Hunderettung Ajuda a Alimentar Cães. Projekte können gemeldet werden."
+seo_page_editorial_standards_t: "Redaktionelle Grundsätze | Times of Madeira"
+seo_page_editorial_standards_d: "Die Regeln hinter jedem Artikel von Times of Madeira: wie Geschichten recherchiert, belegt und geprüft werden, wie Fehler korrigiert werden und warum die Seite unabhängig ist."
+seo_tag_fallback_t: "{name} Nachrichten aus Madeira | Times of Madeira"
+seo_tag_fallback_d: "Die neuesten Nachrichten zu {name} aus Madeira und Porto Santo, gesammelt an einem Ort von Times of Madeira."
+seo_author_bio: "Nachrichten, Analysen und Hintergrundgeschichten zu Madeira und Porto Santo von {name}, Autor bei Times of Madeira."

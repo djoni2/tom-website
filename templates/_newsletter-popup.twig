@@ -25,32 +25,34 @@
    layer after a second, whatever the reader has seen, and records nothing
    (no flags, no stats). #}
 {% set nl_slug = 'subscribe-to-the-times-of-madeira-newsletter' %}
-{% if not (_post is defined and _post.slug == nl_slug) %}
+{# The subscribe page's slug is German on German pages (url_newsletter) #}
+{% set nl_slugs = [nl_slug, (tx['url_newsletter']) | trim('/', 'left')] %}
+{% if not (_post is defined and _post.slug in nl_slugs) %}
 <div class="nl-pop" id="nl-pop" role="dialog" aria-modal="true" aria-labelledby="nl-pop-title" hidden>
   <div class="nl-pop__backdrop" data-nl-close></div>
   <div class="nl-pop__card">
-    <button type="button" class="nl-pop__close" data-nl-close aria-label="Close"></button>
+    <button type="button" class="nl-pop__close" data-nl-close aria-label="{{ tx['close'] }}"></button>
 
     <div class="nl-pop__photo">
       <div class="nl-pop__img" data-src="https://www.timesofmadeira.com/media/funchal-new-years-firework.webp"></div>
       <div class="nl-pop__cap">
-        <strong>Never miss a big Madeira moment</strong>
-        <span>New Year fireworks over Funchal</span>
+        <strong>{{ tx['nl_cap_title'] }}</strong>
+        <span>{{ tx['nl_cap_sub'] }}</span>
       </div>
     </div>
 
     <div class="nl-pop__body">
-      <span class="nl-pop__kicker">Free newsletter</span>
-      <h2 class="nl-pop__title" id="nl-pop-title">Know what's happening on the island.</h2>
+      <span class="nl-pop__kicker">{{ tx['nl_kicker'] }}</span>
+      <h2 class="nl-pop__title" id="nl-pop-title">{{ tx['nl_title'] }}</h2>
       <ul class="nl-pop__perks list-reset">
-        <li>Madeira news, wrapped in context</li>
-        <li>Short, fact-checked, in plain English</li>
-        <li>Free, unsubscribe any time</li>
+        <li>{{ tx['nl_perk_1'] }}</li>
+        <li>{{ tx['nl_perk_2'] }}</li>
+        <li>{{ tx['nl_perk_3'] }}</li>
       </ul>
       <div class="nl-pop__form">
         <hyvor-post-form newsletter="times-of-madeira"></hyvor-post-form>
       </div>
-      <button type="button" class="nl-pop__later" data-nl-close>Maybe later</button>
+      <button type="button" class="nl-pop__later" data-nl-close>{{ tx['nl_later'] }}</button>
     </div>
   </div>
 </div>
@@ -59,11 +61,11 @@
 <div class="nl-pop nl-pop--quiz" id="quiz-pop" role="dialog" aria-modal="true" aria-labelledby="quiz-pop-q" hidden>
   <div class="nl-pop__backdrop" data-nl-close></div>
   <div class="nl-pop__card">
-    <button type="button" class="nl-pop__close" data-nl-close aria-label="Close"></button>
+    <button type="button" class="nl-pop__close" data-nl-close aria-label="{{ tx['close'] }}"></button>
     <div class="nl-pop__body">
-      <span class="nl-pop__kicker">The Madeira Quiz</span>
+      <span class="nl-pop__kicker">{{ tx['nl_quiz_kicker'] }}</span>
       <div data-quiz-slot></div>
-      <button type="button" class="nl-pop__later" data-nl-close>Maybe later</button>
+      <button type="button" class="nl-pop__later" data-nl-close>{{ tx['nl_later'] }}</button>
     </div>
   </div>
 </div>
@@ -133,7 +135,7 @@
           var Q = window.TomQuiz, item = Q.draw(window.TomQuizData.questions, 1)[0];
           var card = Q.card(item, {
             index: 0, total: QUIZ_ROUND, id: 'quiz-pop-q', story: false,
-            next: { label: 'Play the other ' + (QUIZ_ROUND - 1) + ' questions', href: '/madeira-quiz' },
+            next: { label: {{ tx['nl_quiz_next'] | replace({'{n}': ('__N__')}) | json_encode | raw }}.replace('__N__', QUIZ_ROUND - 1), href: {{ (_blog.url ~ '/madeira-quiz') | json_encode | raw }} },
             onSolve: function (it, tries) { Q.carry.put(it, tries); }
           });
           card.hidden = false;
@@ -156,7 +158,7 @@
   // or on the quiz page.
   var layer = PREVIEW ? (PREVIEW === 'quiz' ? layers.quiz : layers.nl)
     : !store.get('tom-nl-done') ? layers.nl
-    : !store.get('tom-quiz-done') && !/^\/madeira-quiz\/?$/.test(location.pathname) ? layers.quiz
+    : !store.get('tom-quiz-done') && !/^(\/de)?\/madeira-quiz\/?$/.test(location.pathname) ? layers.quiz
     : null;
   if (!layer || !layer.pop) return;
   var pop = layer.pop;

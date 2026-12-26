@@ -10,25 +10,25 @@
    warnings from IPMA. Places and their label positions live in the JSON list in the body. #}
 
 {% block head %}
-  <title>Madeira Weather Forecast: 7-Day Outlook | Times of Madeira</title>
-  <meta name="description" content="Live 7-day weather forecasts for Funchal, Calheta, Câmara de Lobos, Porto Santo and every municipality in Madeira, updated from Open-Meteo.">
+  <title>{{ tx['wx_title'] }}</title>
+  <meta name="description" content="{{ tx['wx_desc'] }}">
 
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://www.timesofmadeira.com/weather-forecast">
+  <meta property="og:url" content="{{ _blog.url ~ '/weather-forecast' }}">
   <meta property="og:site_name" content="Times of Madeira">
-  <meta property="og:title" content="Madeira Weather Forecast: 7-Day Outlook by Municipality">
-  <meta property="og:description" content="Live 7-day weather forecasts for Funchal, Calheta, Câmara de Lobos, Porto Santo and every municipality in Madeira, updated from Open-Meteo.">
+  <meta property="og:title" content="{{ tx['wx_og_title'] }}">
+  <meta property="og:description" content="{{ tx['wx_desc'] }}">
   <meta property="og:image" content="https://www.timesofmadeira.com/media/funchal-sunset-view.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Madeira Weather Forecast: 7-Day Outlook by Municipality">
-  <meta name="twitter:description" content="Live 7-day weather forecasts for Funchal, Calheta, Câmara de Lobos, Porto Santo and every municipality in Madeira, updated from Open-Meteo.">
+  <meta name="twitter:title" content="{{ tx['wx_og_title'] }}">
+  <meta name="twitter:description" content="{{ tx['wx_desc'] }}">
   <meta name="twitter:image" content="https://www.timesofmadeira.com/media/funchal-sunset-view.webp">
 
   {% include '_page-ld.twig' with {
     ld_type: 'WebPage',
-    ld_name: 'Madeira Weather Forecast',
-    ld_url: 'https://www.timesofmadeira.com/weather-forecast',
-    ld_desc: 'Live 7-day weather forecasts for Funchal, Calheta, Câmara de Lobos, Porto Santo and every municipality in Madeira, updated from Open-Meteo.',
+    ld_name: tx['wx_ld_name'],
+    ld_url: _blog.url ~ '/weather-forecast',
+    ld_desc: tx['wx_desc'],
     ld_extra: { 'about': { '@type': 'Place', 'name': 'Madeira', 'address': { '@type': 'PostalAddress', 'addressRegion': 'Madeira', 'addressCountry': 'PT' } } }
   } %}
 {% endblock %}
@@ -43,8 +43,8 @@
       <div class="row">
         <div class="col col-12">
           <div class="hero__inner">
-            <div><a href="https://www.timesofmadeira.com" title="Madeira News | Times of Madeira">
-                <img src="https://www.timesofmadeira.com/media/times-of-madeira.svg" width="1920" height="853" alt="Madeira News | Times of Madeira" fetchpriority="high">
+            <div><a href="{{ _blog.url }}" title="{{ tx['wx_logo'] }}">
+                <img src="https://www.timesofmadeira.com/media/times-of-madeira.svg" width="1920" height="853" alt="{{ tx['wx_logo'] }}" fetchpriority="high">
             </a></div>
           </div>
         </div>
@@ -56,25 +56,25 @@
     <div class="row">
       <div class="col col-12">
         <header class="weather__masthead">
-          <h1 class="weather__title">Madeira Weather Forecast</h1>
-          <p class="weather__dek">Madeira's north and south coasts often get different weather on the same day. Pick a day, then tap any place on the island for its forecast.</p>
+          <h1 class="weather__title">{{ tx['wx_ld_name'] }}</h1>
+          <p class="weather__dek">{{ tx['wx_dek'] }}</p>
         </header>
 
         <div class="wx" data-wx>
-          <p class="wx__status" data-wx-status>Loading the forecast&hellip;</p>
+          <p class="wx__status" data-wx-status>{{ tx['wx_loading'] }}</p>
         </div>
 
         <details class="weather__explain">
-          <summary>What IPMA's yellow, orange and red warnings mean</summary>
+          <summary>{{ tx['wx_explain_sum'] }}</summary>
           <dl>
-            <div><dt>Yellow:</dt> <dd>be aware. Weather could pose a risk for specific activities, such as hiking, boating or driving on exposed roads.</dd></div>
-            <div><dt>Orange:</dt> <dd>be prepared. Weather is dangerous. Expect damage, travel disruption and some risk to people and property.</dd></div>
-            <div><dt>Red:</dt> <dd>take action. Extreme weather is expected, with a serious risk to life and property. Follow Civil Protection guidance.</dd></div>
+            <div><dt>{{ tx['wx_yellow'] }}</dt> <dd>{{ tx['wx_yellow_d'] }}</dd></div>
+            <div><dt>{{ tx['wx_orange'] }}</dt> <dd>{{ tx['wx_orange_d'] }}</dd></div>
+            <div><dt>{{ tx['wx_red'] }}</dt> <dd>{{ tx['wx_red_d'] }}</dd></div>
           </dl>
-          <p>Warnings are issued by <strong><a href="https://www.ipma.pt/en/" rel="noopener" target="_blank">IPMA</a></strong>, Portugal&rsquo;s state sea and weather institute. IPMA tracks Madeira&rsquo;s four forecast areas (the north coast, the south coast, the mountains and Porto Santo) and raises a warning whenever rain, wind, sea swell or another hazard is expected to cross that area&rsquo;s threshold.</p>
+          <p>{{ tx['wx_explain_p'] | raw }}</p>
         </details>
 
-        <p class="weather__attribution">Weather data by <strong><a href="https://open-meteo.com/" rel="noopener" target="_blank">Open-Meteo.com</a></strong>, warnings by <strong><a href="https://www.ipma.pt/en/" rel="noopener" target="_blank">IPMA</a></strong>. Forecasts can change; always check closer to your plans.</p>
+        <p class="weather__attribution">{{ tx['wx_attrib'] | raw }}</p>
       </div>
     </div>
   </div>
@@ -105,9 +105,73 @@
   var root = document.querySelector('[data-wx]');
   if (!root) return;
   var PLACES = JSON.parse(document.getElementById('weather-data').textContent);
-  var WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  var WDL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var DE = document.documentElement.lang === 'de';
+  var TT = {
+    en: {
+      wd: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+      wdl: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      mon: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+      today: 'Today', tmrw: 'Tmrw', tomorrow: 'Tomorrow', now: 'Now', sea: 'Sea level',
+      txt: { 0: 'Clear', 1: 'Mainly clear', 2: 'Partly cloudy', 3: 'Cloudy', 45: 'Fog', 48: 'Fog', 51: 'Light drizzle', 53: 'Drizzle', 55: 'Heavy drizzle', 56: 'Freezing drizzle', 57: 'Freezing drizzle', 61: 'Light rain', 63: 'Rain', 65: 'Heavy rain', 66: 'Freezing rain', 67: 'Freezing rain', 71: 'Light snow', 73: 'Snow', 75: 'Heavy snow', 77: 'Snow grains', 80: 'Light showers', 81: 'Showers', 82: 'Heavy showers', 85: 'Snow showers', 86: 'Snow showers', 95: 'Thunderstorms', 96: 'Thunderstorms, hail', 99: 'Thunderstorms, hail' },
+      mixed: 'Mixed',
+      region: {},
+      metric: { temp: 'Temperature', rain: 'Rain', wind: 'Wind' },
+      cap: { temp: 'Daytime high', rain: 'Chance of rain', wind: 'Strongest gust' },
+      kmh: 'km/h',
+      areas: { MCS: 'South coast', MCN: 'North coast', MRM: 'Mountains', MPS: 'Porto Santo' },
+      type: { 'Precipitação': 'Rain', 'Vento': 'Wind', 'Agitação Marítima': 'Sea swell', 'Trovoada': 'Thunderstorms', 'Nevoeiro': 'Fog', 'Neve': 'Snow', 'Tempo Quente': 'Heat', 'Tempo Frio': 'Cold' },
+      level: { yellow: 'Yellow', orange: 'Orange', red: 'Red' },
+      alertErr: 'IPMA warnings could not be loaded', alertNone: 'No IPMA warnings for Madeira or Porto Santo', alertLabel: 'IPMA warnings',
+      hrAria: function (h, t, c, pp, g) { return h + ': ' + t + '°, ' + c + ', ' + pp + '% chance of rain, gusts ' + g + ' km/h'; },
+      hourlyAria: function (n) { return 'Hourly forecast for ' + n + ', next 48 hours'; },
+      legendRain: '💧 Chance of rain', legendWind: 'Arrow and number: wind gusts in km/h, red from 45',
+      chanceRain: function (n) { return ', ' + n + '% chance of rain.'; }, mostlyDry: ', mostly dry.',
+      rain: 'Rain', gusts: 'Gusts up to', uv: 'UV index', daylight: 'Daylight',
+      rightNow: 'Right now:', feels: 'feels like', wind: 'Wind',
+      cmp: function (dT, dR) {
+        return 'Compared with Funchal: <b>' + (dT === 0 ? 'same high' : Math.abs(dT) + '° ' + (dT > 0 ? 'warmer' : 'cooler')) + '</b>, ' + (dR === 0 ? 'same rain chance' : '<b>' + Math.abs(dR) + ' points ' + (dR > 0 ? 'wetter' : 'drier') + '</b>') + '.';
+      },
+      zoneN: 'NORTH · WETTER', zoneS: 'SOUTH · SUNNIER',
+      showMap: 'Show on the map', chooseDay: 'Choose a day',
+      next48: function (n) { return 'Next 48 hours in ' + n; }, scrollMore: 'Scroll sideways for more',
+      failed: 'The forecast could not be loaded right now. Please refresh the page in a minute.'
+    },
+    de: {
+      wd: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'],
+      wdl: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
+      mon: ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
+      today: 'Heute', tmrw: 'Morgen', tomorrow: 'Morgen', now: 'Jetzt', sea: 'Meereshöhe',
+      txt: { 0: 'Klar', 1: 'Überwiegend klar', 2: 'Teils bewölkt', 3: 'Bewölkt', 45: 'Nebel', 48: 'Nebel', 51: 'Leichter Nieselregen', 53: 'Nieselregen', 55: 'Starker Nieselregen', 56: 'Gefrierender Nieselregen', 57: 'Gefrierender Nieselregen', 61: 'Leichter Regen', 63: 'Regen', 65: 'Starker Regen', 66: 'Gefrierender Regen', 67: 'Gefrierender Regen', 71: 'Leichter Schneefall', 73: 'Schneefall', 75: 'Starker Schneefall', 77: 'Schneegriesel', 80: 'Leichte Schauer', 81: 'Schauer', 82: 'Starke Schauer', 85: 'Schneeschauer', 86: 'Schneeschauer', 95: 'Gewitter', 96: 'Gewitter mit Hagel', 99: 'Gewitter mit Hagel' },
+      mixed: 'Wechselhaft',
+      region: { 'North-west tip': 'Nordwestspitze', 'North coast': 'Nordküste', 'South-west coast': 'Südwestküste', 'South coast': 'Südküste', 'East coast': 'Ostküste', 'Mountain plateau': 'Hochplateau', 'Highest peak': 'Höchster Gipfel', 'Neighbouring island': 'Nachbarinsel' },
+      metric: { temp: 'Temperatur', rain: 'Regen', wind: 'Wind' },
+      cap: { temp: 'Tageshöchstwert', rain: 'Regenwahrscheinlichkeit', wind: 'Stärkste Böe' },
+      kmh: 'km/h',
+      areas: { MCS: 'Südküste', MCN: 'Nordküste', MRM: 'Bergregion', MPS: 'Porto Santo' },
+      type: { 'Precipitação': 'Regen', 'Vento': 'Wind', 'Agitação Marítima': 'Seegang', 'Trovoada': 'Gewitter', 'Nevoeiro': 'Nebel', 'Neve': 'Schnee', 'Tempo Quente': 'Hitze', 'Tempo Frio': 'Kälte' },
+      level: { yellow: 'Gelb', orange: 'Orange', red: 'Rot' },
+      alertErr: 'IPMA-Warnungen konnten nicht geladen werden', alertNone: 'Keine IPMA-Warnungen für Madeira oder Porto Santo', alertLabel: 'IPMA-Warnungen',
+      hrAria: function (h, t, c, pp, g) { return h + ': ' + t + '°, ' + c + ', ' + pp + ' % Regenwahrscheinlichkeit, Böen ' + g + ' km/h'; },
+      hourlyAria: function (n) { return 'Stundenvorhersage für ' + n + ', nächste 48 Stunden'; },
+      legendRain: '💧 Regenwahrscheinlichkeit', legendWind: 'Pfeil und Zahl: Windböen in km/h, rot ab 45',
+      chanceRain: function (n) { return ', ' + n + ' % Regenwahrscheinlichkeit.'; }, mostlyDry: ', überwiegend trocken.',
+      rain: 'Regen', gusts: 'Böen bis', uv: 'UV-Index', daylight: 'Tageslicht',
+      rightNow: 'Aktuell:', feels: 'gefühlt', wind: 'Wind',
+      cmp: function (dT, dR) {
+        return 'Im Vergleich zu Funchal: <b>' + (dT === 0 ? 'gleiche Höchsttemperatur' : Math.abs(dT) + '° ' + (dT > 0 ? 'wärmer' : 'kühler')) + '</b>, ' + (dR === 0 ? 'gleiche Regenwahrscheinlichkeit' : '<b>' + Math.abs(dR) + ' Prozentpunkte ' + (dR > 0 ? 'nasser' : 'trockener') + '</b>') + '.';
+      },
+      zoneN: 'NORDEN · NASSER', zoneS: 'SÜDEN · SONNIGER',
+      showMap: 'Auf der Karte anzeigen', chooseDay: 'Tag wählen',
+      next48: function (n) { return 'Die nächsten 48 Stunden in ' + n; }, scrollMore: 'Seitlich scrollen für mehr',
+      failed: 'Die Vorhersage konnte gerade nicht geladen werden. Bitte die Seite in einer Minute neu laden.'
+    }
+  };
+  var L = TT[DE ? 'de' : 'en'];
+  // lower-case condition text for use inside a sentence (German nouns keep their capital)
+  var LOW = { 0: 'klar', 1: 'überwiegend klar', 2: 'teils bewölkt', 3: 'bewölkt', 51: 'leichter Nieselregen', 55: 'starker Nieselregen', 56: 'gefrierender Nieselregen', 57: 'gefrierender Nieselregen', 61: 'leichter Regen', 65: 'starker Regen', 66: 'gefrierender Regen', 67: 'gefrierender Regen', 71: 'leichter Schneefall', 75: 'starker Schneefall', 80: 'leichte Schauer', 82: 'starke Schauer' };
+  var WD = L.wd, WDL = L.wdl, MON = L.mon;
+  function num(v) { return DE ? String(v).replace('.', ',') : v; }
+  function dayMon(d) { return d.getDate() + (DE ? '. ' : ' ') + MON[d.getMonth()]; }
   var D = {};          // name -> { cur, h, d }
   var alerts = [];
   var nowHour = 0;
@@ -117,14 +181,15 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function dt(s) { return new Date(s + 'T12:00:00'); }
   function avgDays() { return D.Funchal.d.time; }
-  function dayShort(i) { return i === 0 ? 'Today' : i === 1 ? 'Tmrw' : WD[dt(avgDays()[i]).getDay()]; }
-  function dayLong(i) { return i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : WDL[dt(avgDays()[i]).getDay()]; }
-  function dateLab(i) { var d = dt(avgDays()[i]); return d.getDate() + ' ' + MON[d.getMonth()]; }
-  function elev(p) { return p.elev < 30 ? 'Sea level' : Math.round(p.elev) + ' m'; }
+  function dayShort(i) { return i === 0 ? L.today : i === 1 ? L.tmrw : WD[dt(avgDays()[i]).getDay()]; }
+  function dayLong(i) { return i === 0 ? L.today : i === 1 ? L.tomorrow : WDL[dt(avgDays()[i]).getDay()]; }
+  function dateLab(i) { return dayMon(dt(avgDays()[i])); }
+  function elev(p) { return p.elev < 30 ? L.sea : Math.round(p.elev) + ' m'; }
 
   // ---- conditions and icons
-  var TXT = { 0: 'Clear', 1: 'Mainly clear', 2: 'Partly cloudy', 3: 'Cloudy', 45: 'Fog', 48: 'Fog', 51: 'Light drizzle', 53: 'Drizzle', 55: 'Heavy drizzle', 56: 'Freezing drizzle', 57: 'Freezing drizzle', 61: 'Light rain', 63: 'Rain', 65: 'Heavy rain', 66: 'Freezing rain', 67: 'Freezing rain', 71: 'Light snow', 73: 'Snow', 75: 'Heavy snow', 77: 'Snow grains', 80: 'Light showers', 81: 'Showers', 82: 'Heavy showers', 85: 'Snow showers', 86: 'Snow showers', 95: 'Thunderstorms', 96: 'Thunderstorms, hail', 99: 'Thunderstorms, hail' };
-  function say(c) { return TXT[c] || 'Mixed'; }
+  var TXT = L.txt;
+  function say(c) { return TXT[c] || L.mixed; }
+  function sayLow(c) { return DE ? (LOW[c] || say(c)) : say(c).toLowerCase(); }
   function kind(c) {
     if (c <= 1) return 'clear'; if (c === 2) return 'partly'; if (c === 3) return 'cloud';
     if (c === 45 || c === 48) return 'fog'; if (c >= 95) return 'thunder'; if (c >= 80 && c <= 82) return 'showers';
@@ -169,9 +234,9 @@
   var RAIN = [[0, '#f2f5f9'], [20, '#d3e5f7'], [50, '#8dbdf0'], [80, '#4f8fe0'], [100, '#3c6fd0']];
   var WIND = [[0, '#eef3ee'], [30, '#cfe8c9'], [45, '#f4e28c'], [60, '#f6a96a'], [80, '#ec6a58']];
   var METRIC = {
-    temp: { label: 'Temperature', scale: TEMP, min: 0, max: 32, lo: '0°', hi: '32°', caption: 'Daytime high', val: function (p, i) { return p.d.max[i]; }, txt: function (v) { return v + '°'; } },
-    rain: { label: 'Rain', scale: RAIN, min: 0, max: 100, lo: '0%', hi: '100%', caption: 'Chance of rain', val: function (p, i) { return p.d.pp[i]; }, txt: function (v) { return v + '%'; } },
-    wind: { label: 'Wind', scale: WIND, min: 0, max: 80, lo: '0', hi: '80 km/h', caption: 'Strongest gust', val: function (p, i) { return p.d.g[i]; }, txt: function (v) { return v; } }
+    temp: { label: L.metric.temp, scale: TEMP, min: 0, max: 32, lo: '0°', hi: '32°', caption: L.cap.temp, val: function (p, i) { return p.d.max[i]; }, txt: function (v) { return v + '°'; } },
+    rain: { label: L.metric.rain, scale: RAIN, min: 0, max: 100, lo: '0%', hi: '100%', caption: L.cap.rain, val: function (p, i) { return p.d.pp[i]; }, txt: function (v) { return v + '%'; } },
+    wind: { label: L.metric.wind, scale: WIND, min: 0, max: 80, lo: '0', hi: '80 ' + L.kmh, caption: L.cap.wind, val: function (p, i) { return p.d.g[i]; }, txt: function (v) { return v; } }
   };
   function grad(m) { return 'linear-gradient(90deg,' + m.scale.map(function (s) { return s[1] + ' ' + Math.round((s[0] - m.min) / (m.max - m.min) * 100) + '%'; }).join(',') + ')'; }
 
@@ -192,18 +257,18 @@
   var PS_D = smooth(PS.map(function (c) { return psPrj(c[0], c[1]); }));
 
   // ---- IPMA warnings
-  var AREAS = [{ c: 'MCS', n: 'South coast' }, { c: 'MCN', n: 'North coast' }, { c: 'MRM', n: 'Mountains' }, { c: 'MPS', n: 'Porto Santo' }];
-  var TYPE = { 'Precipitação': 'Rain', 'Vento': 'Wind', 'Agitação Marítima': 'Sea swell', 'Trovoada': 'Thunderstorms', 'Nevoeiro': 'Fog', 'Neve': 'Snow', 'Tempo Quente': 'Heat', 'Tempo Frio': 'Cold' };
-  var LEVEL = { yellow: 'Yellow', orange: 'Orange', red: 'Red' };
+  var AREAS = [{ c: 'MCS', n: L.areas.MCS }, { c: 'MCN', n: L.areas.MCN }, { c: 'MRM', n: L.areas.MRM }, { c: 'MPS', n: L.areas.MPS }];
+  var TYPE = L.type;
+  var LEVEL = L.level;
   function hm(d) { return d.toTimeString().slice(0, 5); }
   function range(a, b) {
-    var day = function (d) { return d.getDate() + ' ' + MON[d.getMonth()]; };
+    var day = dayMon;
     return a.toDateString() === b.toDateString() ? day(a) + ', ' + hm(a) + '–' + hm(b) : day(a) + ' ' + hm(a) + ' – ' + day(b) + ' ' + hm(b);
   }
   function alertHtml() {
-    if (alerts === null) return '<div class="wx-alerts"><span class="wx-alert">IPMA warnings could not be loaded</span></div>';
-    if (!alerts.length) return '<div class="wx-alerts"><span class="wx-alert"><span class="wx-alert__dot"></span>No IPMA warnings for Madeira or Porto Santo</span></div>';
-    return '<div class="wx-alerts" aria-label="IPMA warnings">' + alerts.map(function (w) {
+    if (alerts === null) return '<div class="wx-alerts"><span class="wx-alert">' + L.alertErr + '</span></div>';
+    if (!alerts.length) return '<div class="wx-alerts"><span class="wx-alert"><span class="wx-alert__dot"></span>' + L.alertNone + '</span></div>';
+    return '<div class="wx-alerts" aria-label="' + L.alertLabel + '">' + alerts.map(function (w) {
       var area = AREAS.filter(function (a) { return a.c === w.idAreaAviso; })[0];
       return '<span class="wx-alert wx-alert--' + w.awarenessLevelID + '"><span class="wx-alert__dot"></span>' + esc(LEVEL[w.awarenessLevelID]) + ': ' + esc(TYPE[w.awarenessTypeName] || w.awarenessTypeName) + ', ' + esc(area ? area.n : w.idAreaAviso) + ' <span class="wx-alert__time">' + esc(range(new Date(w.startTime), new Date(w.endTime))) + '</span></span>';
     }).join('') + '</div>';
@@ -222,30 +287,30 @@
     H.time.forEach(function (t, i) {
       var day = t.slice(0, 10), night = isNight(p, t), pp = H.pp[i] || 0, hi = H.g[i] >= 45;
       if (!g || g.day !== day) { g = { day: day, html: '' }; groups.push(g); }
-      g.html += '<li class="wx-hr' + (i === 0 ? ' is-now' : night ? ' is-night' : '') + '" aria-label="' + (i === 0 ? 'Now' : t.slice(11, 16)) + ': ' + H.t[i] + '°, ' + say(H.code[i]).toLowerCase() + ', ' + pp + '% chance of rain, gusts ' + H.g[i] + ' km/h">' +
-        '<span class="wx-hr__h">' + (i === 0 ? 'Now' : t.slice(11, 16)) + '</span>' + icon(H.code[i], night, 34) +
+      g.html += '<li class="wx-hr' + (i === 0 ? ' is-now' : night ? ' is-night' : '') + '" aria-label="' + L.hrAria(i === 0 ? L.now : t.slice(11, 16), H.t[i], sayLow(H.code[i]), pp, H.g[i]) + '">' +
+        '<span class="wx-hr__h">' + (i === 0 ? L.now : t.slice(11, 16)) + '</span>' + icon(H.code[i], night, 34) +
         '<span class="wx-hr__t">' + H.t[i] + '°</span>' +
         '<span class="wx-hr__r' + (pp >= 10 ? ' is-wet' : '') + '">' + (pp >= 10 ? '💧' : '') + pp + '%</span>' +
         '<span class="wx-hr__w' + (hi ? ' is-hi' : '') + '">' + arrow(H.wd[i]) + ' ' + H.g[i] + '</span></li>';
     });
-    return '<div class="wx-hourly__scroll" tabindex="0" aria-label="Hourly forecast for ' + esc(p.name) + ', next 48 hours"><div class="wx-hourly__row">' + groups.map(function (gr) {
+    return '<div class="wx-hourly__scroll" tabindex="0" aria-label="' + esc(L.hourlyAria(p.name)) + '"><div class="wx-hourly__row">' + groups.map(function (gr) {
       var d = dt(gr.day), di = p.d.time.indexOf(gr.day);
       return '<div class="wx-hourly__day"><b>' + (di >= 0 ? dayLong(di) : WDL[d.getDay()]) + ' ' + d.getDate() + '</b><ul>' + gr.html + '</ul></div>';
     }).join('') + '</div></div>' +
-      '<div class="wx-legend"><span>💧 Chance of rain</span><span>Arrow and number: wind gusts in km/h, red from 45</span></div>';
+      '<div class="wx-legend"><span>' + L.legendRain + '</span><span>' + L.legendWind + '</span></div>';
   }
 
   // ---- render
   function panel() {
     var p = D[S.sel], f = D.Funchal, i = S.day, html = '';
-    html += '<div><h2>' + esc(p.name) + '</h2><p class="wx-panel__sub">' + esc(p.region) + ' · ' + elev(p) + ' · ' + dayLong(i) + ', ' + dateLab(i) + '</p></div>';
+    html += '<div><h2>' + esc(p.name) + '</h2><p class="wx-panel__sub">' + esc(L.region[p.region] || p.region) + ' · ' + elev(p) + ' · ' + dayLong(i) + ', ' + dateLab(i) + '</p></div>';
     html += '<div class="wx-panel__big">' + icon(p.d.code[i], false, 58) + '<strong>' + p.d.max[i] + '°<small> / ' + p.d.min[i] + '°</small></strong></div>';
-    html += '<p><b>' + say(p.d.code[i]) + '</b>' + (p.d.pp[i] >= 20 ? ', ' + p.d.pp[i] + '% chance of rain.' : ', mostly dry.') + '</p>';
-    html += '<div class="wx-panel__kv"><div><span>Rain</span><b>' + p.d.pr[i] + ' mm</b></div><div><span>Gusts up to</span><b>' + p.d.g[i] + ' km/h</b></div><div><span>UV index</span><b>' + p.d.uv[i] + '</b></div><div><span>Daylight</span><b>' + p.d.rise[i].slice(11, 16) + '–' + p.d.set[i].slice(11, 16) + '</b></div></div>';
-    if (i === 0 || (i === 1 && nowHour >= 18)) html += '<p class="wx-panel__note"><b>Right now:</b> ' + p.cur.t + '°, ' + say(p.cur.code).toLowerCase() + ', feels like ' + p.cur.feels + '°. Wind ' + p.cur.wind + ' km/h.</p>';
+    html += '<p><b>' + say(p.d.code[i]) + '</b>' + (p.d.pp[i] >= 20 ? L.chanceRain(p.d.pp[i]) : L.mostlyDry) + '</p>';
+    html += '<div class="wx-panel__kv"><div><span>' + L.rain + '</span><b>' + num(p.d.pr[i]) + ' mm</b></div><div><span>' + L.gusts + '</span><b>' + p.d.g[i] + ' ' + L.kmh + '</b></div><div><span>' + L.uv + '</span><b>' + p.d.uv[i] + '</b></div><div><span>' + L.daylight + '</span><b>' + p.d.rise[i].slice(11, 16) + '–' + p.d.set[i].slice(11, 16) + '</b></div></div>';
+    if (i === 0 || (i === 1 && nowHour >= 18)) html += '<p class="wx-panel__note"><b>' + L.rightNow + '</b> ' + p.cur.t + '°, ' + sayLow(p.cur.code) + ', ' + L.feels + ' ' + p.cur.feels + '°. ' + L.wind + ' ' + p.cur.wind + ' ' + L.kmh + '.</p>';
     if (p.name !== 'Funchal') {
       var dT = p.d.max[i] - f.d.max[i], dR = p.d.pp[i] - f.d.pp[i];
-      html += '<p class="wx-panel__note">Compared with Funchal: <b>' + (dT === 0 ? 'same high' : Math.abs(dT) + '° ' + (dT > 0 ? 'warmer' : 'cooler')) + '</b>, ' + (dR === 0 ? 'same rain chance' : '<b>' + Math.abs(dR) + ' points ' + (dR > 0 ? 'wetter' : 'drier') + '</b>') + '.</p>';
+      html += '<p class="wx-panel__note">' + L.cmp(dT, dR) + '</p>';
     }
     return html;
   }
@@ -265,18 +330,18 @@
       list += '<button type="button" data-p="' + esc(pl.name) + '" aria-pressed="' + on + '">' + esc(pl.name) + ' · ' + m.txt(v) + '</button>';
     });
     var svg = '<svg viewBox="0 0 572 360" aria-hidden="true"><path class="land" d="' + COAST_D + '"/><path class="land" d="' + PS_D + '"/><rect class="inset" x="432" y="6" width="134" height="118" rx="8"/>' +
-      '<text class="zone" x="250" y="22">NORTH · WETTER</text><text class="zone" x="560" y="350" text-anchor="end">SOUTH · SUNNIER</text>' + lead + '</svg>';
+      '<text class="zone" x="250" y="22">' + L.zoneN + '</text><text class="zone" x="560" y="350" text-anchor="end">' + L.zoneS + '</text>' + lead + '</svg>';
     var segs = Object.keys(METRIC).map(function (k) { return '<button type="button" data-m="' + k + '" aria-pressed="' + (k === S.metric) + '">' + METRIC[k].label + '</button>'; }).join('');
     var chips = sel.d.time.map(function (_, k) { return '<button type="button" class="wx-day" data-day="' + k + '" aria-pressed="' + (k === i) + '"><b>' + dayShort(k) + '</b>' + icon(sel.d.code[k], false, 26) + '<span>' + sel.d.max[k] + '°</span></button>'; }).join('');
 
     root.innerHTML =
       '<div class="wx__top">' + alertHtml() + '</div>' +
-      '<div class="wx__controls"><div class="wx-seg" role="group" aria-label="Show on the map">' + segs + '</div></div>' +
-      '<div class="wx-days" role="group" aria-label="Choose a day">' + chips + '</div>' +
+      '<div class="wx__controls"><div class="wx-seg" role="group" aria-label="' + L.showMap + '">' + segs + '</div></div>' +
+      '<div class="wx-days" role="group" aria-label="' + L.chooseDay + '">' + chips + '</div>' +
       '<div class="wx__grid"><div><div class="wx-map">' + svg + mk + '</div><div class="wx-list">' + list + '</div>' +
       '<div class="wx-scale"><span>' + m.caption + '</span><span>' + m.lo + '</span><span class="wx-scale__bar" style="background:' + grad(m) + '"></span><span>' + m.hi + '</span></div></div>' +
       '<aside class="wx-panel" aria-live="polite">' + panel() + '</aside></div>' +
-      '<section class="wx-hourly"><div class="wx-hourly__head"><h2>Next 48 hours in ' + esc(S.sel) + '</h2><span>Scroll sideways for more</span></div>' + hourly(sel) + '</section>';
+      '<section class="wx-hourly"><div class="wx-hourly__head"><h2>' + esc(L.next48(S.sel)) + '</h2><span>' + L.scrollMore + '</span></div>' + hourly(sel) + '</section>';
 
     root.querySelectorAll('[data-p]').forEach(function (b) { b.onclick = function () { S.sel = b.dataset.p; try { localStorage.setItem('wx-place', S.sel); } catch (e) {} render(); }; });
     root.querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { S.metric = b.dataset.m; render(); }; });
@@ -321,7 +386,7 @@
     S.day = nowHour >= 18 ? 1 : 0; // in the evening, people are planning tomorrow
     render();
   }).catch(function () {
-    root.innerHTML = '<p class="wx__status">The forecast could not be loaded right now. Please refresh the page in a minute.</p>';
+    root.innerHTML = '<p class="wx__status">' + L.failed + '</p>';
   });
 })();
 </script>

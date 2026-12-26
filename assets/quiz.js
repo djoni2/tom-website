@@ -6,19 +6,44 @@
   var storeKey = 'tom-madeira-quiz';
   var carryKey = 'tom-quiz-carry';
 
-  var wrongLines = ['Not quite. Try again.', 'Not this one. Have another go.', 'Close, but no. Pick again.'];
-  // Right at the first try: the page's round takes 10 of these, never the same one twice
-  var rightLines = [
-    'Correct. Well done.', 'Spot on.', 'Exactly right.', 'Nailed it.', 'Bang on.',
-    'You know your Madeira.', 'Spoken like a local.', 'A true Madeirense answer.', 'Sharp as a Madeiran cliff.', 'Easy as a levada walk.',
-    'A poncha for you.', 'Even the locals would nod.', 'Right. Smooth as Malmsey.', 'Correct. The island approves.', 'Right. Zarco would be proud.',
-    'Correct. Clear skies over Pico Ruivo.', 'Got it in one.', 'Top marks.', 'Brilliant.', 'Correct. You\'ve done your homework.'
-  ];
-  // Right after a wrong try
-  var retryLines = [
-    'Correct. You got it this time.', 'Got there in the end.', 'Second time lucky.',
-    'Now you\'ve got it.', 'There it is.', 'Right. Remember that one.'
-  ];
+  // UI texts per language; German pages carry <html lang="de">. The questions themselves
+  // have a German version in quiz-data.js, which replaces them there on German pages.
+  var T = {
+    en: {
+      wrong: ['Not quite. Try again.', 'Not this one. Have another go.', 'Close, but no. Pick again.'],
+      // Right at the first try: the page's round takes 10 of these, never the same one twice
+      right: [
+        'Correct. Well done.', 'Spot on.', 'Exactly right.', 'Nailed it.', 'Bang on.',
+        'You know your Madeira.', 'Spoken like a local.', 'A true Madeirense answer.', 'Sharp as a Madeiran cliff.', 'Easy as a levada walk.',
+        'A poncha for you.', 'Even the locals would nod.', 'Right. Smooth as Malmsey.', 'Correct. The island approves.', 'Right. Zarco would be proud.',
+        'Correct. Clear skies over Pico Ruivo.', 'Got it in one.', 'Top marks.', 'Brilliant.', 'Correct. You\'ve done your homework.'
+      ],
+      // Right after a wrong try
+      retry: [
+        'Correct. You got it this time.', 'Got there in the end.', 'Second time lucky.',
+        'Now you\'ve got it.', 'There it is.', 'Right. Remember that one.'
+      ],
+      didYouKnow: 'Did you know?',
+      readStory: 'Read the story'
+    },
+    de: {
+      wrong: ['Nicht ganz. Versuchen Sie es noch einmal.', 'Leider nicht. Noch ein Versuch.', 'Knapp daneben. Wählen Sie noch einmal.'],
+      right: [
+        'Richtig. Gut gemacht.', 'Volltreffer.', 'Genau richtig.', 'Geschafft.', 'Auf den Punkt.',
+        'Sie kennen sich auf Madeira aus.', 'Wie ein Einheimischer.', 'Eine echte Madeirense-Antwort.', 'Scharf wie eine Klippe auf Madeira.', 'So leicht wie eine Levada-Wanderung.',
+        'Eine Poncha für Sie.', 'Selbst die Einheimischen würden nicken.', 'Richtig. Mild wie Malvasier.', 'Richtig. Die Insel ist zufrieden.', 'Richtig. Zarco wäre stolz.',
+        'Richtig. Klarer Himmel über dem Pico Ruivo.', 'Gleich beim ersten Mal.', 'Bestnote.', 'Großartig.', 'Richtig. Sie haben Ihre Hausaufgaben gemacht.'
+      ],
+      retry: [
+        'Richtig. Diesmal hat es geklappt.', 'Am Ende doch noch geschafft.', 'Beim zweiten Mal klappt es.',
+        'Jetzt stimmt es.', 'Da ist sie.', 'Richtig. Merken Sie sich diese Frage.'
+      ],
+      didYouKnow: 'Wussten Sie schon?',
+      readStory: 'Zur Geschichte'
+    }
+  };
+  function t() { return T[document.documentElement.lang === 'de' ? 'de' : 'en']; }
+  var rightLines = t().right;
 
   // Seen questions and best score live in this browser only; private mode simply forgets them
   function load() {
@@ -36,7 +61,9 @@
   // A question's key is a hash of its text, so adding or reordering questions keeps a player's history
   function key(item) {
     var h = 5381;
-    for (var i = 0; i < item.q.length; i++) h = ((h << 5) + h + item.q.charCodeAt(i)) | 0;
+    // item.k: the English question, kept as the key when the item is shown in German
+    var q = item.k || item.q;
+    for (var i = 0; i < q.length; i++) h = ((h << 5) + h + q.charCodeAt(i)) | 0;
     return (h >>> 0).toString(36);
   }
 
@@ -167,7 +194,7 @@
           markSeen(item);
           if (o.onSolve) o.onSolve(item, tries);
           feedback.className = 'quiz__feedback is-correct';
-          feedback.textContent = tries ? pick(retryLines) : (o.cheer ? o.cheer() : pick(rightLines));
+          feedback.textContent = tries ? pick(t().retry) : (o.cheer ? o.cheer() : pick(t().right));
           if (fact) fact.hidden = false;
           if (more) more.hidden = false;
           next.hidden = false;
@@ -178,7 +205,7 @@
           feedback.className = 'quiz__feedback is-wrong';
           void feedback.offsetWidth;
           feedback.classList.add('is-pulse');
-          feedback.textContent = wrongLines[(tries - 1) % wrongLines.length];
+          feedback.textContent = t().wrong[(tries - 1) % t().wrong.length];
         }
       });
       li.appendChild(btn);
@@ -208,6 +235,6 @@
 
   window.TomQuiz = {
     load: load, save: save, draw: draw, shuffle: shuffle, el: el,
-    articleCard: articleCard, card: card, carry: carry, rightLines: rightLines
+    articleCard: articleCard, card: card, carry: carry, rightLines: rightLines, t: t
   };
 })();

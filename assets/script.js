@@ -1,4 +1,29 @@
 /* ================
+// Reader-facing texts (English / German)
+================ */
+// The language is read when a text is needed, so it is right after flashload
+// navigations too.
+var TOM_CHROME_T = {
+  en: {
+    copied: 'Copied!',
+    copyPrompt: 'Copy this:',
+    summary: 'Summary',
+    statsOn: 'Stats: visits from this browser are no longer counted.',
+    statsOff: 'Stats: visits from this browser are counted again.'
+  },
+  de: {
+    copied: 'Kopiert!',
+    copyPrompt: 'Zum Kopieren:',
+    summary: 'Zusammenfassung',
+    statsOn: 'Statistik: Besuche aus diesem Browser werden nicht mehr gezählt.',
+    statsOff: 'Statistik: Besuche aus diesem Browser werden wieder gezählt.'
+  }
+};
+function tomChromeT(key) {
+  return TOM_CHROME_T[document.documentElement.lang === 'de' ? 'de' : 'en'][key];
+}
+
+/* ================
 // Menu
 ================ */
 function menuToggle() {
@@ -139,19 +164,6 @@ document.addEventListener('DOMContentLoaded', initSearch)
 
 
 /* ================
-// Language
-================ */
-function toggleLanguageDropdown() {
-  document.getElementById('lang-selector').classList.toggle("open");
-  document.getElementById('lang-selector-closer').classList.toggle("open");
-}
-
-document.addEventListener('flashload:navigationEnded', function() {
-  document.getElementById('lang-selector').classList.remove('open');
-  document.getElementById('lang-selector-closer').classList.remove('open');
-});
-
-/* ================
 // Google preferred source: remember the click
 ================ */
 // Google does not tell a site whether a reader has made it a preferred
@@ -205,7 +217,7 @@ document.addEventListener('click', function (e) {
     btn.classList.remove('is-copied');
     void btn.offsetWidth;
     btn.classList.add('is-copied');
-    if (label) label.textContent = 'Copied!';
+    if (label) label.textContent = tomChromeT('copied');
     clearTimeout(btn._shareTimer);
     btn._shareTimer = setTimeout(function () {
       btn.classList.remove('is-copied');
@@ -221,7 +233,7 @@ document.addEventListener('click', function (e) {
     input.style.opacity = '0';
     document.body.appendChild(input);
     input.select();
-    try { document.execCommand('copy'); done(); } catch (err) { window.prompt('Copy this:', url); }
+    try { document.execCommand('copy'); done(); } catch (err) { window.prompt(tomChromeT('copyPrompt'), url); }
     document.body.removeChild(input);
   }
 
@@ -250,7 +262,7 @@ function initSummary() {
   btn.setAttribute('aria-controls', 'tom-sum-panel');
   btn.innerHTML =
     '<svg class="share__icon-list" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>' +
-    '<span class="share__label">Summary</span>' +
+    '<span class="share__label">' + tomChromeT('summary') + '</span>' +
     '<svg class="share__chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   var row = share.querySelector('.share__buttons');
   row.classList.add('share__buttons--has-sum');
@@ -299,8 +311,8 @@ function statsOff() {
   } catch (err) { return; }
   var note = document.createElement('div');
   note.textContent = m[1] === 'on'
-    ? 'Stats: visits from this browser are no longer counted.'
-    : 'Stats: visits from this browser are counted again.';
+    ? tomChromeT('statsOn')
+    : tomChromeT('statsOff');
   note.style.cssText = 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:99999;background:#05051c;color:#fff;padding:10px 16px;border-radius:8px;font:14px/1.4 sans-serif;max-width:90vw;text-align:center';
   function show() { document.body.appendChild(note); }
   if (document.body) show(); else document.addEventListener('DOMContentLoaded', show);

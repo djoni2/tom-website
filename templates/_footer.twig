@@ -15,7 +15,7 @@
             <div class="col col-4 col-d-6 col-t-12" data-poll-widget>
               <div class="widget widget-poll">
                 <div class="widget__head">
-                  <h3 class="widget__title">Reader Poll</h3>
+                  <h3 class="widget__title">{{ tx['foot_reader_poll'] }}</h3>
                 </div>
                 <div class="tom-poll tom-poll--widget" data-poll-latest data-min-votes="6"></div>
               </div>
@@ -34,9 +34,9 @@
             <div class="col col-4 col-d-6 col-t-12">
               <div class="widget widget-recent">
                 <div class="widget__head">
-                  <h3 class="widget__title">{{ 'recent_posts' | lang }}</h3>
+                  <h3 class="widget__title">{{ tx['recent_posts'] }}</h3>
                 </div>
-                {% set recent_posts = data(endpoint="posts", sort="published_at DESC", limit="3") %}
+                {% set recent_posts = data(language=_lang.code, endpoint="posts", sort="published_at DESC", limit="3") %}
                 {% for post in recent_posts.data %}
                   <div class="recent-post">
                     {% if post.featured_image_url and _config.settings.loop.featured_image %}
@@ -59,10 +59,10 @@
               <div class="col col-4 col-d-6 col-t-12">
                 <div class="widget widget-tags">
                   <div class="widget__head">
-                    <h4 class="widget__title">{{ 'tags' | lang }}</h4>
+                    <h4 class="widget__title">{{ tx['tags'] }}</h4>
                   </div>
                   <div class="tag-cloud">
-                    {% set tags = data(endpoint="tags", keys="name,url").data %}
+                    {% set tags = data(language=_lang.code, endpoint="tags", keys="name,url").data %}
                     {% for tag in tags %}
                       <a href="{{ tag.url }}" class="tag-cloud__tag">{{ tag.name }}</a>
                     {% endfor %}
@@ -91,7 +91,7 @@
         <div class="logo">
           <a class="logo__link" href="{{ _blog.url }}">
             {% if _blog.logo_url %}
-              <img class="logo__image" src="{{ _blog.logo_url }}" alt="{{ 'logo' | lang }}" />
+              <img class="logo__image" src="{{ _blog.logo_url }}" alt="{{ tx['logo'] }}" />
             {% else %}
               <span class="logo__name">{{ _blog.name }}</span>
             {% endif %}
@@ -103,8 +103,8 @@
                
             {# Trust pages first, on every page, so readers and Google can always find who runs
                the site and how it works. The Console footer nav (Privacy Policy) follows. #}
-            {% for page in [['About', '/about'], ['Editorial Standards', '/editorial-standards'], ['Contact', '/contact']] %}
-              <a class="footer__nav__link {% if is_current_url(_blog.url ~ page[1]) %} active-link{% endif %}" href="{{ _blog.url ~ page[1] }}">{{ page[0] }}</a>
+            {% for page in [['foot_about', 'url_about'], ['foot_editorial', 'url_editorial'], ['foot_contact', 'url_contact']] %}
+              <a class="footer__nav__link {% if is_current_url(_blog.url ~ tx[page[1]]) %} active-link{% endif %}" href="{{ _blog.url ~ tx[page[1]] }}">{{ tx[page[0]] }}</a>
             {% endfor %}
             {% for nav in _blog.nav_footer %}
               <a class="footer__nav__link {% if is_current_url(nav.url) %} active-link{% endif %}" href="{{ nav.url }}">{{ nav.name }}</a>
@@ -113,9 +113,28 @@
           </nav>
           <div class="footer__social">
             {% include '_social.twig' with { social: _blog.social } %}
-            {% if _config.settings.footer.feed_icon %}{{ macro.social_icon("feed" | lang, _blog.url ~ "/feed", 'logo-rss') }}{% endif %}
+            {% if _config.settings.footer.feed_icon %}{{ macro.social_icon(tx['feed'], _blog.url ~ "/feed", 'logo-rss') }}{% endif %}
           </div>
         </div>
+
+        {# Language switch, the always-there partner of the suggestion bar
+           (_lang-bar.twig). Real links, so search engines find both versions.
+           The other language goes to this page's translation, or to that
+           language's homepage when a post has none yet; tomLangBar() in
+           @base.twig swaps in the exact address on index, tag and theme pages. #}
+        {% if lang_other %}
+        <div class="footer__lang">
+          <span class="footer__lang-label">{{ tx['language'] }}:</span>
+          {% for code, name in { 'en': 'English', 'de': 'Deutsch' } %}
+            {% if code == _lang.code %}
+              <span class="footer__lang-link is-active" lang="{{ code }}" aria-current="true">{{ name }}</span>
+            {% else %}
+              <a class="footer__lang-link" lang="{{ code }}" hreflang="{{ code }}" data-lang-switch="{{ code }}"
+                 href="{{ lang_alt ?: (code | language_variant_url) }}">{{ name }}</a>
+            {% endif %}
+          {% endfor %}
+        </div>
+        {% endif %}
 
       </div>
 

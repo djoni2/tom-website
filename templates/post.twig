@@ -52,7 +52,7 @@
     <script type="application/ld+json">{{ ld|json_encode|raw }}</script>
 
     {# Home › Section › Article #}
-    {% set crumbs = [{ '@type': 'ListItem', 'position': 1, 'name': 'Times of Madeira', 'item': 'https://www.timesofmadeira.com' }] %}
+    {% set crumbs = [{ '@type': 'ListItem', 'position': 1, 'name': 'Times of Madeira', 'item': _blog.url }] %}
     {% if section %}
       {% set crumbs = crumbs|merge([{ '@type': 'ListItem', 'position': 2, 'name': section.name, 'item': section.url }]) %}
     {% endif %}
@@ -74,7 +74,7 @@
 	  <div class="col col-12">
         <div class="hero__inner">
            
-        <div><a href="https://www.timesofmadeira.com" title="Times of Madeira"> <img src="https://www.timesofmadeira.com/media/times-of-madeira.svg" width="1920" height="853" alt="Madeira News">   </a></div>
+        <div><a href="{{ _blog.url }}" title="Times of Madeira"> <img src="https://www.timesofmadeira.com/media/times-of-madeira.svg" width="1920" height="853" alt="{{ tx['post_logo_alt'] }}">   </a></div>
            
         </div>
       </div>
@@ -127,7 +127,7 @@
 
         {% if _route.name != 'page' and _comments %}
           <section class="comments-box">
-            <h3>{{ 'comments' | lang }}</h3>
+            <h3>{{ tx['comments'] }}</h3>
             <div>{{ _comments | template }}</div>
           </section>
         {% endif %}
@@ -167,10 +167,10 @@
     onmouseover="this.style.backgroundColor='#c91400';"
     onmouseout="this.style.backgroundColor='#000';"
   >
-    Times of Madeira runs on Hyvor ✍️ 
+    {{ tx['post_badge'] }}
   </a>
   <br>
-  <a>a fast ⚡ modern publishing platform.</a>
+  <a>{{ tx['post_badge_sub'] }}</a>
 </p>
  </div>
        
@@ -185,8 +185,8 @@
 
           {% if _newsletter %}
             <section class="newsletter-box">
-              <h3>{{ 'newsletter' | lang }}</h3>
-              <p>{{ 'newsletter_subtitle' | lang }}</p>
+              <h3>{{ tx['newsletter'] }}</h3>
+              <p>{{ tx['newsletter_subtitle'] }}</p>
               <div>
                 {{ _newsletter | template }}
               </div>

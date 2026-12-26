@@ -31,6 +31,14 @@ writes nothing itself.
    - **Pordata** (pordata.pt/imprensa): national press releases, kept for 14
      days. Only ones with Madeira data count as `official-statistics`; the
      rest are flagged `national-statistics` and only fit with a Madeira angle.
+   - **Tips, never sources:** **Madeira Island News** (madeiraislandnews.com,
+     with each post's view count) and **Madeira Weekly** (madeira-weekly.com),
+     via their WordPress APIs. They show what English-speaking residents
+     are talking about and reading. **Never use them as a source, never link
+     to them, never pass their URLs to /bs2 or /bs, never name them in an
+     article or post.** Their items go into each story's `tips` and the
+     top-level `tips` list (most-viewed first, with `tipViewsMedian`), never
+     into `links`.
 
    It groups the same story across outlets, drops anything already in
    `articles/` (source URLs) or marked in `seen.json`, and gives each story
@@ -55,6 +63,21 @@ writes nothing itself.
    (`readers: drama angle +30%`). Clash and quote-led stories bring reach
    and comments but few clicks; suggest them for their news value, not as
    traffic. News value still comes first.
+
+   **Use the tips list** to see what is going on and what readers care about:
+   - Most of them are translated dnoticias/JM/RTP stories, and their English
+     titles rarely group with the Portuguese ones. Match them **by meaning**
+     to the stories. A topic whose tip is well above `tipViewsMedian` is a
+     strong reader-interest signal; say so in its line
+     (`readers: MIN 777 views, ~2x median`). Views keep growing for days,
+     so compare tips of a similar age.
+   - A tip with no matching story (`tip-only`, or not in `stories` at all):
+     find the original yourself. Search dnoticias, JM, RTP Madeira, the
+     official source (government, câmara, DREM, IPMA...) or Google News,
+     and suggest it only with those links. If no primary source turns up,
+     leave it out. Never suggest a story with only a tip behind it.
+   - You may read a tip (fetch-source.mjs) to understand the story and find
+     its original, never to take facts, quotes or figures from it.
 
    If a source fails (listed in `errors`), say so in one line and go on.
 
@@ -99,13 +122,16 @@ writes nothing itself.
    (`node C:/Users/samad/.claude/skills/blog-writer/scripts/fetch-source.mjs <url>`)
    before suggesting it. Never guess what a story says from its headline.
 
+   **Planned follow-ups:** read `C:/Users/samad/.claude/skills/news-scout/follow-ups.md`. Any item whose "From" date has passed goes into the list as a suggestion marked *follow-up*, after a quick search for fresh sources (it does not need to be in today's scrape). Delete the item there once it is published or the user drops it.
+
 3. **Show 5 to 10 suggestions**, best first, plain text, no code fences:
 
    **1. English headline**, *suggest /bs2*
    One sentence: what happened and why our readers care.
-   Signals: 3 outlets · 42 comments · dnoticias most-read #2 · on LUSA
+   Signals: 3 outlets · 42 comments · dnoticias most-read #2 · on LUSA · MIN 777 views
    Links: dnoticias · JM · RTP Madeira (as bold markdown links to the direct
-   articles, not Google News redirect links where a direct one exists)
+   articles, not Google News redirect links where a direct one exists;
+   never Madeira Island News or Madeira Weekly)
 
    Suggest **/bs2** for stories with substance (figures, decisions,
    several sources, a lasting change) and **/bs** for short news. End with

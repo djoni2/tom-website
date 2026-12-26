@@ -11,28 +11,28 @@
 {% set days = 60 %}
 
 {% block head %}
-  <title>Reader Polls | What Madeira Readers Think - Times of Madeira</title>
-  <meta name="description" content="Vote in the Times of Madeira reader polls from the last {{ days }} days and see how other readers answered.">
+  <title>{{ tx['poll_title_tag'] }}</title>
+  <meta name="description" content="{{ tx['poll_desc'] | replace({'{days}': (days)}) }}">
 
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://www.timesofmadeira.com/reader-polls">
+  <meta property="og:url" content="{{ _blog.url ~ '/reader-polls' }}">
   <meta property="og:site_name" content="Times of Madeira">
-  <meta property="og:title" content="Reader Polls | What Madeira Readers Think">
-  <meta property="og:description" content="Vote in the Times of Madeira reader polls from the last {{ days }} days and see how other readers answered.">
+  <meta property="og:title" content="{{ tx['poll_og_title'] }}">
+  <meta property="og:description" content="{{ tx['poll_desc'] | replace({'{days}': (days)}) }}">
   <meta property="og:image" content="https://www.timesofmadeira.com/media/times-of-madeira-share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Times of Madeira logo">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Reader Polls | What Madeira Readers Think">
-  <meta name="twitter:description" content="Vote in the Times of Madeira reader polls from the last {{ days }} days and see how other readers answered.">
+  <meta name="twitter:title" content="{{ tx['poll_og_title'] }}">
+  <meta name="twitter:description" content="{{ tx['poll_desc'] | replace({'{days}': (days)}) }}">
   <meta name="twitter:image" content="https://www.timesofmadeira.com/media/times-of-madeira-share.png">
 
   {% include '_page-ld.twig' with {
     ld_type: 'CollectionPage',
-    ld_name: 'Reader Polls',
-    ld_url: 'https://www.timesofmadeira.com/reader-polls',
-    ld_desc: 'Vote in the Times of Madeira reader polls from the last ' ~ days ~ ' days and see how other readers answered.'
+    ld_name: tx['poll_ld_name'],
+    ld_url: _blog.url ~ '/reader-polls',
+    ld_desc: tx['poll_desc'] | replace({'{days}': (days)})
   } %}
 {% endblock %}
 
@@ -45,8 +45,8 @@
       <div class="row">
         <div class="col col-12">
           <div class="hero__inner">
-            <div><a href="https://www.timesofmadeira.com" title="Madeira News | Times of Madeira">
-                <img src="https://www.timesofmadeira.com/media/times-of-madeira.svg" width="1920" height="853" alt="Madeira News | Times of Madeira" fetchpriority="high">
+            <div><a href="{{ _blog.url }}" title="{{ tx['poll_logo_alt'] }}">
+                <img src="https://www.timesofmadeira.com/media/times-of-madeira.svg" width="1920" height="853" alt="{{ tx['poll_logo_alt'] }}" fetchpriority="high">
             </a></div>
           </div>
         </div>
@@ -57,13 +57,13 @@
 
   <div class="container">
     <section class="tag-head">
-      <h1 class="tag-title">Reader Polls</h1>
-      <div class="tag-description">What Times of Madeira readers think. Vote, see how others answered, and read the story behind each question.</div>
+      <h1 class="tag-title">{{ tx['poll_h1'] }}</h1>
+      <div class="tag-description">{{ tx['poll_intro'] }}</div>
     </section>
 
-    <div class="section-title">Polls from the last {{ days }} days <span data-poll-count></span></div>
+    <div class="section-title">{{ tx['poll_section'] | replace({'{days}': (days)}) }} <span data-poll-count></span></div>
     <div class="row" data-poll-recent data-days="{{ days }}"></div>
-    <noscript><p class="tag-description">Please enable JavaScript to vote in the polls.</p></noscript>
+    <noscript><p class="tag-description">{{ tx['poll_noscript'] }}</p></noscript>
   </div>
 </main>
 {% endblock %}

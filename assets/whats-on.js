@@ -14,15 +14,53 @@
   var scriptEl = document.currentScript;
   var API_BASE = scriptEl ? (scriptEl.dataset.apiBase || '').replace(/\/$/, '') : '';
 
-  var CATS = {
-    christmas: 'Christmas',
-    music: 'Music',
-    culture: 'Culture',
-    family: 'Family',
-    food: 'Food',
-    sport: 'Sport',
-    history: 'History'
+  // German pages (<html lang="de">) get the German UI text; event titles and
+  // descriptions from the Worker stay as written. Read at render time.
+  function isDe() { return document.documentElement.lang === 'de'; }
+  var T = {
+    en: {
+      cats: { christmas: 'Christmas', music: 'Music', culture: 'Culture', family: 'Family', food: 'Food', sport: 'Sport', history: 'History' },
+      wd: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+      wdLong: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+      monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+      today: 'Today', tomorrow: 'Tomorrow', tmrw: 'Tmrw', all: 'All', from: 'From', until: 'Until',
+      allDayGrid: 'All day', allDayBadge: '<small>All</small>day', at: 'at', fromLc: 'from',
+      source: 'Source:', details: 'Details',
+      next7: 'Next 7 days', thisWeek: 'this week', onThisDay: 'on this day',
+      emptyDay: 'No one-off events listed for this day yet. The events below run every day.',
+      alsoOn: 'Also on', alsoAllDay: 'Also on all day',
+      drawerLabel: 'Events on the selected day', prevDay: 'Previous day', nextDay: 'Next day', close: 'Close',
+      drawerEmpty: 'No one-off events listed for this day', runAllDay: '. These run all day:', yet: ' yet.',
+      monthThrough: 'Running through the month',
+      emptyMonth: 'No events listed for this month yet.',
+      loadError: 'The calendar could not be loaded. Please try again later.'
+    },
+    de: {
+      cats: { christmas: 'Weihnachten', music: 'Musik', culture: 'Kultur', family: 'Familie', food: 'Essen & Trinken', sport: 'Sport', history: 'Geschichte' },
+      wd: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'],
+      wdLong: ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'],
+      months: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+      monthsShort: ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
+      today: 'Heute', tomorrow: 'Morgen', tmrw: 'Morgen', all: 'Alle', from: 'Ab', until: 'Bis',
+      allDayGrid: 'Ganztägig', allDayBadge: '<small>Ganz</small>tägig', at: 'um', fromLc: 'ab',
+      source: 'Quelle:', details: 'Details',
+      next7: 'Nächste 7 Tage', thisWeek: 'diese Woche', onThisDay: 'an diesem Tag',
+      emptyDay: 'Für diesen Tag sind noch keine einmaligen Veranstaltungen eingetragen. Die Veranstaltungen weiter unten laufen täglich.',
+      alsoOn: 'Außerdem', alsoAllDay: 'Außerdem ganztägig',
+      drawerLabel: 'Veranstaltungen am ausgewählten Tag', prevDay: 'Vorheriger Tag', nextDay: 'Nächster Tag', close: 'Schließen',
+      drawerEmpty: 'Für diesen Tag sind keine einmaligen Veranstaltungen eingetragen', runAllDay: '. Ganztägig laufen:', yet: ' bisher.',
+      monthThrough: 'Läuft den ganzen Monat',
+      emptyMonth: 'Für diesen Monat sind noch keine Veranstaltungen eingetragen.',
+      loadError: 'Der Kalender konnte nicht geladen werden. Bitte versuchen Sie es später erneut.'
+    }
   };
+  function L() { return T[isDe() ? 'de' : 'en']; }
+  // Site pages linked from here get the /de prefix on German pages
+  function P() { return isDe() ? '/de' : ''; }
+  function nEvents(n) {
+    return n + ' ' + (isDe() ? (n === 1 ? 'Veranstaltung' : 'Veranstaltungen') : (n === 1 ? 'event' : 'events'));
+  }
   // Filter chip icons, drawn in the category colour
   var CAT_ICONS = {
     all: '<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>',
@@ -34,9 +72,6 @@
     sport: '<path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 6h3a3 3 0 0 1-3 4M7 6H4a3 3 0 0 0 3 4"/>',
     history: '<path d="M4 20V10l8-6 8 6v10z"/><path d="M9 20v-6h6v6"/><path d="M12 4V2"/>'
   };
-  var WD = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
-    'August', 'September', 'October', 'November', 'December'];
   // Events running longer than this are "ongoing": listed once instead of
   // filling every day of the week box and the month grid.
   var LONG_DAYS = 4;
@@ -70,9 +105,14 @@
     return d.toISOString().slice(0, 10);
   }
   function daysBetween(a, b) { return Math.round((toDate(b) - toDate(a)) / 86400000); }
-  function weekday(iso) { return WD[(toDate(iso).getUTCDay() + 6) % 7]; }
+  function weekday(iso) { return L().wd[(toDate(iso).getUTCDay() + 6) % 7]; }
+  function weekdayLong(iso) { return L().wdLong[(toDate(iso).getUTCDay() + 6) % 7]; }
   function dayNum(iso) { return +iso.slice(8, 10); }
-  function monthShort(iso) { return MONTHS[+iso.slice(5, 7) - 1].slice(0, 3); }
+  function monthShort(iso) { return L().monthsShort[+iso.slice(5, 7) - 1]; }
+  function monthLong(iso) { return L().months[+iso.slice(5, 7) - 1]; }
+  // "26 Dec" / "26. Dez" and "26 December" / "26. Dezember"
+  function dm(iso) { return dayNum(iso) + (isDe() ? '. ' : ' ') + monthShort(iso); }
+  function dmLong(iso) { return dayNum(iso) + (isDe() ? '. ' : ' ') + monthLong(iso); }
   function endOf(ev) { return ev.end || ev.start; }
   // "20:00", "from 09:00", "10:00-20:00" sort by their first time; no time last
   function timeKey(ev) {
@@ -86,8 +126,8 @@
 
   function range(ev) {
     var end = endOf(ev);
-    if (end === ev.start) return weekday(ev.start) + ' ' + dayNum(ev.start) + ' ' + monthShort(ev.start);
-    return dayNum(ev.start) + ' ' + monthShort(ev.start) + ' – ' + dayNum(end) + ' ' + monthShort(end);
+    if (end === ev.start) return weekday(ev.start) + ' ' + dm(ev.start);
+    return dm(ev.start) + ' – ' + dm(end);
   }
 
   function place(ev) {
@@ -95,7 +135,7 @@
   }
 
   function cat(ev) {
-    return '<span class="wo-cat wo-cat--' + esc(ev.cat) + '">' + esc(CATS[ev.cat] || ev.cat) + '</span>';
+    return '<span class="wo-cat wo-cat--' + esc(ev.cat) + '">' + esc(L().cats[ev.cat] || ev.cat) + '</span>';
   }
 
   function sourceHost(url) {
@@ -119,17 +159,18 @@
     var list = box.querySelector('[data-wo-list]');
     var ongoing = box.querySelector('[data-wo-ongoing]');
     var range7 = box.querySelector('[data-wo-range]');
+    var t = L();
 
-    if (range7) range7.textContent = dayNum(today) + ' ' + monthShort(today) + ' – ' + dayNum(last) + ' ' + monthShort(last);
+    if (range7) range7.textContent = dm(today) + ' – ' + dm(last);
 
     var short = events.filter(function (e) { return !isLong(e); });
     var long = events.filter(function (e) { return isLong(e) && e.start <= last && endOf(e) >= today; });
 
     function item(ev, iso) {
       return '<li class="wo-item">' +
-        '<div class="wo-when"><small>' + (iso === today ? 'Today' : weekday(iso)) + '</small><strong>' + dayNum(iso) + '</strong>' +
+        '<div class="wo-when"><small>' + (iso === today ? t.today : weekday(iso)) + '</small><strong>' + dayNum(iso) + '</strong>' +
         (ev.time ? '<em>' + esc(ev.time) + '</em>' : '') + '</div>' +
-        '<div class="wo-body"><a href="/whats-on#' + esc(ev.id) + '">' + esc(ev.title) + '</a>' +
+        '<div class="wo-body"><a href="' + P() + '/whats-on#' + esc(ev.id) + '">' + esc(ev.title) + '</a>' +
         '<p>' + esc(place(ev)) + '</p>' + cat(ev) + '</div></li>';
     }
 
@@ -148,10 +189,10 @@
       var cap = rows.length > BOX_MAX + 1 ? BOX_MAX : rows.length;
       var html = rows.slice(0, cap).map(function (r) { return item(r[0], r[1]); }).join('');
       if (rows.length > cap) {
-        html += '<li class="wo-item wo-item--more"><a class="wo-btn" href="/whats-on' + (sel === 'all' ? '' : '#day-' + sel) + '">' +
-          '+ ' + (rows.length - cap) + ' more ' + (sel === 'all' ? 'this week' : 'on this day') + '</a></li>';
+        html += '<li class="wo-item wo-item--more"><a class="wo-btn" href="' + P() + '/whats-on' + (sel === 'all' ? '' : '#day-' + sel) + '">' +
+          '+ ' + (rows.length - cap) + (isDe() ? ' weitere ' : ' more ') + (sel === 'all' ? t.thisWeek : t.onThisDay) + '</a></li>';
       }
-      list.innerHTML = html || '<li class="wo-item wo-item--empty">No one-off events listed for this day yet. The events below run every day.</li>';
+      list.innerHTML = html || '<li class="wo-item wo-item--empty">' + t.emptyDay + '</li>';
       [].forEach.call(tabs.children, function (b) {
         var on = b.getAttribute('data-d') === sel;
         b.classList.toggle('is-active', on);
@@ -163,9 +204,9 @@
     tabs.innerHTML = days.map(function (iso) {
       var has = short.some(function (ev) { return onDay(ev, iso); });
       return '<button type="button" class="wo-tab" data-d="' + iso + '" aria-pressed="false">' +
-        '<small>' + (iso === today ? 'Today' : weekday(iso)) + '</small><strong>' + dayNum(iso) + '</strong>' +
+        '<small>' + (iso === today ? t.today : weekday(iso)) + '</small><strong>' + dayNum(iso) + '</strong>' +
         (has ? '<i aria-hidden="true"></i>' : '') + '</button>';
-    }).join('') + '<button type="button" class="wo-tab wo-tab--all" data-d="all" aria-pressed="false">Next 7 days</button>';
+    }).join('') + '<button type="button" class="wo-tab wo-tab--all" data-d="all" aria-pressed="false">' + t.next7 + '</button>';
 
     tabs.addEventListener('click', function (e) {
       var b = e.target.closest('.wo-tab');
@@ -173,9 +214,9 @@
     });
 
     if (ongoing) {
-      ongoing.innerHTML = long.length ? '<span class="wo-ongoing__label">Also on</span>' + long.slice(0, BOX_MAX).map(function (ev) {
-        return '<a href="/whats-on#' + esc(ev.id) + '">' + esc(ev.title.replace(/ \(.*\)$/, '')) + '</a>';
-      }).join('') + (long.length > BOX_MAX ? '<a class="wo-ongoing__more" href="/whats-on#ongoing">+ ' + (long.length - BOX_MAX) + ' more</a>' : '') : '';
+      ongoing.innerHTML = long.length ? '<span class="wo-ongoing__label">' + t.alsoOn + '</span>' + long.slice(0, BOX_MAX).map(function (ev) {
+        return '<a href="' + P() + '/whats-on#' + esc(ev.id) + '">' + esc(ev.title.replace(/ \(.*\)$/, '')) + '</a>';
+      }).join('') + (long.length > BOX_MAX ? '<a class="wo-ongoing__more" href="' + P() + '/whats-on#ongoing">+ ' + (long.length - BOX_MAX) + (isDe() ? ' weitere' : ' more') + '</a>' : '') : '';
       ongoing.hidden = !long.length;
     }
 
@@ -190,6 +231,7 @@
     var title = root.querySelector('[data-wo-month]');
     var filters = root.querySelector('[data-wo-filters]');
     var agenda = root.querySelector('[data-wo-agenda]');
+    var t = L();
     var month = today.slice(0, 7);
     var activeCat = 'all';
     var selDay = null;     // the day open in the drawer
@@ -226,7 +268,7 @@
     function tile(ev) {
       var multi = endOf(ev) !== ev.start;
       var iso = !multi ? ev.start : ev.start > today ? ev.start : endOf(ev);
-      var top = !multi ? weekday(iso) : ev.start > today ? 'From' : 'Until';
+      var top = !multi ? weekday(iso) : ev.start > today ? t.from : t.until;
       return '<div class="wo-card__tile wo-cat--' + esc(ev.cat) + '" aria-hidden="true"><b><span>' + top + '</span></b>' +
         '<strong>' + dayNum(iso) + '</strong><small>' + monthShort(iso) + '</small></div>';
     }
@@ -242,7 +284,7 @@
         (when ? '<p class="wo-card__line wo-card__time wo-cat--' + esc(ev.cat) + '">' + ICON_CLOCK + esc(when) + '</p>' : '') +
         (place(ev) ? '<p class="wo-card__line wo-card__place">' + ICON_PIN + esc(place(ev)) + '</p>' : '') +
         (ev.text ? '<p>' + esc(ev.text) + '</p>' : '') +
-        (host ? '<p class="wo-card__src">Source: <a href="' + esc(ev.source) + '" target="_blank" rel="noopener"><strong>' + esc(host) + '</strong></a></p>' : '') +
+        (host ? '<p class="wo-card__src">' + t.source + ' <a href="' + esc(ev.source) + '" target="_blank" rel="noopener"><strong>' + esc(host) + '</strong></a></p>' : '') +
         '</div></article>';
     }
 
@@ -252,14 +294,14 @@
       var first = month + '-01';
       var lastDay = addDays(shiftMonth(month, 1) + '-01', -1);
       var inMonth = events.filter(function (e) { return e.start <= lastDay && endOf(e) >= first; });
-      filters.innerHTML = ['all'].concat(Object.keys(CATS)).filter(function (c) {
+      filters.innerHTML = ['all'].concat(Object.keys(t.cats)).filter(function (c) {
         return c === 'all' || events.some(function (e) { return e.cat === c; });
       }).map(function (c) {
         var n = inMonth.filter(function (e) { return c === 'all' || e.cat === c; }).length;
         var on = c === activeCat;
         return '<button type="button" class="wo-filter wo-filter--' + c + (on ? ' is-active' : '') + '" data-cat="' + c + '" aria-pressed="' + on + '">' +
           '<svg class="wo-filter__ico" viewBox="0 0 24 24" aria-hidden="true">' + CAT_ICONS[c] + '</svg>' +
-          (c === 'all' ? 'All' : CATS[c]) + '<i>' + n + '</i></button>';
+          (c === 'all' ? t.all : t.cats[c]) + '<i>' + n + '</i></button>';
       }).join('');
     }
 
@@ -267,7 +309,7 @@
 
     var drawer = document.createElement('aside');
     drawer.className = 'wo-drawer';
-    drawer.setAttribute('aria-label', 'Events on the selected day');
+    drawer.setAttribute('aria-label', t.drawerLabel);
     drawer.setAttribute('tabindex', '-1');
     drawer.hidden = true;
     var scrim = document.createElement('div');
@@ -276,10 +318,11 @@
     document.body.appendChild(drawer);
 
     function drawerCard(ev) {
+      var tt = L();
       var t = timeKey(ev);
-      var badge = t === '99:99' ? '<small>All</small>day'
-        : t === '24:00' ? '<small>at</small>00:00'
-        : '<small>' + (/from/i.test(ev.time) ? 'from' : 'at') + '</small>' + t;
+      var badge = t === '99:99' ? tt.allDayBadge
+        : t === '24:00' ? '<small>' + tt.at + '</small>00:00'
+        : '<small>' + (/from/i.test(ev.time) ? tt.fromLc : tt.at) + '</small>' + t;
       var host = sourceHost(ev.source);
       // The badge has the start time; this line adds an end time or the dates of a multi-day event
       var extra = /\d{1,2}:\d{2}\s*[-–]\s*\d{1,2}:\d{2}/.test(ev.time || '') ? ev.time : '';
@@ -290,8 +333,8 @@
         (place(ev) ? '<p class="wo-dcard__place">' + esc(place(ev)) + '</p>' : '') +
         (when ? '<p class="wo-dcard__place">' + esc(when) + '</p>' : '') +
         cat(ev) +
-        (ev.text || host ? '<details><summary>Details</summary>' + (ev.text ? '<p>' + esc(ev.text) + '</p>' : '') +
-          (host ? '<p>Source: <a href="' + esc(ev.source) + '" target="_blank" rel="noopener"><strong>' + esc(host) + '</strong></a></p>' : '') +
+        (ev.text || host ? '<details><summary>' + tt.details + '</summary>' + (ev.text ? '<p>' + esc(ev.text) + '</p>' : '') +
+          (host ? '<p>' + tt.source + ' <a href="' + esc(ev.source) + '" target="_blank" rel="noopener"><strong>' + esc(host) + '</strong></a></p>' : '') +
           '</details>' : '') +
         '</div></article>';
     }
@@ -300,18 +343,19 @@
       if (!selDay) return;
       var list = dayEvents(selDay);
       var also = visible().filter(function (e) { return isLong(e) && onDay(e, selDay); });
-      var count = list.length + ' event' + (list.length === 1 ? '' : 's');
-      var kicker = selDay === today ? 'Today · ' + count : selDay === addDays(today, 1) ? 'Tomorrow · ' + count : count;
+      var t = L();
+      var count = nEvents(list.length);
+      var kicker = selDay === today ? t.today + ' · ' + count : selDay === addDays(today, 1) ? t.tomorrow + ' · ' + count : count;
       drawer.innerHTML = '<div class="wo-drawer__head"><div>' +
         '<div class="wo-drawer__kicker">' + kicker + '</div>' +
-        '<h2 class="wo-drawer__title">' + WD_LONG[(toDate(selDay).getUTCDay() + 6) % 7] + '<br>' + dayNum(selDay) + ' ' + MONTHS[+selDay.slice(5, 7) - 1] + '</h2></div>' +
+        '<h2 class="wo-drawer__title">' + weekdayLong(selDay) + '<br>' + dmLong(selDay) + '</h2></div>' +
         '<div class="wo-drawer__nav">' +
-        '<button type="button" data-wo-step="-1" aria-label="Previous day">&lsaquo;</button>' +
-        '<button type="button" data-wo-step="1" aria-label="Next day">&rsaquo;</button>' +
-        '<button type="button" class="wo-drawer__close" data-wo-close aria-label="Close">&times;</button></div></div>' +
+        '<button type="button" data-wo-step="-1" aria-label="' + t.prevDay + '">&lsaquo;</button>' +
+        '<button type="button" data-wo-step="1" aria-label="' + t.nextDay + '">&rsaquo;</button>' +
+        '<button type="button" class="wo-drawer__close" data-wo-close aria-label="' + t.close + '">&times;</button></div></div>' +
         (list.length ? '<div class="wo-drawer__list">' + list.map(drawerCard).join('') + '</div>'
-          : '<p class="wo-drawer__empty">No one-off events listed for this day' + (also.length ? '. These run all day:' : ' yet.') + '</p>') +
-        (also.length ? '<div class="wo-drawer__also"><b>Also on all day</b>' + also.map(function (e) {
+          : '<p class="wo-drawer__empty">' + t.drawerEmpty + (also.length ? t.runAllDay : t.yet) + '</p>') +
+        (also.length ? '<div class="wo-drawer__also"><b>' + t.alsoAllDay + '</b>' + also.map(function (e) {
           return '<a href="#' + esc(e.id) + '" data-wo-close>' + esc(e.title.replace(/ \(.*\)$/, '')) + '</a>';
         }).join('') + '</div>' : '');
       drawer.scrollTop = 0;
@@ -363,30 +407,31 @@
       var short = evs.filter(function (e) { return !isLong(e); });
       var long = evs.filter(function (e) { return isLong(e) && e.start <= lastDay && endOf(e) >= first && endOf(e) >= today; });
 
-      title.textContent = MONTHS[+month.slice(5, 7) - 1] + ' ' + month.slice(0, 4);
+      t = L();
+      title.textContent = t.months[+month.slice(5, 7) - 1] + ' ' + month.slice(0, 4);
       root.querySelector('[data-wo-prev]').disabled = month <= firstMonth;
       root.querySelector('[data-wo-next]').disabled = month >= lastMonth;
       renderFilters();
 
       // Month grid, Monday first; a day opens the drawer
       var lead = (toDate(first).getUTCDay() + 6) % 7;
-      var cells = WD.map(function (d, i) { return '<div class="wo-grid__wd' + (i > 4 ? ' is-weekend' : '') + '">' + d + '</div>'; }).join('');
+      var cells = t.wd.map(function (d, i) { return '<div class="wo-grid__wd' + (i > 4 ? ' is-weekend' : '') + '">' + d + '</div>'; }).join('');
       for (var i = 0; i < lead; i++) cells += '<div class="wo-grid__cell is-blank"></div>';
       for (var iso = first; iso <= lastDay; iso = addDays(iso, 1)) {
         var dayEvs = dayEvents(iso);
         var cls = 'wo-grid__cell' + (/^S/.test(weekday(iso)) ? ' is-weekend' : '') + (iso < today ? ' is-past' : '') + (iso === today ? ' is-today' : '') +
           (dayEvs.length ? ' has-events' : '') + (iso === selDay ? ' is-selected' : '');
         cells += '<button type="button" class="' + cls + '" data-d="' + iso + '" aria-label="' +
-          weekday(iso) + ' ' + dayNum(iso) + ' ' + MONTHS[+iso.slice(5, 7) - 1] + ', ' + dayEvs.length + ' event' + (dayEvs.length === 1 ? '' : 's') + '"' +
+          weekday(iso) + ' ' + dmLong(iso) + ', ' + nEvents(dayEvs.length) + '"' +
           (iso === selDay ? ' aria-current="date"' : '') + '>' +
-          '<span class="wo-grid__num">' + dayNum(iso) + (iso === today ? '<small>Today</small>' : '') + '</span>' +
+          '<span class="wo-grid__num">' + dayNum(iso) + (iso === today ? '<small>' + t.today + '</small>' : '') + '</span>' +
           dayEvs.slice(0, GRID_MAX).map(function (e) {
-            var t = timeKey(e);
+            var tm = timeKey(e);
             return '<span class="wo-grid__ev wo-cat--' + esc(e.cat) + '">' +
-              '<b>' + (t === '99:99' ? 'All day' : t === '24:00' ? '00:00' : t) + '</b>' +
+              '<b>' + (tm === '99:99' ? t.allDayGrid : tm === '24:00' ? '00:00' : tm) + '</b>' +
               '<span>' + esc(e.title.replace(/ \(.*\)$/, '')) + '</span></span>';
           }).join('') +
-          (dayEvs.length > GRID_MAX ? '<span class="wo-grid__more">+' + (dayEvs.length - GRID_MAX) + ' more</span>' : '') +
+          (dayEvs.length > GRID_MAX ? '<span class="wo-grid__more">+' + (dayEvs.length - GRID_MAX) + (isDe() ? ' weitere' : ' more') + '</span>' : '') +
           (dayEvs.length ? '<span class="wo-grid__dots" aria-hidden="true">' + dayEvs.reduce(function (cs, e) {
             return cs.indexOf(e.cat) < 0 ? cs.concat(e.cat) : cs;
           }, []).slice(0, 3).map(function (c) { return '<i class="wo-bg--' + esc(c) + '"></i>'; }).join('') + '</span>' : '') +
@@ -406,14 +451,14 @@
         var list = short.filter(function (e) { return e.start === d || (d === from && e.start < from && endOf(e) >= from); }).sort(byTime);
         if (!list.length) continue;
         html += '<section class="wo-day" id="day-' + d + '"><h2 class="wo-day__title">' +
-          (d === today ? 'Today, ' : '') + weekday(d) + ' ' + dayNum(d) + ' ' + MONTHS[+d.slice(5, 7) - 1] + '</h2>' +
+          (d === today ? t.today + ', ' : '') + weekday(d) + ' ' + dmLong(d) + '</h2>' +
           '<div class="wo-day__cards">' + list.map(card).join('') + '</div></section>';
       }
       if (long.length) {
-        html += '<section class="wo-day wo-day--ongoing" id="ongoing"><h2 class="wo-day__title">Running through the month</h2>' +
+        html += '<section class="wo-day wo-day--ongoing" id="ongoing"><h2 class="wo-day__title">' + t.monthThrough + '</h2>' +
           '<div class="wo-day__cards">' + long.map(card).join('') + '</div></section>';
       }
-      agenda.innerHTML = html || '<p class="wo-empty">No events listed for this month yet.</p>';
+      agenda.innerHTML = html || '<p class="wo-empty">' + t.emptyMonth + '</p>';
       renderDrawer();
     }
 
@@ -448,14 +493,12 @@
 
   // ---------- Homepage banner ----------
 
-  var WD_LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-
   // The calendar sheet shows the Madeira date; the server's date is only a fallback
   function bannerDate(box, today) {
     var set = function (sel, text) { var el = box.querySelector(sel); if (el) el.textContent = text; };
     set('[data-wo-mon]', monthShort(today));
     set('[data-wo-day]', String(dayNum(today)));
-    set('[data-wo-wd]', WD_LONG[(toDate(today).getUTCDay() + 6) % 7]);
+    set('[data-wo-wd]', weekdayLong(today));
   }
 
   // The next two one-off events from today: "Today 09:00", "Tmrw 18:00", "Wed 16 21:00"
@@ -471,9 +514,9 @@
     var list = box.querySelector('[data-wo-next]');
     if (!list || !out.length) return;
     list.innerHTML = out.map(function (r) {
-      var ev = r[0], iso = r[1], t = timeKey(ev);
-      var day = iso === today ? 'Today' : iso === addDays(today, 1) ? 'Tmrw' : weekday(iso) + ' ' + dayNum(iso);
-      var time = t !== '99:99' && t !== '24:00' ? ' ' + t : '';
+      var ev = r[0], iso = r[1], tm = timeKey(ev), t = L();
+      var day = iso === today ? t.today : iso === addDays(today, 1) ? t.tmrw : weekday(iso) + ' ' + dayNum(iso);
+      var time = tm !== '99:99' && tm !== '24:00' ? ' ' + tm : '';
       return '<span class="quick__ev"><em>' + day + time + '</em><span>' + esc(ev.title.replace(/ \(.*\)$/, '')) + ' · ' + esc(ev.town) + '</span></span>';
     }).join('');
   }
@@ -519,7 +562,7 @@
           name: ev.venue || ev.town,
           address: { '@type': 'PostalAddress', addressLocality: ev.town || ev.venue, addressRegion: 'Madeira', addressCountry: 'PT' }
         },
-        url: 'https://www.timesofmadeira.com/whats-on#' + ev.id
+        url: 'https://www.timesofmadeira.com' + P() + '/whats-on#' + ev.id
       };
       if (ev.text) item.description = ev.text;
       if (ev.source) item.sameAs = ev.source;
@@ -551,7 +594,7 @@
       // fallback line, and the calendar page says so
       [].forEach.call(cal, function (root) {
         var a = root.querySelector('[data-wo-agenda]');
-        if (a) a.innerHTML = '<p class="wo-empty">The calendar could not be loaded. Please try again later.</p>';
+        if (a) a.innerHTML = '<p class="wo-empty">' + L().loadError + '</p>';
       });
     });
   }

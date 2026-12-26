@@ -1,16 +1,16 @@
 <!-- begin pagination -->
-<nav class="pagination" aria-label="{{ 'pagination' | lang }}">
+<nav class="pagination" aria-label="{{ tx['pagination'] }}">
   <div class="container">
     <div class="pagination__list">
 
-      <a title="{{ 'previous_page' | lang }}" class="pagination__prev{% if not _pagination.page_prev %} disabled{% endif %}" href="{{ _pagination.page_prev | pagination_page_url }}">
-        {{ 'previous_page' | lang }}
+      <a title="{{ tx['previous_page'] }}" class="pagination__prev{% if not _pagination.page_prev %} disabled{% endif %}" href="{{ _pagination.page_prev | pagination_page_url }}">
+        {{ tx['previous_page'] }}
       </a>
 
-      <span class="pagination__count">{{ 'page' | lang }} {{ _pagination.page }} {{ 'of' | lang }} {{ _pagination.pages }}</span>
+      <span class="pagination__count">{{ tx['page'] }} {{ _pagination.page }} {{ tx['of'] }} {{ _pagination.pages }}</span>
 
-      <a title="{{ 'next_page' | lang }}" class="pagination__next{% if not _pagination.page_next %} disabled{% endif %}" href="{{ _pagination.page_next | pagination_page_url }}">
-        {{ 'next_page' | lang }}
+      <a title="{{ tx['next_page'] }}" class="pagination__next{% if not _pagination.page_next %} disabled{% endif %}" href="{{ _pagination.page_next | pagination_page_url }}">
+        {{ tx['next_page'] }}
       </a>
 
     </div>

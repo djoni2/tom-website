@@ -152,12 +152,13 @@
 
   /* ---------- New Year countdown in "Today in Madeira" ---------- */
   function countdown() {
+    var DE = document.documentElement.lang === 'de';
     var list = document.querySelector('#today-madeira .today__list');
     if (!list) return;
     var li = document.createElement('li');
     li.className = 'today__item tom-fest-count';
     li.innerHTML = '<i aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" style="vertical-align:middle"><g fill="none" stroke="#e8412c" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></g><circle cx="12" cy="12" r="1.6" fill="#ffb547"/></svg></i>' +
-      '<span class="today__name">New Year</span><span class="today__value" aria-live="off"></span>';
+      '<span class="today__name">' + (DE ? 'Neujahr' : 'New Year') + '</span><span class="today__value" aria-live="off"></span>';
     list.insertBefore(li, list.querySelector('.today__alert'));
     var out = li.querySelector('.today__value');
     function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -166,8 +167,9 @@
       if (t.getMonth() === 0) { out.innerHTML = '<b>Feliz Ano Novo!</b>'; return; }
       var s = Math.floor((new Date(t.getFullYear() + 1, 0, 1) - t) / 1000);
       var days = Math.floor(s / 86400), clock = pad(Math.floor(s / 3600) % 24) + ':' + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60);
-      var tail = '<span class="tom-fest-count__tail"> to the fireworks</span>';
-      out.innerHTML = days > 0 ? '<b>' + days + (days === 1 ? ' day' : ' days') + '</b> · ' + clock + tail : '<b>' + clock + '</b>' + tail;
+      var tail = '<span class="tom-fest-count__tail">' + (DE ? ' bis zum Feuerwerk' : ' to the fireworks') + '</span>';
+      var unit = DE ? (days === 1 ? ' Tag' : ' Tage') : (days === 1 ? ' day' : ' days');
+      out.innerHTML = days > 0 ? '<b>' + days + unit + '</b> · ' + clock + tail : '<b>' + clock + '</b>' + tail;
     }
     tick();
     setInterval(tick, 1000);

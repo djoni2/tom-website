@@ -35,8 +35,28 @@
     return n;
   }
 
+  // UI texts per language; German pages carry <html lang="de">
+  var T = {
+    en: {
+      poll: 'Reader poll', vote: ' vote', votes: ' votes', readStory: 'Read the story', readStoryColon: 'Read the story: ',
+      thanks: 'Thanks for voting', tap: 'Tap an answer to vote', joint: 'Joint top answer', most: 'Most readers say',
+      you: 'You', yourVote: 'Your vote', error: 'This poll could not be loaded right now.',
+      theArticle: 'the article', pollOne: ' poll', pollMany: ' polls', loadError: 'The polls could not be loaded right now.',
+      dateLocale: 'en-US'
+    },
+    de: {
+      poll: 'Leserumfrage', vote: ' Stimme', votes: ' Stimmen', readStory: 'Zur Geschichte', readStoryColon: 'Zur Geschichte: ',
+      thanks: 'Danke für Ihre Stimme', tap: 'Antwort antippen, um abzustimmen', joint: 'Gleichauf an der Spitze', most: 'Die meisten Leser sagen',
+      you: 'Sie', yourVote: 'Ihre Stimme', error: 'Diese Umfrage konnte gerade nicht geladen werden.',
+      theArticle: 'der Artikel', pollOne: ' Umfrage', pollMany: ' Umfragen', loadError: 'Die Umfragen konnten gerade nicht geladen werden.',
+      dateLocale: 'de-DE'
+    }
+  };
+  function t() { return T[document.documentElement.lang === 'de' ? 'de' : 'en']; }
+  function prefix() { return document.documentElement.lang === 'de' ? '/de' : ''; }
+
   function votesText(total) {
-    return total + (total === 1 ? ' vote' : ' votes');
+    return total + (total === 1 ? t().vote : t().votes);
   }
 
   /* The footer widget (.tom-poll--widget) carries its article's tag and URL
@@ -55,7 +75,7 @@
   function renderHero(root, question, total) {
     if (isCard(root)) { root.appendChild(el('h2', 'article__title', question)); return; }
     var hero = el('div', 'tom-poll__hero');
-    var eyebrow = 'Reader poll';
+    var eyebrow = t().poll;
     if (isWidget(root)) {
       var tag = (root._pollMeta || {}).tag;
       eyebrow = (tag ? tag + ' · ' : '') + votesText(total);
@@ -71,7 +91,7 @@
     foot.appendChild(el('span', '', note));
     var post = (root._pollMeta || {}).post;
     if (post) {
-      var link = el('a', 'tom-poll__more', 'Read the story');
+      var link = el('a', 'tom-poll__more', t().readStory);
       link.href = post;
       foot.appendChild(link);
     }
@@ -94,7 +114,7 @@
     var head = el('div', 'tom-poll__headline');
     head.appendChild(el('span', 'tom-poll__big', pct(top) + '%'));
     var headText = el('span', 'tom-poll__big-label');
-    headText.appendChild(el('span', 'tom-poll__kicker', tie ? 'Joint top answer' : 'Most readers say'));
+    headText.appendChild(el('span', 'tom-poll__kicker', tie ? t().joint : t().most));
     headText.appendChild(document.createTextNode(top.label));
     head.appendChild(headText);
     body.appendChild(head);
@@ -114,7 +134,7 @@
       var li = el('li', o.key === yourKey ? 'is-you' : '');
       li.appendChild(el('i', 'tom-poll__swatch is-' + (i + 1)));
       var label = el('span', 'tom-poll__label', o.label);
-      if (o.key === yourKey) label.appendChild(el('span', 'tom-poll__you', 'You'));
+      if (o.key === yourKey) label.appendChild(el('span', 'tom-poll__you', t().you));
       li.appendChild(label);
       li.appendChild(el('b', 'tom-poll__pct', pct(o) + '%'));
       legend.appendChild(li);
@@ -122,7 +142,7 @@
 
     body.appendChild(stack);
     body.appendChild(legend);
-    renderWidgetFoot(body, root, 'Thanks for voting');
+    renderWidgetFoot(body, root, t().thanks);
     root.appendChild(body);
 
     requestAnimationFrame(function () {
@@ -148,7 +168,9 @@
       var letter = el('span', 'tom-poll__letter', LETTERS.charAt(i));
       letter.setAttribute('aria-hidden', 'true');
       row.appendChild(letter);
-      row.appendChild(el('span', 'tom-poll__label', opt.label));
+      var rowLabel = el('span', 'tom-poll__label', opt.label);
+      rowLabel.setAttribute('data-you', t().yourVote); // shown by poll.scss on the reader's own answer
+      row.appendChild(rowLabel);
       row.appendChild(el('span', 'tom-poll__pct', pct + '%'));
 
       var track = el('div', 'tom-poll__track');
@@ -161,7 +183,7 @@
     });
     body.appendChild(list);
 
-    body.appendChild(renderFoot(votesText(total), 'Thanks for voting'));
+    body.appendChild(renderFoot(votesText(total), t().thanks));
 
     root.appendChild(body);
 
@@ -219,8 +241,8 @@
     });
 
     body.appendChild(list);
-    if (isWidget(root)) renderWidgetFoot(body, root, 'Tap an answer to vote');
-    if (isCard(root)) body.appendChild(renderFoot(votesText(total), 'Tap an answer to vote'));
+    if (isWidget(root)) renderWidgetFoot(body, root, t().tap);
+    if (isCard(root)) body.appendChild(renderFoot(votesText(total), t().tap));
     root.appendChild(body);
   }
 
@@ -303,13 +325,13 @@
       var tags = el('div', 'article__tags');
       tagNames.forEach(function (name) {
         var tag = el('a', 'article__tag', name);
-        tag.href = '/tag/' + name.toLowerCase().replace(/\s+/g, '-');
+        tag.href = prefix() + '/tag/' + name.toLowerCase().replace(/\s+/g, '-');
         tags.appendChild(tag);
       });
       meta.appendChild(tags);
     }
     var date = el('time', 'article__date', new Date(poll.date + 'T12:00:00Z')
-      .toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }));
+      .toLocaleDateString(t().dateLocale, { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }));
     date.setAttribute('datetime', poll.date);
     meta.appendChild(date);
     content.appendChild(meta);
@@ -322,10 +344,10 @@
       renderVoting(root, poll.id, poll.question, poll.options, voterId);
     }
 
-    var story = el('p', 'article__description', 'Read the story: ');
+    var story = el('p', 'article__description', t().readStoryColon);
     var link = el('a');
     link.href = poll.post;
-    link.appendChild(el('b', '', poll.title || 'the article'));
+    link.appendChild(el('b', '', poll.title || t().theArticle));
     story.appendChild(link);
     content.appendChild(story);
 
@@ -348,7 +370,7 @@
         data.polls.sort(function (a, b) { return (b.total || 0) - (a.total || 0); });
         data.polls.forEach(function (poll) { row.appendChild(recentCard(poll, voterId)); });
         var count = document.querySelector('[data-poll-count]');
-        if (count) count.textContent = data.polls.length + (data.polls.length === 1 ? ' poll' : ' polls');
+        if (count) count.textContent = data.polls.length + (data.polls.length === 1 ? t().pollOne : t().pollMany);
       })
       .catch(function () {
         row.textContent = '';

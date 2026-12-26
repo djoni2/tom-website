@@ -5,8 +5,8 @@
       <div class="col col-12">
         <div class="hero__inner">
            
-          <div><a href="https://www.timesofmadeira.com" title="Madeira News | Times of Madeira">
-              <img src="https://www.timesofmadeira.com/media/times-of-madeira.svg" width="1920" height="853" alt="Madeira News | Times of Madeira" fetchpriority="high">
+          <div><a href="{{ _blog.url }}" title="{{ tx['home_logo_title'] }}">
+              <img src="https://www.timesofmadeira.com/media/times-of-madeira.svg" width="1920" height="853" alt="{{ tx['home_logo_title'] }}" fetchpriority="high">
           </a></div>
           <!-- Placeholder for the slogan -->
           <div class="col col-12" id="slogan"></div>
@@ -31,24 +31,26 @@
          (GET /events), and until then the date is the server's and the line
          below says what the calendar has. #}
       <div class="col col-6 col-t-12">
-        <nav class="quick" aria-label="What's on and reader tools" data-whats-on-banner>
-          <a class="quick__cal" href="/whats-on">
-            <span class="quick__date" aria-hidden="true"><small data-wo-mon>{{ "now"|date("M") }}</small><b data-wo-day>{{ "now"|date("j") }}</b><span data-wo-wd>{{ "now"|date("l") }}</span></span>
+        <nav class="quick" aria-label="{{ tx['home_quick_aria'] }}" data-whats-on-banner>
+          {% set home_months = tx['home_months_short']|split(',') %}
+          {% set home_days = tx['home_weekdays_long']|split(',') %}
+          <a class="quick__cal" href="{{ _blog.url ~ '/whats-on' }}">
+            <span class="quick__date" aria-hidden="true"><small data-wo-mon>{{ _lang.code == 'de' ? home_months[("now"|date("n")) - 1] : "now"|date("M") }}</small><b data-wo-day>{{ "now"|date("j") }}</b><span data-wo-wd>{{ _lang.code == 'de' ? home_days[("now"|date("N")) - 1] : "now"|date("l") }}</span></span>
             <span class="quick__txt">
-              <b>What's On in Madeira</b>
-              <span data-wo-next><span class="quick__ev"><span>Markets, concerts, festivals and races across the island</span></span></span>
+              <b>{{ tx['home_quick_wo_title'] }}</b>
+              <span data-wo-next><span class="quick__ev"><span>{{ tx['home_quick_wo_sub'] }}</span></span></span>
             </span>
           </a>
-          <a class="quick__btn" href="https://www.timesofmadeira.com/subscribe-to-the-times-of-madeira-newsletter"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>Newsletter</a>
-          <a class="quick__btn" href="/madeira-quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg>Quiz</a>
-          <a class="quick__btn" href="/reader-polls"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20v-9"/></svg>Polls</a>
-          <a class="quick__btn" href="/weather-forecast"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7z"/></svg>Weather</a>
+          <a class="quick__btn" href="{{ _blog.url ~ (tx['url_newsletter']) }}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>{{ tx['home_quick_newsletter'] }}</a>
+          <a class="quick__btn" href="{{ _blog.url ~ '/madeira-quiz' }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg>{{ tx['home_quick_quiz'] }}</a>
+          <a class="quick__btn" href="{{ _blog.url ~ '/reader-polls' }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20v-9"/></svg>{{ tx['home_quick_polls'] }}</a>
+          <a class="quick__btn" href="{{ _blog.url ~ '/weather-forecast' }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7z"/></svg>{{ tx['home_quick_weather'] }}</a>
         </nav>
       </div>
 
       <div class="col col-6 col-t-12">
         <div class="strip-box today" id="today-madeira">
-          <span class="strip-label">Today in Madeira</span>
+          <span class="strip-label">{{ tx['home_today_label'] }}</span>
           <ul class="today__list">
             <li class="today__item">
               <i aria-hidden="true">{{ icon('ionicons', 'partly-sunny-outline', 18) }}</i>
@@ -57,25 +59,25 @@
             </li>
             <li class="today__item">
               <i aria-hidden="true">{{ icon('ionicons', 'airplane-outline', 18) }}</i>
-              <span class="today__name">Airport</span>
+              <span class="today__name">{{ tx['home_today_airport'] }}</span>
               <span class="today__value" data-today="airport">&mdash;</span>
             </li>
             <li class="today__item">
               <i aria-hidden="true">{{ icon('ionicons', 'car-outline', 18) }}</i>
-              <span class="today__name">Fuel</span>
+              <span class="today__name">{{ tx['home_today_fuel'] }}</span>
               <span class="today__value" data-today="fuel">&mdash;</span>
             </li>
             <li class="today__item today__alert" data-today="alert-row" style="display:none">
               <i aria-hidden="true">{{ icon('ionicons', 'warning-outline', 18) }}</i>
-              <span class="today__name">Alerts</span>
+              <span class="today__name">{{ tx['home_today_alerts'] }}</span>
               <span class="today__value today__chips" data-today-chips></span>
             </li>
           </ul>
           <div class="today__foot">
             <span data-today="updated"></span>
-            <a href="https://www.ipma.pt/en/" target="_blank" rel="noopener">Alerts: IPMA</a>
-            <a href="https://www.madeiraairport.pt/en/fnc/flights-destinations/find-flights/real-time-arrivals" target="_blank" rel="noopener">Live arrivals</a>
-            <a href="https://www.timesofmadeira.com/currently-closed-hiking-paths-and-levadas">Closed Trails</a>
+            <a href="https://www.ipma.pt/en/" target="_blank" rel="noopener">{{ tx['home_today_ipma'] }}</a>
+            <a href="https://www.madeiraairport.pt/en/fnc/flights-destinations/find-flights/real-time-arrivals" target="_blank" rel="noopener">{{ tx['home_today_arrivals'] }}</a>
+            <a href="{{ _blog.base_url ~ '/currently-closed-hiking-paths-and-levadas' }}">{{ tx['home_today_trails'] }}</a>
           </div>
         </div>
       </div>
@@ -92,20 +94,56 @@
 (function () {
   var box = document.getElementById('today-madeira');
   if (!box) return;
+  // German pages get German text; the numbers and the API data are the same
+  var DE = document.documentElement.lang === 'de';
+  var TX = {
+    en: {
+      clear: 'Clear', partly: 'Partly cloudy', overcast: 'Overcast', fog: 'Fog', drizzle: 'Drizzle', rain: 'Rain',
+      snow: 'Snow on peaks', showers: 'Showers', thunder: 'Thunderstorms',
+      strong: 'Strong wind, check your flight', light: 'Light wind',
+      gas: 'Gas', diesel: 'Diesel', updated: 'Updated ',
+      fuelTitle: 'Maximum price per litre set by the Regional Government, in force since ',
+      from: ' · from ', noWarn: ' · No warnings',
+      areas: { MCN: 'North Coast', MCS: 'South Coast', MRM: 'Mountains', MPS: 'Porto Santo' },
+      levels: { green: 'Green', yellow: 'Yellow', orange: 'Orange', red: 'Red' },
+      types: {
+        'Precipitação': 'Rain', 'Vento': 'Wind', 'Agitação Marítima': 'Sea swell',
+        'Trovoada': 'Thunderstorms', 'Nevoeiro': 'Fog', 'Neve': 'Snow',
+        'Tempo Quente': 'Heat', 'Tempo Frio': 'Cold'
+      }
+    },
+    de: {
+      clear: 'Klar', partly: 'Teils bewölkt', overcast: 'Bedeckt', fog: 'Nebel', drizzle: 'Nieselregen', rain: 'Regen',
+      snow: 'Schnee auf den Gipfeln', showers: 'Schauer', thunder: 'Gewitter',
+      strong: 'Starker Wind, Flug prüfen', light: 'Schwacher Wind',
+      gas: 'Benzin', diesel: 'Diesel', updated: 'Stand ',
+      fuelTitle: 'Höchstpreis pro Liter, festgelegt von der Regionalregierung, gültig seit ',
+      from: ' · ab ', noWarn: ' · Keine Warnungen',
+      areas: { MCN: 'Nordküste', MCS: 'Südküste', MRM: 'Berge', MPS: 'Porto Santo' },
+      levels: { green: 'Grün', yellow: 'Gelb', orange: 'Orange', red: 'Rot' },
+      types: {
+        'Precipitação': 'Regen', 'Vento': 'Wind', 'Agitação Marítima': 'Seegang',
+        'Trovoada': 'Gewitter', 'Nevoeiro': 'Nebel', 'Neve': 'Schnee',
+        'Tempo Quente': 'Hitze', 'Tempo Frio': 'Kälte'
+      }
+    }
+  }[DE ? 'de' : 'en'];
+  // Prices: €1.76 in English, 1,76 € in German
+  function euro(n) { return DE ? n.toFixed(2).replace('.', ',') + ' €' : '€' + n.toFixed(2); }
   function set(key, text) {
     var el = box.querySelector('[data-today="' + key + '"]');
     if (el) el.textContent = text;
   }
   function sky(code) {
-    if (code === 0) return 'Clear';
-    if (code <= 2) return 'Partly cloudy';
-    if (code === 3) return 'Overcast';
-    if (code <= 48) return 'Fog';
-    if (code <= 57) return 'Drizzle';
-    if (code <= 67) return 'Rain';
-    if (code <= 77) return 'Snow on peaks';
-    if (code <= 82) return 'Showers';
-    return 'Thunderstorms';
+    if (code === 0) return TX.clear;
+    if (code <= 2) return TX.partly;
+    if (code === 3) return TX.overcast;
+    if (code <= 48) return TX.fog;
+    if (code <= 57) return TX.drizzle;
+    if (code <= 67) return TX.rain;
+    if (code <= 77) return TX.snow;
+    if (code <= 82) return TX.showers;
+    return TX.thunder;
   }
   // Cache each API response in sessionStorage for 10 minutes so repeat page
   // views/navigations in the same tab don't refetch the live APIs every time.
@@ -136,29 +174,25 @@
     // Wind gusts at FNC. Around 25 kt (46 km/h), landings start to get diverted.
     var gusts = fnc.wind_gusts_10m;
     set('airport', Math.round(gusts) + ' km/h · '
-      + (gusts >= 46 ? 'Strong wind, check your flight' : 'Light wind'));
-    set('updated', 'Updated ' + town.time.slice(11, 16));
+      + (gusts >= 46 ? TX.strong : TX.light));
+    set('updated', TX.updated + town.time.slice(11, 16) + (DE ? ' Uhr' : ''));
   }).catch(function () {});
 
   cachedJSON('today-fuel', fuel).then(function (d) {
     if (!d || !d.petrol) return;
-    set('fuel', 'Gas €' + d.petrol.toFixed(2) + ' · Diesel €' + d.diesel.toFixed(2));
+    set('fuel', TX.gas + ' ' + euro(d.petrol) + ' · ' + TX.diesel + ' ' + euro(d.diesel));
     var el = box.querySelector('[data-today="fuel"]');
     if (el && d.since) {
-      var since = new Date(d.since + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-      el.title = 'Maximum price per litre set by the Regional Government, in force since ' + since;
+      var since = new Date(d.since + 'T12:00:00').toLocaleDateString(DE ? 'de-DE' : 'en-GB', { day: 'numeric', month: 'short' });
+      el.title = TX.fuelTitle + since;
     }
   }).catch(function () {});
 
   // Weather alerts: IPMA open-data warnings for Madeira's four forecast areas.
   // Free, keyless, CORS-open. The row and chips stay hidden while every area is green.
-  var ALERT_AREAS = { MCN: 'North Coast', MCS: 'South Coast', MRM: 'Mountains', MPS: 'Porto Santo' };
+  var ALERT_AREAS = TX.areas;
   var ALERT_RANK = { green: 0, yellow: 1, orange: 2, red: 3 };
-  var ALERT_TYPE = {
-    'Precipitação': 'Rain', 'Vento': 'Wind', 'Agitação Marítima': 'Sea swell',
-    'Trovoada': 'Thunderstorms', 'Nevoeiro': 'Fog', 'Neve': 'Snow',
-    'Tempo Quente': 'Heat', 'Tempo Frio': 'Cold'
-  };
+  var ALERT_TYPE = TX.types;
 
   cachedJSON('today-alerts', 'https://api.ipma.pt/open-data/forecast/warnings/warnings_www.json').then(function (data) {
     var now = new Date();
@@ -201,15 +235,15 @@
     chips.innerHTML = '';
     Object.keys(ALERT_AREAS).forEach(function (code) {
       var a = byArea[code];
-      var levelLabel = a.level.charAt(0).toUpperCase() + a.level.slice(1);
+      var levelLabel = TX.levels[a.level];
       var types = a.types.map(function (t) { return ALERT_TYPE[t] || t; });
       var when = a.upcoming && a.startTime
-        ? ' · from ' + a.startTime.toTimeString().slice(0, 5)
+        ? TX.from + a.startTime.toTimeString().slice(0, 5)
         : '';
 
       var chip = document.createElement('a');
       chip.className = 'today__chip today__chip--' + a.level;
-      chip.title = levelLabel + (types.length ? ' · ' + types.join(', ') : ' · No warnings') + when;
+      chip.title = levelLabel + (types.length ? ' · ' + types.join(', ') : TX.noWarn) + when;
       chip.href = 'https://www.ipma.pt/en/otempo/prev-sam/?p=' + code;
       chip.target = '_blank';
       chip.rel = 'noopener';
@@ -224,6 +258,18 @@
 
 <script>
 // Array of slogans
+var slogansDe = [
+    "Madeira im Blick. Mehr wissen, besser verstehen.",
+    "Madeira News.",
+    "Madeira News - sei politisch!",
+    "Bleibe informiert und fordere die Politik.",
+    "Keine Demokratie ohne bürgerschaftliches Engagement.",
+    "Freiheit ist Teilhabe an der Macht.",
+    "Madeira Nachrichten.",
+    "Nachrichten aus Madeira",
+    "Neuigkeiten von Madeira",
+    "Aktuelle Infos aus Madeira"
+];
 var slogans = [
     "Madeira news, wrapped in context.",
     "Madeira news. Be political!",
@@ -241,8 +287,9 @@ var slogans = [
 // Function to select a random slogan and display it
 function showRandomSlogan() {
     var sloganContainer = document.getElementById('slogan');
-    var randomIndex = Math.floor(Math.random() * slogans.length);
-    sloganContainer.textContent = slogans[randomIndex];
+    var list = document.documentElement.lang === 'de' ? slogansDe : slogans;
+    var randomIndex = Math.floor(Math.random() * list.length);
+    sloganContainer.textContent = list[randomIndex];
 }
 
 // Call the function to display a slogan on page load

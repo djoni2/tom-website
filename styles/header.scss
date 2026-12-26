@@ -614,3 +614,69 @@ body.nav-open {
     pointer-events: none;
   }
 }
+/* Language suggestion bar above the header, see _lang-bar.twig. Hidden
+   until tomLangBar() adds .is-on, which happens before the first paint. */
+.lang-bar {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 16px;
+  background: #05051c;
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.35;
+
+  &.is-on {
+    display: flex;
+  }
+
+  .lang-bar__text {
+    margin: 0 auto 0 0;
+  }
+
+  .lang-bar__go {
+    flex: none;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: #fff;
+    color: #05051c;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+
+    &:hover {
+      background: #f3f1f3;
+      color: #05051c;
+    }
+  }
+
+  .lang-bar__x {
+    flex: none;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    color: #fff;
+    opacity: .75;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  @media (max-width: $tablet) {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    font-size: 14px;
+
+    .lang-bar__text {
+      flex: 1 1 100%;
+    }
+
+    .lang-bar__x {
+      margin-left: auto;
+    }
+  }
+}

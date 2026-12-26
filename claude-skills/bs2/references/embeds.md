@@ -45,3 +45,48 @@ iframe (`/p/<ID>/` instead of `/reel/<ID>/` for a photo post):
 <div style="max-width:540px;margin:1em auto"><iframe src="https://www.instagram.com/reel/<ID>/embed/captioned/" title="<Name> on Instagram" style="width:100%;height:860px;border:0;border-radius:8px;background:#fff" scrolling="no" allowtransparency="true" allowfullscreen loading="lazy"></iframe></div>
 :::
 ```
+
+## Facebook videos and reels
+
+Only when the user sends one (or a source embeds one). First **look at it**:
+fetch the og tags with a crawler user agent and open the thumbnail.
+
+```bash
+curl -s4 -A "facebookexternalhit/1.1" "https://www.facebook.com/reel/<ID>" | grep -oE '<meta property="og:(title|url|image)" content="[^"]*"'
+```
+
+`og:url` gives the canonical `https://www.facebook.com/<page>/videos/<ID>/`
+and `og:title` the poster's name and views. Download `og:image` (unescape
+`&amp;`) to the scratchpad and read it. A vertical reel (1080x1920) gets the
+narrow 9:16 fence:
+
+```markdown
+:::html
+<div style="max-width:320px;margin:1.2em auto"><iframe src="https://www.facebook.com/plugins/video.php?href=<url-encoded og:url>&show_text=false&width=320" title="<Subject> video by <Name> on Facebook" style="display:block;width:100%;aspect-ratio:9/16;border:0;border-radius:8px;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe><div style="font-size:.85em;opacity:.7;margin-top:6px;text-align:center">Video: <a href="<reel url>" style="font-weight:700"><Name> on Facebook</a></div></div>
+:::
+```
+
+A landscape video uses `max-width:720px` and `aspect-ratio:16/9`. The
+sentence before it names the poster and says only what the clip shows ("A
+video shared on Facebook by **Tony Ribeira** shows the flames on a hillside
+at night"). Never state a place or time no source confirms; tell the user
+in the report so they can confirm it.
+
+## Transcribing source videos
+
+RTP pages often carry almost no text: the facts and quotes are in the
+spoken report. Transcribe every source video and use the transcript as a
+source, without being asked.
+
+- Download the MP4 from `find-embeds.cjs` to the scratchpad.
+- Model: `~/.cache/whisper/ggml-medium-q5_0.bin` (ffmpeg 8+ has the
+  `whisper` filter). Run from `~/.cache/whisper` so the model path has no
+  drive colon:
+  `ffmpeg -i <mp4> -vn -af "whisper=model=ggml-medium-q5_0.bin:language=pt:queue=60:destination=out.srt:format=srt" -f null -`
+- The full pass drops chunks: re-run gaps with `-ss <start> -t <len>` and
+  recheck any odd figure (it once turned "8 a 9 empresas" into "8 milhões de
+  euros"). A garbled line is paraphrased, never quoted.
+- RTP lower-thirds often do not name the interviewee: check frames
+  (`-frames:v 1`); name a speaker only via another source and flag it.
+- YouTube clips cannot be downloaded here (yt-dlp is blocked): embed only,
+  never quote them.

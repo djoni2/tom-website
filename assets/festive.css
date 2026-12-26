@@ -41,3 +41,9 @@
 @media (prefers-reduced-motion: reduce) {
   [class^="tom-fest-"], [class^="tom-fest-"] * { animation: none !important; }
 }
+
+/* The language bar (_lang-bar.twig) sits above the header and pushes it
+   down; the garland and ornaments hang from the header, so they follow.
+   --lang-bar-h is set by tomLangBar() in @base.twig. */
+.lang-bar.is-on ~ .tom-fest-garland--top,
+.lang-bar.is-on ~ .tom-fest-hang { margin-top: var(--lang-bar-h, 0px); }

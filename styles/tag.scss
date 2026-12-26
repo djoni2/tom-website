@@ -76,3 +76,9 @@
     }
   }
 }
+// German titles keep their own capitalisation (nouns only, not every word)
+html[lang="de"] .tag-title,
+html[lang="de"] .related .related__title a,
+html[lang="de"] .related__all {
+  text-transform: none;
+}
