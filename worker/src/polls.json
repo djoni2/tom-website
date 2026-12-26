@@ -767,5 +767,24 @@
     ],
     "post": "https://www.timesofmadeira.com/madeira-considers-small-nuclear-reactors",
     "date": "2026-12-22"
+  },
+  "portugal-ronaldo-mindset": {
+    "question": "Does Portugal need a \"Ronaldo mindset\"?",
+    "options": [
+      {
+        "key": "yes",
+        "label": "Yes, many lack the mindset for success"
+      },
+      {
+        "key": "no",
+        "label": "No, the problem is pay and conditions"
+      },
+      {
+        "key": "partly",
+        "label": "Partly, both matter"
+      }
+    ],
+    "post": "https://www.timesofmadeira.com/montenegro-ronaldo-mindset-portugal-work-hours-productivity",
+    "date": "2026-12-26"
   }
 }
