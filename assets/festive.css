@@ -2,9 +2,9 @@
    and changes none of its styles. */
 
 .tom-fest-host { position: relative; }
-[class^="tom-fest-"]:not(.tom-fest-host):not(.tom-fest-count) { pointer-events: none; }
+[class^="tom-fest-"]:not(.tom-fest-host):not(.tom-fest-count), [class^="tom-ny-"] { pointer-events: none; }
 
-/* Garland under the header (pine for Christmas, gold tinsel for New Year) */
+/* Pine garland under the header */
 .tom-fest-garland { position: absolute; left: 0; width: 100%; overflow: visible; z-index: 51; }
 .tom-fest-garland--top { top: 56px; height: 52px; }
 
@@ -19,14 +19,9 @@
 .tom-fest-hang--2 { left: 15%; width: 30px; animation-duration: 6.2s; animation-delay: -1.4s; }
 .tom-fest-hang--3 { right: 15%; width: 36px; animation-duration: 4.8s; animation-delay: -2.6s; }
 .tom-fest-hang--4 { right: 5%; top: 58px; width: 38px; animation-duration: 6.8s; animation-delay: -.8s; }
-/* New Year pieces (clock, flutes, star, year) in the same four slots */
-.tom-fest-clock.tom-fest-hang--1 { width: 42px; }
-.tom-fest-flutes.tom-fest-hang--2 { width: 44px; }
-.tom-fest-star.tom-fest-hang--3 { width: 38px; }
-.tom-fest-year.tom-fest-hang--4 { width: 66px; top: 62px; }
 @keyframes tom-swing { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(-4deg); } }
 
-/* Snow, or fireworks and confetti, over the masthead */
+/* Snow over the masthead */
 .tom-fest-snow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
 .hero.tom-fest-host > .container { position: relative; z-index: 1; }
 
@@ -40,13 +35,11 @@
 @media (max-width: 767px) {
   .tom-fest-hang--1 { left: 3%; width: 32px; }
   .tom-fest-hang--4 { right: 3%; width: 28px; }
-  .tom-fest-clock.tom-fest-hang--1 { width: 32px; }
-  .tom-fest-year.tom-fest-hang--4 { width: 50px; }
   .tom-fest-count__tail { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [class^="tom-fest-"], [class^="tom-fest-"] * { animation: none !important; }
+  [class^="tom-fest-"], [class^="tom-fest-"] *, [class^="tom-ny-"], [class^="tom-ny-"] * { animation: none !important; }
 }
 
 /* The language bar (_lang-bar.twig) sits above the header and pushes it
@@ -54,3 +47,34 @@
    --lang-bar-h is set by tomLangBar() in @base.twig. */
 .lang-bar.is-on ~ .tom-fest-garland--top,
 .lang-bar.is-on ~ .tom-fest-hang { margin-top: var(--lang-bar-h, 0px); }
+
+/* ---------- New Year: Funchal at midnight (nightScene in festive.js) ----------
+   Ink line art beside the logo on wide screens; two small bursts in the
+   masthead's top corners on narrower ones. */
+.tom-ny-side, .tom-ny-corner { position: absolute; z-index: 0; overflow: visible; }
+.tom-ny-side { top: 0; height: 100%; width: calc(50% - 400px); max-width: 300px; display: none; }
+.tom-ny-side--l { left: 8px; }
+.tom-ny-side--r { right: 8px; }
+.tom-ny-corner { top: 4px; width: 84px; height: 84px; }
+.tom-ny-corner--l { left: 2%; }
+.tom-ny-corner--r { right: 2%; }
+@media (min-width: 1180px) {
+  .tom-ny-side { display: block; }
+  .tom-ny-corner { display: none; }
+}
+@media (max-width: 767px) {
+  .tom-ny-corner { width: 60px; height: 60px; top: 2px; }
+}
+
+/* One firework cycle: rocket rises (0-22%), rays open (22-68%), sparkles
+   twinkle at the tips, then a pause until the next round. The resting
+   values are a still picture of the open burst, used when motion is off. */
+.tom-ny-burst > * { animation-duration: var(--t, 5s); animation-delay: var(--dl, 0s); animation-iteration-count: infinite; }
+.tom-ny-rocket { fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 14 200; stroke-dashoffset: 14; animation-name: tom-ny-rise; animation-timing-function: ease-out; }
+.tom-ny-ray { fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 40 200; stroke-dashoffset: -45; animation-name: tom-ny-ray; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+.tom-ny-dot { opacity: .9; animation-name: tom-ny-dot; }
+.tom-ny-flash { opacity: 0; transform-box: fill-box; transform-origin: center; animation-name: tom-ny-flash; }
+@keyframes tom-ny-rise { 0% { stroke-dashoffset: 14; opacity: .85; } 22% { stroke-dashoffset: -100; opacity: .85; } 22.5%, 100% { stroke-dashoffset: -100; opacity: 0; } }
+@keyframes tom-ny-ray { 0%, 22% { stroke-dashoffset: 40; opacity: 1; } 52% { opacity: 1; } 68%, 100% { stroke-dashoffset: -100; opacity: 0; } }
+@keyframes tom-ny-dot { 0%, 40% { opacity: 0; } 47% { opacity: 1; } 54% { opacity: .25; } 61% { opacity: 1; } 76%, 100% { opacity: 0; } }
+@keyframes tom-ny-flash { 0%, 21% { opacity: 0; transform: scale(.2); } 24% { opacity: .45; transform: scale(1); } 34%, 100% { opacity: 0; transform: scale(1.7); } }
