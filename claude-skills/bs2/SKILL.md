@@ -195,6 +195,7 @@ Approved rewrites:
 | PSD MP Says Air Fares Rose 12% and Disputes €79 Claim | Madeira Residents Still Pay Full Air Fare Up Front, PSD Says |
 | Madeira Drops Grid Charge on Self-Made Renewable Power | Madeira Waives Grid Charge for 7 Years on Self-Made Green Power |
 | Madeira Orders Socorridos Spill Clean-Up Before Sunday Rain | Race Against Rain to Dig Out Socorridos Fuel Spill (26 Dec, user's pick for "more drama") |
+| Madeira Police Stations Could Close Within 3 Years | 150 Officers Missing: Madeira Police Stations at Risk of Closing (27 Dec, user's pick: a number people can picture + the dramatic outcome) |
 
 ## Quotes
 
@@ -543,6 +544,10 @@ node C:/Users/samad/.claude/skills/blog-writer/scripts/translate.mjs <live post 
 It prints the German title and URL: check that URL answers 200. Only the
 live blog gets German (dev is skipped). If it stops with "the German version
 was edited in Hyvor", tell the user; `--force` only when they say so.
+If the article has a poll, the script also writes the poll in German (du
+form) into `worker/src/polls.json` and deploys the Worker; commit and push
+`worker/src/polls.json` with the rest. German pages then show the German
+question; votes from both languages count towards one result.
 
 **Tag** the live article for the performance stats, topics from
 `tourism flights ferry housing money health transport nature politics

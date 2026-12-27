@@ -23,7 +23,15 @@
     ],
     "title": "JPP Rejects Paid Entry Plan for Pico dos Barcelos",
     "image": "https://www.timesofmadeira.com/media/funchal-pico-dos-barcelos.webp",
-    "date": "2026-11-22"
+    "date": "2026-11-22",
+    "de": {
+      "question": "Soll für den Besuch des Pico dos Barcelos eine Touristengebühr erhoben werden?",
+      "options": {
+        "no": "Nein, er soll kostenlos bleiben",
+        "yes2": "Ja, 2 €",
+        "yes5": "Ja, 5 €"
+      }
+    }
   },
   "single-tourist-entry-fee": {
     "question": "Should Madeira replace its separate tourist, trail and diving fees with one single entry fee?",
@@ -49,7 +57,15 @@
     ],
     "title": "Fear of Visitor Decline: Industry Wants Single Tourism Fee",
     "image": "https://www.timesofmadeira.com/media/ryanair-plane-boarding.webp",
-    "date": "2026-11-23"
+    "date": "2026-11-23",
+    "de": {
+      "question": "Soll Madeira Touristen-, Wander- und Tauchgebühr durch eine einzige Gebühr ersetzen?",
+      "options": {
+        "yes": "Ja, eine Gebühr, einmal erhoben",
+        "no": "Nein, getrennt lassen",
+        "unsure": "Weiß nicht"
+      }
+    }
   },
   "home-vet-visits": {
     "question": "Would you consider home vet visits for your animal?",
@@ -75,7 +91,15 @@
     ],
     "title": "Biovetnatura Expands Home Vet Visits Across Madeira",
     "image": "https://www.timesofmadeira.com/media/cat-stroke-animal.webp",
-    "date": "2026-11-24"
+    "date": "2026-11-24",
+    "de": {
+      "question": "Würdest du Hausbesuche vom Tierarzt für dein Tier in Betracht ziehen?",
+      "options": {
+        "yes": "Ja, klingt ideal",
+        "maybe": "Vielleicht, je nach Kosten",
+        "no": "Nein, ich bevorzuge die Klinik"
+      }
+    }
   },
   "tourist-fees-evolution": {
     "question": "How should tourist fees in Madeira evolve?",
@@ -101,7 +125,15 @@
     ],
     "title": "Albuquerque Open to Adjusting Fees if Tourism Drops",
     "image": "https://www.timesofmadeira.com/media/albuquerque-camara-de-lobos.webp",
-    "date": "2026-11-24"
+    "date": "2026-11-24",
+    "de": {
+      "question": "Wie sollten sich die Touristengebühren auf Madeira entwickeln?",
+      "options": {
+        "more": "Höher, Madeira braucht reiche Touristen",
+        "less": "Weniger, sie entziehen dem Markt Geld",
+        "same": "So lassen, wie es 2026 ist"
+      }
+    }
   },
   "official-stats-app": {
     "question": "Would you use a free app to check Madeira's official statistics?",
@@ -127,7 +159,15 @@
     ],
     "title": "Madeira Launches Free App With 300 Statistical Indicators",
     "image": "https://www.timesofmadeira.com/media/graph-economy-up.webp",
-    "date": "2026-11-24"
+    "date": "2026-11-24",
+    "de": {
+      "question": "Würdest du eine kostenlose App für Madeiras offizielle Statistiken nutzen?",
+      "options": {
+        "yes": "Ja, ich prüfe Zahlen gern selbst",
+        "sometimes": "Vielleicht, bei konkreten Fragen",
+        "no": "Nein, ich lese Zahlen in den Nachrichten"
+      }
+    }
   },
   "buying-home-madeira-salary": {
     "question": "Can someone on a Madeira salary still afford to buy a home?",
@@ -153,7 +193,15 @@
     ],
     "title": "Pordata Compares Madeira With Portugal on 100 Indicators",
     "image": "https://www.timesofmadeira.com/media/78i9UnqU1dLQAUbVyfRqileNbpDO1Vjkew5AH2BN.webp",
-    "date": "2026-11-25"
+    "date": "2026-11-25",
+    "de": {
+      "question": "Kann man sich mit einem Madeira-Gehalt noch ein Eigenheim leisten?",
+      "options": {
+        "yes": "Ja, außerhalb von Funchal noch möglich",
+        "help": "Nur mit Familienhilfe oder zwei Einkommen",
+        "no": "Nein, die Preise sind unerreichbar"
+      }
+    }
   },
   "rental-car-booking-method": {
     "question": "How do you prefer to book a rental car in Madeira?",
@@ -179,7 +227,15 @@
     ],
     "title": "Over Half of Madeira's Independent Rent-a-Cars Lack Online Booking",
     "image": "https://www.timesofmadeira.com/media/rent-a-car-tax.webp",
-    "date": "2026-11-25"
+    "date": "2026-11-25",
+    "de": {
+      "question": "Wie buchst du am liebsten einen Mietwagen auf Madeira?",
+      "options": {
+        "online": "Online, mit sofortiger Bestätigung",
+        "contact": "Per E-Mail/WhatsApp, mit persönlichem Kontakt",
+        "counter": "Bei Ankunft am Schalter"
+      }
+    }
   },
   "funchal-mega-yacht-dock": {
     "question": "Should Funchal port build a new dock for large yachts?",
@@ -205,7 +261,15 @@
     ],
     "title": "APRAM to Study New Marina for Large Yachts in Funchal Port",
     "image": "https://www.timesofmadeira.com/media/mega-yacht.jpg",
-    "date": "2026-11-25"
+    "date": "2026-11-25",
+    "de": {
+      "question": "Soll der Hafen von Funchal einen neuen Anleger für Großyachten bauen?",
+      "options": {
+        "yes": "Ja, Großyachten bringen Geld auf die Insel",
+        "conditions": "Nur, wenn lokale Boote Liegeplätze behalten",
+        "no": "Nein, der Hafen hat andere Prioritäten"
+      }
+    }
   },
   "funchal-homeless-housing-or-treatment": {
     "question": "What should come first to get people off the streets of Funchal?",
@@ -231,7 +295,15 @@
     ],
     "title": "Homeless in Funchal: 37 Found a Way Off the Streets",
     "image": "https://www.timesofmadeira.com/media/homeless-bench.webp",
-    "date": "2026-11-25"
+    "date": "2026-11-25",
+    "de": {
+      "question": "Was sollte zuerst kommen, damit Menschen in Funchal von der Straße kommen?",
+      "options": {
+        "housing": "Zuerst eine Wohnung, Hilfe folgt danach",
+        "treatment": "Zuerst Alkohol- oder psychische Behandlung",
+        "both": "Beides gleichzeitig"
+      }
+    }
   },
   "madeira-rating-upgrade-next-step": {
     "question": "Madeira's credit rating went up. What should the region do next?",
@@ -257,7 +329,15 @@
     ],
     "title": "Moody's Raises Madeira's Credit Rating to Baa2",
     "image": "https://www.timesofmadeira.com/media/madeira-moodys-baa2.webp",
-    "date": "2026-11-25"
+    "date": "2026-11-25",
+    "de": {
+      "question": "Madeiras Kreditrating ist gestiegen. Was sollte die Region als Nächstes tun?",
+      "options": {
+        "debt": "Schulden schneller abbauen",
+        "spend": "Mehr für Gesundheit und Soziales ausgeben",
+        "tax": "Regionale Steuern senken"
+      }
+    }
   },
   "domestic-violence-priority-madeira": {
     "question": "What would help most against domestic violence in Madeira?",
@@ -283,7 +363,15 @@
     ],
     "title": "Over 200 Shoes Stand for Domestic Violence Victims in Funchal",
     "image": "https://www.timesofmadeira.com/media/domestic-violence-portugal.jpg",
-    "date": "2026-11-25"
+    "date": "2026-11-25",
+    "de": {
+      "question": "Was würde auf Madeira am meisten gegen häusliche Gewalt helfen?",
+      "options": {
+        "prevention": "Mehr Prävention und Aufklärung",
+        "housing": "Wohnung und Geld, damit Opfer gehen können",
+        "justice": "Schnelleres Handeln von Polizei und Justiz"
+      }
+    }
   },
   "sesaram-waiting-list-fix": {
     "question": "What would cut Madeira's hospital waiting lists the most?",
@@ -309,7 +397,15 @@
     ],
     "title": "Patients Waited Up to 4.5 Years for a SESARAM Consultation",
     "image": "https://www.timesofmadeira.com/media/hospital-patient-bed2.webp",
-    "date": "2026-11-25"
+    "date": "2026-11-25",
+    "de": {
+      "question": "Was würde die Wartelisten in Madeiras Krankenhäusern am meisten verkürzen?",
+      "options": {
+        "incentives": "Mehr Geld für Ärzte pro Zusatzsprechstunde",
+        "private": "Patienten an Privatkliniken überweisen",
+        "staff": "Mehr Fachärzte für SESARAM einstellen"
+      }
+    }
   },
   "cow-photo-distance": {
     "question": "How close would you get to a cow on Madeira's plateau for a photo?",
@@ -335,7 +431,15 @@
     ],
     "title": "Tourist Injured by Cow's Horn While Taking Photos",
     "image": "https://www.timesofmadeira.com/media/cow-fanal-madeira.webp",
-    "date": "2026-11-25"
+    "date": "2026-11-25",
+    "de": {
+      "question": "Wie nah gehst du auf Madeiras Hochebene für ein Foto an eine Kuh heran?",
+      "options": {
+        "close": "Nah genug für ein Selfie",
+        "zoom": "Nur mit Zoom aus der Ferne",
+        "away": "Ich halte mich von Rindern fern"
+      }
+    }
   },
   "tourism-fees-residents-better-off": {
     "question": "Do Madeira's tourism fees leave residents better off?",
@@ -361,7 +465,15 @@
     ],
     "title": "Madeira's Tourism Fees: Not What You Think They Are?",
     "image": "https://www.timesofmadeira.com/media/tourism-fees.webp",
-    "date": "2026-11-26"
+    "date": "2026-11-26",
+    "de": {
+      "question": "Profitieren die Einwohner von Madeiras Tourismusgebühren?",
+      "options": {
+        "yes": "Ja, das Geld finanziert Leistungen für alle",
+        "earmark": "Nur bei zweckgebundener Verwendung",
+        "no": "Nein, Gäste kaufen weniger in lokalen Läden"
+      }
+    }
   },
   "tourism-economy-living-standard": {
     "question": "Does Madeira's tourism economy raise your own standard of living?",
@@ -379,7 +491,15 @@
         "label": "Both, about equally"
       }
     ],
-    "date": "2026-11-26"
+    "date": "2026-11-26",
+    "de": {
+      "question": "Steigert Madeiras Tourismuswirtschaft deinen eigenen Lebensstandard?",
+      "options": {
+        "yes": "Ja, mein Einkommen hängt davon ab",
+        "no": "Nein, sie treibt vor allem meine Kosten",
+        "mixed": "Beides, etwa gleich stark"
+      }
+    }
   },
   "living-standards-priority-madeira": {
     "question": "What would do most to raise living standards in Madeira?",
@@ -405,7 +525,15 @@
     ],
     "title": "Madeira's Purchasing Power 12% Below National Average",
     "image": "https://www.timesofmadeira.com/media/puchasing-power12-percent-less-1.webp",
-    "date": "2026-11-26"
+    "date": "2026-11-26",
+    "de": {
+      "question": "Was würde den Lebensstandard auf Madeira am meisten steigern?",
+      "options": {
+        "wages": "Höhere Löhne und Renten",
+        "housing": "Günstigerer Wohnraum",
+        "prices": "Niedrigere Preise für Alltagsgüter"
+      }
+    }
   },
   "rental-firm-deposit-sanction": {
     "question": "What should happen to a rental firm that keeps deposits without proof of damage?",
@@ -431,7 +559,15 @@
     ],
     "title": "Madeira Rental Car Company Faces Hundreds of Complaints",
     "image": "https://www.timesofmadeira.com/media/car-front-blue.webp",
-    "date": "2026-12-02"
+    "date": "2026-12-02",
+    "de": {
+      "question": "Was soll mit einer Mietfirma passieren, die Kautionen ohne Schadensnachweis behält?",
+      "options": {
+        "fines": "Geldstrafen, aber weiterarbeiten dürfen",
+        "suspend": "Sperre, bis sie Kunden erstattet hat",
+        "permit": "Betriebserlaubnis verlieren"
+      }
+    }
   },
   "albuquerque-run-again": {
     "question": "Should Miguel Albuquerque run again for regional president in 2029?",
@@ -457,7 +593,15 @@
     ],
     "title": "Albuquerque Leaves Bid for Another Term Open Until 2028",
     "image": "https://www.timesofmadeira.com/media/albuquerque-run-next-elections.webp",
-    "date": "2026-12-04"
+    "date": "2026-12-04",
+    "de": {
+      "question": "Soll Miguel Albuquerque 2029 erneut als Regionalpräsident kandidieren?",
+      "options": {
+        "yes": "Ja, Albuquerque soll wieder antreten",
+        "no": "Nein, es ist Zeit für jemand Neues",
+        "unsure": "Noch unsicher"
+      }
+    }
   },
   "ride-sharing-trust-strangers": {
     "question": "Would ID and licence checks make you comfortable sharing a ride with a stranger?",
@@ -483,7 +627,15 @@
       "Public Transport"
     ],
     "title": "Ride-Sharing App Vinda Passes 200 Rides in Madeira",
-    "image": "https://www.timesofmadeira.com/media/b93fd11392db55617a27e156ba73202b.jpg"
+    "image": "https://www.timesofmadeira.com/media/b93fd11392db55617a27e156ba73202b.jpg",
+    "de": {
+      "question": "Würden dir Ausweis- und Führerscheinkontrollen genügen, um mit Fremden mitzufahren?",
+      "options": {
+        "enough": "Ja, das reicht mir",
+        "ratings": "Nur mit zusätzlichen Bewertungen",
+        "no": "Nein, ich fahre nicht mit Fremden"
+      }
+    }
   },
   "madeira-foreign-workers-need": {
     "question": "Does Madeira need more foreign workers than it attracts today?",
@@ -509,7 +661,15 @@
     ],
     "title": "Madeira Sees 30% Fewer New Foreign Workers as Exits Rise Nationwide",
     "image": "https://www.timesofmadeira.com/media/social-security-workers.webp",
-    "date": "2026-12-07"
+    "date": "2026-12-07",
+    "de": {
+      "question": "Braucht Madeira mehr ausländische Arbeitskräfte, als es heute anzieht?",
+      "options": {
+        "yes": "Ja, für Sozialversicherung und Arbeitsmarkt",
+        "same": "Ungefähr so viele wie jetzt",
+        "local": "Nein, einheimische Arbeitskräfte zuerst"
+      }
+    }
   },
   "madeira-trip-to-bulgaria": {
     "question": "Would you travel from Madeira to Bulgaria for a holiday?",
@@ -535,7 +695,15 @@
     ],
     "title": "Bulgaria’s Envoy Wants Increase in Madeira Tourism",
     "image": "https://www.timesofmadeira.com/media/madeira-bulgaria-tourism.webp",
-    "date": "2026-12-09"
+    "date": "2026-12-09",
+    "de": {
+      "question": "Würdest du von Madeira aus für einen Urlaub nach Bulgarien reisen?",
+      "options": {
+        "yes": "Ja, da würde ich gern hin",
+        "direct": "Nur mit Direktflug",
+        "no": "Nein, reizt mich nicht"
+      }
+    }
   },
   "praia-formosa-wastewater-site": {
     "question": "Should Funchal build its new wastewater plant at Praia Formosa?",
@@ -561,7 +729,15 @@
     ],
     "title": "Funchal Studies Praia Formosa for New Wastewater Plant",
     "image": "https://www.timesofmadeira.com/media/praia-formosa-funchal.webp",
-    "date": "2026-12-11"
+    "date": "2026-12-11",
+    "de": {
+      "question": "Soll Funchal seine neue Kläranlage in Praia Formosa bauen?",
+      "options": {
+        "yes": "Ja, wenn modern gebaut und betrieben",
+        "no": "Nein, sie gehört weg vom Strand",
+        "unsure": "Unsicher, ich brauche mehr Details"
+      }
+    }
   },
   "wta-public-money": {
     "question": "Should Madeira keep spending public money on World Travel Awards campaigns and galas?",
@@ -587,7 +763,15 @@
       "Economy"
     ],
     "title": "World Travel Awards: A Commercial Ecosystem Disguised as Prestige",
-    "image": "https://www.timesofmadeira.com/media/world-travel-awards.webp"
+    "image": "https://www.timesofmadeira.com/media/world-travel-awards.webp",
+    "de": {
+      "question": "Soll Madeira weiter Steuergeld für World Travel Awards-Kampagnen und Galas ausgeben?",
+      "options": {
+        "yes": "Ja, die Werbung ist die Kosten wert",
+        "published": "Nur, wenn alle Ausgaben offengelegt werden",
+        "no": "Nein, das Geld gehört anderswohin"
+      }
+    }
   },
   "fireworks-worth-pollution": {
     "question": "Are Madeira's New Year fireworks worth the pollution?",
@@ -613,7 +797,15 @@
       "Economy"
     ],
     "title": "Madeira Leads Portuguese New Year Trips as Prices Hold",
-    "image": "https://www.timesofmadeira.com/media/funchal-new-years-firework.webp"
+    "image": "https://www.timesofmadeira.com/media/funchal-new-years-firework.webp",
+    "de": {
+      "question": "Ist Madeiras Silvesterfeuerwerk die Umweltbelastung wert?",
+      "options": {
+        "yes": "Ja, eine Tradition, die Touristen anzieht",
+        "no": "Nein, Drohnen sind sauberer und moderner",
+        "both": "Madeira braucht Feuerwerk und Drohnen"
+      }
+    }
   },
   "porto-santo-winter-flights": {
     "question": "Should Porto Santo get more winter flights so hotels can stay open all year?",
@@ -639,7 +831,15 @@
     ],
     "title": "Porto Santo Hotels Close for Winter as Flights Dry Up",
     "image": "https://www.timesofmadeira.com/media/porto-santo-1.webp",
-    "date": "2026-12-14"
+    "date": "2026-12-14",
+    "de": {
+      "question": "Soll Porto Santo mehr Winterflüge bekommen, damit Hotels ganzjährig öffnen können?",
+      "options": {
+        "yes": "Ja, die Insel braucht ganzjährig Flüge",
+        "weekends": "Nur an Wochenenden und Feiertagen",
+        "no": "Nein, Porto Santo braucht nicht mehr Gäste"
+      }
+    }
   },
   "euro-banknote-design": {
     "question": "Do you like the rivers and birds design for the new euro notes?",
@@ -665,7 +865,15 @@
     ],
     "title": "A Kingfisher on Your €10: ECB Reveals New Banknotes",
     "image": "https://www.timesofmadeira.com/media/banknotes-euros.jpg",
-    "date": "2026-12-14"
+    "date": "2026-12-14",
+    "de": {
+      "question": "Gefällt dir das Flüsse-und-Vögel-Design der neuen Euroscheine?",
+      "options": {
+        "yes": "Ja, eine gute Wahl",
+        "culture": "Mir gefielen die Kulturmotive besser",
+        "dontcare": "Egal, Hauptsache, ich habe genug davon"
+      }
+    }
   },
   "trail-fee-separate-account": {
     "question": "Trail fee money currently goes into the general budget. Should it be kept separate?",
@@ -691,7 +899,15 @@
     ],
     "title": "Opposition Asks Where €11 Million in Madeira Trail Fees Go",
     "image": "https://www.timesofmadeira.com/media/crowd-levada-hiking-trespassing.webp",
-    "date": "2026-12-15"
+    "date": "2026-12-15",
+    "de": {
+      "question": "Das Geld aus Wandergebühren fließt in den Gesamthaushalt. Soll es getrennt bleiben?",
+      "options": {
+        "fund": "Ja, in einem eigenen Natur- und Wegefonds",
+        "report": "Ja, mit öffentlichem Jahresbericht",
+        "no": "Nein, der Gesamthaushalt reicht"
+      }
+    }
   },
   "tvde-licence-freeze": {
     "question": "Should Madeira let new Uber and Bolt drivers onto the road again?",
@@ -717,7 +933,15 @@
     ],
     "title": "Madeira Keeps New Uber and Bolt Drivers Off the Road Into 2027",
     "image": "https://www.timesofmadeira.com/media/uber-tvde-bolt.webp",
-    "date": "2026-12-16"
+    "date": "2026-12-16",
+    "de": {
+      "question": "Soll Madeira neue Uber- und Bolt-Fahrer wieder zulassen?",
+      "options": {
+        "lift": "Ja, den Stopp jetzt aufheben",
+        "cap": "Ja, aber mit Obergrenze für Fahrzeuge",
+        "keep": "Nein, der Stopp schützt die Branche"
+      }
+    }
   },
   "pico-areeiro-bus-or-car": {
     "question": "How would you get to Pico do Areeiro now that the bus costs €12 one way?",
@@ -747,7 +971,16 @@
     ],
     "title": "Pico do Areeiro Shuttle Fare Jumped From €3 to €12 One Way",
     "image": "https://www.timesofmadeira.com/media/shuttle-bus-pico-do-arieiro.jpg",
-    "date": "2026-12-17"
+    "date": "2026-12-17",
+    "de": {
+      "question": "Wie kommst du zum Pico do Areeiro, jetzt wo die einfache Busfahrt 12 € kostet?",
+      "options": {
+        "bus": "Weiter mit dem Bus, spart die Bergfahrt",
+        "car": "Mietwagen, Bolt oder Taxi",
+        "tour": "Geführte Tour mit Hotelabholung",
+        "hike": "Zu Fuß, ich würde hinaufwandern"
+      }
+    }
   },
   "madeira-next-power-source": {
     "question": "Thermal plants make 68.9% of Madeira's power. What should come next?",
@@ -766,7 +999,15 @@
       }
     ],
     "post": "https://www.timesofmadeira.com/madeira-considers-small-nuclear-reactors",
-    "date": "2026-12-22"
+    "date": "2026-12-22",
+    "de": {
+      "question": "Thermische Kraftwerke liefern 68,9 % von Madeiras Strom. Was soll folgen?",
+      "options": {
+        "renewables": "Nur Erneuerbare, mit Batteriespeichern",
+        "nuclear": "Ein kleiner Atomreaktor",
+        "gasbackup": "Erneuerbare, mit Gaskraftwerk als Reserve"
+      }
+    }
   },
   "portugal-ronaldo-mindset": {
     "question": "Does Portugal need a \"Ronaldo mindset\"?",
@@ -785,6 +1026,14 @@
       }
     ],
     "post": "https://www.timesofmadeira.com/montenegro-ronaldo-mindset-portugal-work-hours-productivity",
-    "date": "2026-12-26"
+    "date": "2026-12-26",
+    "de": {
+      "question": "Braucht Portugal eine „Ronaldo-Mentalität“?",
+      "options": {
+        "yes": "Ja, vielen fehlt die Erfolgsmentalität",
+        "no": "Nein, das Problem sind Gehalt und Bedingungen",
+        "partly": "Teils, beides spielt eine Rolle"
+      }
+    }
   }
 }

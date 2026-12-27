@@ -46,14 +46,17 @@
     },
     de: {
       poll: 'Leserumfrage', vote: ' Stimme', votes: ' Stimmen', readStory: 'Zur Geschichte', readStoryColon: 'Zur Geschichte: ',
-      thanks: 'Danke für Ihre Stimme', tap: 'Antwort antippen, um abzustimmen', joint: 'Gleichauf an der Spitze', most: 'Die meisten Leser sagen',
-      you: 'Sie', yourVote: 'Ihre Stimme', error: 'Diese Umfrage konnte gerade nicht geladen werden.',
+      thanks: 'Danke für deine Stimme', tap: 'Antwort antippen, um abzustimmen', joint: 'Gleichauf an der Spitze', most: 'Die meisten Leser sagen',
+      you: 'Du', yourVote: 'Deine Stimme', error: 'Diese Umfrage konnte gerade nicht geladen werden.',
       theArticle: 'der Artikel', pollOne: ' Umfrage', pollMany: ' Umfragen', loadError: 'Die Umfragen konnten gerade nicht geladen werden.',
       dateLocale: 'de-DE'
     }
   };
   function t() { return T[document.documentElement.lang === 'de' ? 'de' : 'en']; }
   function prefix() { return document.documentElement.lang === 'de' ? '/de' : ''; }
+  // The Worker answers with the German question and answers for lang=de
+  function lang() { return document.documentElement.lang === 'de' ? 'de' : 'en'; }
+  function langParam() { return '&lang=' + lang(); }
 
   function votesText(total) {
     return total + (total === 1 ? t().vote : t().votes);
@@ -247,7 +250,7 @@
   }
 
   function getPoll(pollId, voterId) {
-    return fetch(API_BASE + '/polls/' + encodeURIComponent(pollId) + '?voterId=' + encodeURIComponent(voterId))
+    return fetch(API_BASE + '/polls/' + encodeURIComponent(pollId) + '?voterId=' + encodeURIComponent(voterId) + langParam())
       .then(function (res) {
         if (!res.ok) throw new Error('bad response');
         return res.json();
@@ -255,7 +258,7 @@
   }
 
   function vote(pollId, option, voterId) {
-    return fetch(API_BASE + '/polls/' + encodeURIComponent(pollId) + '/vote', {
+    return fetch(API_BASE + '/polls/' + encodeURIComponent(pollId) + '/vote?lang=' + lang(), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ option: option, voterId: voterId })
@@ -266,7 +269,7 @@
   }
 
   function getLatest(minVotes, voterId) {
-    return fetch(API_BASE + '/polls/latest?min=' + encodeURIComponent(minVotes) + '&voterId=' + encodeURIComponent(voterId))
+    return fetch(API_BASE + '/polls/latest?min=' + encodeURIComponent(minVotes) + '&voterId=' + encodeURIComponent(voterId) + langParam())
       .then(function (res) {
         if (!res.ok) throw new Error('bad response');
         return res.json();
@@ -358,7 +361,7 @@
 
   function initRecent(row) {
     var voterId = getVoterId();
-    fetch(API_BASE + '/polls/recent?days=' + encodeURIComponent(row.dataset.days || '60') + '&voterId=' + encodeURIComponent(voterId))
+    fetch(API_BASE + '/polls/recent?days=' + encodeURIComponent(row.dataset.days || '60') + '&voterId=' + encodeURIComponent(voterId) + langParam())
       .then(function (res) {
         if (!res.ok) throw new Error('bad response');
         return res.json();

@@ -1,10 +1,73 @@
 {
+  "dev-d287e71c-2526-4197-ae4c-a7f2efbf7c83:62816": {
+    "title_en": "Ryanair Strike: Union Says Call-Ups Violate Workers' Rights",
+    "en_print": "0d966029bb3f8e6ed8706b982f94284f86335c9a",
+    "de_print": "981f7809b3e4872a89d313a0506b66ee0b38ec34",
+    "de_slug": "ryanair-streik-gewerkschaft-sitava-einberufungen-ungueltig",
+    "translated_at": "2026-12-26T22:42:43.845Z"
+  },
+  "dev-d287e71c-2526-4197-ae4c-a7f2efbf7c83:62377": {
+    "title_en": "Editorial Standards",
+    "en_print": "46dd9b8dde93932e700af073045cad28656a8837",
+    "de_print": "3f216acd46b56ba14626e03e4aa77dd9efd7f70f",
+    "de_slug": "redaktionelle-grundsaetze",
+    "translated_at": "2026-12-26T22:43:17.402Z"
+  },
   "dev-d287e71c-2526-4197-ae4c-a7f2efbf7c83:48248": {
     "title_en": "Contact",
     "en_print": "6534dcc135ac25ce7a9c2baf595716a33a316f32",
     "de_print": "057209f59008608509cf13129b03167efac4ca29",
     "de_slug": "kontakt",
     "translated_at": "2026-12-26T23:21:26.003Z"
+  },
+  "dev-d287e71c-2526-4197-ae4c-a7f2efbf7c83:48247": {
+    "title_en": "Privacy Policy",
+    "en_print": "591a10d805298c4724f8c4f8712fc533ceb6c711",
+    "de_print": "0392a8bfc731affa63fc0e5828c8a50b8fd64146",
+    "de_slug": "datenschutz",
+    "translated_at": "2026-12-26T22:43:37.580Z"
+  },
+  "dev-d287e71c-2526-4197-ae4c-a7f2efbf7c83:48246": {
+    "title_en": "About Times of Madeira",
+    "en_print": "a304636e469b7b86f98416f0eb662a7268f01243",
+    "de_print": "ad5b7e4dad297701d2b781cd274ca235d986bf18",
+    "de_slug": "ueber-uns",
+    "translated_at": "2026-12-26T22:43:46.592Z"
+  },
+  "times-of-madeira:62823": {
+    "title_en": "Funchal Faces 90% Chance of Showers on New Year's Eve",
+    "en_print": "7a41d90826c51f58a03bd75b8a8ca6097eb8a48f",
+    "de_print": "961992113185ebe2e82157655ff148a91103b9aa",
+    "de_slug": "funchal-silvester-regen-wellen-nordkueste-ipma",
+    "translated_at": "2026-12-26T23:49:10.764Z"
+  },
+  "times-of-madeira:62825": {
+    "title_en": "150 Officers Missing: Madeira Police Stations at Risk of Closing",
+    "en_print": "da09c5f24b7ec49277fb1b127f6d8947fcc274f9",
+    "de_print": "4720e92e64c5f858e73d4edd4c714d7c6041c86a",
+    "de_slug": "madeira-polizeiwachen-schliessung-personalmangel-psp",
+    "translated_at": "2026-12-27T00:21:51.588Z"
+  },
+  "times-of-madeira:62827": {
+    "title_en": "Two Funchal Marina Firms Caught Up in Bolsonaro Probe",
+    "en_print": "796273e656a336f7d29245ca2b5f9ebe6784dcf0",
+    "de_print": "066c7cac6b51e27133453d00e8a4a2f165a25cf1",
+    "de_slug": "zwei-firmen-marina-funchal-bolsonaro-ermittlungen",
+    "translated_at": "2026-12-26T23:57:50.468Z"
+  },
+  "times-of-madeira:62829": {
+    "title_en": "Teammate Says Sorry for Scoring as Ronaldo Chases 1,000 Goals",
+    "en_print": "ba89527457cc3423267e6d9bcfef868e60dd5d25",
+    "de_print": "88233e1f51ce827ca737ca6659f88e21a3752476",
+    "de_slug": "ronaldo-jagt-1000-tore-mitspieler-entschuldigt-sich",
+    "translated_at": "2026-12-27T01:16:00.289Z"
+  },
+  "times-of-madeira:62834": {
+    "title_en": "Property Buyers Paid Madeira Town Halls €57.3 Million in 2025",
+    "en_print": "226ad8d61baa8875afac25188010438f635c9ded",
+    "de_print": "930ea9d645d9efb374eb66f5e3c0b09a6e619415",
+    "de_slug": "madeira-rathaeuser-imt-immobilienkaeufer-2025",
+    "translated_at": "2026-12-27T00:04:06.855Z"
   },
   "times-of-madeira:50571": {
     "title_en": "Editorial Standards",
