@@ -31,8 +31,10 @@
     /* masthead */
     .tf-mast .tf-in{display:flex;align-items:center;gap:14px;padding-top:14px;padding-bottom:14px}
     .tf-brand{display:flex;align-items:center;gap:14px}
-    .tf-brand .e{width:70px;height:auto}
-    .tf-brand .w{width:330px;height:auto}
+    .tf-brand .e{width:110px;height:auto}
+    .tf-brand .w{width:440px;height:auto}
+    @media (max-width:1100px){.tf-slogan{display:none}}
+    @media (max-width:900px){.tf-brand .e{width:80px}.tf-brand .w{width:320px}}
     .tf-slogan{font:italic 14px/1.3 var(--serif);color:var(--mute);border-left:1px solid var(--rule);padding-left:14px;margin-left:4px;max-width:170px}
     .tf-mast .tf-r{margin-left:auto;display:flex;align-items:center;gap:12px}
     .tf-btn{background:var(--red);color:#fff!important;font-weight:700;font-size:14px;padding:10px 16px;border-radius:3px;display:flex;gap:8px;align-items:center}
