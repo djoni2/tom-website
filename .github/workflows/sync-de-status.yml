@@ -1,0 +1,32 @@
+name: Sync German Status
+
+# Keeps the German versions (/de) on timesofmadeira.com online exactly when
+# the English ones are: unpublishing or publishing an English article in
+# Hyvor is mirrored on its German version
+# (claude-skills/blog-writer/scripts/sync-de-status.mjs). Status only, never text.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: sync-de-status
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Mirror English status on the German versions
+        run: node claude-skills/blog-writer/scripts/sync-de-status.mjs --blog times-of-madeira
+        env:
+          HYVOR_CONSOLE_KEY: ${{ secrets.HYVOR_CONSOLE_KEY_PROD }}
