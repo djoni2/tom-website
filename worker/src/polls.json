@@ -734,9 +734,14 @@
       "question": "Soll Funchal seine neue Kläranlage in Praia Formosa bauen?",
       "options": {
         "yes": "Ja, wenn modern gebaut und betrieben",
-        "no": "Nein, sie gehört weg vom Strand",
+        "no": "Nein, sie sollte weg vom Strand",
         "unsure": "Unsicher, ich brauche mehr Details"
-      }
+      },
+      "post": "https://www.timesofmadeira.com/de/funchal-prueft-praia-formosa-neue-klaeranlage",
+      "tags": [
+        "Funchal",
+        "Praia Formosa"
+      ]
     }
   },
   "wta-public-money": {
