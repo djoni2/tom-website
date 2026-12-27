@@ -20,7 +20,6 @@
 {% set section = art.tags|filter(t => t.slug in section_slugs)|first ?: art.tags|first %}
 {% set others = art.tags|filter(t => not section or t.id != section.id) %}
 {% set latest = data(endpoint="posts", language=_lang.code, sort="published_at DESC", limit=12, keys="!content").data|filter(p => p.id != art.id) %}
-{% set minutes = max(1, ((art.words ?: 0) / 230)|round(0, 'ceil')) %}
 {% set today_key = "now"|date('Y-m-d', tz) %}
 {% set yday_key = "-1 day"|date('Y-m-d', tz) %}
 
@@ -39,10 +38,10 @@
     .ta-crumb{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);padding-top:22px}
     .ta-crumb a{color:var(--mute)}.ta-crumb a:hover{color:var(--red)}
     .ta-crumb span{opacity:.5}
-    .ta-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:start;padding-top:14px}
+    .ta-grid{display:grid;grid-template-columns:minmax(0,720px) 300px;justify-content:space-between;gap:48px;align-items:start;padding-top:14px}
 
     /* headline block */
-    .tf .ta-head{max-width:760px}
+    .tf .ta-head{max-width:720px}
     .ta-kicks{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:12px}
     .ta-kicks .tf-kick{font-size:12.5px}
     .ta-kicks a.t{font-size:12.5px;color:var(--mute);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
@@ -56,7 +55,7 @@
     /* share row: compact, square, left aligned */
     .tf .ta-head .share{margin:14px 0 0;text-align:left}
     .tf .ta-head .share__buttons{justify-content:flex-start;gap:8px}
-    .tf .share__btn{min-height:36px;padding:0 13px;border-radius:3px;font-size:13px}
+    .tf .share .share__btn{min-height:36px;padding:0 13px;border-radius:3px;font-size:13px}
 
     /* photo */
     .ta-fig{margin:22px 0 0}
@@ -65,7 +64,8 @@
 
     /* text column */
     .tf .post{max-width:720px;margin:26px 0 0}
-    .tf .post-content{font-size:18.5px;line-height:1.68;color:#1c1c30}
+    .tf .post-content{font-size:18.5px;line-height:1.68;color:#1c1c30;font-weight:400}
+    .tf .post-content p,.tf .post-content li{font-weight:400}
     .tf .post-content > p{margin:0 0 1.15em}
     .tf .post-content h2{font:800 27px/1.18 var(--serif);letter-spacing:-.01em;margin:1.6em 0 .55em;color:var(--ink)}
     .tf .post-content h3{font:700 21px/1.25 var(--serif);margin:1.4em 0 .5em}
@@ -104,7 +104,8 @@
       .ta-grid{grid-template-columns:minmax(0,1fr);gap:8px}
       .ta-rail{position:static;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;border-top:2px solid var(--ink);padding-top:16px}
       .ta-rail .ta-wo-box{display:none}
-      .tf .ta-head,.tf .post{max-width:760px}
+      .ta-grid{justify-content:stretch}
+      .tf .ta-head,.tf .post{max-width:720px}
     }
     @media (max-width:700px){
       .ta-crumb{padding-top:14px}
@@ -142,7 +143,6 @@
             <span class="ta-by"><b>Times of Madeira</b></span>
             <time datetime="{{ art.published_at|date('c') }}">{{ art.published_at|format_date('long', locale=_lang.code, timezone=tz) }}, {{ art.published_at|date('H:i', tz) }}</time>
             {% if art.updated_at > art.published_at + 3600 %}<span>Updated {{ art.updated_at|format_date('medium', locale=_lang.code, timezone=tz) }}</span>{% endif %}
-            <span>{{ minutes }} min read</span>
           </div>
           {% include '_share.twig' with { _post: art, position: 'top' } %}
         </header>
