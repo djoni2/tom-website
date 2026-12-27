@@ -48,14 +48,14 @@
 .lang-bar.is-on ~ .tom-fest-garland--top,
 .lang-bar.is-on ~ .tom-fest-hang { margin-top: var(--lang-bar-h, 0px); }
 
-/* ---------- New Year: Funchal at midnight (nightScene in festive.js) ----------
-   Ink line art beside the logo on wide screens; two small bursts in the
+/* ---------- New Year: fireworks (fireworks() in festive.js) ----------
+   Six bursts on each side of the logo on wide screens; three in each of the
    masthead's top corners on narrower ones. */
 .tom-ny-side, .tom-ny-corner { position: absolute; z-index: 0; overflow: visible; }
-.tom-ny-side { top: 0; height: 100%; width: calc(50% - 400px); max-width: 300px; display: none; }
+.tom-ny-side { top: 0; height: 100%; width: calc(50% - 390px); max-width: 320px; display: none; }
 .tom-ny-side--l { left: 8px; }
 .tom-ny-side--r { right: 8px; }
-.tom-ny-corner { top: 4px; width: 84px; height: 84px; }
+.tom-ny-corner { top: 4px; width: 120px; height: 120px; }
 .tom-ny-corner--l { left: 2%; }
 .tom-ny-corner--r { right: 2%; }
 @media (min-width: 1180px) {
@@ -63,7 +63,7 @@
   .tom-ny-corner { display: none; }
 }
 @media (max-width: 767px) {
-  .tom-ny-corner { width: 60px; height: 60px; top: 2px; }
+  .tom-ny-corner { width: 72px; height: 72px; top: 2px; }
 }
 
 /* One firework cycle: rocket rises (0-22%), rays open (22-68%), sparkles
