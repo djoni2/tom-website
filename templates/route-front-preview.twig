@@ -23,18 +23,6 @@
 {% set today_key = "now"|date('Y-m-d', tz) %}
 {% set yday_key = "-1 day"|date('Y-m-d', tz) %}
 
-{% set rows = [
-  ['funchal', tx['nav_sec_funchal']],
-  ['tourism', tx['nav_sec_tourism']],
-  ['society', tx['nav_sec_society']]
-] %}
-{% set nav = [
-  ['funchal', tx['nav_sec_funchal']], ['tourism', tx['nav_sec_tourism']], ['society', tx['nav_sec_society']],
-  ['politics', tx['nav_sec_politics']], ['economy', tx['nav_sec_economy']], ['airport', tx['nav_sec_airport']],
-  ['crime', tx['nav_sec_crime']], ['traffic', tx['nav_sec_traffic']], ['hiking', 'Hiking'],
-  ['culture', tx['nav_sec_culture']], ['history', tx['nav_sec_history']]
-] %}
-
 {% macro when(p, today_key, yday_key, tz) %}
   {%- set d = p.published_at|date('Y-m-d', tz) -%}
   {%- if d == today_key -%}{{ p.published_at|date('H:i', tz) }}
@@ -126,6 +114,8 @@
     .tf-wo .d b{font:800 26px/1.05 var(--sans)}
     .tf-wo .d span{font-size:10.5px;color:#cfd0de}
     .tf-wo .ev{padding:9px 12px;display:grid;gap:6px;font-size:13px;line-height:1.3;align-content:center}
+    .tf-wo .ev{min-width:0}
+    .tf-wo .quick__ev,.tf-wo .quick__ev *{display:inline;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:none}
     .tf-wo .quick__ev{display:block}
     .tf-wo .quick__ev em{font-style:normal;font-weight:700;color:var(--red);margin-right:5px}
     .tf-wo .all{font-weight:700;font-size:12.5px;text-decoration:underline!important;text-underline-offset:2px}
@@ -183,6 +173,19 @@
 
 {% block body %}
 {% import _self as m %}
+{# tx is set by @base.twig, so lists that use it live inside the block #}
+{% set rows = [
+  ['funchal', tx['nav_sec_funchal']],
+  ['tourism', tx['nav_sec_tourism']],
+  ['society', tx['nav_sec_society']]
+] %}
+{% set nav = [
+  ['funchal', tx['nav_sec_funchal']], ['tourism', tx['nav_sec_tourism']], ['society', tx['nav_sec_society']],
+  ['politics', tx['nav_sec_politics']], ['economy', tx['nav_sec_economy']], ['airport', tx['nav_sec_airport']],
+  ['crime', tx['nav_sec_crime']], ['traffic', tx['nav_sec_traffic']], ['hiking', 'Hiking'],
+  ['culture', tx['nav_sec_culture']], ['history', tx['nav_sec_history']]
+] %}
+
 <div class="tf">
 
   <div class="tf-util"><div class="tf-in" id="tf-today">
