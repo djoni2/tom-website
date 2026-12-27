@@ -7,7 +7,10 @@
      three in each of its top corners on narrower ones.
    Both add a New Year countdown to "Today in Madeira". Decorations only --
    every element it creates is aria-hidden and ignores clicks.
-   Preview: window.TOM_FESTIVE_FORCE = 1 and TOM_FESTIVE_MODE = 'xmas' or 'ny'. */
+   Which look runs is picked on the admin (#design); the loader in @base.twig
+   sets window.TOM_FESTIVE_FORCE = 1 and TOM_FESTIVE_MODE = 'xmas' or 'ny'
+   before loading this file. Outside December and January the countdown stays
+   off, so a look used out of season shows only its decorations. */
 (function () {
   var now = new Date();
   var m = now.getMonth(), d = now.getDate();
@@ -220,7 +223,7 @@
 
   function init() {
     var hero = document.querySelector('.hero');
-    countdown();
+    if (inSeason) countdown();
     if (MODE === 'ny') { if (hero) fireworks(hero); return; }
 
     // header: pine garland, and things hanging from it

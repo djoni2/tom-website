@@ -778,14 +778,46 @@
 
   <script src="{{ 'script.js' | asset_url }}" defer></script>
 
-  {# Festive decorations, 1 December to 15 January (Santo Amaro): Christmas
-     until 26 December, then New Year (festive.js picks the look). Versioned
-     by deploy.yml with a content hash, like script.js. #}
-  {% set festive_md = "now"|date("md") %}
-  {% if festive_md >= "1201" or festive_md <= "0115" %}
-  <link rel="stylesheet" href="{{ 'festive.css' | asset_url }}">
-  <script src="{{ 'festive.js' | asset_url }}" defer></script>
-  {% endif %}
+  {# Site design, picked on the admin (tom-rotate worker, #design) and read
+     from its GET /design. TOM_DESIGNS maps each design to the files it
+     loads; "normal" loads nothing. A new design needs an entry here and in
+     the worker's DESIGNS list. The answer is kept 5 minutes in localStorage,
+     so most pages apply it at once without waiting for the worker.
+     ?tom-design=<id> previews a design in this tab only (?tom-design=off
+     ends it). Files are versioned by deploy.yml with a content hash. #}
+  <script>
+  (function(){
+    var TOM_DESIGNS={
+      xmas:{css:'{{ 'festive.css' | asset_url }}',js:'{{ 'festive.js' | asset_url }}',before:function(){window.TOM_FESTIVE_FORCE=1;window.TOM_FESTIVE_MODE='xmas'}},
+      ny:{css:'{{ 'festive.css' | asset_url }}',js:'{{ 'festive.js' | asset_url }}',before:function(){window.TOM_FESTIVE_FORCE=1;window.TOM_FESTIVE_MODE='ny'}}
+    };
+    var API='https://tom-rotate.timesofmadeira.workers.dev/design',TTL=3e5,done=false;
+    function apply(id){
+      if(done)return;done=true;
+      var d=TOM_DESIGNS[id];if(!d)return;
+      document.documentElement.setAttribute('data-design',id);
+      if(d.before)d.before();
+      if(d.css){var l=document.createElement('link');l.rel='stylesheet';l.href=d.css;document.head.appendChild(l)}
+      if(d.js){var s=document.createElement('script');s.src=d.js;s.defer=true;document.head.appendChild(s)}
+    }
+    // Calendar fallback when the worker cannot be reached and nothing is cached
+    function auto(){var t=new Date(),m=t.getMonth(),d=t.getDate();return m===11&&d<=26?'xmas':(m===11||(m===0&&d<=15))?'ny':'normal'}
+    var pv=null;try{
+      var q=(location.search.match(/[?&]tom-design=([a-z0-9-]+)/)||[])[1];
+      if(q==='off')sessionStorage.removeItem('tomDesignPreview');else if(q)sessionStorage.setItem('tomDesignPreview',q);
+      pv=sessionStorage.getItem('tomDesignPreview');
+    }catch(e){}
+    if(pv){apply(pv);return}
+    var c=null;try{c=JSON.parse(localStorage.getItem('tomDesign')||'null')}catch(e){}
+    if(c&&c.d)apply(c.d);
+    if(c&&Date.now()-c.at<TTL)return;
+    fetch(API).then(function(r){return r.json()}).then(function(j){
+      if(!j||!j.design)throw 0;
+      try{localStorage.setItem('tomDesign',JSON.stringify({d:j.design,at:Date.now()}))}catch(e){}
+      apply(j.design);
+    }).catch(function(){apply(auto())});
+  })();
+  </script>
 
 
 </head>
