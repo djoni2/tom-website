@@ -2,11 +2,9 @@
    Runs from 1 December until Santo Amaro (15 January), in two looks:
    - Christmas (1-26 December): a pine garland with hanging ornaments under
      the header and light snow over the masthead.
-   - New Year (27 December - 15 January): "Funchal at midnight", ink line art
-     in the style of the logo beside the masthead - the hillside with the
-     cathedral tower on the left, a cruise ship on the bay on the right, and
-     fireworks rising from both. On narrower screens, small bursts in the
-     masthead's top corners.
+   - New Year (27 December - 15 January): line-art fireworks in the style of
+     the logo, six bursts on each side of the masthead on wide screens and
+     three in each of its top corners on narrower ones.
    Both add a New Year countdown to "Today in Madeira". Decorations only --
    every element it creates is aria-hidden and ignores clicks.
    Preview: window.TOM_FESTIVE_FORCE = 1 and TOM_FESTIVE_MODE = 'xmas' or 'ny'. */
@@ -184,84 +182,46 @@
   }
 
 
-  /* ---------- New Year: Funchal at midnight ---------- */
-  var INK = '#1a1a1a', NY_GOLD = '#d99a1e', WIN = '#f2b33d';
+  /* ---------- New Year: fireworks ---------- */
+  var INK = '#1a1a1a', NY_GOLD = '#d99a1e';
   function f1(n) { return n.toFixed(1); }
 
   // a firework: a rocket trail from `from` up to (x, y), then rays that open
   // out and fade. Timing is all CSS (tom-ny-* in festive.css).
   function burst(x, y, R, col, t, dl, from) {
-    var g = '<g class="tom-ny-burst" style="--t:' + t + 's;--dl:' + dl + 's">';
+    var g = '<g class="tom-ny-burst" style="--t:' + t + 's;--dl:' + dl + 's">', n = R > 36 ? 20 : 16;
     if (from) g += '<path class="tom-ny-rocket" pathLength="100" stroke="' + col + '" d="M' + x + ' ' + from + ' Q' + (x + 5) + ' ' + f1((from + y) / 2) + ' ' + x + ' ' + y + '"/>';
-    for (var i = 0, n = 16; i < n; i++) {
+    for (var i = 0; i < n; i++) {
       var a = i / n * 6.283, r = i % 2 ? R * .66 : R, c = Math.cos(a), s = Math.sin(a);
       g += '<path class="tom-ny-ray" pathLength="100" stroke="' + col + '" d="M' + x + ' ' + y +
         ' Q' + f1(x + c * r * .6) + ' ' + f1(y + s * r * .6) + ' ' + f1(x + c * r) + ' ' + f1(y + s * r + r * .14) + '"/>';
-      if (i % 2 === 0) g += '<circle class="tom-ny-dot" fill="' + col + '" r="1.5" cx="' + f1(x + c * R * 1.14) + '" cy="' + f1(y + s * R * 1.14 + R * .2) + '"/>';
+      if (i % 2 === 0) g += '<circle class="tom-ny-dot" fill="' + col + '" r="' + f1(Math.max(1.5, R * .04)) + '" cx="' + f1(x + c * R * 1.14) + '" cy="' + f1(y + s * R * 1.14 + R * .2) + '"/>';
     }
     return g + '<circle class="tom-ny-flash" fill="' + col + '" cx="' + x + '" cy="' + y + '" r="' + f1(R * .2) + '"/></g>';
   }
-  function windowLight(x, y, k) {
-    if (seeded(k) < .4) return '';
-    return '<rect class="tom-fest-bulb" style="--d:' + f1(2.5 + seeded(k + 3) * 4) + 's;--dl:' + f1(-seeded(k + 5) * 6) + 's" x="' + f1(x) + '" y="' + f1(y) + '" width="2.6" height="2.6" fill="' + WIN + '"/>';
+  // [x, y, radius, colour, cycle seconds, delay]; rockets rise from `from`
+  function show(list, from) {
+    return list.map(function (b) { return burst(b[0], b[1], b[2], b[3], b[4], b[5], from); }).join('');
   }
-  function waves(y) {
-    var p = 'M0 ' + y;
-    for (var x = 0; x < 240; x += 20) p += ' q5 -3 10 0 t10 0';
-    return '<path d="' + p + '" fill="none" stroke="' + INK + '" stroke-width="1.2"/>' +
-      '<path d="M14 ' + (y + 8) + ' h22 M70 ' + (y + 7) + ' h30 M140 ' + (y + 9) + ' h18 M190 ' + (y + 7) + ' h26" stroke="' + INK + '" stroke-width="1" stroke-linecap="round" opacity=".5"/>';
-  }
-  // left: the Funchal amphitheatre, houses climbing the hill, the Sé tower
-  function hillside() {
-    function h(x) { return 296 + Math.pow(x / 240, 2) * 64 + 6 * Math.sin(x / 30); }
-    var line = 'M0 ' + f1(h(0)), out = '', k = 0;
-    for (var x = 4; x <= 240; x += 4) line += ' L' + x + ' ' + f1(h(x));
-    out += '<path d="' + line + ' L240 368 L0 368Z" fill="#fff"/>' +
-      '<path d="' + line + '" fill="none" stroke="' + INK + '" stroke-width="1.4" stroke-linejoin="round"/>';
-    for (x = 6; x < 226; x += 15) {
-      for (var y = h(x + 5) + 7; y < 358; y += 13) {
-        k++;
-        if (seeded(k * 3.7) < .3 || (x > 140 && x < 166)) continue;
-        var hx = x + seeded(k) * 3, w = 9 + seeded(k + 1) * 3;
-        out += '<path d="M' + f1(hx) + ' ' + f1(y + 9) + ' V' + f1(y + 3) + ' L' + f1(hx + w / 2) + ' ' + f1(y - 1) + ' L' + f1(hx + w) + ' ' + f1(y + 3) + ' V' + f1(y + 9) + 'Z" fill="#fff" stroke="' + INK + '" stroke-width=".9" stroke-linejoin="round"/>' +
-          windowLight(hx + w / 2 - 1.3, y + 4.5, k);
-      }
-    }
-    // the cathedral tower, with its pointed roof
-    var tb = h(153) + 18;
-    out += '<path d="M146 ' + f1(tb) + ' V' + f1(tb - 44) + ' H160 V' + f1(tb) + 'Z M144.5 ' + f1(tb - 44) + ' L153 ' + f1(tb - 62) + ' L161.5 ' + f1(tb - 44) + 'Z" fill="#fff" stroke="' + INK + '" stroke-width="1.1" stroke-linejoin="round"/>' +
-      '<path d="M150 ' + f1(tb - 36) + ' h6 v7 h-6Z" fill="' + WIN + '"/><path d="M153 ' + f1(tb - 62) + ' v-6 M150.5 ' + f1(tb - 66) + ' h5" stroke="' + INK + '" stroke-width="1"/>';
-    return out + waves(372);
-  }
-  // right: a cruise ship lit up on the bay, as the ships are every New Year
-  function ship() {
-    var out = '<path d="M34 348 H218 L204 372 H40Z" fill="#fff" stroke="' + INK + '" stroke-width="1.4" stroke-linejoin="round"/>' +
-      '<path d="M37 362 H210" stroke="' + INK + '" stroke-width="1"/>' +
-      '<path d="M52 348 V336 H200 V348 M66 336 V324 H188 V336 M164 324 V314 H190 V324" fill="#fff" stroke="' + INK + '" stroke-width="1.2" stroke-linejoin="round"/>' +
-      '<path d="M96 324 L99 302 H113 L116 324Z" fill="#fff" stroke="' + INK + '" stroke-width="1.2" stroke-linejoin="round"/><path d="M98.6 308 H113.4 V312 H98.1Z" fill="' + RED + '"/>';
-    var k = 400;
-    for (var x = 48; x < 204; x += 7) out += windowLight(x, 353.5, k++);
-    for (x = 58; x < 196; x += 6) out += windowLight(x, 340.5, k++);
-    for (x = 72; x < 184; x += 6) out += windowLight(x, 328.5, k++);
-    out += '<path d="M168 318 h18" stroke="' + WIN + '" stroke-width="2.4"/>';
-    return out + waves(374);
-  }
-  function nightScene(host) {
+  function fireworks(host) {
     host.classList.add('tom-fest-host');
-    var l = svg('tom-ny-side tom-ny-side--l', '0 0 240 400',
-      burst(62, 96, 44, INK, 5.4, 0, 300) + burst(176, 160, 34, RED, 4.7, -1.9, 330) + burst(92, 216, 26, NY_GOLD, 6.1, -3.6, 300) + hillside());
-    var r = svg('tom-ny-side tom-ny-side--r', '0 0 240 400',
-      burst(176, 92, 44, RED, 5.1, -.8, 300) + burst(70, 150, 34, INK, 5.8, -3, 330) + burst(150, 222, 24, NY_GOLD, 4.4, -2.2, 300) + ship());
-    var cl = svg('tom-ny-corner tom-ny-corner--l', '0 0 100 100', burst(38, 40, 26, INK, 5.2, 0, 100) + burst(74, 70, 16, RED, 4.5, -2.1, 100));
-    var cr = svg('tom-ny-corner tom-ny-corner--r', '0 0 100 100', burst(62, 38, 24, RED, 4.9, -1.2, 100) + burst(28, 68, 16, NY_GOLD, 5.6, -3.4, 100));
-    [l, r, cl, cr].forEach(function (e) { e.setAttribute('preserveAspectRatio', 'xMidYMax meet'); host.insertBefore(e, host.firstChild); });
-    cl.setAttribute('preserveAspectRatio', 'xMidYMid meet'); cr.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    var l = svg('tom-ny-side tom-ny-side--l', '0 0 240 400', show([
+      [72, 84, 58, INK, 5.4, 0], [182, 150, 42, RED, 4.7, -1.9], [64, 236, 48, NY_GOLD, 6.1, -3.6],
+      [178, 292, 36, INK, 5.0, -2.7], [160, 44, 26, NY_GOLD, 4.3, -1.1], [100, 342, 28, RED, 5.7, -4.4]], 420));
+    var r = svg('tom-ny-side tom-ny-side--r', '0 0 240 400', show([
+      [168, 80, 58, RED, 5.1, -.8], [60, 146, 42, INK, 5.8, -3], [176, 232, 48, NY_GOLD, 4.6, -2.2],
+      [64, 296, 36, RED, 6.3, -4.9], [84, 40, 26, NY_GOLD, 4.9, -3.8], [140, 344, 28, INK, 5.3, -1.5]], 420));
+    var cl = svg('tom-ny-corner tom-ny-corner--l', '0 0 100 100', show([
+      [36, 36, 28, INK, 5.2, 0], [76, 66, 18, RED, 4.5, -2.1], [26, 82, 14, NY_GOLD, 5.9, -3.7]], 110));
+    var cr = svg('tom-ny-corner tom-ny-corner--r', '0 0 100 100', show([
+      [64, 36, 28, RED, 4.9, -1.2], [24, 66, 18, NY_GOLD, 5.6, -3.4], [76, 84, 14, INK, 4.4, -.6]], 110));
+    [l, r, cl, cr].forEach(function (e) { e.setAttribute('preserveAspectRatio', 'xMidYMid meet'); host.insertBefore(e, host.firstChild); });
   }
 
   function init() {
     var hero = document.querySelector('.hero');
     countdown();
-    if (MODE === 'ny') { if (hero) nightScene(hero); return; }
+    if (MODE === 'ny') { if (hero) fireworks(hero); return; }
 
     // header: pine garland, and things hanging from it
     document.body.appendChild(garland('tom-fest-garland--top', { loop: 300, sag: 17, h: 56 }));
