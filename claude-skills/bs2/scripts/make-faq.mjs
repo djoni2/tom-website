@@ -1,5 +1,5 @@
 // Builds the "Questions and Answers" block as a :::html fence, ready to paste
-// at the end of an evergreen article (after the last paragraph, before the
+// at the end of an article (after the last paragraph, before the
 // Source line). Usage: node make-faq.mjs spec.json > faq.md
 //
 // spec.json:
@@ -11,7 +11,8 @@
 // }
 //
 // Rules (bs2 "Questions and answers"):
-// - Only for evergreen articles (history, culture, food, places, how-to).
+// - Only for stories that stay true for months (rules, schemes, places,
+//   history, how-to); never one-off news. At least 3 timeless questions.
 // - Only timeless facts: no prices, fees, timetables, opening hours, dates of
 //   coming events, "this year", current officeholders or counts that change.
 // - Questions in the words readers search (check Search Console queries for

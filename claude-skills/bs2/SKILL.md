@@ -47,7 +47,8 @@ Do the steps in order. Each points to the section with the rules.
 4. **Draft** `articles/<date>-<slug>.summary.md` (front matter below). Cover
    with `find-media.mjs`, related card with `make-related.mjs`, charts with
    `make-chart.mjs`, poll only if asked. Last, the summary box with
-   `make-summary.mjs`, pasted under the H1.
+   `make-summary.mjs`, pasted under the H1, and the questions and answers
+   block with `make-faq.mjs` when the story passes its test.
 5. **Lint and measure**, fix every error, judge every warning:
 
    ```bash
@@ -400,6 +401,39 @@ node C:/Users/samad/.claude/skills/bs2/scripts/make-summary.mjs <scratchpad>/sum
 
 Paste the printed `:::html` fence right after the H1.
 
+### Questions and answers
+
+Decide this yourself for every article; never ask the user. Add the block
+when the story **stays true for months** and readers will keep searching
+it: a new rule, law, fee system, grant scheme or service; a place, trail,
+building, dish or tradition; how something works or who it affects; history.
+Skip it for one-off news: incidents, accidents, fires, storms, court
+updates, crimes, strikes, cancellations, events, obituaries, weather,
+monthly statistics, political rows.
+
+**The test**: write the questions first. Keep one only if a reader could
+search it in six months and the article's answer would still be right.
+**At least 3 survive, add the block; fewer, skip it.** A question that just
+restates the headline does not count.
+
+- 3-5 questions in the words people search ("Who can apply for PRIME-RAM?",
+  "What is the PRR?", "Can tourists walk the Caldeirão Verde levada?").
+  Use the page's Search Console queries when it already has some.
+- Answers from the article only, 1-3 sentences, each one understandable on
+  its own (name the place, scheme or thing). Writing rules apply.
+- Timeless only: no prices, fees, amounts, dates, deadlines, timetables,
+  opening hours, "this year", current officeholders or counts that change.
+  In a news story those stay in the body; the block takes the stable part
+  (what it is, who it covers, where it applies, how it works).
+
+```bash
+node C:/Users/samad/.claude/skills/bs2/scripts/make-faq.mjs <scratchpad>/faq.json
+```
+
+Paste the printed `:::html` fence after the last paragraph (and the comment
+prompt), directly above the Sources line. Say in the report whether it was
+added, or which type of story made you skip it.
+
 ### Related article card
 
 One article that genuinely relates (the follow-up, the policy, the place or
@@ -581,7 +615,8 @@ first. A pulled `:::callout 💡` is the theme's icon: write it back as bare
 4. The **setup**: sources and dates, tags, cover (and why, if not an exact
    match), decisions (allegation wording, pronouns, translated terms),
    charts (type) and tables, embeds, related card, Google box, comment
-   prompt (added or skipped, why), summary tiles (or "no tiles"), stats tags.
+   prompt (added or skipped, why), questions and answers (added or skipped,
+   why), summary tiles (or "no tiles"), stats tags.
 5. The **gaps**: what the sources do not give, contradictions between
    outlets, side topics left out, quotes or callouts left out and why.
 6. The **poll** as plain text (id, new or reused, question, answers), or
@@ -641,7 +676,8 @@ which in one line.
 - No banned words, no em dashes, no emoji in the article, no "By Mat", no
   we/our/I, every link bold, one Sources line.
 - Two existing tags, a cover you have looked at, a unique `seo_keyword`.
-- A summary box under the H1 in every article.
+- A summary box under the H1 in every article. A questions and answers
+  block when the story stays true for months (3+ timeless questions).
 - No poll unless asked. One related card with a poll, up to two without.
 - Lint with `--long`; publish nothing with errors. Dev first, then live,
   verify both, look at the phone screenshots.
