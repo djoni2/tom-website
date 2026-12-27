@@ -1,0 +1,336 @@
+{% extends '@base.twig' %}
+
+{# Test page for the "Hybrid" front page at /front-preview: a compact masthead,
+   a section menu and a news hierarchy (lead, secondary stories, Latest, What's
+   On, section rows) instead of the big logo and the card grid. Not linked and
+   noindex; the real homepage (index.twig) is unchanged. front_v2 tells
+   @base.twig to leave out the normal header, because this page draws its own.
+   All styles are inline below and scoped to .tf, so no other page changes. #}
+{% set theme_meta = true %}
+{% set front_v2 = true %}
+{% set tz = 'Atlantic/Madeira' %}
+
+{# Posts: one call for the newest 30 (no content), then the pieces of the page #}
+{% set latest = data(endpoint="posts", language=_lang.code, sort="published_at DESC", limit=30, keys="!content").data %}
+{% set featured = latest|filter(p => p.is_featured) %}
+{% set lead = featured|length ? featured|first : latest|first %}
+{% set rest = latest|filter(p => p.id != lead.id) %}
+{% set mid = rest|slice(0, 3) %}
+{% set timeline = rest|slice(3, 5) %}
+{% set shown = [lead.id]|merge(mid|map(p => p.id))|merge(timeline|map(p => p.id)) %}
+{% set lead_tag = lead.tags|length ? lead.tags[0] : null %}
+{% set related = lead_tag ? data(endpoint="posts", language=_lang.code, filter="tag.slug=" ~ lead_tag.slug, limit=5, keys="!content").data|filter(p => p.id not in shown)|slice(0, 2) : [] %}
+{% set today_key = "now"|date('Y-m-d', tz) %}
+{% set yday_key = "-1 day"|date('Y-m-d', tz) %}
+
+{% set rows = [
+  ['funchal', tx['nav_sec_funchal']],
+  ['tourism', tx['nav_sec_tourism']],
+  ['society', tx['nav_sec_society']]
+] %}
+{% set nav = [
+  ['funchal', tx['nav_sec_funchal']], ['tourism', tx['nav_sec_tourism']], ['society', tx['nav_sec_society']],
+  ['politics', tx['nav_sec_politics']], ['economy', tx['nav_sec_economy']], ['airport', tx['nav_sec_airport']],
+  ['crime', tx['nav_sec_crime']], ['traffic', tx['nav_sec_traffic']], ['hiking', 'Hiking'],
+  ['culture', tx['nav_sec_culture']], ['history', tx['nav_sec_history']]
+] %}
+
+{% macro when(p, today_key, yday_key, tz) %}
+  {%- set d = p.published_at|date('Y-m-d', tz) -%}
+  {%- if d == today_key -%}{{ p.published_at|date('H:i', tz) }}
+  {%- elseif d == yday_key -%}Yesterday
+  {%- else -%}{{ p.published_at|date('j M', tz) }}{%- endif -%}
+{% endmacro %}
+{% macro kick(p) %}{% if p.tags|length %}<a class="tf-kick" href="{{ p.tags[0].url }}">{{ p.tags[0].name }}</a>{% endif %}{% endmacro %}
+{% macro pic(p, ratio) %}{% if p.featured_image_url %}<a class="tf-pic tf-{{ ratio }}" href="{{ p.url }}" tabindex="-1" aria-hidden="true"><img src="{{ p.featured_image_url }}" alt="" loading="lazy"></a>{% endif %}{% endmacro %}
+
+{% block head %}
+  <title>Times of Madeira · front page preview</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;0,8..60,800;1,8..60,400&display=swap">
+  <style>
+    .tf{--ink:#05051c;--red:#c91400;--paper:#fff;--rule:#e2e0e6;--mute:#5d5d70;--alt:#f3f1f3;
+      --serif:'Source Serif 4',Georgia,'Times New Roman',serif;--sans:'Heebo',system-ui,sans-serif;
+      font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:15px;line-height:1.45}
+    .tf *,.tf *::before,.tf *::after{box-sizing:border-box}
+    .tf a{color:inherit;text-decoration:none}
+    .tf a:hover{color:var(--red)}
+    .tf h2,.tf h3,.tf h4,.tf p,.tf ul,.tf ol{margin:0;padding:0}
+    .tf h2,.tf h3{text-wrap:balance;letter-spacing:normal}
+    .tf ul,.tf ol{list-style:none}
+    .tf img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
+    .tf-in{max-width:1240px;margin:0 auto;padding:0 24px}
+    .tf-ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+    /* utility line */
+    .tf-util{background:var(--ink);color:#cfd0de;font-size:12.5px}
+    .tf-util .tf-in{display:flex;align-items:center;gap:18px;min-height:32px;white-space:nowrap;overflow:hidden}
+    .tf-util b{color:#fff;font-weight:600}
+    .tf-util .tf-warn{color:#ffb4a8}
+    .tf-util .tf-warn b{color:#ffb4a8}
+    .tf-util .tf-r{margin-left:auto;display:flex;gap:12px}
+    .tf-util .tf-r a{color:#cfd0de}.tf-util .tf-r a.on{color:#fff;font-weight:700}
+    .tf-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff6b57;margin-right:6px;vertical-align:1px}
+
+    /* masthead */
+    .tf-mast .tf-in{display:flex;align-items:center;gap:14px;padding-top:14px;padding-bottom:14px}
+    .tf-brand{display:flex;align-items:center;gap:14px}
+    .tf-brand .e{width:84px;height:auto}
+    .tf-brand .w{width:330px;height:auto}
+    .tf-slogan{font:italic 14px/1.3 var(--serif);color:var(--mute);border-left:1px solid var(--rule);padding-left:14px;margin-left:4px;max-width:170px}
+    .tf-mast .tf-r{margin-left:auto;display:flex;align-items:center;gap:12px}
+    .tf-btn{background:var(--red);color:#fff!important;font-weight:700;font-size:14px;padding:10px 16px;border-radius:3px;display:flex;gap:8px;align-items:center}
+    .tf-btn:hover{background:#a81000}
+    .tf-search{width:40px;height:40px;border:1px solid var(--rule);border-radius:50%;display:grid;place-items:center;cursor:pointer}
+
+    /* section menu */
+    .tf-nav{border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);position:sticky;top:0;background:var(--paper);z-index:50}
+    .tf-nav .tf-in{display:flex;overflow-x:auto;scrollbar-width:none;white-space:nowrap;padding:0 14px}
+    .tf-nav .tf-in::-webkit-scrollbar{display:none}
+    .tf-nav a{font:700 14.5px/1 var(--sans);padding:13px 10px;color:#1e1e33}
+    .tf-nav .sep{width:1px;background:var(--rule);margin:9px 8px}
+    .tf-nav .wo{margin-left:auto;color:var(--red)}
+
+    .tf-kick{font:700 11.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--red)!important}
+    .tf-time{font-size:12.5px;color:var(--mute)}
+    .tf-pic{display:block;overflow:hidden;background:var(--alt)}
+    .tf-169{aspect-ratio:16/9}.tf-32{aspect-ratio:3/2}.tf-11{aspect-ratio:1/1}
+
+    /* front grid */
+    .tf-main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,3fr);padding-top:22px}
+    .tf-lead{padding-right:22px;border-right:1px solid var(--rule);display:grid;gap:10px;align-content:start}
+    .tf-lead h2{font:800 34px/1.08 var(--serif);letter-spacing:-.012em}
+    .tf-lead .dek{font:400 17.5px/1.45 var(--serif);color:#34344a}
+    .tf-rel{margin-top:4px;padding-top:10px;border-top:1px solid var(--rule);display:grid;gap:7px}
+    .tf-rel li{font:600 14.5px/1.3 var(--sans);display:grid;grid-template-columns:14px minmax(0,1fr);gap:6px}
+    .tf-rel li::before{content:"";width:6px;height:6px;background:var(--red);margin-top:6px}
+    .tf-mid{padding:0 22px;border-right:1px solid var(--rule);display:grid;gap:16px;align-content:start}
+    .tf-mid article{display:grid;gap:7px;align-content:start}
+    .tf-mid article + article{padding-top:16px;border-top:1px solid var(--rule)}
+    .tf-mid h3{font:700 18.5px/1.2 var(--serif)}
+    .tf-mid p{font-size:14px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .tf-side{padding-left:22px;display:grid;gap:22px;align-content:start}
+    .tf-side h4{font:800 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:12px}
+    .tf-live{width:8px;height:8px;border-radius:50%;background:var(--red);animation:tfpulse 2s infinite}
+    @keyframes tfpulse{0%{box-shadow:0 0 0 0 rgba(201,20,0,.5)}70%{box-shadow:0 0 0 7px rgba(201,20,0,0)}100%{box-shadow:0 0 0 0 rgba(201,20,0,0)}}
+    @media (prefers-reduced-motion:reduce){.tf-live{animation:none}}
+    .tf-tl{padding-left:14px!important;border-left:1px solid var(--rule)}
+    .tf-tl li{position:relative;padding-bottom:13px;display:grid;gap:3px;font:600 15px/1.3 var(--serif)}
+    .tf-tl li::before{content:"";position:absolute;left:-18px;top:3px;width:7px;height:7px;border-radius:50%;background:var(--paper);border:1px solid var(--red)}
+    .tf-tl .tf-time{font:700 11.5px/1 var(--sans);color:var(--red)}
+    .tf-wo{border:1px solid var(--rule);display:grid;grid-template-columns:62px minmax(0,1fr)}
+    .tf-wo .d{background:var(--ink);color:#fff;display:grid;place-content:center;text-align:center;padding:10px 4px}
+    .tf-wo .d small{font:700 10.5px/1 var(--sans);letter-spacing:.1em;color:#ffb4a8;text-transform:uppercase}
+    .tf-wo .d b{font:800 26px/1.05 var(--sans)}
+    .tf-wo .d span{font-size:10.5px;color:#cfd0de}
+    .tf-wo .ev{padding:9px 12px;display:grid;gap:6px;font-size:13px;line-height:1.3;align-content:center}
+    .tf-wo .quick__ev{display:block}
+    .tf-wo .quick__ev em{font-style:normal;font-weight:700;color:var(--red);margin-right:5px}
+    .tf-wo .all{font-weight:700;font-size:12.5px;text-decoration:underline!important;text-underline-offset:2px}
+    .tf-today{font-size:13px;display:grid;gap:0;border-top:1px solid var(--rule)}
+    .tf-today div{display:grid;grid-template-columns:70px minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--rule)}
+    .tf-today dt{font-weight:700}.tf-today dd{margin:0;color:#3a3a50}
+    .tf-today .foot{display:flex;gap:12px;flex-wrap:wrap;padding-top:8px;font-size:12px;color:var(--mute);border:0}
+    .tf-today .foot a{text-decoration:underline;text-underline-offset:2px}
+
+    /* rows */
+    .tf-band{margin-top:28px;border-top:2px solid var(--ink);padding-top:10px}
+    .tf-band header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+    .tf-band header h3{font:800 21px/1 var(--serif)}
+    .tf-band header a.more{font-size:13px;font-weight:700;color:var(--red)}
+    .tf-four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+    .tf-four article{display:grid;gap:7px;align-content:start}
+    .tf-four h3{font:700 17px/1.22 var(--serif)}
+    .tf-focus{margin-top:28px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 22px;padding-bottom:14px}
+    .tf-focus h4{grid-column:1/-1;font:800 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:14px 0 10px}
+    .tf-focus a{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;font:600 14.5px/1.3 var(--serif);align-items:start}
+    .tf-focus a .tf-pic{aspect-ratio:1/1}
+    .tf-older{display:flex;justify-content:center;padding:26px 0 40px}
+    .tf-older a{border:1px solid var(--ink);padding:11px 20px;font-weight:700;font-size:14px}
+    .tf-older a:hover{background:var(--ink);color:#fff}
+
+    @media (max-width:980px){
+      .tf-main{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+      .tf-side{grid-column:1/-1;padding:20px 0 0;margin-top:20px;border-top:1px solid var(--rule);grid-template-columns:1fr 1fr;gap:24px}
+      .tf-mid{border-right:0;padding-right:0}
+      .tf-four,.tf-focus{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .tf-focus{gap:12px 22px}
+    }
+    @media (max-width:700px){
+      .tf-in{padding:0 16px}
+      .tf-util .tf-hide{display:none}
+      .tf-mast .tf-in{padding-top:10px;padding-bottom:10px;gap:10px}
+      .tf-brand{gap:8px}.tf-brand .e{width:46px}.tf-brand .w{width:min(190px,48vw)}
+      .tf-slogan{display:none}
+      .tf-btn span{display:none}.tf-btn{padding:9px 10px}.tf-search{width:36px;height:36px}
+      .tf-nav .tf-in{padding:0 6px}.tf-nav .wo{margin-left:0}
+      .tf-main{grid-template-columns:minmax(0,1fr);padding-top:14px;gap:18px}
+      .tf-lead,.tf-mid,.tf-side{padding:0;border:0;margin:0}
+      .tf-lead{padding-bottom:16px;border-bottom:1px solid var(--rule)}
+      .tf-lead h2{font-size:27px}
+      .tf-mid article.has-pic{grid-template-columns:minmax(0,1fr) 108px;column-gap:12px}
+      .tf-mid article.has-pic .tf-pic{grid-column:2;grid-row:1/span 3}
+      .tf-mid p{display:none}
+      .tf-side{grid-template-columns:minmax(0,1fr);padding-top:4px;border:0}
+      .tf-four{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+      .tf-four h3{font-size:15.5px}
+      .tf-focus{grid-template-columns:minmax(0,1fr)}
+    }
+  </style>
+{% endblock %}
+
+{% block body %}
+{% import _self as m %}
+<div class="tf">
+
+  <div class="tf-util"><div class="tf-in" id="tf-today">
+    <span><b>{{ "now"|format_date('full', locale=_lang.code, timezone=tz) }}</b></span>
+    <span><b>Funchal</b> <span data-t="temp">&mdash;</span></span>
+    <span data-t="air-wrap"><b>Airport</b> <span data-t="air">&mdash;</span></span>
+    <span class="tf-hide" data-t="fuel"></span>
+    <span class="tf-r"><a href="{{ _blog.base_url }}/front-preview"{% if _lang.code == 'en' %} class="on"{% endif %}>EN</a><a href="{{ _blog.base_url }}/de/front-preview"{% if _lang.code == 'de' %} class="on"{% endif %}>DE</a></span>
+  </div></div>
+
+  <header class="tf-mast"><div class="tf-in">
+    <a class="tf-brand" href="{{ _blog.url }}" aria-label="Times of Madeira">
+      <img class="e" src="{{ 'tom-emblem.svg' | asset_url }}" alt="" width="84" height="43">
+      <img class="w" src="{{ 'tom-wordmark.svg' | asset_url }}" alt="Times of Madeira" width="330" height="29">
+    </a>
+    <span class="tf-slogan">No democracy without civic engagement.</span>
+    <div class="tf-r">
+      <a class="tf-btn" href="{{ _blog.url ~ (tx['url_newsletter']) }}"><svg class="tf-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg><span>Free newsletter</span></a>
+      <a class="tf-search nav-search" href="#" aria-label="{{ tx['search'] }}"><svg class="tf-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
+    </div>
+  </div></header>
+
+  <nav class="tf-nav" aria-label="{{ tx['nav_sections'] }}"><div class="tf-in">
+    {% for s in nav %}<a href="{{ _blog.url }}/tag/{{ s[0] }}">{{ s[1] }}</a>{% endfor %}
+    <span class="sep" aria-hidden="true"></span>
+    <a href="{{ _blog.url }}/weather-forecast">{{ tx['nav_weather'] }}</a>
+    <a href="{{ _blog.url }}/madeira-quiz">{{ tx['nav_quiz'] }}</a>
+    <a href="{{ _blog.url }}/reader-polls">{{ tx['nav_polls'] }}</a>
+    <a class="wo" href="{{ _blog.url }}/whats-on">{{ tx['nav_whats_on'] }}</a>
+  </div></nav>
+
+  <main class="tf-in" role="main">
+    <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">{{ tx['home_h1'] }}</h1>
+
+    <div class="tf-main">
+      <article class="tf-lead">
+        {{ m.pic(lead, '169') }}
+        {{ m.kick(lead) }}
+        <h2><a href="{{ lead.url }}">{{ lead.title }}</a></h2>
+        {% if lead.description %}<p class="dek">{{ lead.description }}</p>{% endif %}
+        <span class="tf-time">{{ lead.published_at|format_date('long', locale=_lang.code, timezone=tz) }}</span>
+        {% if related|length %}
+          <ul class="tf-rel">{% for p in related %}<li><a href="{{ p.url }}">{{ p.title }}</a></li>{% endfor %}</ul>
+        {% endif %}
+      </article>
+
+      <div class="tf-mid">
+        {% for p in mid %}
+          <article class="{{ loop.index < 3 and p.featured_image_url ? 'has-pic' : '' }}">
+            {% if loop.index < 3 %}{{ m.pic(p, '32') }}{% endif %}
+            {{ m.kick(p) }}
+            <h3><a href="{{ p.url }}">{{ p.title }}</a></h3>
+            {% if loop.index < 3 and p.description %}<p>{{ p.description }}</p>{% endif %}
+          </article>
+        {% endfor %}
+      </div>
+
+      <aside class="tf-side">
+        <div>
+          <h4><span class="tf-live" aria-hidden="true"></span>Latest</h4>
+          <ol class="tf-tl">
+            {% for p in timeline %}
+              <li><span class="tf-time">{{ m.when(p, today_key, yday_key, tz) }}</span><a href="{{ p.url }}">{{ p.title }}</a></li>
+            {% endfor %}
+          </ol>
+        </div>
+        <div>
+          <h4>{{ tx['nav_whats_on'] }}</h4>
+          <a class="tf-wo" href="{{ _blog.url }}/whats-on" data-whats-on-banner>
+            <span class="d" aria-hidden="true"><small data-wo-mon>{{ "now"|date("M", tz) }}</small><b data-wo-day>{{ "now"|date("j", tz) }}</b><span data-wo-wd>{{ "now"|date("D", tz) }}</span></span>
+            <span class="ev"><span data-wo-next><span class="quick__ev"><span>Events across Madeira this week</span></span></span><span class="all">Full calendar</span></span>
+          </a>
+        </div>
+        <div>
+          <h4>Today in Madeira</h4>
+          <dl class="tf-today">
+            <div><dt>Funchal</dt><dd data-t="weather">&mdash;</dd></div>
+            <div><dt>Airport</dt><dd data-t="air-long">&mdash;</dd></div>
+            <div><dt>Fuel</dt><dd data-t="fuel-long">&mdash;</dd></div>
+            <div class="foot"><a href="https://www.ipma.pt/en/" target="_blank" rel="noopener">Alerts: IPMA</a><a href="https://www.madeiraairport.pt/en/fnc/flights-destinations/find-flights/real-time-arrivals" target="_blank" rel="noopener">Live arrivals</a><a href="{{ _blog.base_url }}/currently-closed-hiking-paths-and-levadas">Closed trails</a></div>
+          </dl>
+        </div>
+      </aside>
+    </div>
+
+    {% for row in rows %}
+      {% set posts = data(endpoint="posts", language=_lang.code, filter="tag.slug=" ~ row[0], limit=10, keys="!content").data|filter(p => p.id not in shown)|slice(0, 4) %}
+      {% if posts|length >= 2 %}
+        {% set shown = shown|merge(posts|map(p => p.id)) %}
+        <section class="tf-band">
+          <header><h3><a href="{{ _blog.url }}/tag/{{ row[0] }}">{{ row[1] }}</a></h3><a class="more" href="{{ _blog.url }}/tag/{{ row[0] }}">More {{ row[1] }} &rarr;</a></header>
+          <div class="tf-four">
+            {% for p in posts %}
+              <article>{{ m.pic(p, '32') }}{{ m.kick(p) }}<h3><a href="{{ p.url }}">{{ p.title }}</a></h3><span class="tf-time">{{ m.when(p, today_key, yday_key, tz) }}</span></article>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+    {% endfor %}
+
+    {% set focus = featured|filter(p => p.id != lead.id)|slice(0, 4) %}
+    {% if focus|length < 4 %}
+      {% set focus = focus|merge(rest|filter(p => p.id not in shown and p.id not in focus|map(f => f.id))|slice(0, 4 - focus|length)) %}
+    {% endif %}
+    {% if focus|length %}
+      <section class="tf-focus">
+        <h4>In focus</h4>
+        {% for p in focus %}<a href="{{ p.url }}"><span class="tf-pic tf-11">{% if p.featured_image_url %}<img src="{{ p.featured_image_url }}" alt="" loading="lazy">{% endif %}</span><span>{{ p.title }}</span></a>{% endfor %}
+      </section>
+    {% endif %}
+
+    <div class="tf-older"><a href="{{ _blog.url }}/page/2">Older stories &rarr;</a></div>
+  </main>
+</div>
+
+<script>
+// Live data for the utility line and the Today box: Open-Meteo weather for
+// Funchal and the airport, fuel prices from the tom-polls worker. Same APIs
+// and sessionStorage keys as the homepage box in _hero.twig.
+(function () {
+  var root = document.querySelector('.tf');
+  if (!root) return;
+  var SKY = function (c) { return c === 0 ? 'Clear' : c <= 2 ? 'Partly cloudy' : c === 3 ? 'Overcast' : c <= 48 ? 'Fog' : c <= 57 ? 'Drizzle' : c <= 67 ? 'Rain' : c <= 77 ? 'Snow on peaks' : c <= 82 ? 'Showers' : 'Thunderstorms'; };
+  function set(k, t) { root.querySelectorAll('[data-t="' + k + '"]').forEach(function (el) { el.textContent = t; }); }
+  function cached(key, url) {
+    try { var c = JSON.parse(sessionStorage.getItem(key) || 'null'); if (c && Date.now() - c.t < 600000) return Promise.resolve(c.d); } catch (e) {}
+    return fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+      try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {}
+      return d;
+    });
+  }
+  cached('today-weather', 'https://api.open-meteo.com/v1/forecast?latitude=32.65,32.6979&longitude=-16.91,-16.7745&current=temperature_2m,weather_code,wind_speed_10m,wind_gusts_10m&timezone=Atlantic%2FMadeira').then(function (d) {
+    var town = d[0].current, g = Math.round(d[1].current.wind_gusts_10m), strong = g >= 46;
+    set('temp', Math.round(town.temperature_2m) + '°C');
+    set('weather', Math.round(town.temperature_2m) + '°C · ' + SKY(town.weather_code));
+    set('air', 'wind ' + g + ' km/h');
+    set('air-long', g + ' km/h · ' + (strong ? 'Strong wind, check your flight' : 'Light wind'));
+    if (strong) {
+      var w = root.querySelector('[data-t="air-wrap"]');
+      w.classList.add('tf-warn');
+      w.insertAdjacentHTML('afterbegin', '<span class="tf-dot"></span>');
+    }
+  }).catch(function () {});
+  cached('today-fuel', 'https://tom-polls.timesofmadeira.workers.dev/fuel').then(function (d) {
+    if (!d || !d.petrol) return;
+    set('fuel', 'Petrol €' + d.petrol.toFixed(2) + ' · Diesel €' + d.diesel.toFixed(2));
+    set('fuel-long', 'Petrol €' + d.petrol.toFixed(2) + ' · Diesel €' + d.diesel.toFixed(2));
+  }).catch(function () {});
+})();
+</script>
+{% endblock %}

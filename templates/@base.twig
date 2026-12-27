@@ -826,7 +826,8 @@
 
 {% include '_lang-bar.twig' %}
 
-{% include '_header.twig' %}
+{# front_v2: a test page (route-front-preview.twig) draws its own masthead #}
+{% if not front_v2|default(false) %}{% include '_header.twig' %}{% endif %}
 
 {% block body %}{% endblock %}
 
