@@ -778,7 +778,8 @@
 
   <script src="{{ 'script.js' | asset_url }}" defer></script>
 
-  {# Christmas decorations, 1 December to 15 January (Santo Amaro). Versioned
+  {# Festive decorations, 1 December to 15 January (Santo Amaro): Christmas
+     until 26 December, then New Year (festive.js picks the look). Versioned
      by deploy.yml with a content hash, like script.js. #}
   {% set festive_md = "now"|date("md") %}
   {% if festive_md >= "1201" or festive_md <= "0115" %}
