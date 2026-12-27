@@ -1,0 +1,74 @@
+{# New design header for the test pages: utility line with live data,
+   compact masthead, section menu. Needs a .tf wrapper (see _v2-head.twig). #}
+{% set tz = tz ?? 'Atlantic/Madeira' %}
+{% set nav = [
+  ['funchal', tx['nav_sec_funchal']], ['tourism', tx['nav_sec_tourism']], ['society', tx['nav_sec_society']],
+  ['politics', tx['nav_sec_politics']], ['economy', tx['nav_sec_economy']], ['airport', tx['nav_sec_airport']],
+  ['crime', tx['nav_sec_crime']], ['traffic', tx['nav_sec_traffic']], ['hiking', 'Hiking'],
+  ['culture', tx['nav_sec_culture']], ['history', tx['nav_sec_history']]
+] %}
+
+  <div class="tf-util"><div class="tf-in" id="tf-today">
+    <span><b>{{ "now"|format_date('full', locale=_lang.code, timezone=tz) }}</b></span>
+    <span><b>Funchal</b> <span data-t="temp">&mdash;</span></span>
+    <span data-t="air-wrap"><b>Airport</b> <span data-t="air">&mdash;</span></span>
+    <span class="tf-hide" data-t="fuel"></span>
+    <span class="tf-r"><a href="{{ _blog.base_url }}/{{ v2_path ?? 'front-preview' }}"{% if _lang.code == 'en' %} class="on"{% endif %}>EN</a><a href="{{ _blog.base_url }}/de/{{ v2_path ?? 'front-preview' }}"{% if _lang.code == 'de' %} class="on"{% endif %}>DE</a></span>
+  </div></div>
+
+  <header class="tf-mast"><div class="tf-in">
+    <a class="tf-brand" href="{{ _blog.url }}" aria-label="Times of Madeira">
+      <img class="e" src="{{ 'tom-emblem.svg' | asset_url }}" alt="" width="70" height="36">
+      <img class="w" src="{{ 'tom-wordmark.svg' | asset_url }}" alt="Times of Madeira" width="330" height="23">
+    </a>
+    <span class="tf-slogan">No democracy without civic engagement.</span>
+    <div class="tf-r">
+      <a class="tf-btn" href="{{ _blog.url ~ (tx['url_newsletter']) }}"><svg class="tf-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg><span>Free newsletter</span></a>
+      <a class="tf-search nav-search" href="#" aria-label="{{ tx['search'] }}"><svg class="tf-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
+    </div>
+  </div></header>
+
+  <nav class="tf-nav" aria-label="{{ tx['nav_sections'] }}"><div class="tf-in">
+    {% for s in nav %}<a href="{{ _blog.url }}/tag/{{ s[0] }}">{{ s[1] }}</a>{% endfor %}
+    <span class="sep" aria-hidden="true"></span>
+    <a href="{{ _blog.url }}/weather-forecast">{{ tx['nav_weather'] }}</a>
+    <a href="{{ _blog.url }}/madeira-quiz">{{ tx['nav_quiz'] }}</a>
+    <a href="{{ _blog.url }}/reader-polls">{{ tx['nav_polls'] }}</a>
+    <a class="wo" href="{{ _blog.url }}/whats-on">{{ tx['nav_whats_on'] }}</a>
+  </div></nav>
+
+<script>
+// Live data for the utility line and the Today box: Open-Meteo weather for
+// Funchal and the airport, fuel prices from the tom-polls worker. Same APIs
+// and sessionStorage keys as the homepage box in _hero.twig.
+(function () {
+  var root = document.querySelector('.tf');
+  if (!root) return;
+  var SKY = function (c) { return c === 0 ? 'Clear' : c <= 2 ? 'Partly cloudy' : c === 3 ? 'Overcast' : c <= 48 ? 'Fog' : c <= 57 ? 'Drizzle' : c <= 67 ? 'Rain' : c <= 77 ? 'Snow on peaks' : c <= 82 ? 'Showers' : 'Thunderstorms'; };
+  function set(k, t) { root.querySelectorAll('[data-t="' + k + '"]').forEach(function (el) { el.textContent = t; }); }
+  function cached(key, url) {
+    try { var c = JSON.parse(sessionStorage.getItem(key) || 'null'); if (c && Date.now() - c.t < 600000) return Promise.resolve(c.d); } catch (e) {}
+    return fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+      try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {}
+      return d;
+    });
+  }
+  cached('today-weather', 'https://api.open-meteo.com/v1/forecast?latitude=32.65,32.6979&longitude=-16.91,-16.7745&current=temperature_2m,weather_code,wind_speed_10m,wind_gusts_10m&timezone=Atlantic%2FMadeira').then(function (d) {
+    var town = d[0].current, g = Math.round(d[1].current.wind_gusts_10m), strong = g >= 46;
+    set('temp', Math.round(town.temperature_2m) + '°C');
+    set('weather', Math.round(town.temperature_2m) + '°C · ' + SKY(town.weather_code));
+    set('air', 'wind ' + g + ' km/h');
+    set('air-long', g + ' km/h · ' + (strong ? 'Strong wind, check your flight' : 'Light wind'));
+    if (strong) {
+      var w = root.querySelector('[data-t="air-wrap"]');
+      w.classList.add('tf-warn');
+      w.insertAdjacentHTML('afterbegin', '<span class="tf-dot"></span>');
+    }
+  }).catch(function () {});
+  cached('today-fuel', 'https://tom-polls.timesofmadeira.workers.dev/fuel').then(function (d) {
+    if (!d || !d.petrol) return;
+    set('fuel', 'Petrol €' + d.petrol.toFixed(2) + ' · Diesel €' + d.diesel.toFixed(2));
+    set('fuel-long', 'Petrol €' + d.petrol.toFixed(2) + ' · Diesel €' + d.diesel.toFixed(2));
+  }).catch(function () {});
+})();
+</script>

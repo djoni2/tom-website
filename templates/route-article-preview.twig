@@ -1,0 +1,208 @@
+{% extends '@base.twig' %}
+
+{# Test page for the new article design at /article-preview. It shows one
+   real article (art_slug below) in the new layout: the shared masthead from
+   _v2-header.twig, a left-aligned headline block, the photo under the
+   headline, the text column and a right rail with Latest, the newsletter and
+   What's On. Not linked and noindex; post.twig is unchanged.
+   The article keeps the classes script.js looks for (.post-head h1,
+   .post-head .share, .post .post-content), so the Summary button, share
+   buttons and reading bar work as on a real article. #}
+{% set theme_meta = true %}
+{% set front_v2 = true %}
+{% set v2_path = 'article-preview' %}
+{% set tz = 'Atlantic/Madeira' %}
+{% set art_slug = 'madeira-town-halls-property-tax-income-2025' %}
+
+{% set art = data(endpoint="posts", language=_lang.code, filter="slug=" ~ art_slug, limit=1).data|first %}
+{% if not art %}{% set art = data(endpoint="posts", language=_lang.code, sort="published_at DESC", limit=1).data|first %}{% endif %}
+{% set section_slugs = ['politics', 'economy', 'society', 'tourism', 'culture', 'history', 'crime', 'funchal', 'airport', 'traffic', 'public-transport'] %}
+{% set section = art.tags|filter(t => t.slug in section_slugs)|first ?: art.tags|first %}
+{% set others = art.tags|filter(t => not section or t.id != section.id) %}
+{% set latest = data(endpoint="posts", language=_lang.code, sort="published_at DESC", limit=12, keys="!content").data|filter(p => p.id != art.id) %}
+{% set minutes = max(1, ((art.words ?: 0) / 230)|round(0, 'ceil')) %}
+{% set today_key = "now"|date('Y-m-d', tz) %}
+{% set yday_key = "-1 day"|date('Y-m-d', tz) %}
+
+{% macro when(p, today_key, yday_key, tz) %}
+  {%- set d = p.published_at|date('Y-m-d', tz) -%}
+  {%- if d == today_key -%}{{ p.published_at|date('H:i', tz) }}
+  {%- elseif d == yday_key -%}Yesterday
+  {%- else -%}{{ p.published_at|date('j M', tz) }}{%- endif -%}
+{% endmacro %}
+
+{% block head %}
+  <title>{{ art.title }} · article preview</title>
+  <meta name="robots" content="noindex, nofollow">
+  {% include '_v2-head.twig' %}
+  <style>
+    .ta-crumb{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);padding-top:22px}
+    .ta-crumb a{color:var(--mute)}.ta-crumb a:hover{color:var(--red)}
+    .ta-crumb span{opacity:.5}
+    .ta-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:start;padding-top:14px}
+
+    /* headline block */
+    .tf .ta-head{max-width:760px}
+    .ta-kicks{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:12px}
+    .ta-kicks .tf-kick{font-size:12.5px}
+    .ta-kicks a.t{font-size:12.5px;color:var(--mute);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+    .tf .ta-head h1.post-title{font:800 44px/1.08 var(--serif);letter-spacing:-.015em;margin:0;text-align:left;text-wrap:balance;color:var(--ink)}
+    .tf .ta-head .ta-dek{font:400 21px/1.45 var(--serif);color:#3a3a50;margin:14px 0 0;max-width:720px}
+    .ta-meta{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin-top:18px;padding-top:14px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--mute)}
+    .ta-meta b{color:var(--ink);font-weight:600}
+    .ta-meta .ta-by{display:flex;align-items:center;gap:10px}
+    .ta-meta .ta-by img{width:30px;height:30px;border-radius:50%}
+
+    /* share row: compact, square, left aligned */
+    .tf .ta-head .share{margin:14px 0 0;text-align:left}
+    .tf .ta-head .share__buttons{justify-content:flex-start;gap:8px}
+    .tf .share__btn{min-height:36px;padding:0 13px;border-radius:3px;font-size:13px}
+
+    /* photo */
+    .ta-fig{margin:22px 0 0}
+    .ta-fig .tf-pic{aspect-ratio:16/9}
+    .ta-fig figcaption{font-size:12.5px;color:var(--mute);padding-top:8px;border-bottom:1px solid var(--rule);padding-bottom:10px}
+
+    /* text column */
+    .tf .post{max-width:720px;margin:26px 0 0}
+    .tf .post-content{font-size:18.5px;line-height:1.68;color:#1c1c30}
+    .tf .post-content > p{margin:0 0 1.15em}
+    .tf .post-content h2{font:800 27px/1.18 var(--serif);letter-spacing:-.01em;margin:1.6em 0 .55em;color:var(--ink)}
+    .tf .post-content h3{font:700 21px/1.25 var(--serif);margin:1.4em 0 .5em}
+    .tf .post-content figure img{border-radius:0}
+    .tf .post-content blockquote{font-family:var(--serif);font-weight:700;font-size:25px;line-height:1.3;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:18px 0 16px 56px;margin:1.6em 0}
+    .tf .post-content blockquote::before{top:12px}
+    .tf .post-content blockquote p+:last-child{font-family:var(--sans)}
+    .tf .post-content a:not([class]){color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
+    .tf .post-content a:not([class]):hover{color:var(--red)}
+    .tf .post-content .tomgs,.tf .post-content .tom-sum{border-radius:4px}
+
+    /* end of article */
+    .tf .share--end{text-align:left}
+    .tf .share--end .share__buttons{justify-content:flex-start}
+    .tf .share--end .share__title{font:800 19px/1.2 var(--serif)}
+    .tf .related{border-top:2px solid var(--ink);padding-top:12px;margin:40px 0}
+    .tf .related__title{font:800 21px/1.2 var(--serif);margin:0 0 14px}
+    .tf .related__image,.tf .related__thumb{border-radius:0}
+    .tf .related__name{font:700 16.5px/1.25 var(--serif)}
+    .tf .related__date{font-size:12.5px;opacity:1;color:var(--mute)}
+    .ta-hyvor{text-align:center;font-size:12.5px;color:var(--mute);padding:8px 0 24px}
+    .ta-hyvor a{text-decoration:underline;text-underline-offset:2px}
+
+    /* right rail */
+    .ta-rail{position:sticky;top:64px;display:grid;gap:26px}
+    .ta-rail h4{font:800 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+    .ta-nl{background:var(--ink);color:#fff;padding:20px}
+    .ta-nl b{display:block;font:800 21px/1.2 var(--serif);margin-bottom:6px}
+    .ta-nl p{font-size:14px;color:#cfd0de;margin-bottom:14px}
+    .ta-nl .tf-btn{justify-content:center}
+
+    /* bottom band */
+    .ta-band{margin-top:8px;padding-bottom:36px}
+
+    @media (max-width:1080px){
+      .ta-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+      .ta-rail{position:static;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;border-top:2px solid var(--ink);padding-top:16px}
+      .ta-rail .ta-wo-box{display:none}
+      .tf .ta-head,.tf .post{max-width:760px}
+    }
+    @media (max-width:700px){
+      .ta-crumb{padding-top:14px}
+      .tf .ta-head h1.post-title{font-size:30px}
+      .tf .ta-head .ta-dek{font-size:18px}
+      .ta-fig{margin:18px -16px 0}
+      .ta-fig figcaption{padding-left:16px;padding-right:16px}
+      .tf .post-content{font-size:17.5px}
+      .tf .post-content h2{font-size:23px}
+      .tf .post-content blockquote{font-size:21px;padding-left:44px}
+      .ta-rail{grid-template-columns:minmax(0,1fr)}
+    }
+  </style>
+{% endblock %}
+
+{% block body %}
+{% import _self as m %}
+<div class="tf ta">
+
+  {% include '_v2-header.twig' %}
+
+  <main class="tf-in" role="main">
+    <nav class="ta-crumb" aria-label="Breadcrumb"><a href="{{ _blog.url }}">Home</a>{% if section %}<span>/</span><a href="{{ section.url }}">{{ section.name }}</a>{% endif %}</nav>
+
+    <div class="ta-grid">
+      <div class="ta-main">
+        <header class="post-head ta-head">
+          <div class="ta-kicks">
+            {% if section %}<a class="tf-kick" href="{{ section.url }}">{{ section.name }}</a>{% endif %}
+            {% for t in others %}<a class="t" href="{{ t.url }}">{{ t.name }}</a>{% endfor %}
+          </div>
+          <h1 class="post-title">{{ art.title }}</h1>
+          {% if art.description %}<p class="ta-dek">{{ art.description }}</p>{% endif %}
+          <div class="ta-meta">
+            <span class="ta-by"><b>Times of Madeira</b></span>
+            <time datetime="{{ art.published_at|date('c') }}">{{ art.published_at|format_date('long', locale=_lang.code, timezone=tz) }}, {{ art.published_at|date('H:i', tz) }}</time>
+            {% if art.updated_at > art.published_at + 3600 %}<span>Updated {{ art.updated_at|format_date('medium', locale=_lang.code, timezone=tz) }}</span>{% endif %}
+            <span>{{ minutes }} min read</span>
+          </div>
+          {% include '_share.twig' with { _post: art, position: 'top' } %}
+        </header>
+
+        {% if art.featured_image_url and 'filler-images' not in art.featured_image_url %}
+          <figure class="ta-fig">
+            <span class="tf-pic"><img src="{{ art.featured_image_url }}" alt="{{ art.title }}" width="1600" height="900" fetchpriority="high"></span>
+          </figure>
+        {% endif %}
+
+        <article class="post">
+          <section class="post-content"{% if art.featured_image_url %} style="--poll-bg-image: url('{{ art.featured_image_url }}');"{% endif %}>
+            {{ art.content|raw }}
+          </section>
+
+          {% include '_share.twig' with { _post: art, position: 'end' } %}
+          {% include '_related.twig' with { _post: art } %}
+          {% include '_useful.twig' with { _post: art } %}
+
+          <p class="ta-hyvor"><a class="hyvor-badge" href="https://blogs.hyvor.com?partner=timesofmadeira" target="_blank" rel="noopener">{{ tx['post_badge'] }}</a></p>
+        </article>
+      </div>
+
+      <aside class="ta-rail">
+        <div>
+          <h4><span class="tf-live" aria-hidden="true"></span>Latest</h4>
+          <ol class="tf-tl">
+            {% for p in latest|slice(0, 6) %}
+              <li><span class="tf-time">{{ m.when(p, today_key, yday_key, tz) }}</span><a href="{{ p.url }}">{{ p.title }}</a></li>
+            {% endfor %}
+          </ol>
+        </div>
+        <div class="ta-nl">
+          <b>Madeira news in your inbox</b>
+          <p>The most important stories from Madeira, free by email.</p>
+          <a class="tf-btn" href="{{ _blog.url ~ (tx['url_newsletter']) }}"><span>Get the free newsletter</span></a>
+        </div>
+        <div class="ta-wo-box">
+          <h4>{{ tx['nav_whats_on'] }}</h4>
+          <a class="tf-wo" href="{{ _blog.url }}/whats-on" data-whats-on-banner>
+            <span class="d" aria-hidden="true"><small data-wo-mon>{{ "now"|date("M", tz) }}</small><b data-wo-day>{{ "now"|date("j", tz) }}</b><span data-wo-wd>{{ "now"|date("D", tz) }}</span></span>
+            <span class="ev"><span data-wo-next><span class="quick__ev"><span>Events across Madeira this week</span></span></span><span class="all">Full calendar</span></span>
+          </a>
+        </div>
+      </aside>
+    </div>
+
+    <section class="tf-band ta-band">
+      <header><h3><a href="{{ _blog.url }}">Latest news</a></h3><a class="more" href="{{ _blog.url }}">Front page &rarr;</a></header>
+      <div class="tf-four">
+        {% for p in latest|slice(6, 4) %}
+          <article>
+            {% if p.featured_image_url %}<a class="tf-pic tf-32" href="{{ p.url }}" tabindex="-1" aria-hidden="true"><img src="{{ p.featured_image_url }}" alt="" loading="lazy"></a>{% endif %}
+            {% if p.tags|length %}<a class="tf-kick" href="{{ p.tags[0].url }}">{{ p.tags[0].name }}</a>{% endif %}
+            <h3><a href="{{ p.url }}">{{ p.title }}</a></h3>
+            <span class="tf-time">{{ m.when(p, today_key, yday_key, tz) }}</span>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+</div>
+{% endblock %}
