@@ -1,0 +1,13 @@
+node:internal/dns/promises:89
+    this.reject(new DNSException(err, 'getaddrinfo', this.hostname));
+                ^
+
+Error: getaddrinfo ENOTFOUND www.jm-madeira.pt
+    at GetAddrInfoReqWrap.onlookup [as oncomplete] (node:internal/dns/promises:89:17) {
+  errno: -3008,
+  code: 'ENOTFOUND',
+  syscall: 'getaddrinfo',
+  hostname: 'www.jm-madeira.pt'
+}
+
+Node.js v24.19.0
