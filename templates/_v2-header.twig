@@ -72,3 +72,71 @@
   }).catch(function () {});
 })();
 </script>
+
+{# Test only: serif picker (bottom left). Swaps the --serif font of the new
+   design for headlines, quotes and serif text; the choice is kept in
+   localStorage "tom-font", so it carries over between the test pages. #}
+<div class="tf-fontpick" id="tf-fontpick">
+  <label for="tf-font">Serif font</label>
+  <select id="tf-font"></select>
+  <button type="button" id="tf-font-prev" aria-label="Previous font">&lsaquo;</button>
+  <button type="button" id="tf-font-next" aria-label="Next font">&rsaquo;</button>
+</div>
+<style>
+  .tf-fontpick{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9999;display:flex;align-items:center;gap:6px;background:#05051c;color:#fff;padding:8px 10px;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.25);font:600 12.5px/1 'Heebo',system-ui,sans-serif}
+  .tf-fontpick label{color:#cfd0de;margin-right:2px}
+  .tf-fontpick select{font:500 14px/1.2 'Heebo',system-ui,sans-serif;padding:6px 8px;border-radius:4px;border:0;max-width:52vw;color:#05051c;background:#fff}
+  .tf-fontpick button{width:28px;height:28px;border:0;border-radius:4px;background:#2a2b40;color:#fff;font-size:18px;line-height:1;cursor:pointer}
+  .tf-fontpick button:hover{background:#c91400}
+</style>
+<script>
+(function () {
+  var FONTS = [
+    ['Source Serif 4', 'ital,opsz,wght@0,8..60,400;0,8..60,700;0,8..60,800'],
+    ['Merriweather', 'wght@400;700;900'], ['Playfair Display', 'wght@400;700;800'],
+    ['Lora', 'wght@400;700'], ['Libre Baskerville', 'wght@400;700'],
+    ['EB Garamond', 'wght@400;700;800'], ['Cormorant Garamond', 'wght@400;700'],
+    ['Crimson Pro', 'wght@400;700;800'], ['PT Serif', 'wght@400;700'],
+    ['Noto Serif', 'wght@400;700;800'], ['Roboto Serif', 'wght@400;700;800'],
+    ['Newsreader', 'wght@400;700;800'], ['Fraunces', 'wght@400;700;800'],
+    ['Spectral', 'wght@400;700;800'], ['Libre Caslon Text', 'wght@400;700'],
+    ['Bitter', 'wght@400;700;800'], ['Domine', 'wght@400;700'],
+    ['Frank Ruhl Libre', 'wght@400;700;800'], ['Literata', 'wght@400;700;800'],
+    ['Alegreya', 'wght@400;700;800'], ['DM Serif Display', ''],
+    ['Zilla Slab', 'wght@400;700'], ['Gelasio', 'wght@400;700'],
+    ['Bodoni Moda', 'wght@400;700;800'], ['Vollkorn', 'wght@400;700;800'],
+    ['Tinos', 'wght@400;700'], ['Noticia Text', 'wght@400;700'],
+    ['Young Serif', ''], ['Instrument Serif', ''], ['Georgia', null]
+  ];
+  var root = document.querySelector('.tf');
+  var sel = document.getElementById('tf-font');
+  if (!root || !sel) return;
+  FONTS.forEach(function (f, i) {
+    var o = document.createElement('option');
+    o.value = i; o.textContent = f[0] + (i === 0 ? ' (current)' : f[1] === null ? ' (system)' : '');
+    sel.appendChild(o);
+  });
+  var loaded = { 'Source Serif 4': true, 'Georgia': true };
+  function apply(i) {
+    var f = FONTS[i]; if (!f) return;
+    if (!loaded[f[0]]) {
+      var l = document.createElement('link');
+      l.rel = 'stylesheet';
+      l.href = 'https://fonts.googleapis.com/css2?family=' + f[0].replace(/ /g, '+') + (f[1] ? ':' + f[1] : '') + '&display=swap';
+      document.head.appendChild(l);
+      loaded[f[0]] = true;
+    }
+    root.style.setProperty('--serif', "'" + f[0] + "', Georgia, 'Times New Roman', serif");
+    sel.value = i;
+    try { localStorage.setItem('tom-font', f[0]); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('tom-font'); } catch (e) {}
+  var start = 0;
+  FONTS.forEach(function (f, i) { if (f[0] === saved) start = i; });
+  apply(start);
+  sel.addEventListener('change', function () { apply(+sel.value); });
+  document.getElementById('tf-font-prev').addEventListener('click', function () { apply((+sel.value - 1 + FONTS.length) % FONTS.length); });
+  document.getElementById('tf-font-next').addEventListener('click', function () { apply((+sel.value + 1) % FONTS.length); });
+})();
+</script>
