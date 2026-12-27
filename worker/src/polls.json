@@ -129,9 +129,9 @@
     "de": {
       "question": "Wie sollten sich die Touristengebühren auf Madeira entwickeln?",
       "options": {
-        "more": "Höher, Madeira braucht reiche Touristen",
-        "less": "Weniger, sie entziehen dem Markt Geld",
-        "same": "So lassen, wie es 2026 ist"
+        "more": "Höher: Madeira braucht wohlhabende Touristen",
+        "less": "Weniger Gebühren, die dem Markt Geld nehmen",
+        "same": "Es sollte 2026 so bleiben, wie es ist"
       }
     }
   },
@@ -765,12 +765,17 @@
     "title": "World Travel Awards: A Commercial Ecosystem Disguised as Prestige",
     "image": "https://www.timesofmadeira.com/media/world-travel-awards.webp",
     "de": {
-      "question": "Soll Madeira weiter Steuergeld für World Travel Awards-Kampagnen und Galas ausgeben?",
+      "question": "Soll Madeira weiter Steuergeld für Kampagnen und Galas der World Travel Awards ausgeben?",
       "options": {
         "yes": "Ja, die Werbung ist die Kosten wert",
         "published": "Nur, wenn alle Ausgaben offengelegt werden",
-        "no": "Nein, das Geld gehört anderswohin"
-      }
+        "no": "Nein, das Geld gehört woanders hin"
+      },
+      "post": "https://www.timesofmadeira.com/de/world-travel-awards-madeira-marketing-kreislauf",
+      "tags": [
+        "Tourismus",
+        "Wirtschaft"
+      ]
     }
   },
   "fireworks-worth-pollution": {
@@ -901,12 +906,17 @@
     "image": "https://www.timesofmadeira.com/media/crowd-levada-hiking-trespassing.webp",
     "date": "2026-12-15",
     "de": {
-      "question": "Das Geld aus Wandergebühren fließt in den Gesamthaushalt. Soll es getrennt bleiben?",
+      "question": "Trail-Gebühren landen im allgemeinen Haushalt. Soll das Geld getrennt verwaltet werden?",
       "options": {
-        "fund": "Ja, in einem eigenen Natur- und Wegefonds",
-        "report": "Ja, mit öffentlichem Jahresbericht",
-        "no": "Nein, der Gesamthaushalt reicht"
-      }
+        "fund": "Ja, eigener Fonds für Natur und Trails",
+        "report": "Ja, und mit öffentlichem Jahresbericht",
+        "no": "Nein, der allgemeine Haushalt reicht"
+      },
+      "post": "https://www.timesofmadeira.com/de/opposition-fragt-wohin-wandergebuehren-madeira-fliessen",
+      "tags": [
+        "Tourismus",
+        "Natur"
+      ]
     }
   },
   "tvde-licence-freeze": {
@@ -973,13 +983,18 @@
     "image": "https://www.timesofmadeira.com/media/shuttle-bus-pico-do-arieiro.jpg",
     "date": "2026-12-17",
     "de": {
-      "question": "Wie kommst du zum Pico do Areeiro, jetzt wo die einfache Busfahrt 12 € kostet?",
+      "question": "Wie kommst du zum Pico do Areeiro, wenn der Bus einfach 12 € kostet?",
       "options": {
         "bus": "Weiter mit dem Bus, spart die Bergfahrt",
         "car": "Mietwagen, Bolt oder Taxi",
-        "tour": "Geführte Tour mit Hotelabholung",
-        "hike": "Zu Fuß, ich würde hinaufwandern"
-      }
+        "tour": "Tour mit Abholung vom Hotel",
+        "hike": "Zu Fuß, wandernd nach oben"
+      },
+      "post": "https://www.timesofmadeira.com/de/pico-do-areeiro-bus-fahrpreis-12-euro",
+      "tags": [
+        "Tourismus",
+        "Nahverkehr"
+      ]
     }
   },
   "madeira-next-power-source": {
@@ -1001,12 +1016,13 @@
     "post": "https://www.timesofmadeira.com/madeira-considers-small-nuclear-reactors",
     "date": "2026-12-22",
     "de": {
-      "question": "Thermische Kraftwerke liefern 68,9 % von Madeiras Strom. Was soll folgen?",
+      "question": "Wärmekraftwerke liefern 68,9 % von Madeiras Strom. Was soll als Nächstes kommen?",
       "options": {
-        "renewables": "Nur Erneuerbare, mit Batteriespeichern",
+        "renewables": "Nur Erneuerbare, gestützt durch Batterien",
         "nuclear": "Ein kleiner Atomreaktor",
         "gasbackup": "Erneuerbare, mit Gaskraftwerk als Reserve"
-      }
+      },
+      "post": "https://www.timesofmadeira.com/de/madeira-erwaegt-kleine-atomreaktoren-brennstoffabhaengigkeit"
     }
   },
   "portugal-ronaldo-mindset": {
