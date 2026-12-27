@@ -92,8 +92,8 @@
 <script>
 (function () {
   var FONTS = [
-    ['Source Serif 4', 'ital,opsz,wght@0,8..60,400;0,8..60,700;0,8..60,800'],
-    ['Merriweather', 'wght@400;700;900'], ['Playfair Display', 'wght@400;700;800'],
+    ['Merriweather', 'ital,opsz,wght@0,18..144,300..900;1,18..144,300..900'],
+    ['Source Serif 4', 'ital,opsz,wght@0,8..60,400;0,8..60,700;0,8..60,800'], ['Playfair Display', 'wght@400;700;800'],
     ['Lora', 'wght@400;700'], ['Libre Baskerville', 'wght@400;700'],
     ['EB Garamond', 'wght@400;700;800'], ['Cormorant Garamond', 'wght@400;700'],
     ['Crimson Pro', 'wght@400;700;800'], ['PT Serif', 'wght@400;700'],
@@ -116,7 +116,7 @@
     o.value = i; o.textContent = f[0] + (i === 0 ? ' (current)' : f[1] === null ? ' (system)' : '');
     sel.appendChild(o);
   });
-  var loaded = { 'Source Serif 4': true, 'Georgia': true };
+  var loaded = { 'Merriweather': true, 'Georgia': true };
   function apply(i) {
     var f = FONTS[i]; if (!f) return;
     if (!loaded[f[0]]) {
@@ -128,10 +128,10 @@
     }
     root.style.setProperty('--serif', "'" + f[0] + "', Georgia, 'Times New Roman', serif");
     sel.value = i;
-    try { localStorage.setItem('tom-font', f[0]); } catch (e) {}
+    try { localStorage.setItem('tom-font2', f[0]); } catch (e) {}
   }
   var saved = null;
-  try { saved = localStorage.getItem('tom-font'); } catch (e) {}
+  try { saved = localStorage.getItem('tom-font2'); } catch (e) {}
   var start = 0;
   FONTS.forEach(function (f, i) { if (f[0] === saved) start = i; });
   apply(start);
