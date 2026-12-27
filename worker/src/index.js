@@ -3,14 +3,33 @@ import EVENTS from './events.json';
 import MADEIRA_DATES from './madeira-dates.json';
 
 // Only these origins get a successful CORS response, so the vote endpoint
-// can't be casually hit from an unrelated site. Includes the dev blog
-// (dev.timesofmadeira.com, per dev_publish_result.txt) so polls can be
-// verified there before main-1 is merged to main.
+// can't be casually hit from an unrelated site. Includes the dev blog so
+// polls can be verified there before going live.
 const ALLOWED_ORIGINS = [
   'https://www.timesofmadeira.com',
   'https://timesofmadeira.com',
-  'https://dev.timesofmadeira.com'
+  'https://dev-d287e71c-2526-4197-ae4c-a7f2efbf7c83.hyvorblogs.io'
 ];
+
+// A poll in the reader's language. German pages ask with ?lang=de; a poll's
+// optional `de` block in polls.json (written by translate.mjs --polls) holds
+// the German question, answer labels by key, and the German article's post,
+// title and tags. Anything missing falls back to English. Votes are stored by
+// key, so both languages count towards the same result.
+function localize(poll, lang) {
+  const de = lang === 'de' && poll.de ? poll.de : null;
+  if (!de) return poll;
+  const labels = de.options || {};
+  const tags = de.tags || poll.tags || (poll.tag ? [poll.tag] : []);
+  return Object.assign({}, poll, {
+    question: de.question || poll.question,
+    options: poll.options.map((o) => ({ key: o.key, label: labels[o.key] || o.label })),
+    post: de.post || poll.post,
+    title: de.title || poll.title,
+    tag: de.tag || tags[0] || poll.tag || null,
+    tags
+  });
+}
 
 function corsHeaders(origin) {
   const headers = {
@@ -163,6 +182,7 @@ export default {
     const origin = request.headers.get('Origin') || '';
     const url = new URL(request.url);
     const parts = url.pathname.split('/').filter(Boolean); // ['polls', ':id', 'vote'?]
+    const lang = url.searchParams.get('lang') === 'de' ? 'de' : 'en';
 
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: corsHeaders(origin) });
@@ -200,8 +220,9 @@ export default {
       const min = Math.max(0, Math.min(1000, parseInt(url.searchParams.get('min'), 10) || 0));
       const id = await getLatestId(env.DB, min);
       if (!id) return json({ error: 'not_found' }, 404, origin);
-      const data = await getResults(env.DB, id, POLLS[id], url.searchParams.get('voterId') || '');
-      return json(Object.assign({ id, post: POLLS[id].post || null, tag: POLLS[id].tag || null }, data), 200, origin);
+      const p = localize(POLLS[id], lang);
+      const data = await getResults(env.DB, id, p, url.searchParams.get('voterId') || '');
+      return json(Object.assign({ id, post: p.post || null, tag: p.tag || null }, data), 200, origin);
     }
 
     // GET /polls/recent?days=60&voterId=... -> every poll with an article
@@ -216,7 +237,7 @@ export default {
         .filter((id) => POLLS[id].post && POLLS[id].date >= since)
         .sort((a, b) => POLLS[b].date.localeCompare(POLLS[a].date));
       const polls = await Promise.all(ids.map(async (id) => {
-        const p = POLLS[id];
+        const p = localize(POLLS[id], lang);
         return Object.assign(
           { id, post: p.post, tag: p.tag || null, tags: p.tags || (p.tag ? [p.tag] : []), date: p.date, title: p.title || null, image: p.image || null },
           await getResults(env.DB, id, p, voterId)
@@ -232,7 +253,7 @@ export default {
     // GET /polls/:id?voterId=...
     if (request.method === 'GET' && parts.length === 2) {
       const voterId = url.searchParams.get('voterId') || '';
-      const data = await getResults(env.DB, pollId, poll, voterId);
+      const data = await getResults(env.DB, pollId, localize(poll, lang), voterId);
       return json(data, 200, origin);
     }
 
@@ -269,7 +290,7 @@ export default {
         }
         // This voter already has a row for this poll.
         try {
-          const data = await getResults(env.DB, pollId, poll, voterId);
+          const data = await getResults(env.DB, pollId, localize(poll, lang), voterId);
           return json(Object.assign({ error: 'already_voted' }, data), 409, origin);
         } catch (e2) {
           return json({ error: 'server_error' }, 500, origin);
@@ -277,7 +298,7 @@ export default {
       }
 
       try {
-        const data = await getResults(env.DB, pollId, poll, voterId);
+        const data = await getResults(env.DB, pollId, localize(poll, lang), voterId);
         return json(data, 201, origin);
       } catch (e) {
         return json({ error: 'server_error' }, 500, origin);

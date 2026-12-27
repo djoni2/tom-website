@@ -10,6 +10,14 @@
 //                                              with no German yet; --fix translates them
 //   node translate.mjs --setup  [--blog ...]   blog name/description, menu and tag
 //                                              names in German (run once per blog)
+//   node translate.mjs --polls [id ...] [--force] [--deploy] [--dry-run] [--blog ...] [--repo ...]
+//                                              German question and answers for the
+//                                              polls in worker/src/polls.json (all
+//                                              without German, or the ids given);
+//                                              --deploy deploys the polls Worker
+//
+// Translating a post that embeds a poll also translates that poll and, on the
+// live blog, deploys the Worker, so German readers see the poll in German.
 //
 // The English version must be live: write and publish first, translate after.
 // Only the reader-visible text changes. Marks, links, images, embeds and the
@@ -31,7 +39,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { spawnSync } from 'node:child_process';
+import { spawnSync, execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -42,7 +50,7 @@ const LANG = 'de';
 const STATE = path.join(HERE, '..', 'translations.json');
 // Posts first published before this day are old articles: never translated
 // by --check. New articles from this day on are.
-const LAUNCH = Date.parse('2026-12-27T00:00:00Z') / 1000;
+const LAUNCH = Date.parse('2026-12-26T23:00:00Z') / 1000;
 // The static pages that get a German version, with their German slugs
 // (the same slugs as url_* in the theme's lang/de.yaml).
 const PAGE_SLUGS = {
@@ -67,7 +75,7 @@ const SAME_PATH = /^\/(tag\/[^/?#]+|weather-forecast|whats-on|madeira-quiz|reade
 const argv = process.argv.slice(2);
 const arg = (n, d = null) => { const i = argv.indexOf(`--${n}`); return i === -1 ? d : argv[i + 1]; };
 const flag = (n) => argv.includes(`--${n}`);
-const VALUED = new Set(['blog']);
+const VALUED = new Set(['blog', 'repo']);
 const target = argv.find((a, i) => !a.startsWith('--') && !VALUED.has((argv[i - 1] || '').slice(2)));
 
 const subdomain = arg('blog') || process.env.HYVOR_BLOG_SUBDOMAIN || DEV_BLOG;
@@ -403,11 +411,11 @@ DESCRIPTION: ${description || ''}
   return `${header}\nSEGMENTS:\n${body}`;
 }
 
-function callModel(prompt) {
+function callModel(prompt, system = SYSTEM) {
   const res = spawnSync('claude', [
     '-p', '--model', MODEL, '--output-format', 'json', '--tools', '',
     '--no-session-persistence', '--setting-sources', '', '--strict-mcp-config',
-    '--system-prompt', SYSTEM,
+    '--system-prompt', system,
   ], { input: prompt, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, cwd: os.tmpdir(), timeout: 15 * 60 * 1000 });
   if (res.error) throw res.error;
   let out;
@@ -584,7 +592,115 @@ async function translatePost(postId, { force = false, draft = false } = {}) {
   };
   saveState(state);
   log(`  ${draft ? 'saved as draft' : 'live'}: ${SITE}/de/${av.slug || slug}`);
+
+  // A poll embedded in the article gets its German text too
+  const pollIds = [...new Set([...enContent.matchAll(/data-poll-id=\\?"([a-z0-9-]+)/g)].map((m) => m[1]))];
+  if (pollIds.length && !draft) {
+    LINKS = null; // the German article is new: let the poll link to it
+    try { await translatePolls(pollIds, { force: true, deploy: isLive }); } catch (e) { log(`  poll translation failed: ${e.message}`); }
+  }
   return { url: `${SITE}/de/${av.slug || slug}` };
+}
+
+// ---------------------------------------------------------------------------
+// Polls: German text in worker/src/polls.json, served by the tom-polls Worker
+// for German pages (?lang=de). Votes are stored by answer key, so both
+// languages share one result. The German block holds the question, the
+// answer labels by key, and, when the poll's article has a German version,
+// its German URL, title and tags.
+// ---------------------------------------------------------------------------
+// The website repo: run from it (as /bs2 does) or pass --repo
+const REPO = path.resolve(arg('repo') || process.cwd());
+const POLLS_FILE = path.join(REPO, 'worker', 'src', 'polls.json');
+const POLL_SYSTEM = `You translate reader polls of Times of Madeira, an English-language news site about Madeira, into German.
+
+Rules:
+- Natural, short German, as a German news site would ask its readers. Translate the meaning, not word for word. Never change a fact, number or name.
+- Address the reader with "du" (informal), never "Sie". Never use "wir", "uns", "unser", "ich" in the site's voice.
+- German quotation marks: „...“. Numbers and money in German style (1.000, 2,5 %, 45.000 €).
+- Keep place names, people's names, party and institution names as in the English.
+- Question at most 90 characters. Each answer at most 45 characters. Answers stay distinct from each other, in the same order and meaning.
+
+Reply with ONE JSON object and nothing else.`;
+
+// English tag name -> German tag name, from the blog's tag variants
+async function tagNamesDe() {
+  const { en, de } = await languages();
+  const out = new Map();
+  for (const t of await listAll('/tags')) {
+    const name = (id) => (t.variants || []).find((x) => x.language_id === id)?.name;
+    const e = t.name || name(en.id);
+    const g = name(de.id);
+    if (e && g) out.set(e, g);
+  }
+  return out;
+}
+
+async function translatePolls(ids, { force = false, deploy = false } = {}) {
+  if (!fs.existsSync(POLLS_FILE)) throw new Error(`no polls.json at ${POLLS_FILE}: run from the website repo or pass --repo`);
+  const polls = JSON.parse(fs.readFileSync(POLLS_FILE, 'utf8'));
+  const todo = (ids && ids.length ? ids : Object.keys(polls)).filter((id) => {
+    if (!polls[id]) { log(`poll ${id}: not in polls.json`); return false; }
+    return force || !polls[id].de?.question;
+  });
+  if (!todo.length) { log('polls: all have German already'); return { changed: 0 }; }
+
+  // One call for all polls; answers come back by key
+  const input = todo.map((id) => ({ id, question: polls[id].question, answers: Object.fromEntries(polls[id].options.map((o) => [o.key, o.label])) }));
+  const prompt = `Translate these reader polls into German. Return JSON {"polls": {"<id>": {"question": "...", "answers": {"<key>": "...", ...}}, ...}} with every id and every answer key.\n\n${JSON.stringify(input, null, 1)}`;
+  let { json, cost } = callModel(prompt, POLL_SYSTEM);
+  json.polls = json.polls || {};
+  const tooLong = (g) => !g || !g.question || g.question.length > 95 || Object.values(g.answers || {}).some((a) => !a || a.length > 50);
+  const redo = todo.filter((id) => tooLong(json.polls[id]));
+  if (redo.length) {
+    const again = callModel(`${prompt}\n\nKeep it shorter: the question at most 90 characters, every answer at most 45. Only these ids: ${redo.join(', ')}`, POLL_SYSTEM);
+    cost += again.cost;
+    for (const id of redo) if (again.json.polls?.[id]) json.polls[id] = again.json.polls[id];
+  }
+
+  // German article, title and tags where the poll's article has a German
+  // version (only on the live blog: polls.json links to the live site)
+  const links = isLive ? await linkMap() : new Map();
+  const tagsDe = isLive ? await tagNamesDe() : new Map();
+  let changed = 0;
+  for (const id of todo) {
+    const g = json.polls[id];
+    const p = polls[id];
+    if (!g?.question || p.options.some((o) => !g.answers?.[o.key])) { log(`poll ${id}: no complete German reply, skipped`); continue; }
+    const de = { question: g.question, options: Object.fromEntries(p.options.map((o) => [o.key, g.answers[o.key]])) };
+    const enPath = p.post ? (p.post.replace(/^https?:\/\/[^/]+/, '').replace(/\/+$/, '') || '/') : null;
+    const deUrl = enPath && links.get(enPath);
+    if (deUrl) {
+      de.post = deUrl;
+      const slug = deUrl.replace(/^https?:\/\/[^/]+\/de\//, '').replace(/\/+$/, '');
+      try {
+        const hit = (await api('GET', `/posts?search=${encodeURIComponent(slug)}&limit=20`)).find((x) => (x.variants || []).some((v) => v.slug === slug));
+        const dv = hit && (await readVariant(hit.id, LANG))?.variant;
+        if (dv?.title) de.title = dv.title;
+      } catch { /* keep the English title */ }
+      const tags = (p.tags || (p.tag ? [p.tag] : [])).map((t) => tagsDe.get(t) || t);
+      if (tags.length) de.tags = tags;
+    }
+    log(`poll ${id}\n  ${de.question}\n  ${p.options.map((o) => `${o.key}: ${de.options[o.key]}`).join('\n  ')}${de.post ? `\n  -> ${de.post}` : ''}`);
+    if (JSON.stringify(p.de) !== JSON.stringify(de)) { p.de = de; changed++; }
+  }
+  log(`  model $${cost.toFixed(4)} (list price; billed to the Claude plan)`);
+  if (dryRun) { log('  dry run: polls.json not written'); return { changed: 0 }; }
+  if (!changed) { log('polls: nothing changed'); return { changed: 0 }; }
+  fs.writeFileSync(POLLS_FILE, JSON.stringify(polls, null, 2) + '\n');
+  log(`polls: German written for ${changed} poll(s) in worker/src/polls.json`);
+  if (deploy) {
+    log('  deploying the polls Worker with wrangler...');
+    try {
+      execSync('npx wrangler deploy', { cwd: path.join(REPO, 'worker'), stdio: 'pipe' });
+      log('  Worker deployed; commit and push worker/src/polls.json');
+    } catch (e) {
+      log(`  wrangler failed: ${String(e.stderr || e.message).slice(0, 300)}\n  run "npx wrangler deploy" in worker/ by hand`);
+    }
+  } else {
+    log('  not deployed: run with --deploy, or "npx wrangler deploy" in worker/');
+  }
+  return { changed };
 }
 
 // ---------------------------------------------------------------------------
@@ -689,6 +805,7 @@ async function check(fix) {
 // ---------------------------------------------------------------------------
 try {
   if (flag('setup')) await setup();
+  else if (flag('polls')) await translatePolls(argv.filter((a, i) => !a.startsWith('--') && !VALUED.has((argv[i - 1] || '').slice(2))), { force: flag('force'), deploy: flag('deploy') });
   else if (flag('check')) await check(flag('fix'));
   else if (flag('pages')) {
     for (const p of await staticPages()) {
@@ -697,7 +814,7 @@ try {
   } else if (target) {
     await translatePost(await findPost(target), { force: flag('force'), draft: flag('draft') });
   } else {
-    console.error('usage: node translate.mjs <post-id|slug> [--blog <subdomain>] [--draft] [--force] [--dry-run]\n       node translate.mjs --pages | --check [--fix] | --setup  [--blog <subdomain>]');
+    console.error('usage: node translate.mjs <post-id|slug> [--blog <subdomain>] [--draft] [--force] [--dry-run]\n       node translate.mjs --pages | --check [--fix] | --setup  [--blog <subdomain>]\n       node translate.mjs --polls [id ...] [--force] [--deploy] [--dry-run] [--blog <subdomain>]');
     process.exit(2);
   }
 } catch (e) {
