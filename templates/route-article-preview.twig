@@ -55,7 +55,7 @@
     /* share row: compact, square, left aligned */
     .tf .ta-head .share{margin:14px 0 0;text-align:left}
     .tf .ta-head .share__buttons{justify-content:flex-start;gap:8px}
-    .tf .share .share__btn{min-height:36px;padding:0 13px;border-radius:3px;font-size:13px}
+    .tf .share .share__btn{min-height:38px;padding:0 15px;border-radius:999px;font-size:13.5px}
 
     /* photo */
     .ta-fig{margin:22px 0 0}
@@ -84,10 +84,22 @@
     .tf .related{border-top:2px solid var(--ink);padding-top:12px;margin:40px 0}
     .tf .related__title{font:800 21px/1.2 var(--serif);margin:0 0 14px}
     .tf .related__image,.tf .related__thumb{border-radius:0}
-    .tf .related__name{font:700 16.5px/1.25 var(--serif)}
+    .tf .related__card .related__name{font:700 16px/1.3 var(--serif)}
     .tf .related__date{font-size:12.5px;opacity:1;color:var(--mute)}
-    .ta-hyvor{text-align:center;font-size:12.5px;color:var(--mute);padding:8px 0 24px}
-    .ta-hyvor a{text-decoration:underline;text-underline-offset:2px}
+    /* Useful now: a quiet service block, sans labels (UI, not headlines) */
+    .tf .useful{margin-top:8px}
+    .tf .useful__quiz{background:var(--alt);color:var(--ink);border-radius:12px;padding:14px 16px;gap:14px}
+    .tf .useful__quiz:hover{background:#ebe8ec}
+    .tf .useful__quiz-icon{color:var(--red)}
+    .tf .useful__quiz .useful__sub{color:var(--mute);opacity:1}
+    .tf .useful__play{background:var(--red);color:#fff;border-radius:999px;padding:9px 20px;font-weight:700}
+    .tf .useful__quiz:hover .useful__play{background:var(--ink);color:#fff}
+    .tf .useful .related__name{font:700 15.5px/1.3 var(--sans);color:var(--ink)}
+    .tf .useful__sub{font-size:13.5px;color:var(--mute);opacity:1}
+    .tf .useful__dot{background:var(--alt);color:var(--red)}
+    .tf .useful .related__row:hover .related__name{color:var(--red)}
+    .ta-hyvor{text-align:center;font-size:12px;color:var(--mute);padding:20px 0 28px;margin-top:20px;border-top:1px solid var(--rule)}
+    .ta-hyvor a{color:var(--mute)}.ta-hyvor a:hover{color:var(--red)}
 
     /* right rail */
     .ta-rail{position:sticky;top:64px;display:grid;gap:26px}
