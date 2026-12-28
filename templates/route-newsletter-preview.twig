@@ -1,0 +1,105 @@
+{% extends '@base.twig' %}
+
+{# Test page for the newsletter sign-up in the new design at /newsletter-preview.
+   The live sign-up page is a post holding Hyvor Post's form
+   (<hyvor-post-form newsletter="times-of-madeira">); this page uses the same
+   form, so a sign-up here is a real sign-up. Not linked and noindex. #}
+{% set theme_meta = true %}
+{% set front_v2 = true %}
+{% set v2_path = 'newsletter-preview' %}
+{% set tz = 'Atlantic/Madeira' %}
+{% set latest = data(endpoint="posts", language=_lang.code, sort="published_at DESC", limit=4, keys="!content").data %}
+
+{% block head %}
+  <title>Newsletter · Times of Madeira preview</title>
+  <meta name="robots" content="noindex, nofollow">
+  {% include '_v2-head.twig' %}
+  <style>
+    .nl-crumb{display:flex;gap:8px;font-size:13px;color:var(--mute);padding-top:22px}
+    .nl-crumb a{color:var(--mute)}.nl-crumb span{opacity:.5}
+    .nl-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:start;padding:18px 0 10px}
+    .nl-intro .tf-kick{display:inline-block;margin-bottom:10px}
+    .nl-intro h1{font:800 46px/1.06 var(--serif);letter-spacing:-.015em;margin:0;color:var(--ink);text-wrap:balance}
+    .nl-intro > p{font:400 19px/1.5 var(--serif);color:#3a3a50;margin:14px 0 0;max-width:600px}
+    .nl-list{margin:26px 0 0;padding:0;list-style:none;display:grid;gap:14px;max-width:560px}
+    .nl-list li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start;font-size:15.5px;line-height:1.45}
+    .nl-list li b{display:block;font-size:16px;color:var(--ink)}
+    .nl-list li span{color:var(--mute)}
+    .nl-list .ic{width:40px;height:40px;border-radius:50%;background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red);display:grid;place-items:center}
+    .nl-list .ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .nl-card{background:var(--ink);color:#fff;border-radius:22px;padding:30px 28px 24px}
+    .nl-card h2{font:800 25px/1.2 var(--serif);margin:0 0 6px}
+    .nl-card > p{color:#cfd0de;font-size:15px;margin:0 0 18px}
+    .nl-card .nl-form{background:#fff;border-radius:14px;padding:6px 6px 2px;min-height:120px}
+    .nl-card small{display:block;color:#a9aabd;font-size:12.5px;margin-top:14px;line-height:1.45}
+    .nl-card small a{color:#e7e7f0;text-decoration:underline;text-underline-offset:2px}
+    .nl-sample{margin-top:24px}
+    .nl-sample h4{font:800 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
+    .nl-sample ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+    .nl-sample li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;font:700 15px/1.3 var(--serif)}
+    .nl-sample .tf-pic{aspect-ratio:4/3;border-radius:12px 12px 0 0}
+    @media (max-width:900px){.nl-wrap{grid-template-columns:minmax(0,1fr);gap:30px}}
+    @media (max-width:700px){.nl-intro h1{font-size:32px}.nl-intro > p{font-size:17px}.nl-card{padding:24px 18px 20px}}
+  </style>
+{% endblock %}
+
+{% block body %}
+{% import '_v2-macros.twig' as m %}
+<div class="tf">
+  {% include '_v2-header.twig' %}
+  <main class="tf-in" role="main">
+    <nav class="nl-crumb" aria-label="Breadcrumb"><a href="{{ _blog.url }}">Home</a><span>/</span><span style="opacity:1" aria-current="page">Newsletter</span></nav>
+
+    <div class="nl-wrap">
+      <div class="nl-intro">
+        <span class="tf-kick">Free newsletter</span>
+        <h1>Madeira news in your inbox</h1>
+        <p>The island's most important stories, explained in plain English and sent by email. Free, and you can unsubscribe with one click.</p>
+        <ul class="nl-list">
+          <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h13a2 2 0 0 1 2 2v13a1 1 0 0 0 2 0V8"/><path d="M4 4v15a2 2 0 0 0 2 2h14"/><path d="M8 8h7M8 12h7M8 16h4"/></svg></span><span><b>The stories that matter</b>Housing, transport, prices, politics and what changes for people on the island.</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></svg></span><span><b>Read in minutes</b>Short summaries with a link to the full article when you want more.</span></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span><b>What's on</b>Events, closures and dates worth knowing about in Madeira.</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="nl-card">
+          <h2>Sign up for free</h2>
+          <p>Enter your email address to get the newsletter.</p>
+          <div class="nl-form"><hyvor-post-form newsletter="times-of-madeira"></hyvor-post-form></div>
+          <small>No spam. Your email is used only for the newsletter. <a href="{{ _blog.url ~ tx['url_privacy'] }}">Privacy Policy</a></small>
+        </div>
+        <div class="nl-sample">
+          <h4>Recent stories</h4>
+          <ol>{% for p in latest %}<li>{{ m.pic(p, 'th') }}<a href="{{ p.url }}">{{ p.title }}</a></li>{% endfor %}</ol>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+// Hyvor Post's form: load its script when the page does not have it yet, then
+// hide the form's own title (the card has one) and give the button the site red.
+(function () {
+  if (!window.customElements || !customElements.get('hyvor-post-form')) {
+    var s = document.createElement('script');
+    s.type = 'module';
+    s.src = 'https://post.hyvor.com/form/form.js';
+    document.head.appendChild(s);
+  }
+  function style(n) {
+    var el = document.querySelector('.nl-form hyvor-post-form');
+    var root = el && el.shadowRoot;
+    if (!root || !root.querySelector('.form')) { if (n < 50) setTimeout(function () { style(n + 1); }, 200); return; }
+    var st = document.createElement('style');
+    st.textContent = '.form .title,.form .description{display:none}'
+      + '.form button{background-color:#c91400!important;color:#fff!important;font-weight:600;border-radius:999px!important}'
+      + '.form .input{outline:2px solid var(--hp-accent);border-radius:999px!important}';
+    root.appendChild(st);
+  }
+  style(0);
+  if (window.tomWatchNlForms) window.tomWatchNlForms();
+})();
+</script>
+{% endblock %}
