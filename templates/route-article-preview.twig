@@ -81,8 +81,10 @@
     .tf .share--end{text-align:left}
     .tf .share--end .share__buttons{justify-content:flex-start}
     .tf .share--end .share__title{font:800 19px/1.2 var(--serif)}
-    .tf .share .share__gfirst{background:var(--alt);color:var(--ink)}
-    .tf .share .share__gfirst:hover{background:#e6e3e8;color:var(--ink)}
+    /* Prefer on Google keeps the look of Google's own button: white, thin grey border, regular text */
+    .tf .share .share__gfirst{background:#fff;color:#1f1f1f;border:1px solid #c7c7c7;font-family:Roboto,Arial,sans-serif;font-weight:400;font-size:14px;gap:10px}
+    .tf .share .share__gfirst .share__label{font-weight:400}
+    .tf .share .share__gfirst:hover{background:#f6f8fc;color:#1f1f1f;border-color:#a8a8a8}
     .tf .related{border-top:2px solid var(--ink);padding-top:12px;margin:40px 0}
     .tf .related__title{font:800 21px/1.2 var(--serif);margin:0 0 14px}
     .tf .related__image{border-radius:22px 22px 0 0}
