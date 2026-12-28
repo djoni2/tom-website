@@ -4,7 +4,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap">
   <style>
-    .tf{--ink:#05051c;--red:#c91400;--paper:#fff;--rule:#e2e0e6;--mute:#5d5d70;--alt:#f3f1f3;
+    .tf{--ink:#05051c;--red:#c91400;--paper:#fff;--rule:#e2e0e6;--mute:#5d5d70;--alt:#f3f1f3;--line:#dadada;
       --serif:var(--v2-serif,'Merriweather',Georgia,'Times New Roman',serif);--sans:'Heebo',system-ui,sans-serif;
       font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:15px;line-height:1.45}
     .tf *,.tf *::before,.tf *::after{box-sizing:border-box}
@@ -49,7 +49,7 @@
     .tf .tf-search:hover{border-color:var(--ink)}
 
     /* section menu */
-    .tf-nav{border-top:1px solid #dadada;position:sticky;top:0;background:var(--paper);z-index:50}
+    .tf-nav{border-top:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:50}
     .tf-nav .tf-in{display:flex;align-items:center;white-space:nowrap;padding:0 14px}
     .tf-nav__sec{display:flex;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
     .tf-nav__sec::-webkit-scrollbar{display:none}
@@ -129,14 +129,14 @@
 
     /* right rail (article and tag pages) */
     .ta-rail{position:sticky;top:64px;display:grid;gap:26px}
-    .ta-rail h4{font:800 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+    .ta-rail h4{font:800 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
     .ta-nl{background:var(--ink);color:#fff;padding:20px}
     .ta-nl b{display:block;font:800 21px/1.2 var(--serif);margin-bottom:6px}
     .ta-nl p{font-size:14px;color:#cfd0de;margin-bottom:14px}
     .ta-nl .tf-btn{justify-content:center}
 
     /* rows */
-    .tf-band{margin-top:28px;border-top:1px solid var(--ink);padding-top:10px}
+    .tf-band{margin-top:28px;border-top:1px solid var(--line);padding-top:10px}
     .tf-band header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
     .tf-band header h3{font:800 21px/1 var(--serif)}
     .tf-band header a.more{font-size:13px;font-weight:700;color:var(--red)}
