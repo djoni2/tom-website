@@ -87,6 +87,8 @@
     .tf .share .share__gfirst{background:#fff;color:#1f1f1f;border:1px solid #c7c7c7;font-family:Roboto,Arial,sans-serif;font-weight:400;font-size:14px;gap:10px}
     .tf .share .share__gfirst .share__label{font-weight:400}
     .tf .share .share__gfirst:hover{background:#fff;color:#1f1f1f;border-color:#05051c}
+    .tf .comments-box{border-top:1px solid var(--line);padding-top:12px;margin:40px 0}
+    .tf .comments-box h3{font:800 21px/1.2 var(--serif);margin:0 0 14px}
     .tf .related{border-top:1px solid var(--line);padding-top:12px;margin:40px 0}
     .tf .related__title{font:800 21px/1.2 var(--serif);margin:0 0 14px}
     .tf .related__image{border-radius:22px 22px 0 0}
@@ -157,6 +159,13 @@
             {{ art.content|raw }}
           </section>
 
+          {# Comments as on post.twig. The dev blog has no Hyvor Talk, so
+             the script below loads the live post's thread (same slug). #}
+          <section class="comments-box" data-comments-slug="{{ art.slug }}"{% if art.is_page %} hidden{% endif %}>
+            <h3>{{ tx['comments'] }}</h3>
+            <div></div>
+          </section>
+
           {% include '_share.twig' with { _post: art, position: 'end', gfirst: true } %}
           {% include '_related.twig' with { _post: art } %}
           {% include '_useful.twig' with { _post: art } %}
@@ -205,6 +214,30 @@
 </div>
 
 <script>
+// Comments: Hyvor Talk thread of the live post with this slug (English, the
+// German variant for /de). Async, after the ?p= script below has set the slug.
+document.addEventListener('DOMContentLoaded', function () {
+  var box = document.querySelector('.ta .comments-box');
+  if (!box || box.hidden) return;
+  var slug = box.getAttribute('data-comments-slug');
+  fetch('https://blogs.hyvor.com/api/data/v0/times-of-madeira/post?' + new URLSearchParams({ slug: slug, language: {{ _lang.code|json_encode|raw }} }))
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (p) {
+      if (!p || !p.id) { box.hidden = true; return; }
+      if (!document.querySelector('script[src*="talk.hyvor.com/embed"]')) {
+        var s = document.createElement('script');
+        s.type = 'module'; s.async = true; s.src = 'https://talk.hyvor.com/embed/embed.js';
+        document.head.appendChild(s);
+      }
+      var c = document.createElement('hyvor-talk-comments');
+      c.setAttribute('website-id', '10100');
+      c.setAttribute('page-id', String(p.id));
+      c.setAttribute('page-url', p.url);
+      box.querySelector('div').appendChild(c);
+    })
+    .catch(function () { box.hidden = true; });
+});
+
 // ?p=<slug>: show that post or page in this layout. Synchronous on purpose
 // (test page only): the content is in place before DOMContentLoaded, so the
 // Summary button, polls and reading bar start on it as on a real article.
@@ -249,6 +282,8 @@
   var section = tags.filter(function (t) { return SECTIONS.indexOf(t.slug) > -1; })[0] || tags[0];
   document.title = post.title + ' · article preview';
   if (post.is_page) root.classList.add('ta-page');
+  var cbox = q('.comments-box');
+  if (cbox) { cbox.setAttribute('data-comments-slug', post.slug); cbox.hidden = !!post.is_page; }
 
   q('.ta-crumb').innerHTML = '<a href="' + esc(HOME) + '">Home</a><span>/</span>' +
     (post.is_page || !section ? '<span>' + esc(post.title) + '</span>' : '<a href="' + esc(section.url) + '">' + esc(section.name) + '</a>');
