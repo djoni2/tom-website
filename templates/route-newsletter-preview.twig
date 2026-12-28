@@ -9,6 +9,8 @@
 {% set v2_path = 'newsletter-preview' %}
 {% set tz = 'Atlantic/Madeira' %}
 {% set latest = data(endpoint="posts", language=_lang.code, sort="published_at DESC", limit=4, keys="!content").data %}
+{% set today_key = "now"|date('Y-m-d', tz) %}
+{% set yday_key = "-1 day"|date('Y-m-d', tz) %}
 
 {% block head %}
   <title>Newsletter · Times of Madeira preview</title>
@@ -17,29 +19,29 @@
   <style>
     .nl-crumb{display:flex;gap:8px;font-size:13px;color:var(--mute);padding-top:22px}
     .nl-crumb a{color:var(--mute)}.nl-crumb span{opacity:.5}
-    .nl-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:start;padding:18px 0 10px}
-    .nl-intro .tf-kick{display:inline-block;margin-bottom:10px}
-    .nl-intro h1{font:800 46px/1.06 var(--serif);letter-spacing:-.015em;margin:0;color:var(--ink);text-wrap:balance}
-    .nl-intro > p{font:400 19px/1.5 var(--serif);color:#3a3a50;margin:14px 0 0;max-width:600px}
-    .tf .nl-list{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:16px;max-width:560px}
-    .nl-list li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start;font-size:15.5px;line-height:1.45}
-    .nl-list li b{display:block;font-size:16px;color:var(--ink)}
-    .nl-list li span{color:var(--mute)}
-    .nl-list .ic{width:40px;height:40px;border-radius:50%;background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red);display:grid;place-items:center}
-    .nl-list .ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-    .nl-card{background:var(--ink);color:#fff;border-radius:22px;padding:30px 28px 24px}
-    .tf .nl-card h2{font:800 25px/1.2 var(--serif);margin:0 0 6px;color:#fff}
-    .nl-card > p{color:#cfd0de;font-size:15px;margin:0 0 18px}
-    .nl-card .nl-form{background:#fff;border-radius:14px;padding:10px 10px 4px}
-    .nl-card small{display:block;color:#a9aabd;font-size:12.5px;margin-top:14px;line-height:1.45}
-    .nl-card small a{color:#e7e7f0;text-decoration:underline;text-underline-offset:2px}
-    .nl-sample{margin-top:24px}
-    .nl-sample h4{font:800 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
-    .nl-sample ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-    .nl-sample li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;font:700 15px/1.3 var(--serif)}
-    .nl-sample .tf-pic{aspect-ratio:4/3;border-radius:12px 12px 0 0}
-    @media (max-width:900px){.nl-wrap{grid-template-columns:minmax(0,1fr);gap:30px}}
-    @media (max-width:700px){.nl-intro h1{font-size:32px}.nl-intro > p{font-size:17px}.nl-card{padding:24px 18px 20px}}
+
+    /* sign-up: one centred column */
+    .nl-hero{max-width:720px;margin:0 auto;text-align:center;padding:34px 0 40px}
+    .nl-hero .tf-kick{display:inline-block;margin-bottom:14px}
+    .tf .nl-hero h1{font:800 52px/1.05 var(--serif);letter-spacing:-.02em;margin:0;color:var(--ink);text-wrap:balance}
+    .tf .nl-hero > p{font:400 19px/1.5 var(--serif);color:#3a3a50;margin:16px auto 0;max-width:600px}
+    .nl-form{max-width:540px;margin:28px auto 0;min-height:64px}
+    .tf .nl-trust{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 22px;margin:16px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--mute)}
+    .nl-trust li{display:flex;align-items:center;gap:6px}
+    .nl-trust svg{width:16px;height:16px;fill:none;stroke:var(--red);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
+    /* what readers get: three columns under a rule */
+    .tf .nl-why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:0;padding:26px 0 0;list-style:none;border-top:1px solid var(--ink)}
+    .nl-why li{display:grid;gap:8px;align-content:start}
+    .nl-why .ic{width:42px;height:42px;border-radius:50%;background:var(--alt);color:var(--red);display:grid;place-items:center;margin-bottom:4px}
+    .nl-why .ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .tf .nl-why h3{font:800 19px/1.25 var(--serif);margin:0}
+    .nl-why p{font-size:15px;line-height:1.5;color:var(--mute);margin:0}
+
+    .nl-recent{margin-top:44px;padding-bottom:10px}
+
+    @media (max-width:800px){.tf .nl-why{grid-template-columns:minmax(0,1fr);gap:22px}}
+    @media (max-width:700px){.nl-hero{padding:20px 0 30px}.tf .nl-hero h1{font-size:34px}.tf .nl-hero > p{font-size:17px}}
   </style>
 {% endblock %}
 
@@ -50,37 +52,40 @@
   <main class="tf-in" role="main">
     <nav class="nl-crumb" aria-label="Breadcrumb"><a href="{{ _blog.url }}">Home</a><span>/</span><span style="opacity:1" aria-current="page">Newsletter</span></nav>
 
-    <div class="nl-wrap">
-      <div class="nl-intro">
-        <span class="tf-kick">Free newsletter</span>
-        <h1>Madeira news in your inbox</h1>
-        <p>The island's most important stories, explained in plain English and sent by email. Free, and you can unsubscribe with one click.</p>
-        <ul class="nl-list">
-          <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h13a2 2 0 0 1 2 2v13a1 1 0 0 0 2 0V8"/><path d="M4 4v15a2 2 0 0 0 2 2h14"/><path d="M8 8h7M8 12h7M8 16h4"/></svg></span><span><b>The stories that matter</b>Housing, transport, prices, politics and what changes for people on the island.</span></li>
-          <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></svg></span><span><b>Read in minutes</b>Short summaries with a link to the full article when you want more.</span></li>
-          <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span><b>What's on</b>Events, closures and dates worth knowing about in Madeira.</span></li>
-        </ul>
-      </div>
+    <section class="nl-hero">
+      <span class="tf-kick">Free newsletter</span>
+      <h1>Madeira news in your inbox</h1>
+      <p>The island's most important stories, explained in plain English and sent to you by email.</p>
+      <div class="nl-form"><hyvor-post-form newsletter="times-of-madeira"></hyvor-post-form></div>
+      <ul class="nl-trust">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Free</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>No spam</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Unsubscribe with one click</li>
+        <li><a href="{{ _blog.url ~ tx['url_privacy'] }}" style="text-decoration:underline;text-underline-offset:2px">Privacy Policy</a></li>
+      </ul>
+    </section>
 
-      <div>
-        <div class="nl-card">
-          <h2>Sign up for free</h2>
-          <p>Enter your email address to get the newsletter.</p>
-          <div class="nl-form"><hyvor-post-form newsletter="times-of-madeira"></hyvor-post-form></div>
-          <small>No spam. Your email is used only for the newsletter. <a href="{{ _blog.url ~ tx['url_privacy'] }}">Privacy Policy</a></small>
-        </div>
-        <div class="nl-sample">
-          <h4>Recent stories</h4>
-          <ol>{% for p in latest %}<li>{{ m.pic(p, 'th') }}<a href="{{ p.url }}">{{ p.title }}</a></li>{% endfor %}</ol>
-        </div>
+    <ul class="nl-why">
+      <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h13a2 2 0 0 1 2 2v13a1 1 0 0 0 2 0V8"/><path d="M4 4v15a2 2 0 0 0 2 2h14"/><path d="M8 8h7M8 12h7M8 16h4"/></svg></span><h3>The stories that matter</h3><p>Housing, transport, prices, politics and what changes for people on the island.</p></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></svg></span><h3>Read in minutes</h3><p>Short summaries with a link to the full article when you want more.</p></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><h3>What's on</h3><p>Events, closures and dates worth knowing about in Madeira.</p></li>
+    </ul>
+
+    <section class="tf-band nl-recent">
+      <header><h3>Recent stories</h3><a class="more" href="{{ _blog.url }}">Front page &rarr;</a></header>
+      <div class="tf-four">
+        {% for p in latest %}
+          <article>{{ m.pic(p, '32') }}{{ m.kick(p) }}<h3><a href="{{ p.url }}">{{ p.title }}</a></h3><span class="tf-time">{{ m.when(p, today_key, yday_key, tz) }}</span></article>
+        {% endfor %}
       </div>
-    </div>
+    </section>
   </main>
 </div>
 
 <script>
 // Hyvor Post's form: load its script when the page does not have it yet, then
-// hide the form's own title (the card has one) and give the button the site red.
+// hide the form's own title (the page has one) and match the site: red pill
+// button, rounded field.
 (function () {
   if (!window.customElements || !customElements.get('hyvor-post-form')) {
     var s = document.createElement('script');
@@ -94,8 +99,8 @@
     if (!root || !root.querySelector('.form')) { if (n < 50) setTimeout(function () { style(n + 1); }, 200); return; }
     var st = document.createElement('style');
     st.textContent = '.form .title,.form .description{display:none}'
-      + '.form button{background-color:#c91400!important;color:#fff!important;font-weight:600;border-radius:999px!important}'
-      + '.form .input{outline:2px solid var(--hp-accent);border-radius:999px!important}';
+      + '.form button{background-color:#c91400!important;color:#fff!important;font-weight:700;border-radius:999px!important}'
+      + '.form .input{border-radius:999px!important;outline:1px solid #05051c}';
     root.appendChild(st);
   }
   style(0);

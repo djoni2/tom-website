@@ -1,0 +1,35 @@
+{# Styles for the test copies of the tool pages (route-*-preview.twig): their
+   content keeps its own styles, but gets the new design's width, alignment
+   and Merriweather headings so it lines up with the masthead. Only these test
+   pages include this file. #}
+<style>
+  :root{--v2s:var(--v2-serif,'Merriweather',Georgia,'Times New Roman',serif)}
+
+  /* same width as the masthead: 1240px with a 24px gutter */
+  main .container{max-width:1240px;padding-left:24px;padding-right:24px}
+
+  /* page titles: left-aligned Merriweather, like the article and tag pages */
+  main .tag-head,main .weather__masthead,main .press__hero{text-align:left!important}
+  main h1.tag-title,main .weather__title,main .press__title,main .quiz__title{font:800 44px/1.08 var(--v2s)!important;letter-spacing:-.015em!important;text-align:left!important;color:#05051c;margin:28px 0 0!important;text-wrap:balance}
+  main .tag-description,main .weather__dek,main .press__dek{font:400 18px/1.5 var(--v2s)!important;color:#3a3a50!important;text-align:left!important;max-width:760px;margin:12px 0 0!important}
+  main .tag-head,main .weather__masthead{padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid #05051c}
+
+  /* section headings inside the pages */
+  main .weather-page h2,main .wo-page h2,main .wo-agenda h3,main .quiz__reading-title{font-family:var(--v2s)!important;font-weight:800!important;letter-spacing:-.005em}
+  main [data-wo-month]{font-size:24px!important}
+
+  /* Press & Media: values in Merriweather, title row aligned with the tiles */
+  main .press__hero{align-items:end;padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid #05051c}
+  main .press__tile b{font-family:var(--v2s)!important;font-weight:800;font-size:22px}
+  main .press__mail{font-family:var(--v2s)!important;font-weight:800}
+  main .press__about{font-size:15px;line-height:1.55}
+
+  /* What's On and Weather: the old pages centred their intro; keep it left */
+  main .weather__masthead > *{margin-left:0!important;margin-right:0!important}
+
+  @media (max-width:700px){
+    main .container{padding-left:16px;padding-right:16px}
+    main h1.tag-title,main .weather__title,main .press__title,main .quiz__title{font-size:30px!important;margin-top:18px!important}
+    main .tag-description,main .weather__dek,main .press__dek{font-size:16px!important}
+  }
+</style>
