@@ -179,7 +179,7 @@
   var SECTIONS = ['politics', 'economy', 'society', 'tourism', 'culture', 'history', 'crime', 'funchal', 'airport', 'traffic', 'public-transport'];
   var root = document.querySelector('.tg');
   function get(ep, params) {
-    params.language = LANG;
+    if (!params.language) params.language = LANG;
     var x = new XMLHttpRequest();
     x.open('GET', API + ep + '?' + new URLSearchParams(params), false);
     try { x.send(); } catch (e) { return null; }

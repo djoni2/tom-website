@@ -218,7 +218,7 @@
   var SECTIONS = ['politics', 'economy', 'society', 'tourism', 'culture', 'history', 'crime', 'funchal', 'airport', 'traffic', 'public-transport'];
   var root = document.querySelector('.ta');
   function get(ep, params) {
-    params.language = LANG;
+    if (!params.language) params.language = LANG;
     var x = new XMLHttpRequest();
     x.open('GET', API + ep + '?' + new URLSearchParams(params), false);
     try { x.send(); } catch (e) { return null; }
@@ -230,7 +230,15 @@
   function done() { document.documentElement.classList.remove('v2-loading'); }
 
   var post = get('post', { slug: slug });
+  // German page with an English slug (the EN/DE switch keeps ?p=): use the
+  // German version when there is one, else the English post
+  if ((!post || !post.id) && LANG !== 'en') {
+    var en = get('post', { slug: slug, language: 'en' });
+    var v = en && (en.variants || []).filter(function (x) { return x.language && x.language.code === LANG; })[0];
+    post = v ? get('post', { slug: v.url.replace(//+$/, '').split('/').pop() }) : en;
+  }
   if (!post || !post.id) {
+    document.title = 'Not found · article preview';
     q('.ta-main').innerHTML = '<p class="ta-missing">This page has no test version yet. <a href="' + esc(HOME + '/' + slug) + '">Open it on the normal site</a>.</p>';
     q('.ta-crumb').innerHTML = '<a href="' + esc(HOME) + '">Home</a>';
     done();

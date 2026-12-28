@@ -173,6 +173,10 @@
     });
   }
   window.tomV2Rewrite = rewrite;
+  // links added later by scripts (poll cards, What's On, search results)
+  if (window.MutationObserver) new MutationObserver(function (list) {
+    list.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) { if (n.matches('a[href]')) { var t = v2(n.getAttribute('href')); if (t) n.setAttribute('href', t); } rewrite(n); } }); });
+  }).observe(document.documentElement, { childList: true, subtree: true });
   document.addEventListener('DOMContentLoaded', function () {
     rewrite();
     // EN/DE switches keep the article or tag shown (?p= / ?t=)
