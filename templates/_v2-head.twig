@@ -80,6 +80,10 @@
     .tf-tl{padding-left:14px!important;border-left:1px solid var(--rule)}
     .tf-tl li{position:relative;padding-bottom:13px;display:grid;gap:3px;font:600 15px/1.3 var(--serif)}
     .tf-tl li::before{content:"";position:absolute;left:-18px;top:3px;width:7px;height:7px;border-radius:50%;background:var(--paper);border:1px solid var(--red)}
+    /* Latest with small pictures: text left, 76px picture right */
+    .tf-tl li.tf-tl-th{grid-template-columns:minmax(0,1fr) 76px;gap:12px;align-items:start}
+    .tf-tl-txt{display:grid;gap:3px;min-width:0}
+    .tf-pic.tf-th{aspect-ratio:4/3;border-radius:12px 12px 0 0;margin-top:2px}
     .tf-tl .tf-time{font:700 11.5px/1 var(--sans);color:var(--red)}
     .tf-wo{border:1px solid var(--rule);display:grid;grid-template-columns:62px minmax(0,1fr)}
     .tf-wo .d{background:var(--ink);color:#fff;display:grid;place-content:center;text-align:center;padding:10px 4px}

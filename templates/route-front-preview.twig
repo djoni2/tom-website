@@ -84,7 +84,7 @@
           <h4><span class="tf-live" aria-hidden="true"></span>Latest</h4>
           <ol class="tf-tl">
             {% for p in timeline %}
-              <li><span class="tf-time">{{ m.when(p, today_key, yday_key, tz) }}</span><a href="{{ p.url }}">{{ p.title }}</a></li>
+              <li class="tf-tl-th"><span class="tf-tl-txt"><span class="tf-time">{{ m.when(p, today_key, yday_key, tz) }}</span><a href="{{ p.url }}">{{ p.title }}</a></span>{{ m.pic(p, 'th') }}</li>
             {% endfor %}
           </ol>
         </div>
