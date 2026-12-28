@@ -73,11 +73,14 @@
 
     .tf-kick{font:700 11.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--red)!important}
     .tf-time{font-size:12.5px;color:var(--mute)}
-    .tf-pic{display:block;overflow:hidden;background:var(--alt)}
+    .tf-pic{display:block;overflow:hidden;background:var(--paper)}
     .tf-169{aspect-ratio:16/9}.tf-32{aspect-ratio:3/2}.tf-11{aspect-ratio:1/1}
     .tf-pic.tf-169,.tf-pic.tf-32{border-radius:22px 22px 0 0}
     .tf-pic.tf-11{border-radius:14px 14px 0 0}
-    .tf-nopic{background:var(--alt) url("{{ 'tom-emblem.svg' | asset_url }}") center/40% no-repeat}
+    .tf-nopic{background:var(--paper) url("{{ 'tom-emblem.svg' | asset_url }}") center/40% no-repeat;box-shadow:inset 0 0 0 1px var(--rule)}
+    /* Copy link: white with a thin outline (no grey fill), black on hover */
+    .tf .share .share__btn--copy:not(.is-copied){background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px #c7c7c7}
+    .tf .share .share__btn--copy:not(.is-copied):hover{background:var(--ink);color:#fff;box-shadow:none}
     .tf-top .tf-four{row-gap:28px}
     .tf-desc{font-size:14px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 
