@@ -235,7 +235,7 @@
   if ((!post || !post.id) && LANG !== 'en') {
     var en = get('post', { slug: slug, language: 'en' });
     var v = en && (en.variants || []).filter(function (x) { return x.language && x.language.code === LANG; })[0];
-    post = v ? get('post', { slug: v.url.replace(//+$/, '').split('/').pop() }) : en;
+    post = v ? get('post', { slug: v.url.replace(/\/+$/, '').split('/').pop() }) : en;
   }
   if (!post || !post.id) {
     document.title = 'Not found · article preview';
