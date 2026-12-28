@@ -15,9 +15,10 @@
 {% set featured = latest|filter(p => p.is_featured) %}
 {% set lead = featured|length ? featured|first : latest|first %}
 {% set rest = latest|filter(p => p.id != lead.id) %}
-{% set mid = rest|slice(0, 3) %}
-{% set timeline = rest|slice(3, 5) %}
-{% set shown = [lead.id]|merge(mid|map(p => p.id))|merge(timeline|map(p => p.id)) %}
+{% set mid = rest|slice(0, 2) %}
+{% set timeline = rest|slice(2, 5) %}
+{% set top = rest|slice(7, 8) %}
+{% set shown = [lead.id]|merge(mid|map(p => p.id))|merge(timeline|map(p => p.id))|merge(top|map(p => p.id)) %}
 {% set lead_tag = lead.tags|length ? lead.tags[0] : null %}
 {% set related = lead_tag ? data(endpoint="posts", language=_lang.code, filter="tag.slug=" ~ lead_tag.slug, limit=5, keys="!content").data|filter(p => p.id not in shown)|slice(0, 2) : [] %}
 {% set today_key = "now"|date('Y-m-d', tz) %}
@@ -30,7 +31,8 @@
   {%- else -%}{{ p.published_at|date('j M', tz) }}{%- endif -%}
 {% endmacro %}
 {% macro kick(p) %}{% if p.tags|length %}<a class="tf-kick" href="{{ p.tags[0].url }}">{{ p.tags[0].name }}</a>{% endif %}{% endmacro %}
-{% macro pic(p, ratio) %}{% if p.featured_image_url %}<a class="tf-pic tf-{{ ratio }}" href="{{ p.url }}" tabindex="-1" aria-hidden="true"><img src="{{ p.featured_image_url }}" alt="" loading="lazy"></a>{% endif %}{% endmacro %}
+{# Every teaser gets a picture box; a post without a cover shows the emblem instead, so rows stay aligned #}
+{% macro pic(p, ratio) %}<a class="tf-pic tf-{{ ratio }}{{ p.featured_image_url ? '' : ' tf-nopic' }}" href="{{ p.url }}" tabindex="-1" aria-hidden="true">{% if p.featured_image_url %}<img src="{{ p.featured_image_url }}" alt="" loading="lazy">{% endif %}</a>{% endmacro %}
 
 {% block head %}
   <title>Times of Madeira · front page preview</title>
@@ -68,11 +70,11 @@
 
       <div class="tf-mid">
         {% for p in mid %}
-          <article class="{{ loop.index < 3 and p.featured_image_url ? 'has-pic' : '' }}">
-            {% if loop.index < 3 %}{{ m.pic(p, '32') }}{% endif %}
+          <article class="has-pic">
+            {{ m.pic(p, '32') }}
             {{ m.kick(p) }}
             <h3><a href="{{ p.url }}">{{ p.title }}</a></h3>
-            {% if loop.index < 3 and p.description %}<p>{{ p.description }}</p>{% endif %}
+            {% if p.description %}<p>{{ p.description }}</p>{% endif %}
           </article>
         {% endfor %}
       </div>
@@ -104,6 +106,17 @@
         </div>
       </aside>
     </div>
+
+    {% if top|length %}
+      <section class="tf-band tf-top">
+        <header><h3>Top stories</h3><a class="more" href="{{ _blog.url }}/page/2">All stories &rarr;</a></header>
+        <div class="tf-four">
+          {% for p in top %}
+            <article>{{ m.pic(p, '32') }}{{ m.kick(p) }}<h3><a href="{{ p.url }}">{{ p.title }}</a></h3>{% if loop.index <= 4 and p.description %}<p class="tf-desc">{{ p.description }}</p>{% endif %}<span class="tf-time">{{ m.when(p, today_key, yday_key, tz) }}</span></article>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
 
     {% for row in rows %}
       {% set posts = data(endpoint="posts", language=_lang.code, filter="tag.slug=" ~ row[0], limit=10, keys="!content").data|filter(p => p.id not in shown)|slice(0, 4) %}

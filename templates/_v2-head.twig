@@ -55,6 +55,9 @@
     .tf-169{aspect-ratio:16/9}.tf-32{aspect-ratio:3/2}.tf-11{aspect-ratio:1/1}
     .tf-pic.tf-169,.tf-pic.tf-32{border-radius:22px 22px 0 0}
     .tf-pic.tf-11{border-radius:14px 14px 0 0}
+    .tf-nopic{background:var(--alt) url("{{ 'tom-emblem.svg' | asset_url }}") center/40% no-repeat}
+    .tf-top .tf-four{row-gap:28px}
+    .tf-desc{font-size:14px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 
     /* front grid */
     .tf-main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,3fr);padding-top:22px}
@@ -136,6 +139,7 @@
       .tf-side{grid-template-columns:minmax(0,1fr);padding-top:4px;border:0}
       .tf-four{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
       .tf-four h3{font-size:15.5px}
+      .tf-desc{display:none}
       .tf-focus{grid-template-columns:minmax(0,1fr)}
     }
   </style>
