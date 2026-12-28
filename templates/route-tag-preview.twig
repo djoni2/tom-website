@@ -1,0 +1,158 @@
+{% extends '@base.twig' %}
+
+{# Test page for the new tag/section page design at /tag-preview. Shows one
+   real tag (tag_slug below): the shared masthead, a section header (name,
+   description, story count), a lead with two stories beside it, then a list
+   of stories with the right rail (Latest, newsletter). Not linked and
+   noindex; the real tag pages (tag.twig) are unchanged. #}
+{% set theme_meta = true %}
+{% set front_v2 = true %}
+{% set v2_path = 'tag-preview' %}
+{% set tz = 'Atlantic/Madeira' %}
+{% set tag_slug = 'real-estate' %}
+{% set per_page = 18 %}
+{% set section_slugs = ['politics', 'economy', 'society', 'tourism', 'culture', 'history', 'crime', 'funchal', 'airport', 'traffic', 'public-transport'] %}
+{% set kind = tag_slug in section_slugs ? 'Section' : 'Topic' %}
+
+{% set tagd = data(endpoint="tag", language=_lang.code, slug=tag_slug) %}
+{% set posts = data(endpoint="posts", language=_lang.code, filter="tag.slug=" ~ tag_slug, sort="published_at DESC", limit=per_page, keys="!content").data %}
+{% set lead = posts|first %}
+{% set side = posts|slice(1, 2) %}
+{% set list = posts|slice(3) %}
+{% set latest = data(endpoint="posts", language=_lang.code, sort="published_at DESC", limit=8, keys="!content").data %}
+{% set today_key = "now"|date('Y-m-d', tz) %}
+{% set yday_key = "-1 day"|date('Y-m-d', tz) %}
+
+{% block head %}
+  <title>{{ tagd.name }} · tag page preview</title>
+  <meta name="robots" content="noindex, nofollow">
+  {% include '_v2-head.twig' %}
+  <style>
+    .tg-crumb{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);padding-top:22px}
+    .tg-crumb a{color:var(--mute)}.tg-crumb a:hover{color:var(--red)}
+    .tg-crumb span{opacity:.5}
+    .tg-head{padding:10px 0 22px;border-bottom:1px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 40px;align-items:end}
+    .tg-head .tf-kick{display:inline-block;margin-bottom:10px}
+    .tg-head h1{font:800 48px/1.05 var(--serif);letter-spacing:-.015em;margin:0;color:var(--ink)}
+    .tg-head p{font:400 18px/1.5 var(--serif);color:#3a3a50;margin:12px 0 0;max-width:760px}
+    .tg-count{font-size:13.5px;color:var(--mute);text-align:right;white-space:nowrap}
+    .tg-count b{display:block;font:800 30px/1 var(--serif);color:var(--ink)}
+
+    /* lead + two beside it */
+    .tg-top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;padding-top:24px}
+    .tg-lead{display:grid;gap:10px;align-content:start}
+    .tg-lead h2{font:800 32px/1.1 var(--serif);letter-spacing:-.01em}
+    .tg-lead p{font:400 17px/1.45 var(--serif);color:#34344a}
+    .tg-side{display:grid;gap:22px;align-content:start}
+    .tg-side article{display:grid;gap:7px}
+    .tg-side h3{font:700 18px/1.22 var(--serif)}
+
+    /* list + rail */
+    .tg-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:start;margin-top:30px;padding-top:12px;border-top:1px solid var(--ink)}
+    .tg-grid > div > h4{font:800 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px}
+    .tg-row{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;padding:18px 0}
+    .tg-row + .tg-row{border-top:1px solid var(--rule)}
+    .tg-row .tf-pic{aspect-ratio:3/2;border-radius:16px 16px 0 0}
+    .tg-row > div{display:grid;gap:7px;align-content:start}
+    .tg-row h3{font:700 21px/1.22 var(--serif)}
+    .tg-row p{font-size:15px;color:#3a3a50;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .tg-meta{display:flex;gap:12px;align-items:baseline}
+    .tg-more{display:flex;justify-content:center;padding:24px 0 40px}
+    .tg-more a{border:1px solid var(--ink);border-radius:999px;padding:11px 22px;font-weight:700;font-size:14px}
+    .tg-more a:hover{background:var(--ink);color:#fff}
+
+    @media (max-width:1080px){
+      .tg-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+      .tg-grid .ta-rail{position:static;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;border-top:1px solid var(--ink);padding-top:16px}
+    }
+    @media (max-width:700px){
+      .tg-crumb{padding-top:14px}
+      .tg-head{grid-template-columns:minmax(0,1fr)}
+      .tg-head h1{font-size:34px}
+      .tg-head p{font-size:16.5px}
+      .tg-count{text-align:left}.tg-count b{display:inline;font-size:16px;margin-right:4px}
+      .tg-top{grid-template-columns:minmax(0,1fr);gap:20px}
+      .tg-lead h2{font-size:26px}
+      .tg-side article{grid-template-columns:minmax(0,1fr) 108px;column-gap:12px}
+      .tg-side article .tf-pic{grid-column:2;grid-row:1/span 3;border-radius:18px 18px 0 0}
+      .tg-row{grid-template-columns:minmax(0,1fr) 108px;gap:12px}
+      .tg-row .tf-pic{grid-column:2;grid-row:1;aspect-ratio:4/3;border-radius:14px 14px 0 0}
+      .tg-row > div{grid-column:1;grid-row:1}
+      .tg-row h3{font-size:17px}
+      .tg-row p{display:none}
+      .tg-grid .ta-rail{grid-template-columns:minmax(0,1fr)}
+    }
+  </style>
+{% endblock %}
+
+{% block body %}
+{% import '_v2-macros.twig' as m %}
+<div class="tf tg">
+
+  {% include '_v2-header.twig' %}
+
+  <main class="tf-in" role="main">
+    <nav class="tg-crumb" aria-label="Breadcrumb"><a href="{{ _blog.url }}">Home</a><span>/</span><span style="opacity:1">{{ kind }}</span></nav>
+
+    <header class="tg-head">
+      <div>
+        <span class="tf-kick">{{ kind }}</span>
+        <h1>{{ tagd.name }}</h1>
+        {% if tagd.description %}<p>{{ tagd.description }}</p>{% endif %}
+      </div>
+      {% if tagd.posts_count %}<div class="tg-count"><b>{{ tagd.posts_count }}</b>stories</div>{% endif %}
+    </header>
+
+    {% if lead %}
+      <div class="tg-top">
+        <article class="tg-lead">
+          {{ m.pic(lead, '169') }}
+          <h2><a href="{{ lead.url }}">{{ lead.title }}</a></h2>
+          {% if lead.description %}<p>{{ lead.description }}</p>{% endif %}
+          <span class="tf-time">{{ lead.published_at|format_date('long', locale=_lang.code, timezone=tz) }}</span>
+        </article>
+        <div class="tg-side">
+          {% for p in side %}
+            <article>{{ m.pic(p, '32') }}<h3><a href="{{ p.url }}">{{ p.title }}</a></h3><span class="tf-time">{{ m.when(p, today_key, yday_key, tz) }}</span></article>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    <div class="tg-grid">
+      <div>
+        <h4>More {{ tagd.name }}</h4>
+        {% for p in list %}
+          <article class="tg-row">
+            {{ m.pic(p, 'row') }}
+            <div>
+              <div class="tg-meta">{{ m.kick(p) }}<span class="tf-time">{{ m.when(p, today_key, yday_key, tz) }}</span></div>
+              <h3><a href="{{ p.url }}">{{ p.title }}</a></h3>
+              {% if p.description %}<p>{{ p.description }}</p>{% endif %}
+            </div>
+          </article>
+        {% endfor %}
+        {% if tagd.posts_count > per_page %}
+          <div class="tg-more"><a href="{{ tagd.url }}/page/2">Older {{ tagd.name }} stories &rarr;</a></div>
+        {% endif %}
+      </div>
+
+      <aside class="ta-rail">
+        <div>
+          <h4><span class="tf-live" aria-hidden="true"></span>Latest</h4>
+          <ol class="tf-tl">
+            {% for p in latest|filter(p => p.id not in posts|map(x => x.id))|slice(0, 6) %}
+              {{ m.tl_item(p, today_key, yday_key, tz) }}
+            {% endfor %}
+          </ol>
+        </div>
+        <div class="ta-nl">
+          <b>Madeira news in your inbox</b>
+          <p>The most important stories from Madeira, free by email.</p>
+          <a class="tf-btn" href="{{ _blog.url ~ (tx['url_newsletter']) }}"><span>Get the free newsletter</span></a>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+{% endblock %}

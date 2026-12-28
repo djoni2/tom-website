@@ -111,8 +111,16 @@
     .tf-today .foot{display:flex;gap:12px;flex-wrap:wrap;padding-top:8px;font-size:12px;color:var(--mute);border:0}
     .tf-today .foot a{text-decoration:underline;text-underline-offset:2px}
 
+    /* right rail (article and tag pages) */
+    .ta-rail{position:sticky;top:64px;display:grid;gap:26px}
+    .ta-rail h4{font:800 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+    .ta-nl{background:var(--ink);color:#fff;padding:20px}
+    .ta-nl b{display:block;font:800 21px/1.2 var(--serif);margin-bottom:6px}
+    .ta-nl p{font-size:14px;color:#cfd0de;margin-bottom:14px}
+    .ta-nl .tf-btn{justify-content:center}
+
     /* rows */
-    .tf-band{margin-top:28px;border-top:2px solid var(--ink);padding-top:10px}
+    .tf-band{margin-top:28px;border-top:1px solid var(--ink);padding-top:10px}
     .tf-band header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
     .tf-band header h3{font:800 21px/1 var(--serif)}
     .tf-band header a.more{font-size:13px;font-weight:700;color:var(--red)}

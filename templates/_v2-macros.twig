@@ -1,0 +1,19 @@
+{# Shared pieces of the new-design test pages (front, article, tag preview).
+   Import with: {% import '_v2-macros.twig' as m %} #}
+
+{# "13:12" for today, "Yesterday", else "26 Dec" (Madeira time) #}
+{% macro when(p, today_key, yday_key, tz) %}
+  {%- set d = p.published_at|date('Y-m-d', tz) -%}
+  {%- if d == today_key -%}{{ p.published_at|date('H:i', tz) }}
+  {%- elseif d == yday_key -%}Yesterday
+  {%- else -%}{{ p.published_at|date('j M', tz) }}{%- endif -%}
+{% endmacro %}
+
+{# Red label with the post's first tag #}
+{% macro kick(p) %}{% if p.tags|length %}<a class="tf-kick" href="{{ p.tags[0].url }}">{{ p.tags[0].name }}</a>{% endif %}{% endmacro %}
+
+{# Every teaser gets a picture box; a post without a cover shows the emblem instead, so rows stay aligned #}
+{% macro pic(p, ratio) %}<a class="tf-pic tf-{{ ratio }}{{ p.featured_image_url ? '' : ' tf-nopic' }}" href="{{ p.url }}" tabindex="-1" aria-hidden="true">{% if p.featured_image_url %}<img src="{{ p.featured_image_url }}" alt="" loading="lazy">{% endif %}</a>{% endmacro %}
+
+{# One "Latest" list item: time and headline left, small picture right #}
+{% macro tl_item(p, today_key, yday_key, tz) %}<li class="tf-tl-th"><span class="tf-tl-txt"><span class="tf-time">{{ _self.when(p, today_key, yday_key, tz) }}</span><a href="{{ p.url }}">{{ p.title }}</a></span>{{ _self.pic(p, 'th') }}</li>{% endmacro %}

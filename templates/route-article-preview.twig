@@ -23,12 +23,7 @@
 {% set today_key = "now"|date('Y-m-d', tz) %}
 {% set yday_key = "-1 day"|date('Y-m-d', tz) %}
 
-{% macro when(p, today_key, yday_key, tz) %}
-  {%- set d = p.published_at|date('Y-m-d', tz) -%}
-  {%- if d == today_key -%}{{ p.published_at|date('H:i', tz) }}
-  {%- elseif d == yday_key -%}Yesterday
-  {%- else -%}{{ p.published_at|date('j M', tz) }}{%- endif -%}
-{% endmacro %}
+
 
 {% block head %}
   <title>{{ art.title }} · article preview</title>
@@ -70,7 +65,7 @@
     .tf .post-content h2{font:800 27px/1.18 var(--serif);letter-spacing:-.01em;margin:1.6em 0 .55em;color:var(--ink)}
     .tf .post-content h3{font:700 21px/1.25 var(--serif);margin:1.4em 0 .5em}
     .tf .post-content figure img{border-radius:0}
-    .tf .post-content blockquote{font-family:var(--serif);font-weight:700;font-size:25px;line-height:1.3;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:18px 0 16px 56px;margin:1.6em 0}
+    .tf .post-content blockquote{font-family:var(--serif);font-weight:700;font-size:25px;line-height:1.3;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding:18px 0 16px 56px;margin:1.6em 0}
     .tf .post-content blockquote::before{top:12px}
     .tf .post-content blockquote p+:last-child{font-family:var(--sans)}
     .tf .post-content a:not([class]){color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
@@ -85,7 +80,7 @@
     .tf .share .share__gfirst{background:#fff;color:#1f1f1f;border:1px solid #c7c7c7;font-family:Roboto,Arial,sans-serif;font-weight:400;font-size:14px;gap:10px}
     .tf .share .share__gfirst .share__label{font-weight:400}
     .tf .share .share__gfirst:hover{background:#f6f8fc;color:#1f1f1f;border-color:#a8a8a8}
-    .tf .related{border-top:2px solid var(--ink);padding-top:12px;margin:40px 0}
+    .tf .related{border-top:1px solid var(--ink);padding-top:12px;margin:40px 0}
     .tf .related__title{font:800 21px/1.2 var(--serif);margin:0 0 14px}
     .tf .related__image{border-radius:22px 22px 0 0}
     .tf .related__thumb{border-radius:0}
@@ -94,20 +89,13 @@
     .tf .useful__quiz,.tf .useful__quiz:hover{color:#fff}
     .tf .related__date{font-size:12.5px;opacity:1;color:var(--mute)}
 
-    /* right rail */
-    .ta-rail{position:sticky;top:64px;display:grid;gap:26px}
-    .ta-rail h4{font:800 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
-    .ta-nl{background:var(--ink);color:#fff;padding:20px}
-    .ta-nl b{display:block;font:800 21px/1.2 var(--serif);margin-bottom:6px}
-    .ta-nl p{font-size:14px;color:#cfd0de;margin-bottom:14px}
-    .ta-nl .tf-btn{justify-content:center}
 
     /* bottom band */
     .ta-band{margin-top:8px;padding-bottom:36px}
 
     @media (max-width:1080px){
       .ta-grid{grid-template-columns:minmax(0,1fr);gap:8px}
-      .ta-rail{position:static;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;border-top:2px solid var(--ink);padding-top:16px}
+      .ta-rail{position:static;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;border-top:1px solid var(--ink);padding-top:16px}
       .ta-rail .ta-wo-box{display:none}
       .ta-grid{justify-content:stretch}
       .tf .ta-head,.tf .post{max-width:720px}
@@ -127,7 +115,7 @@
 {% endblock %}
 
 {% block body %}
-{% import _self as m %}
+{% import '_v2-macros.twig' as m %}
 <div class="tf ta">
 
   {% include '_v2-header.twig' %}
@@ -175,7 +163,7 @@
           <h4><span class="tf-live" aria-hidden="true"></span>Latest</h4>
           <ol class="tf-tl">
             {% for p in latest|slice(0, 6) %}
-              <li><span class="tf-time">{{ m.when(p, today_key, yday_key, tz) }}</span><a href="{{ p.url }}">{{ p.title }}</a></li>
+              {{ m.tl_item(p, today_key, yday_key, tz) }}
             {% endfor %}
           </ol>
         </div>

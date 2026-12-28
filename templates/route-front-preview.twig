@@ -24,15 +24,7 @@
 {% set today_key = "now"|date('Y-m-d', tz) %}
 {% set yday_key = "-1 day"|date('Y-m-d', tz) %}
 
-{% macro when(p, today_key, yday_key, tz) %}
-  {%- set d = p.published_at|date('Y-m-d', tz) -%}
-  {%- if d == today_key -%}{{ p.published_at|date('H:i', tz) }}
-  {%- elseif d == yday_key -%}Yesterday
-  {%- else -%}{{ p.published_at|date('j M', tz) }}{%- endif -%}
-{% endmacro %}
-{% macro kick(p) %}{% if p.tags|length %}<a class="tf-kick" href="{{ p.tags[0].url }}">{{ p.tags[0].name }}</a>{% endif %}{% endmacro %}
-{# Every teaser gets a picture box; a post without a cover shows the emblem instead, so rows stay aligned #}
-{% macro pic(p, ratio) %}<a class="tf-pic tf-{{ ratio }}{{ p.featured_image_url ? '' : ' tf-nopic' }}" href="{{ p.url }}" tabindex="-1" aria-hidden="true">{% if p.featured_image_url %}<img src="{{ p.featured_image_url }}" alt="" loading="lazy">{% endif %}</a>{% endmacro %}
+
 
 {% block head %}
   <title>Times of Madeira · front page preview</title>
@@ -41,7 +33,7 @@
 {% endblock %}
 
 {% block body %}
-{% import _self as m %}
+{% import '_v2-macros.twig' as m %}
 {# tx is set by @base.twig, so lists that use it live inside the block #}
 {% set rows = [
   ['funchal', tx['nav_sec_funchal']],
