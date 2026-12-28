@@ -742,7 +742,7 @@
      already clicked one (flag set in script.js). Inline in <head>, so the box
      never flashes in first. script.js is cached for 7 days; deploy.yml
      appends ?v=<content hash> on every deploy, so no manual bumps. #}
-  <style>.gs-added .tomgs,.gs-added .share__google{display:none!important}</style>
+  <style>.gs-added .tomgs,.gs-added .share__google,.gs-added .share__gfirst{display:none!important}</style>
   <script>try{if(localStorage.getItem('tom-gsource'))document.documentElement.classList.add('gs-added')}catch(e){}</script>
   {# Decides whether the language bar shows, before the page is drawn, and
      re-runs after each flashload page. Language links (bar, footer) save the

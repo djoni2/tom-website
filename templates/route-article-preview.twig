@@ -81,6 +81,8 @@
     .tf .share--end{text-align:left}
     .tf .share--end .share__buttons{justify-content:flex-start}
     .tf .share--end .share__title{font:800 19px/1.2 var(--serif)}
+    .tf .share .share__gfirst{background:var(--alt);color:var(--ink)}
+    .tf .share .share__gfirst:hover{background:#e6e3e8;color:var(--ink)}
     .tf .related{border-top:2px solid var(--ink);padding-top:12px;margin:40px 0}
     .tf .related__title{font:800 21px/1.2 var(--serif);margin:0 0 14px}
     .tf .related__image{border-radius:22px 22px 0 0}
@@ -171,7 +173,7 @@
             {{ art.content|raw }}
           </section>
 
-          {% include '_share.twig' with { _post: art, position: 'end' } %}
+          {% include '_share.twig' with { _post: art, position: 'end', gfirst: true } %}
           {% include '_related.twig' with { _post: art } %}
           {% include '_useful.twig' with { _post: art } %}
 

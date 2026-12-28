@@ -188,6 +188,7 @@ document.addEventListener('click', function (e) {
   if (!e.target.closest) return;
   if (e.target.closest('.tomgs a')) googleSourceClick('top');
   else if (e.target.closest('[google-add-preferred-source-btn]')) googleSourceClick('end');
+  else if (e.target.closest('.share__gfirst')) googleSourceClick('end');
 });
 
 window.addEventListener('blur', function () {
