@@ -12,10 +12,10 @@
 
 {# Posts: one call for the newest 30 (no content), then the pieces of the page #}
 {% set latest = data(endpoint="posts", language=_lang.code, sort="published_at DESC", limit=30, keys="!content").data %}
-{# Featured posts (the rotation's "In focus" picks), also older than the newest 30:
-   the newest one leads, the others open the Top stories grid #}
+{# The newest story leads. Featured posts (the rotation's "In focus" picks,
+   often older guides) open the Top stories grid. #}
 {% set featured = data(endpoint="posts", language=_lang.code, filter="is_featured=true", sort="published_at DESC", limit=8, keys="!content").data %}
-{% set lead = featured|length ? featured|first : latest|first %}
+{% set lead = latest|first %}
 {% set feat_more = featured|filter(p => p.id != lead.id) %}
 {% set feat_ids = featured|map(p => p.id) %}
 {% set rest = latest|filter(p => p.id != lead.id and p.id not in feat_ids) %}
