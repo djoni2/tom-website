@@ -96,7 +96,7 @@
 
     {% if top|length %}
       <section class="tf-band tf-top">
-        <header><h3>Top stories</h3><a class="more" href="{{ _blog.url }}/page/2">All stories &rarr;</a></header>
+        <header><h3>Top Stories</h3><a class="more" href="{{ _blog.url }}/page/2">All stories</a></header>
         <div class="tf-four">
           {% for p in top %}
             <article>{{ m.pic(p, '32') }}{{ m.kick(p) }}<h3><a href="{{ p.url }}">{{ p.title }}</a></h3>{% if loop.index <= 4 and p.description %}<p class="tf-desc">{{ p.description }}</p>{% endif %}<span class="tf-time">{{ m.when(p, today_key, yday_key, tz) }}</span></article>
@@ -110,7 +110,7 @@
       {% if posts|length >= 2 %}
         {% set shown = shown|merge(posts|map(p => p.id)) %}
         <section class="tf-band">
-          <header><h3><a href="{{ _blog.url }}/tag/{{ row[0] }}">{{ row[1] }}</a></h3><a class="more" href="{{ _blog.url }}/tag/{{ row[0] }}">More {{ row[1] }} &rarr;</a></header>
+          <header><h3><a href="{{ _blog.url }}/tag/{{ row[0] }}">{{ row[1] }}</a></h3><a class="more" href="{{ _blog.url }}/tag/{{ row[0] }}">More {{ row[1] }}</a></header>
           <div class="tf-four">
             {% for p in posts %}
               <article>{{ m.pic(p, '32') }}{{ m.kick(p) }}<h3><a href="{{ p.url }}">{{ p.title }}</a></h3><span class="tf-time">{{ m.when(p, today_key, yday_key, tz) }}</span></article>

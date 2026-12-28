@@ -140,10 +140,12 @@
 
     /* rows */
     .tf-band{margin-top:28px;border-top:1px solid var(--line);padding-top:10px}
-    .tf-band header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
-    .tf-band header h3{font:800 42px/1.05 var(--serif);letter-spacing:-.015em}
-    @media (max-width:700px){.tf-band header h3{font-size:30px}}
-    .tf-band header a.more{font-size:13px;font-weight:700;color:var(--red)}
+    .tf-band header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:12px}
+    .tf-band header h3{font:800 35px/2.05 var(--serif);letter-spacing:-.015em}
+    /* "More Funchal", "All stories": red pill like the newsletter button */
+    .tf .tf-band header a.more{flex:none;background:var(--red);color:#fff!important;font:700 13.5px/1 var(--sans);padding:10px 18px;border-radius:999px;box-shadow:1px 12px 16px -4px rgba(0,0,0,.08);transition:all .25s ease;text-decoration:none!important}
+    .tf .tf-band header a.more:hover,.tf .tf-band header a.more:focus-visible{background:#f21b05;color:#fff!important}
+    @media (max-width:700px){.tf-band header h3{font-size:27px;line-height:1.6}.tf .tf-band header a.more{padding:8px 14px;font-size:12.5px}}
     .tf-four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
     .tf-four article{display:grid;gap:7px;align-content:start}
     .tf-four h3{font:700 17px/1.22 var(--serif)}
