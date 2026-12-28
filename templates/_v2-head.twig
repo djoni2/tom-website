@@ -20,7 +20,12 @@
 
     /* utility line */
     .tf-util{background:var(--ink);color:#cfd0de;font-size:12.5px}
-    .tf-util .tf-in{display:flex;align-items:center;gap:18px;min-height:32px;white-space:nowrap;overflow:hidden}
+    .tf-util .tf-in{display:flex;align-items:center;gap:18px;min-height:32px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+    .tf-util .tf-in::-webkit-scrollbar{display:none}
+    .tf-util a.tf-wx{display:flex;gap:18px;color:inherit}
+    .tf-util a.tf-wx:hover,.tf-util a.tf-wx:hover b{color:#fff;text-decoration:underline;text-underline-offset:3px}
+    .tf-util a.tf-ul{color:#cfd0de;text-decoration:underline;text-decoration-color:rgba(207,208,222,.45);text-underline-offset:3px}
+    .tf-util a.tf-ul:hover{color:#fff}
     .tf-util b{color:#fff;font-weight:600}
     .tf-util .tf-warn{color:#ffb4a8}
     .tf-util .tf-warn b{color:#ffb4a8}
@@ -127,7 +132,6 @@
     }
     @media (max-width:700px){
       .tf-in{padding:0 16px}
-      .tf-util .tf-hide{display:none}
       .tf-mast .tf-in{padding-top:10px;padding-bottom:10px;gap:10px}
       .tf-brand{gap:8px}.tf-brand .e{width:40px}.tf-brand .w{width:min(190px,48vw)}
       .tf-slogan{display:none}

@@ -10,9 +10,11 @@
 
   <div class="tf-util"><div class="tf-in" id="tf-today">
     <span><b>{{ "now"|format_date('full', locale=_lang.code, timezone=tz) }}</b></span>
-    <span><b>Funchal</b> <span data-t="temp">&mdash;</span></span>
-    <span data-t="air-wrap"><b>Airport</b> <span data-t="air">&mdash;</span></span>
-    <span class="tf-hide" data-t="fuel"></span>
+    <a class="tf-wx" href="https://www.ipma.pt/en/" target="_blank" rel="noopener" title="Forecast and weather warnings: IPMA"><span><b>Funchal</b> <span data-t="temp">&mdash;</span></span>
+    <span data-t="air-wrap"><b>Airport</b> <span data-t="air">&mdash;</span></span></a>
+    <span data-t="fuel"></span>
+    <a class="tf-ul" href="https://www.madeiraairport.pt/en/fnc/flights-destinations/find-flights/real-time-arrivals" target="_blank" rel="noopener">Live arrivals</a>
+    <a class="tf-ul" href="{{ _blog.base_url }}/currently-closed-hiking-paths-and-levadas">Closed trails</a>
     <span class="tf-r"><a href="{{ _blog.base_url }}/{{ v2_path ?? 'front-preview' }}"{% if _lang.code == 'en' %} class="on"{% endif %}>EN</a><a href="{{ _blog.base_url }}/de/{{ v2_path ?? 'front-preview' }}"{% if _lang.code == 'de' %} class="on"{% endif %}>DE</a></span>
   </div></div>
 
