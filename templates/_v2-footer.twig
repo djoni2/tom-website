@@ -1,0 +1,95 @@
+{# New-design footer for the *-preview test pages (@base.twig includes it when
+   front_v2 is set). Replaces the old footer widgets (reader poll, recent
+   posts, tag cloud) with a newspaper footer: brand and newsletter, sections,
+   reader services, the trust pages, social links and the language switch.
+   It still loads poll.js and whats-on.js, which article polls and the What's
+   On boxes need. #}
+{% set foot_sections = [
+  ['funchal', tx['nav_sec_funchal']], ['tourism', tx['nav_sec_tourism']], ['society', tx['nav_sec_society']],
+  ['politics', tx['nav_sec_politics']], ['economy', tx['nav_sec_economy']], ['airport', tx['nav_sec_airport']],
+  ['crime', tx['nav_sec_crime']], ['traffic', tx['nav_sec_traffic']], ['culture', tx['nav_sec_culture']],
+  ['history', tx['nav_sec_history']], ['public-transport', tx['nav_sec_public_transport']]
+] %}
+<div class="tf">
+<footer class="tf-foot">
+  <div class="tf-in">
+    <div class="tf-foot__top">
+      <div class="tf-foot__brand">
+        <a class="tf-foot__logo" href="{{ _blog.url }}" aria-label="Times of Madeira">
+          <img class="e" src="{{ 'tom-emblem.svg' | asset_url }}" alt="" width="64" height="33" loading="lazy">
+          <img class="w" src="{{ 'tom-wordmark.svg' | asset_url }}" alt="Times of Madeira" width="260" height="18" loading="lazy">
+        </a>
+        <p>No democracy without civic engagement. News from Madeira, explained in plain English.</p>
+        <a class="tf-btn" href="{{ _blog.url ~ (tx['url_newsletter']) }}"><svg class="tf-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg><span>Free newsletter</span></a>
+      </div>
+
+      <nav class="tf-foot__col" aria-label="{{ tx['nav_sections'] }}">
+        <h4>{{ tx['nav_sections'] }}</h4>
+        <ul class="tf-foot__two">
+          {% for s in foot_sections %}<li><a href="{{ _blog.url }}/tag/{{ s[0] }}">{{ s[1] }}</a></li>{% endfor %}
+        </ul>
+      </nav>
+
+      <nav class="tf-foot__col" aria-label="Reader services">
+        <h4>For readers</h4>
+        <ul>
+          <li><a href="{{ _blog.url }}/whats-on">{{ tx['nav_whats_on'] }}</a></li>
+          <li><a href="{{ _blog.url }}/weather-forecast">{{ tx['nav_weather'] }}</a></li>
+          <li><a href="{{ _blog.base_url }}/currently-closed-hiking-paths-and-levadas">Closed trails</a></li>
+          <li><a href="{{ _blog.url }}/reader-polls">{{ tx['nav_polls'] }}</a></li>
+          <li><a href="{{ _blog.url }}/madeira-quiz">{{ tx['nav_quiz'] }}</a></li>
+        </ul>
+      </nav>
+
+      <nav class="tf-foot__col" aria-label="Times of Madeira">
+        <h4>Times of Madeira</h4>
+        <ul>
+          <li><a href="{{ _blog.url ~ tx['url_about'] }}">{{ tx['foot_about'] }}</a></li>
+          <li><a href="{{ _blog.url ~ tx['url_editorial'] }}">{{ tx['foot_editorial'] }}</a></li>
+          <li><a href="{{ _blog.url ~ tx['url_contact'] }}">{{ tx['foot_contact'] }}</a></li>
+          {% for nav in _blog.nav_footer %}<li><a href="{{ nav.url }}">{{ nav.name }}</a></li>{% endfor %}
+          <li><a href="{{ _blog.url }}/press-media">Press &amp; Media</a></li>
+          <li><a href="https://linktr.ee/timesofmadeira" target="_blank" rel="noopener">Linktree</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="tf-foot__bottom">
+      <span>&copy; {{ "now"|date('Y') }} Times of Madeira</span>
+      {% if lang_other %}
+        <span class="tf-foot__lang">
+          {% for code, name in { 'en': 'English', 'de': 'Deutsch' } %}
+            {% if code == _lang.code %}<b>{{ name }}</b>{% else %}<a href="{{ _blog.base_url }}{{ code == 'de' ? '/de' : '' }}/{{ v2_path ?? 'front-preview' }}" hreflang="{{ code }}">{{ name }}</a>{% endif %}
+          {% endfor %}
+        </span>
+      {% endif %}
+      <span class="tf-foot__social">{% include '_social.twig' with { social: _blog.social } %}</span>
+    </div>
+  </div>
+</footer>
+</div>
+
+<script src="{{ 'poll.js' | asset_url }}" data-api-base="https://tom-polls.timesofmadeira.workers.dev" defer></script>
+<script src="{{ 'whats-on.js' | asset_url }}" data-api-base="https://tom-polls.timesofmadeira.workers.dev" defer></script>
+
+<style>
+  .tf-foot{background:var(--ink);color:#cfd0de;margin-top:48px;padding:44px 0 22px;font-size:14px}
+  .tf-foot a{color:#e7e7f0}
+  .tf-foot a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+  .tf-foot__top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,.9fr) minmax(0,.9fr);gap:40px;padding-bottom:30px;border-bottom:1px solid #2a2b40}
+  .tf-foot__logo{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .tf-foot__logo img{filter:invert(1);height:auto}
+  .tf-foot__logo .e{width:64px}.tf-foot__logo .w{width:260px;max-width:70%}
+  .tf-foot__brand p{color:#a9aabd;line-height:1.55;margin:0 0 16px;max-width:34ch}
+  .tf-foot__brand .tf-btn{display:inline-flex}
+  .tf-foot h4{font:800 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#fff;margin:4px 0 14px}
+  .tf-foot ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  .tf-foot__two{grid-template-columns:1fr 1fr;column-gap:18px}
+  .tf-foot__bottom{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-top:18px;font-size:13px;color:#a9aabd}
+  .tf-foot__lang{display:flex;gap:12px}.tf-foot__lang b{color:#fff}
+  .tf-foot__social{margin-left:auto;display:flex;gap:6px;align-items:center}
+  .tf-foot__social .social-link{color:#e7e7f0;display:inline-flex}
+  .tf-foot__social svg{width:26px;height:26px}
+  @media (max-width:900px){.tf-foot__top{grid-template-columns:1fr 1fr}.tf-foot__brand{grid-column:1/-1}}
+  @media (max-width:560px){.tf-foot__top{grid-template-columns:minmax(0,1fr);gap:28px}.tf-foot__social{margin-left:0}}
+</style>

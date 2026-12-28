@@ -826,14 +826,16 @@
 
 {% include '_lang-bar.twig' %}
 
-{# front_v2: a test page (route-front-preview.twig) draws its own masthead #}
-{% if not front_v2|default(false) %}{% include '_header.twig' %}{% endif %}
+{# front_v2: a new-design test page (*-preview). It draws its own masthead, or
+   gets the shared one here with v2_auto (test copies of the tool pages), and
+   always gets the new footer. #}
+{% if not front_v2|default(false) %}{% include '_header.twig' %}{% elseif v2_auto|default(false) %}<div class="tf">{% include '_v2-header.twig' %}</div>{% endif %}
 
 {% block body %}{% endblock %}
 
 {% include '_search.twig' %}
 
-{% include '_footer.twig' %}
+{% if front_v2|default(false) %}{% include '_v2-footer.twig' %}{% else %}{% include '_footer.twig' %}{% endif %}
 
 {% include '_newsletter-popup.twig' %}
 

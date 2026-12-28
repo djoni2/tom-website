@@ -1,0 +1,14 @@
+{% extends 'route-weather-forecast.twig' %}
+
+{# Test copy of /weather-forecast in the new design: the same page with the new masthead and
+   footer (front_v2 + v2_auto, see @base.twig). Noindex, reached only from the
+   other *-preview test pages; route-weather-forecast.twig is unchanged. #}
+{% set front_v2 = true %}
+{% set v2_auto = true %}
+{% set v2_path = 'weather-forecast-preview' %}
+
+{% block head %}
+  {{ parent() }}
+  <meta name="robots" content="noindex, nofollow">
+  {% include '_v2-head.twig' %}
+{% endblock %}

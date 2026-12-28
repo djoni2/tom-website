@@ -4,7 +4,9 @@
    real tag (tag_slug below): the shared masthead, a section header (name,
    description, story count), a lead with two stories beside it, then a list
    of stories with the right rail (Latest, newsletter). Not linked and
-   noindex; the real tag pages (tag.twig) are unchanged. #}
+   noindex; the real tag pages (tag.twig) are unchanged.
+   The script at the end takes ?t=<tag slug> for any tag, ?all=1 for all
+   stories, and &page=N for older pages, loaded from the Data API. #}
 {% set theme_meta = true %}
 {% set front_v2 = true %}
 {% set v2_path = 'tag-preview' %}
@@ -27,7 +29,12 @@
   <title>{{ tagd.name }} · tag page preview</title>
   <meta name="robots" content="noindex, nofollow">
   {% include '_v2-head.twig' %}
+  <script>if (/[?&](t|all|page)=/.test(location.search)) document.documentElement.classList.add('v2-loading');</script>
   <style>
+    .v2-loading .tg main{visibility:hidden}
+    .tg-pager{display:flex;justify-content:center;gap:12px;padding:24px 0 40px}
+    .tg-pager a{border:1px solid var(--ink);border-radius:999px;padding:11px 22px;font-weight:700;font-size:14px}
+    .tg-pager a:hover{background:var(--ink);color:#fff}
     .tg-crumb{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);padding-top:22px}
     .tg-crumb a{color:var(--mute)}.tg-crumb a:hover{color:var(--red)}
     .tg-crumb span{opacity:.5}
@@ -92,7 +99,7 @@
   {% include '_v2-header.twig' %}
 
   <main class="tf-in" role="main">
-    <nav class="tg-crumb" aria-label="Breadcrumb"><a href="{{ _blog.url }}">Home</a><span>/</span><span style="opacity:1">{{ kind }}</span></nav>
+    <nav class="tg-crumb" aria-label="Breadcrumb"><a href="{{ _blog.url }}">Home</a><span>/</span><span style="opacity:1" aria-current="page">{{ tagd.name }}</span></nav>
 
     <header class="tg-head">
       <div>
@@ -103,6 +110,7 @@
       {% if tagd.posts_count %}<div class="tg-count"><b>{{ tagd.posts_count }}</b>stories</div>{% endif %}
     </header>
 
+    <div class="tg-topwrap">
     {% if lead %}
       <div class="tg-top">
         <article class="tg-lead">
@@ -118,9 +126,10 @@
         </div>
       </div>
     {% endif %}
+    </div>
 
     <div class="tg-grid">
-      <div>
+      <div class="tg-listwrap">
         <h4>More {{ tagd.name }}</h4>
         {% for p in list %}
           <article class="tg-row">
@@ -133,7 +142,7 @@
           </article>
         {% endfor %}
         {% if tagd.posts_count > per_page %}
-          <div class="tg-more"><a href="{{ tagd.url }}/page/2">Older {{ tagd.name }} stories &rarr;</a></div>
+          <div class="tg-pager"><a href="{{ _blog.url }}/tag-preview?t={{ tag_slug }}&amp;page=2">Older {{ tagd.name }} stories &rarr;</a></div>
         {% endif %}
       </div>
 
@@ -155,4 +164,81 @@
     </div>
   </main>
 </div>
+
+<script>
+// ?t=<slug> (any tag), ?all=1 (all stories), &page=N. Synchronous on purpose
+// (test page only), so the links are in place before the link script runs.
+(function () {
+  var qs = new URLSearchParams(location.search);
+  var slug = qs.get('t'), all = qs.get('all'), page = Math.max(1, parseInt(qs.get('page') || '1', 10) || 1);
+  if (!slug && !all && page === 1) return;
+  var API = 'https://blogs.hyvor.com/api/data/v0/{{ _blog.subdomain }}/';
+  var LANG = {{ _lang.code|json_encode|raw }};
+  var HOME = {{ _blog.url|json_encode|raw }};
+  var PER = {{ per_page }};
+  var SECTIONS = ['politics', 'economy', 'society', 'tourism', 'culture', 'history', 'crime', 'funchal', 'airport', 'traffic', 'public-transport'];
+  var root = document.querySelector('.tg');
+  function get(ep, params) {
+    params.language = LANG;
+    var x = new XMLHttpRequest();
+    x.open('GET', API + ep + '?' + new URLSearchParams(params), false);
+    try { x.send(); } catch (e) { return null; }
+    if (x.status !== 200) return null;
+    try { return JSON.parse(x.responseText); } catch (e) { return null; }
+  }
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function q(sel) { return root.querySelector(sel); }
+  var fmtLong = new Intl.DateTimeFormat(LANG === 'de' ? 'de-DE' : 'en-GB', { dateStyle: 'long', timeZone: 'Atlantic/Madeira' });
+  var fmtDay = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'Atlantic/Madeira' });
+  var fmtTime = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Atlantic/Madeira' });
+  function key(d) { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Atlantic/Madeira' }).format(d); }
+  var today = key(new Date()), yday = key(new Date(Date.now() - 864e5));
+  function when(p) { var d = new Date(p.published_at * 1000), k = key(d); return k === today ? fmtTime.format(d) : k === yday ? 'Yesterday' : fmtDay.format(d); }
+  function pic(p, cls) { return '<a class="tf-pic ' + cls + (p.featured_image_url ? '' : ' tf-nopic') + '" href="' + esc(p.url) + '" tabindex="-1" aria-hidden="true">' + (p.featured_image_url ? '<img src="' + esc(p.featured_image_url) + '" alt="" loading="lazy">' : '') + '</a>'; }
+  function kick(p) { var t = (p.tags || [])[0]; return t ? '<a class="tf-kick" href="' + esc(t.url) + '">' + esc(t.name) + '</a>' : ''; }
+  function link(params) { return HOME + '/tag-preview?' + new URLSearchParams(params); }
+
+  var tag = null, name = 'Latest news', desc = '', count = 0;
+  if (slug) {
+    tag = get('tag', { slug: slug });
+    if (!tag || !tag.id) { q('main').innerHTML = '<p style="padding:40px 0">This tag has no test version. <a href="' + esc(HOME + '/tag/' + slug) + '">Open it on the normal site</a>.</p>'; document.documentElement.classList.remove('v2-loading'); return; }
+    name = tag.name; desc = tag.description || ''; count = tag.posts_count || 0;
+  }
+  var params = { sort: 'published_at DESC', limit: PER, page: page, keys: 'title,url,description,featured_image_url,published_at,tags' };
+  if (slug) params.filter = 'tag.slug=' + slug;
+  var res = get('posts', params) || { data: [] };
+  var posts = res.data || [];
+  if (!slug && res.pagination && res.pagination.total) count = res.pagination.total;
+
+  document.title = name + (page > 1 ? ' · page ' + page : '') + ' · tag page preview';
+  q('.tg-crumb').innerHTML = '<a href="' + esc(HOME) + '">Home</a><span>/</span>' +
+    (page > 1 ? '<a href="' + esc(link(slug ? { t: slug } : { all: 1 })) + '">' + esc(name) + '</a><span>/</span><span style="opacity:1" aria-current="page">Page ' + page + '</span>'
+              : '<span style="opacity:1" aria-current="page">' + esc(name) + '</span>');
+  var kind = slug ? (SECTIONS.indexOf(slug) > -1 ? 'Section' : 'Topic') : 'All stories';
+  q('.tg-head').innerHTML = '<div><span class="tf-kick">' + esc(kind) + '</span><h1>' + esc(name) + (page > 1 ? ' <span style="color:var(--mute);font-weight:400">· page ' + page + '</span>' : '') + '</h1>' + (desc && page === 1 ? '<p>' + esc(desc) + '</p>' : '') + '</div>' +
+    (count ? '<div class="tg-count"><b>' + count + '</b>stories</div>' : '');
+
+  var top = page === 1 ? posts.slice(0, 3) : [];
+  var rest = page === 1 ? posts.slice(3) : posts;
+  q('.tg-topwrap').innerHTML = top.length ? '<div class="tg-top"><article class="tg-lead">' + pic(top[0], 'tf-169') +
+      '<h2><a href="' + esc(top[0].url) + '">' + esc(top[0].title) + '</a></h2>' + (top[0].description ? '<p>' + esc(top[0].description) + '</p>' : '') +
+      '<span class="tf-time">' + esc(fmtLong.format(new Date(top[0].published_at * 1000))) + '</span></article><div class="tg-side">' +
+      top.slice(1).map(function (p) { return '<article>' + pic(p, 'tf-32') + '<h3><a href="' + esc(p.url) + '">' + esc(p.title) + '</a></h3><span class="tf-time">' + esc(when(p)) + '</span></article>'; }).join('') +
+      '</div></div>' : '';
+
+  var pages = count ? Math.ceil(count / PER) : (posts.length === PER ? page + 1 : page);
+  var pager = '<div class="tg-pager">' +
+    (page > 1 ? '<a href="' + esc(link(slug ? (page === 2 ? { t: slug } : { t: slug, page: page - 1 }) : (page === 2 ? { all: 1 } : { all: 1, page: page - 1 }))) + '">&larr; Newer</a>' : '') +
+    (page < pages ? '<a href="' + esc(link(slug ? { t: slug, page: page + 1 } : { all: 1, page: page + 1 })) + '">Older ' + (slug ? esc(name) + ' ' : '') + 'stories &rarr;</a>' : '') + '</div>';
+  q('.tg-listwrap').innerHTML = '<h4>' + (page === 1 ? 'More ' + esc(name) : esc(name) + ', page ' + page) + '</h4>' +
+    rest.map(function (p) {
+      return '<article class="tg-row">' + pic(p, 'tf-row') + '<div><div class="tg-meta">' + kick(p) + '<span class="tf-time">' + esc(when(p)) + '</span></div>' +
+        '<h3><a href="' + esc(p.url) + '">' + esc(p.title) + '</a></h3>' + (p.description ? '<p>' + esc(p.description) + '</p>' : '') + '</div></article>';
+    }).join('') + pager;
+
+  var shown = posts.map(function (p) { return p.url; });
+  root.querySelectorAll('.tf-tl a[href]').forEach(function (a) { if (shown.indexOf(a.getAttribute('href')) > -1) { var li = a.closest('li'); if (li) li.remove(); } });
+  document.documentElement.classList.remove('v2-loading');
+})();
+</script>
 {% endblock %}

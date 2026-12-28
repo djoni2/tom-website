@@ -126,7 +126,7 @@
       document.head.appendChild(l);
       loaded[f[0]] = true;
     }
-    root.style.setProperty('--serif', "'" + f[0] + "', Georgia, 'Times New Roman', serif");
+    document.documentElement.style.setProperty('--v2-serif', "'" + f[0] + "', Georgia, 'Times New Roman', serif");
     sel.value = i;
     try { localStorage.setItem('tom-font2', f[0]); } catch (e) {}
   }
@@ -138,5 +138,56 @@
   sel.addEventListener('change', function () { apply(+sel.value); });
   document.getElementById('tf-font-prev').addEventListener('click', function () { apply((+sel.value - 1 + FONTS.length) % FONTS.length); });
   document.getElementById('tf-font-next').addEventListener('click', function () { apply((+sel.value + 1) % FONTS.length); });
+})();
+</script>
+
+{# Test only: keeps readers inside the new design. Every internal link on a
+   test page goes to its test version (front, article/page, tag, tool pages),
+   and those clicks load the page in full instead of through flashload, which
+   would swap in the old layout. Links without a test version (newsletter,
+   search, authors, files) stay as they are. #}
+<script>
+(function () {
+  var ROUTES = { '/whats-on': 1, '/weather-forecast': 1, '/madeira-quiz': 1, '/reader-polls': 1, '/press-media': 1 };
+  var SKIP = /^\/(media|assets|author|search|feed|p)(\/|$)|^\/subscribe-|\.[a-z0-9]{2,5}$/i;
+  function parse(href) { try { return new URL(href, location.href); } catch (e) { return null; } }
+  function samePage(u) { return u.pathname === location.pathname && u.search === location.search; }
+  function v2(href) {
+    var u = parse(href);
+    if (!u || u.origin !== location.origin) return null;
+    var p = u.pathname.replace(/\/+$/, ''), de = '', m;
+    if (p === '/de' || p.indexOf('/de/') === 0) { de = '/de'; p = p.slice(3); }
+    if (/-preview$/.test(p) || SKIP.test(p)) return null;
+    if (p === '') return de + '/front-preview';
+    if ((m = p.match(/^\/page\/(\d+)$/))) return de + '/tag-preview?all=1&page=' + m[1];
+    if ((m = p.match(/^\/tag\/([^/]+)(?:\/page\/(\d+))?$/))) return de + '/tag-preview?t=' + m[1] + (m[2] ? '&page=' + m[2] : '');
+    if (ROUTES[p]) return de + p + '-preview' + u.search + u.hash;
+    if ((m = p.match(/^\/([^/]+)$/))) return de + '/article-preview?p=' + m[1] + u.hash;
+    return null;
+  }
+  function isPreview(u) { return u && u.origin === location.origin && /-preview\/?$/.test(u.pathname); }
+  function rewrite(root) {
+    (root || document).querySelectorAll('a[href]').forEach(function (a) {
+      var t = v2(a.getAttribute('href'));
+      if (t) a.setAttribute('href', t);
+    });
+  }
+  window.tomV2Rewrite = rewrite;
+  document.addEventListener('DOMContentLoaded', function () {
+    rewrite();
+    // EN/DE switches keep the article or tag shown (?p= / ?t=)
+    if (location.search) document.querySelectorAll('.tf-util .tf-r a, .tf-foot__lang a').forEach(function (a) { a.setAttribute('href', a.getAttribute('href').split('?')[0] + location.search); });
+  });
+  window.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || (a.target && a.target !== '_self')) return;
+    var u = parse(a.href), t = v2(a.href);
+    if (!t && !isPreview(u)) return;
+    if (!t && u.hash && samePage(u)) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    location.href = t || a.href;
+  }, true);
 })();
 </script>

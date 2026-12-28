@@ -1,12 +1,11 @@
-{# Fonts and styles for the new front-page design (test pages /front-preview
-   and /article-preview). Everything is scoped to .tf, so other pages are not
-   touched. #}
+{# Fonts and styles for the new design (all *-preview test pages). Everything
+   is scoped to .tf, so other pages are not touched. #}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap">
   <style>
     .tf{--ink:#05051c;--red:#c91400;--paper:#fff;--rule:#e2e0e6;--mute:#5d5d70;--alt:#f3f1f3;
-      --serif:'Merriweather',Georgia,'Times New Roman',serif;--sans:'Heebo',system-ui,sans-serif;
+      --serif:var(--v2-serif,'Merriweather',Georgia,'Times New Roman',serif);--sans:'Heebo',system-ui,sans-serif;
       font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:15px;line-height:1.45}
     .tf *,.tf *::before,.tf *::after{box-sizing:border-box}
     .tf a{color:inherit;text-decoration:none}

@@ -5,6 +5,9 @@
    _v2-header.twig, a left-aligned headline block, the photo under the
    headline, the text column and a right rail with Latest, the newsletter and
    What's On. Not linked and noindex; post.twig is unchanged.
+   With ?p=<slug> the script at the end shows that article or page instead
+   (any post or static page), loaded from the Data API before the page
+   finishes loading, so script.js and poll.js handle it like a real article.
    The article keeps the classes script.js looks for (.post-head h1,
    .post-head .share, .post .post-content), so the Summary button, share
    buttons and reading bar work as on a real article. #}
@@ -29,7 +32,11 @@
   <title>{{ art.title }} · article preview</title>
   <meta name="robots" content="noindex, nofollow">
   {% include '_v2-head.twig' %}
+  <script>if (/[?&]p=/.test(location.search)) document.documentElement.classList.add('v2-loading');</script>
   <style>
+    .v2-loading .ta-crumb,.v2-loading .ta-grid{visibility:hidden}
+    .ta-page .ta-kicks,.ta-page .ta-meta,.ta-page .share,.ta-page .related:not(.useful){display:none}
+    .ta-missing{padding:40px 0;font-size:17px}
     .ta-crumb{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);padding-top:22px}
     .ta-crumb a{color:var(--mute)}.ta-crumb a:hover{color:var(--red)}
     .ta-crumb span{opacity:.5}
@@ -131,7 +138,7 @@
             {% for t in others %}<a class="t" href="{{ t.url }}">{{ t.name }}</a>{% endfor %}
           </div>
           <h1 class="post-title">{{ art.title }}</h1>
-          {% if art.description %}<p class="ta-dek">{{ art.description }}</p>{% endif %}
+          <p class="ta-dek"{% if not art.description %} hidden{% endif %}>{{ art.description }}</p>
           <div class="ta-meta">
             <span class="ta-by"><b>Times of Madeira</b></span>
             <time datetime="{{ art.published_at|date('c') }}">{{ art.published_at|format_date('long', locale=_lang.code, timezone=tz) }}, {{ art.published_at|date('H:i', tz) }}</time>
@@ -140,11 +147,10 @@
           {% include '_share.twig' with { _post: art, position: 'top' } %}
         </header>
 
-        {% if art.featured_image_url and 'filler-images' not in art.featured_image_url %}
-          <figure class="ta-fig">
-            <span class="tf-pic"><img src="{{ art.featured_image_url }}" alt="{{ art.title }}" width="1600" height="900" fetchpriority="high"></span>
-          </figure>
-        {% endif %}
+        {% set has_img = art.featured_image_url and 'filler-images' not in art.featured_image_url %}
+        <figure class="ta-fig"{% if not has_img %} hidden{% endif %}>
+          <span class="tf-pic"><img src="{{ has_img ? art.featured_image_url : '' }}" alt="{{ art.title }}" width="1600" height="900" fetchpriority="high"></span>
+        </figure>
 
         <article class="post">
           <section class="post-content"{% if art.featured_image_url %} style="--poll-bg-image: url('{{ art.featured_image_url }}');"{% endif %}>
@@ -197,4 +203,101 @@
     </section>
   </main>
 </div>
+
+<script>
+// ?p=<slug>: show that post or page in this layout. Synchronous on purpose
+// (test page only): the content is in place before DOMContentLoaded, so the
+// Summary button, polls and reading bar start on it as on a real article.
+(function () {
+  var slug = new URLSearchParams(location.search).get('p');
+  if (!slug) return;
+  var API = 'https://blogs.hyvor.com/api/data/v0/{{ _blog.subdomain }}/';
+  var LANG = {{ _lang.code|json_encode|raw }};
+  var HOME = {{ _blog.url|json_encode|raw }};
+  var TX = { moreIn: {{ tx['rel_more_in']|json_encode|raw }}, all: {{ tx['rel_all']|json_encode|raw }} };
+  var SECTIONS = ['politics', 'economy', 'society', 'tourism', 'culture', 'history', 'crime', 'funchal', 'airport', 'traffic', 'public-transport'];
+  var root = document.querySelector('.ta');
+  function get(ep, params) {
+    params.language = LANG;
+    var x = new XMLHttpRequest();
+    x.open('GET', API + ep + '?' + new URLSearchParams(params), false);
+    try { x.send(); } catch (e) { return null; }
+    if (x.status !== 200) return null;
+    try { return JSON.parse(x.responseText); } catch (e) { return null; }
+  }
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function q(sel) { return root.querySelector(sel); }
+  function done() { document.documentElement.classList.remove('v2-loading'); }
+
+  var post = get('post', { slug: slug });
+  if (!post || !post.id) {
+    q('.ta-main').innerHTML = '<p class="ta-missing">This page has no test version yet. <a href="' + esc(HOME + '/' + slug) + '">Open it on the normal site</a>.</p>';
+    q('.ta-crumb').innerHTML = '<a href="' + esc(HOME) + '">Home</a>';
+    done();
+    return;
+  }
+
+  var tags = post.tags || [];
+  var section = tags.filter(function (t) { return SECTIONS.indexOf(t.slug) > -1; })[0] || tags[0];
+  document.title = post.title + ' · article preview';
+  if (post.is_page) root.classList.add('ta-page');
+
+  q('.ta-crumb').innerHTML = '<a href="' + esc(HOME) + '">Home</a><span>/</span>' +
+    (post.is_page || !section ? '<span>' + esc(post.title) + '</span>' : '<a href="' + esc(section.url) + '">' + esc(section.name) + '</a>');
+  q('.ta-kicks').innerHTML = (section ? '<a class="tf-kick" href="' + esc(section.url) + '">' + esc(section.name) + '</a>' : '') +
+    tags.filter(function (t) { return t !== section; }).map(function (t) { return '<a class="t" href="' + esc(t.url) + '">' + esc(t.name) + '</a>'; }).join('');
+  q('h1.post-title').textContent = post.title;
+  var dek = q('.ta-dek');
+  dek.textContent = post.description || '';
+  dek.hidden = !post.description;
+
+  var d = new Date(post.published_at * 1000);
+  var time = q('.ta-meta time');
+  time.setAttribute('datetime', d.toISOString());
+  time.textContent = new Intl.DateTimeFormat(LANG === 'de' ? 'de-DE' : 'en-GB', { dateStyle: 'long', timeZone: 'Atlantic/Madeira' }).format(d) + ', ' +
+    new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Atlantic/Madeira' }).format(d);
+  var upd = q('.ta-meta time + span');
+  if (upd) upd.remove();
+
+  var img = post.featured_image_url && post.featured_image_url.indexOf('filler-images') < 0 ? post.featured_image_url : '';
+  var fig = q('.ta-fig');
+  fig.hidden = !img;
+  fig.querySelector('img').src = img;
+  fig.querySelector('img').alt = post.title;
+
+  var content = q('.post-content');
+  content.innerHTML = post.content || '';
+  if (img) content.style.setProperty('--poll-bg-image', "url('" + img + "')"); else content.style.removeProperty('--poll-bg-image');
+
+  // share links
+  var u = encodeURIComponent(post.url), t = encodeURIComponent(post.title);
+  root.querySelectorAll('.share__btn--whatsapp').forEach(function (a) { a.href = 'https://wa.me/?text=' + t + '%20' + u; });
+  root.querySelectorAll('.share__btn--facebook').forEach(function (a) { a.href = 'https://www.facebook.com/sharer/sharer.php?u=' + u; });
+  root.querySelectorAll('.share__btn--x').forEach(function (a) { a.href = 'https://x.com/intent/post?text=' + t + '&url=' + u + '&via=timesofmadeira'; });
+  root.querySelectorAll('[data-share-copy]').forEach(function (b) { b.setAttribute('data-share-copy', post.url); });
+
+  // "More in <first tag>"
+  var rel = q('.related:not(.useful)');
+  var primary = tags[0];
+  if (rel && primary && !post.is_page) {
+    var r = get('posts', { filter: 'tag.slug=' + primary.slug + '&id!=' + post.id, limit: 3, keys: 'title,url,featured_image_url,published_at' });
+    var list = r && r.data || [];
+    if (list.length) {
+      var fmt = new Intl.DateTimeFormat(LANG === 'de' ? 'de-DE' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Atlantic/Madeira' });
+      rel.innerHTML = '<h3 class="related__title">' + esc(TX.moreIn) + ' <a href="' + esc(primary.url) + '">' + esc(primary.name) + '</a></h3>' +
+        '<div class="related__grid">' + list.map(function (p) {
+          return '<a class="related__card" href="' + esc(p.url) + '">' +
+            (p.featured_image_url ? '<img class="related__image" src="' + esc(p.featured_image_url) + '" alt="' + esc(p.title) + '" loading="lazy">' : '<span class="related__image related__image--empty"></span>') +
+            '<time class="related__date">' + esc(fmt.format(new Date(p.published_at * 1000))) + '</time>' +
+            '<span class="related__name">' + esc(p.title) + '</span></a>';
+        }).join('') + '</div>' +
+        '<a class="related__all" href="' + esc(primary.url) + '">' + esc(TX.all.replace('{name}', primary.name)) + ' &rarr;</a>';
+    } else rel.remove();
+  } else if (rel && !primary) rel.remove();
+
+  // keep the current story out of the Latest rail
+  root.querySelectorAll('.tf-tl a[href="' + post.url + '"]').forEach(function (a) { var li = a.closest('li'); if (li) li.remove(); });
+  done();
+})();
+</script>
 {% endblock %}
