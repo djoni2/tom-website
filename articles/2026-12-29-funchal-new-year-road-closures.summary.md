@@ -1,16 +1,16 @@
 ---
-title: "Funchal Traffic on New Year's Eve: What Drivers Need to Know"
+title: Funchal Traffic on New Year's Eve: What Drivers Need to Know
 slug: funchal-new-year-road-closures-towing
 description: The council advises drivers to avoid the Via Rápida around midnight, and a free party at Santa Catarina Park runs until 03:00.
-tags: [Traffic, Funchal]
+tags: [Funchal, Traffic]
 author: Mat
 seo_keyword: Funchal New Year road closures
 source_url: https://www.dnoticias.pt/2026/12/29/517745-fim-de-ano-condiciona-transito-e-estacionamento-no-funchal
 cover_url: https://www.timesofmadeira.com/media/no-funchal-taxis-waiting-at-rank.webp
-pulled_from: dev-d287e71c-2526-4197-ae4c-a7f2efbf7c83
-pulled_post_id: 63002
-pulled_hash: 1c1019cf90b4c262ef65412557f2d42a377918d6
-pulled_at: 2026-12-29T23:03:45.436Z
+pulled_from: times-of-madeira
+pulled_post_id: 63004
+pulled_hash: 5594fdb1589668a6a47e33b9ce84281bab900abc
+pulled_at: 2026-12-29T23:07:18.827Z
 ---
 
 # Funchal Traffic on New Year's Eve: What Drivers Need to Know
@@ -21,7 +21,7 @@ pulled_at: 2026-12-29T23:03:45.436Z
 
 Funchal will close its **seafront Avenida do Mar** and several roads in the city centre for the New Year fireworks. The Câmara Municipal do Funchal, the city council, announced the closures and parking bans. The first ones start on Wednesday, 30 December, and some last until the afternoon of 1 January.
 
-The council also advises drivers to **avoid the Via Rápida**, Madeira's main expressway, between exit 8 (São Martinho) and exit 15 (Cancela). The advice covers 23:50 on 31 December to 00:30 on 1 January, while the fireworks light up the bay. The show itself lasts eight minutes, as **[Times of Madeira reported](https://www.timesofmadeira.com/madeira-new-year-fireworks-58-firing-points)**.
+The council also advises drivers to **avoid the Via Rápida**, Madeira's main expressway, between exit 8 (São Martinho) and exit 15 (Cancela). The advice covers 23:50 on 31 December to 00:30 on 1 January, while the fireworks light up the bay. The **[show itself lasts eight minutes](https://www.timesofmadeira.com/madeira-new-year-fireworks-58-firing-points)**.
 
 :::html
 <div style="margin:1.2em 0"><a href="https://www.timesofmadeira.com/via-rapida-drivers-face-nine-speed-cameras-from-2027" style="display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;border:1px solid rgba(128,128,128,.35);border-radius:10px;padding:12px;box-sizing:border-box"><img src="https://www.timesofmadeira.com/media/speed-cameras-madeira.webp" alt="Via Rápida Drivers Face Nine Speed Cameras From 2027" style="width:110px;height:82px;object-fit:cover;border-radius:6px;flex:0 0 auto"><span style="min-width:0;display:block"><span style="font-size:.78em;text-transform:uppercase;letter-spacing:.04em;opacity:.65;margin-bottom:4px;display:block">Related</span><span style="font-weight:700;font-size:1.03em;line-height:1.3;display:block;margin-bottom:3px">Via Rápida Drivers Face Nine Speed Cameras From 2027</span><span style="font-size:.88em;line-height:1.35;opacity:.75;display:block">Six cameras will check instant speed and three average speed on Madeira's main road. The tender for the €1.6 million plan is due this year.</span></span></a></div>
