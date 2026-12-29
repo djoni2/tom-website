@@ -85,7 +85,7 @@ cover_url: https://www.timesofmadeira.com/media/<file>
 | Element     | Rule |
 | ----------- | ---- |
 | Style       | **New York Times news style**: the news, then details, then context. Neutral; no opinion, hype, teasers, rhetorical questions or exclamation marks. |
-| Voice       | Impersonal. Never "we", "us", "our", "I" or "me" in the article (link text like "our earlier article" is the one exception). The publication is "Times of Madeira". |
+| Voice       | Impersonal. Never "we", "us", "our", "I" or "me" in the article. **Never cite the site as a reporter**: no "as Times of Madeira reported", "Times of Madeira reported earlier", "its article", "our earlier article" (one person writes the site; it sounds ridiculous). An earlier piece is a bold link on the fact itself: "The **[show lasts eight minutes](url)**." |
 | Language    | **English, B2.** Everyday words, one idea per sentence, nothing over ~25 words. Translate everything, quotes included. |
 | Length      | **Concise, no word cap.** Everything that serves the headline, nothing that does not: the facts that touch readers' money, home, health, daily life or safety. Typically 3-5 H2s. Side topics the source covers go under gaps in the report, not into the article. Under 300 words is fine for a small story. History features are the exception: about 800 words for the average reader, visual (public-domain images, a YouTube clip, a table and a chart), no minor names or details. |
 | Headline    | One H1 = `title`, Title Case, active voice, **2-3 lines in a homepage card, never 4**. Names the reader's stake. See "The headline". |
@@ -330,6 +330,23 @@ it with its source on the Sources line, and attribute contested claims
   under that paragraph: `**Why it matters**:` then 1-2 sentences, what the
   thing is and what the figure means. Several terms in one section share one
   callout, never two boxes in a row.
+- **Core subject explainer**: whenever the story turns on anything the
+  average reader may not really know, of any kind (an illness, a weather
+  event, a law or tax, an institution, a scheme, a tradition or festival, a
+  historical period, a sport, a technology, a place, a job title...), put one
+  bare `:::callout` right after the lead paragraphs, before the first H2:
+  `**What <it> is**:` then at most 40 words with what the reader needs to
+  follow the story. Pick the questions the subject calls for: what it is,
+  how it works or happens, who it affects, what follows from it, how serious
+  it is (cholera: how you catch it, how it develops, how deadly). Take the
+  facts from an authority (WHO, IPMA, the official body, the law) and add it
+  to the Sources line. Skip it only when the subject is everyday knowledge.
+  If the "Why it matters" box would sit in the same spot, this one replaces
+  it.
+  Never for a Madeira place (a municipality, town, parish or beach): no
+  "What Santa Cruz is" box, it reads awkwardly. Weave a few words into the
+  lead instead, e.g. "across Madeira's second most populous municipality,
+  which runs along the east coast from Caniço to Santa Cruz town".
 - **Price data**: every article on home prices, price rises or rents gets
   an Info callout under the first paragraph with price figures:
   `**Info**: Data relies on DREM, which counts what buyers really paid,
@@ -534,6 +551,12 @@ one.
 | madeiraislandnews.com, madeira-weekly.com | **Tips, never sources.** Read only to find the original story; never take facts, quotes or figures from them, never link or name them. |
 
 ## Publish and verify
+
+**Before publishing**, this must print nothing (self-citing, see Voice):
+
+```bash
+grep -n -i -E "times of madeira (reported|said|wrote|has reported)|as reported (earlier|before)|our (earlier|previous) article|in its article" articles/<slug>.summary.md
+```
 
 **Before live**, check on `times-of-madeira` that both tags exist and the
 slug is free (base path `https://blogs.hyvor.com/api/console/v0/blog/<blog>`,
