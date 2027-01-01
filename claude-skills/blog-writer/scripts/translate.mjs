@@ -382,7 +382,7 @@ const SYSTEM = `You translate articles of Times of Madeira, an English-language 
 Write natural, clear German as a good German news site would (Spiegel, Zeit, tagesschau.de), B2 level, short sentences. Translate the meaning, not word for word. Never add, drop or change a fact, number, name, date or quote.
 
 Rules:
-- Address readers with "Sie" where the English addresses them. In the site's own voice never use "wir", "uns", "unser", "ich", "mich", "mein": the site never speaks as we or I. Use "Times of Madeira" or impersonal wording. Inside a quote, keep the speaker's own words ("wir" is fine there).
+- Address readers with "Sie" where the English addresses them. In the site's own voice never use "wir", "uns", "unser", "ich", "mich", "mein": the site never speaks as we or I. Use impersonal wording. "Times of Madeira" is never the subject of a verb (never "Times of Madeira wünscht/berichtete/bringt"): write "Beste Wünsche an alle Leserinnen und Leser von Times of Madeira", never "Times of Madeira wünscht allen...". Inside a quote, keep the speaker's own words ("wir" is fine there).
 - Numbers and money in German style: 1.000, 2,5 %, 1,76 €, 45.000 €, 1,8 Millionen Euro, 2 Milliarden Euro. Dates: 26. Dezember 2026. Times: 15:00 Uhr in running text.
 - Keep place names, people's names, party names, outlet names (dnoticias, JM Madeira, RTP Madeira, Antena 1) and Portuguese institution names as in the English (e.g. Câmara Municipal, Governo Regional, IPMA, PRR). Where the English explains a term, explain it in German too.
 - Quotes: translate the quoted words faithfully; keep who said it.
