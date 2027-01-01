@@ -1081,6 +1081,19 @@
     ],
     "title": "Madeira Takes a Step Closer to a Car Ferry to the Mainland",
     "image": "https://www.timesofmadeira.com/media/ferry-madeira.webp",
-    "date": "2027-01-01"
+    "date": "2027-01-01",
+    "de": {
+      "question": "Soll Portugals Regierung die Fähre von Madeira zum Festland finanzieren?",
+      "options": {
+        "yes": "Ja, die Insel braucht eine Seeverbindung",
+        "cheap": "Nur, wenn die Kosten niedrig bleiben",
+        "no": "Nein, das Geld wird woanders besser genutzt"
+      },
+      "post": "https://www.timesofmadeira.com/de/autofaehre-madeira-festland-ausschreibung-2027",
+      "tags": [
+        "Nahverkehr",
+        "Politik"
+      ]
+    }
   }
 }
