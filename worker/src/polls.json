@@ -1083,11 +1083,11 @@
     "image": "https://www.timesofmadeira.com/media/ferry-madeira.webp",
     "date": "2027-01-01",
     "de": {
-      "question": "Soll Portugals Regierung die Fähre von Madeira zum Festland finanzieren?",
+      "question": "Soll Portugals Regierung eine Fähre zwischen Madeira und dem Festland finanzieren?",
       "options": {
         "yes": "Ja, die Insel braucht eine Seeverbindung",
         "cheap": "Nur, wenn die Kosten niedrig bleiben",
-        "no": "Nein, das Geld wird woanders besser genutzt"
+        "no": "Nein, das Geld ist anderswo besser angelegt"
       },
       "post": "https://www.timesofmadeira.com/de/autofaehre-madeira-festland-ausschreibung-2027",
       "tags": [
