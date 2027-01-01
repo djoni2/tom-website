@@ -1056,5 +1056,31 @@
         "partly": "Teils, beides spielt eine Rolle"
       }
     }
+  },
+  "mainland-ferry-public-money": {
+    "question": "Should Portugal's government pay to keep a Madeira ferry to the mainland running?",
+    "options": [
+      {
+        "key": "yes",
+        "label": "Yes, the island needs a sea link"
+      },
+      {
+        "key": "cheap",
+        "label": "Only if the cost stays low"
+      },
+      {
+        "key": "no",
+        "label": "No, the money is better spent elsewhere"
+      }
+    ],
+    "post": "https://www.timesofmadeira.com/madeira-mainland-car-ferry-tender-2027",
+    "tag": "Public Transport",
+    "tags": [
+      "Public Transport",
+      "Politics"
+    ],
+    "title": "Madeira Takes a Step Closer to a Car Ferry to the Mainland",
+    "image": "https://www.timesofmadeira.com/media/ferry-madeira.webp",
+    "date": "2027-01-01"
   }
 }
