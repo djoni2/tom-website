@@ -85,7 +85,7 @@ cover_url: https://www.timesofmadeira.com/media/<file>
 | Element     | Rule |
 | ----------- | ---- |
 | Style       | **New York Times news style**: the news, then details, then context. Neutral; no opinion, hype, teasers, rhetorical questions or exclamation marks. |
-| Voice       | Impersonal. Never "we", "us", "our", "I" or "me" in the article. **Never cite the site as a reporter**: no "as Times of Madeira reported", "Times of Madeira reported earlier", "its article", "our earlier article" (one person writes the site; it sounds ridiculous). An earlier piece is a bold link on the fact itself: "The **[show lasts eight minutes](url)**." |
+| Voice       | Impersonal. Never "we", "us", "our", "I" or "me" in the article. **Times of Madeira never acts in the text**: it is never the subject of a verb ("Times of Madeira wishes/reports/brings"), so no "as Times of Madeira reported", "Times of Madeira reported earlier", "its article", "our earlier article" (one person writes the site; it sounds ridiculous). A greeting is objective: "Wishes for a happy 2027 go out to every Times of Madeira reader." An earlier piece is a bold link on the fact itself: "The **[show lasts eight minutes](url)**." |
 | Language    | **English, B2.** Everyday words, one idea per sentence, nothing over ~25 words. Translate everything, quotes included. |
 | Length      | **Concise, no word cap.** Everything that serves the headline, nothing that does not: the facts that touch readers' money, home, health, daily life or safety. Typically 3-5 H2s. Side topics the source covers go under gaps in the report, not into the article. Under 300 words is fine for a small story. History features are the exception: about 800 words for the average reader, visual (public-domain images, a YouTube clip, a table and a chart), no minor names or details. |
 | Headline    | One H1 = `title`, Title Case, active voice, **2-3 lines in a homepage card, never 4**. Names the reader's stake. See "The headline". |
@@ -93,7 +93,7 @@ cover_url: https://www.timesofmadeira.com/media/<file>
 | H2s         | **6-15 words**, Title Case, each with a **concrete data point** (figure, date, amount, count, place) and answering a different question. No figure repeated across H2s or from the H1. |
 | Paragraphs  | **2-4 short sentences**, mostly 3-4; a one-liner only now and then. Each adds something new. |
 | Bold        | In every paragraph the **1-4 most important consecutive words** (one run is the norm, two at most). Never a whole clause, never inside a quote. |
-| Links       | **Every link bold**: `**[text](url)**`. Public figures with an English Wikipedia page linked on first mention (max three, checked with `check-wikipedia.mjs`). Evergreen links from `blog-summary/URLs.md` only where they help. Never link or name madeiraislandnews.com or madeira-weekly.com. |
+| Links       | **Every link bold**: `**[text](url)**`. Public figures with an English Wikipedia page linked on first mention (max three, checked with `check-wikipedia.mjs`). **1-3 inline links to existing Times of Madeira articles in every post** that add real context (the earlier decision, the rule, the place, the figure behind a claim), bold on the fact itself, each URL checked for 200 (find them with `grep -rl` over `articles/*.summary.md`). Evergreen links from `blog-summary/URLs.md` only where they help. Never link or name madeiraislandnews.com or madeira-weekly.com. |
 | Sources     | **One line** at the very end, its own paragraph, bare domains as bold link text, commas between: `Source: **[dnoticias.pt](url)**` or `Sources: **[dnoticias.pt](url)**, **[jm-madeira.pt](url)**`. Never one paragraph per source. Research added for context (a law, an official page) goes on the same line. Call the outlet "dnoticias", never "DIÁRIO". |
 | Allegations | "According to the charges", "prosecutors say", "allegedly". Never an accusation as fact; presumption of innocence where it fits. Attacks: lead with victims and damage, never with the target's link to the attacker's enemy. |
 | People      | **They/them** or no pronoun unless the source shows gender ("o presidente" does not). Never name someone the source does not. |
@@ -555,7 +555,7 @@ one.
 **Before publishing**, this must print nothing (self-citing, see Voice):
 
 ```bash
-grep -n -i -E "times of madeira (reported|said|wrote|has reported)|as reported (earlier|before)|our (earlier|previous) article|in its article" articles/<slug>.summary.md
+grep -n -i -E "times of madeira (reported|said|wrote|has reported|wishes|thanks|brings|does|is bringing)|as reported (earlier|before)|our (earlier|previous) article|in its article" articles/<slug>.summary.md
 ```
 
 **Before live**, check on `times-of-madeira` that both tags exist and the
